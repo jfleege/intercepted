@@ -11,7 +11,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 from src.ml.refresh_performance import ROOT, kickoff, stamp, write_json
-from src.ml.projection_features import (SCORE_FEATURES, PLAYER_FEATURES, RECEPTION_FEATURES, TWO_TD_FEATURES, KINDS, build_history, final_games, player_features, team_summary, score_features, team_name, day)
+from src.ml.projection_features import (SCORE_FEATURES, PLAYER_FEATURES, RECEPTION_FEATURES, TWO_TD_FEATURES, KINDS, build_history, final_games, player_features, team_summary, score_features, team_name, day, running_back_receiving_rows)
 from src.features.quarter_trends import quarter_trends
 from src.features.player_pool import matchup_pool
 
@@ -80,6 +80,10 @@ def validate_export(payload):
                 valid_range(player['range_80'])
                 if not math.isfinite(player['expected_yards']) or player['expected_yards'] < 0:
                     raise ValueError('Invalid yardage forecast')
+                if 'expected_receiving_yards' in player:
+                    if player['position'] != 'RB' or not math.isfinite(player['expected_receiving_yards']) or player['expected_receiving_yards'] < 0:
+                        raise ValueError('Invalid running back receiving-yard forecast')
+                    valid_range(player['receiving_yards_range_80'])
                 if 'expected_receptions' in player:
                     if not math.isfinite(player['expected_receptions']) or player['expected_receptions'] < 0:
                         raise ValueError('Invalid reception forecast')
@@ -129,6 +133,7 @@ def export(reuse=False, force=False):
     model_dir.mkdir(parents=True, exist_ok=True)
     tasks = [('scoring', scoring, SCORE_FEATURES, 'y')]
     tasks += [(f'{kind}_yards', [r for r in player_data if r['kind'] == kind], PLAYER_FEATURES, 'yards') for kind in ['passing', 'rushing', 'receiving']]
+    tasks.append(('rb_receiving_yards', running_back_receiving_rows(player_data), PLAYER_FEATURES, 'yards'))
     tasks += [('anytime_td', player_data, PLAYER_FEATURES, 'any_td'), ('passing_td', [r for r in player_data if r['position'] == 'QB'], PLAYER_FEATURES, 'pass_td')]
     tasks += [
         ('receptions', [r for r in player_data if r['position'] != 'QB'], RECEPTION_FEATURES, 'receptions'),
@@ -186,6 +191,14 @@ def export(reuse=False, force=False):
                     y = float(predict_regression(yardage_model, [{'x': x}])[0])
                     card.update(stat=KINDS[position], expected_yards=round(y, 1), range_80=[round(y - yardage_model['radius'], 1), round(y + yardage_model['radius'], 1)],
                                 recent_yards=round(x['recent_yards'], 1), baseline_anytime_td_probability=round(x['season_any_td'], 6), anytime_td_probability=round(float(predict_event(fitted['anytime_td'], [{'x': x}])[0]), 4))
+                    if position == 'RB':
+                        receiving_x = player_features(history, 'receiving', position, season, summaries[team], summaries[opponent], side == 'home', week)
+                        receiving_model = fitted['rb_receiving_yards']
+                        expected = float(predict_regression(receiving_model, [{'x': receiving_x}])[0])
+                        width = receiving_model['radius']
+                        card.update(expected_receiving_yards=round(expected, 1),
+                                    receiving_yards_range_80=[round(expected - width, 1), round(expected + width, 1)],
+                                    recent_receiving_yards=round(receiving_x['recent_yards'], 1))
                     if position == 'QB':
                         card['baseline_passing_td_probability'] = round(x['season_pass_td'], 6)
                         card['passing_td_probability'] = round(float(predict_event(fitted['passing_td'], [{'x': x}])[0]), 4)

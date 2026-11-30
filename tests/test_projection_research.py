@@ -1,7 +1,7 @@
 import copy
 from datetime import date
 import unittest
-from src.ml.projection_features import build_history, team_summary
+from src.ml.projection_features import build_history, running_back_receiving_rows, team_summary
 from src.features.quarter_trends import quarter_trends
 
 NOW = '2026-10-22T12:00:00+00:00'
@@ -45,6 +45,17 @@ class PregameFeaturesTests(unittest.TestCase):
         self.assertEqual(len(rows), 2)
         self.assertTrue(all(r['week'] == 4 and r['x']['recent_yards'] == 200 for r in rows))
         self.assertTrue(all(r['any_td'] == 0 and r['pass_td'] == 1 for r in rows))
+
+    def test_running_back_receiving_uses_receiving_history_and_targets(self):
+        stats = [{**player(w, 'NE'), 'position': 'RB', 'receiving_yards': 5 * w,
+                  'targets': w, 'rushing_yards': 100 + w} for w in range(1, 5)]
+        _, rows, _, _ = self.build(players=stats)
+        receiving = running_back_receiving_rows(rows)
+        self.assertEqual(len(receiving), 1)
+        self.assertEqual(rows[0]['yards'], 104)
+        self.assertEqual(receiving[0]['yards'], 20)
+        self.assertEqual(receiving[0]['baseline'], 10)
+        self.assertEqual(receiving[0]['x']['recent_usage'], 2)
 
     def test_both_teams_snapshot_before_any_update(self):
         score, _, _, _ = self.build()

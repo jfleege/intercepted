@@ -7,11 +7,11 @@ from pathlib import Path
 from datetime import datetime, timezone
 import numpy as np
 from src.ml.refresh_performance import ROOT, kickoff, stamp, write_json
-from src.ml.projection_features import build_history, player_features, team_summary, KINDS, USAGE, day
+from src.ml.projection_features import build_history, player_features, team_summary, KINDS, USAGE, day, running_back_receiving_rows
 from src.ml.projection_models import fit_event, predict_event, fit_regression, predict_regression, PLAYER_FEATURES
 from src.features.player_pool import matchup_pool
 
-THRESHOLDS={'passing':[150,200,250,300], 'rushing':[25,50,60,75,100], 'receiving':[25,50,60,75,100]}
+THRESHOLDS={'passing':[150,200,250,300], 'rushing':[25,50,60,75,100], 'receiving':[25,50,60,75,100], 'rb_receiving':[10,15,20,25,35,50]}
 
 PASS_ATTEMPT_THRESHOLDS = (20, 25, 30, 35, 40)
 
@@ -61,6 +61,7 @@ def run(cache):
  roles=Roles(pl.read_parquet(depth_path).to_dicts())
  schedule_by_id={g['game_id']:g for g in schedules}
  role_columns=PLAYER_FEATURES+['depth_rank']
+ rows.extend({**row, 'kind':'rb_receiving'} for row in running_back_receiving_rows(rows))
  for row in rows:
   raw=lookup[(row['player_id'],row['season'],row['week'])]
   g=schedule_by_id[row['game_id']]
@@ -73,16 +74,17 @@ def run(cache):
   cal=[r for r in group if r['season']==2024]
   test=[r for r in group if r['season']==2025]
   if min(len(train),len(cal),len(test))<100:continue
-  usage=fit_regression(train,cal,PLAYER_FEATURES,'opportunities')
-  pred=predict_regression(usage,test);y=np.array([r['opportunities'] for r in test]);base=np.array([r['x']['recent_usage'] for r in test])
-  mae=float(np.mean(abs(pred-y)));baseline=float(np.mean(abs(base-y)))
-  validation.append({'kind':kind,'target':'usage','samples':len(test),'mae':mae,'baseline_mae':baseline,'promoted':mae<baseline})
-  fitted[(kind,'usage')]=usage if mae<baseline else None
+  if kind != 'rb_receiving':
+   usage=fit_regression(train,cal,PLAYER_FEATURES,'opportunities')
+   pred=predict_regression(usage,test);y=np.array([r['opportunities'] for r in test]);base=np.array([r['x']['recent_usage'] for r in test])
+   mae=float(np.mean(abs(pred-y)));baseline=float(np.mean(abs(base-y)))
+   validation.append({'kind':kind,'target':'usage','samples':len(test),'mae':mae,'baseline_mae':baseline,'promoted':mae<baseline})
+   fitted[(kind,'usage')]=usage if mae<baseline else None
   role_rows=[{**r,'x':r['role_x']} for r in group if r.get('role_x')]
   role_train=[r for r in role_rows if r['season']==2025 and r['week']<=12]
   role_cal=[r for r in role_rows if r['season']==2025 and r['week']>12]
   role_test=[r for r in role_rows if r['season']==slate['season']]
-  if min(len(role_train),len(role_cal),len(role_test))>=40:
+  if kind != 'rb_receiving' and min(len(role_train),len(role_cal),len(role_test))>=40:
    candidate=fit_regression(role_train,role_cal,role_columns,'opportunities')
    role_blind=fit_regression(role_train,role_cal,PLAYER_FEATURES,'opportunities')
    blind_error=float(np.mean(abs(predict_regression(role_blind,role_test)-np.array([r['opportunities'] for r in role_test]))))
@@ -144,10 +146,15 @@ def run(cache):
     role_usage=float(predict_regression(role_model,[{'x':role_x}])[0]) if role_model and role_x else None
     thresholds=predict_thresholds(kind,fitted,role_thresholds,x,role_x) if not out else []
     attempt_thresholds=predict_thresholds('passing_attempts',fitted,role_thresholds,x,role_x) if kind=='passing' and not out else []
-    output.append({'game_id':gid,'player_id':player['player_id'],'team':team,'opponent':opp,'kickoff':kickoff(g),'kind':kind,'usage_field':USAGE[kind], 'usage':0 if out else round(role_usage,1) if role_usage is not None else round(float(predict_regression(model,[{'x':x}])[0]),1) if model else None,'usage_status':'reported_out' if out else 'role_aware_conditional' if role_usage is not None else 'conditional_model' if model else 'baseline_not_beaten','baseline_usage':x['recent_usage'],'thresholds':thresholds,**({'attempt_thresholds':attempt_thresholds} if kind=='passing' else {}),'role_adjustment':'Timestamped depth-rank model passed development gate' if role_usage is not None else 'Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained', 'role_rank':role_rank,'role_evidence':c['starter'] if role_current else None,'availability_evidence':c['availability'] if c else None})
+    receiving_thresholds=[]
+    if kind=='rushing' and not out:
+     receiving_x=player_features(history,'receiving',player['position'],slate['season'],own,opponent,side=='home',slate['week'])
+     receiving_role_x={**receiving_x,'depth_rank':role_rank} if role_current else None
+     receiving_thresholds=predict_thresholds('rb_receiving',fitted,role_thresholds,receiving_x,receiving_role_x)
+    output.append({'game_id':gid,'player_id':player['player_id'],'team':team,'opponent':opp,'kickoff':kickoff(g),'kind':kind,'usage_field':USAGE[kind], 'usage':0 if out else round(role_usage,1) if role_usage is not None else round(float(predict_regression(model,[{'x':x}])[0]),1) if model else None,'usage_status':'reported_out' if out else 'role_aware_conditional' if role_usage is not None else 'conditional_model' if model else 'baseline_not_beaten','baseline_usage':x['recent_usage'],'thresholds':thresholds,**({'attempt_thresholds':attempt_thresholds} if kind=='passing' else {}),**({'receiving_thresholds':receiving_thresholds} if kind=='rushing' else {}),'role_adjustment':'Timestamped depth-rank model passed development gate' if role_usage is not None else 'Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained', 'role_rank':role_rank,'role_evidence':c['starter'] if role_current else None,'availability_evidence':c['availability'] if c else None})
  now=datetime.now(timezone.utc).isoformat()
  output=[p for p in output if stamp(p['kickoff'])>stamp(now)]
- report={'schema_version':1,'season':slate['season'],'week':slate['week'],'generated_at':now,'version':'player-extensions:'+hashlib.sha256(Path(__file__).read_bytes()+(ROOT/'src/features/pregame_roles.py').read_bytes()+(ROOT/'src/ml/projection_models.py').read_bytes()+json.dumps(validation,sort_keys=True).encode()).hexdigest()[:16],'policy':'Experimental conditional-on-appearing estimates. Base models fit through 2023, calibrate 2024, evaluate 2025. Timestamped role candidates fit 2025 through W12, calibrate W13–18, evaluate completed current-season appearances. Development gates, not independent prospective validation. No heuristic injury penalties or inferred participation probabilities. Original forecasts unchanged. Thresholds use the observed yardage or passing-attempt count >= target; unsupported targets unavailable.','validation':validation,'players':output}
+ report={'schema_version':1,'season':slate['season'],'week':slate['week'],'generated_at':now,'version':'player-extensions:'+hashlib.sha256(Path(__file__).read_bytes()+(ROOT/'src/features/pregame_roles.py').read_bytes()+(ROOT/'src/ml/projection_models.py').read_bytes()+(ROOT/'src/ml/projection_features.py').read_bytes()+json.dumps(validation,sort_keys=True).encode()).hexdigest()[:16],'policy':'Experimental conditional-on-appearing estimates. Base models fit through 2023, calibrate 2024, evaluate 2025. Timestamped role candidates fit 2025 through W12, calibrate W13–18, evaluate completed current-season appearances. Development gates, not independent prospective validation. No heuristic injury penalties or inferred participation probabilities. Original forecasts unchanged. Thresholds use the observed yardage or passing-attempt count >= target; unsupported targets unavailable.','validation':validation,'players':output}
  archive=ROOT/'data/tracking/player_extensions'/f"{hashlib.sha256(json.dumps(report,sort_keys=True).encode()).hexdigest()}.json"
  if not archive.exists():write_json(archive,report)
  write_json(ROOT/'frontend/public/player_extensions.json',report)

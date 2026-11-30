@@ -126,10 +126,18 @@ def build_history(schedules, player_rows, season, week, now):
             features = player_features(history, KINDS[position], position, year, summaries[team], summaries[other], team == home, game_week)
             if features:
                 players.append({'game_id': game['game_id'], 'player_id': row['player_id'], 'season': year, 'week': game_week, 'position': position, 'kind': KINDS[position],
-                                'x': features, 'yards': record[f'{KINDS[position]}_yards'], 'any_td': record['any_td'], 'pass_td': record['pass_td'],
+                                'x': features, 'yards': record[f'{KINDS[position]}_yards'],
+                                **({'receiving_x': player_features(history, 'receiving', position, year, summaries[team], summaries[other], team == home, game_week),
+                                    'receiving_yards': record['receiving_yards']} if position == 'RB' else {}), 'any_td': record['any_td'], 'pass_td': record['pass_td'],
                                 'pass_two_td': record['pass_two_td'], 'receptions': record['receptions'], 'baseline': features['recent_yards']})
             history.append(record)
         for side, team, other, opposing in [('home', home, away, 'away'), ('away', away, home, 'home')]:
             team_history[team].append({'season': year, 'week': game_week, 'date': when, 'points': num(game[f'{side}_score']), 'allowed': num(game[f'{opposing}_score']),
                                        **totals[team], 'pass_allowed': totals[other]['passing'], 'rush_allowed': totals[other]['rushing']})
     return scoring, players, team_history, player_history
+
+
+def running_back_receiving_rows(players):
+    return [{**row, 'x': row['receiving_x'], 'yards': row['receiving_yards'],
+             'baseline': row['receiving_x']['recent_yards']}
+            for row in players if row.get('receiving_x') is not None]

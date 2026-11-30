@@ -1,0 +1,811 @@
+{
+  "generated_at": "2026-11-30T20:32:41.190351+00:00",
+  "players": [
+    {
+      "availability_evidence": {
+        "blocked": false,
+        "injury": null,
+        "observed_at": null,
+        "practice": null,
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "report_updated_at": null,
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
+      },
+      "baseline_usage": 2.3333333333333335,
+      "game_id": "2026_12_CAR_TB",
+      "kickoff": "2026-12-01T01:15:00+00:00",
+      "kind": "rushing",
+      "opponent": "CAR",
+      "player_id": "00-0038951",
+      "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
+      "role_evidence": {
+        "rank": 3,
+        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
+        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
+        "status": "listed_reserve",
+        "updated_at": "2026-11-29T07:01:16Z"
+      },
+      "role_rank": 3,
+      "team": "TB",
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.097822,
+          "threshold": 25
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.073842,
+          "threshold": 50
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.056132,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.027405,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.012181,
+          "threshold": 100
+        }
+      ],
+      "usage": 4.0,
+      "usage_field": "carries",
+      "usage_status": "conditional_model"
+    },
+    {
+      "availability_evidence": {
+        "blocked": false,
+        "injury": null,
+        "observed_at": null,
+        "practice": null,
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "report_updated_at": null,
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
+      },
+      "baseline_usage": 0.3333333333333333,
+      "game_id": "2026_12_CAR_TB",
+      "kickoff": "2026-12-01T01:15:00+00:00",
+      "kind": "receiving",
+      "opponent": "CAR",
+      "player_id": "00-0035359",
+      "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
+      "role_evidence": null,
+      "role_rank": null,
+      "team": "TB",
+      "thresholds": [
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.125733,
+          "threshold": 25
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.049989,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.032568,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.023256,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.010357,
+          "threshold": 100
+        }
+      ],
+      "usage": 1.1,
+      "usage_field": "targets",
+      "usage_status": "conditional_model"
+    },
+    {
+      "availability_evidence": {
+        "blocked": false,
+        "injury": "Knee",
+        "observed_at": "2026-11-29T23:12:10.860096+00:00",
+        "practice": "Limited Participation in Practice",
+        "reason": "Current-week source row; observation time is not the report update time.",
+        "report_updated_at": null,
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "Questionable"
+      },
+      "baseline_usage": 3.6666666666666665,
+      "game_id": "2026_12_CAR_TB",
+      "kickoff": "2026-12-01T01:15:00+00:00",
+      "kind": "receiving",
+      "opponent": "CAR",
+      "player_id": "00-0039855",
+      "role_adjustment": "Timestamped depth-rank model passed development gate",
+      "role_evidence": {
+        "rank": 6,
+        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
+        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
+        "status": "listed_reserve",
+        "updated_at": "2026-11-29T07:01:16Z"
+      },
+      "role_rank": 6,
+      "team": "TB",
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.176164,
+          "threshold": 25
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.167313,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.115747,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.088348,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.039181,
+          "threshold": 100
+        }
+      ],
+      "usage": 2.3,
+      "usage_field": "targets",
+      "usage_status": "role_aware_conditional"
+    },
+    {
+      "availability_evidence": {
+        "blocked": false,
+        "injury": "Groin",
+        "observed_at": "2026-11-29T23:12:10.860096+00:00",
+        "practice": "Full Participation in Practice",
+        "reason": "Current-week source row; observation time is not the report update time.",
+        "report_updated_at": null,
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "Questionable"
+      },
+      "baseline_usage": 3.3333333333333335,
+      "game_id": "2026_12_CAR_TB",
+      "kickoff": "2026-12-01T01:15:00+00:00",
+      "kind": "rushing",
+      "opponent": "TB",
+      "player_id": "00-0039344",
+      "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
+      "role_evidence": {
+        "rank": 5,
+        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
+        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
+        "status": "listed_reserve",
+        "updated_at": "2026-11-29T07:01:16Z"
+      },
+      "role_rank": 5,
+      "team": "CAR",
+      "thresholds": [],
+      "usage": 3.9,
+      "usage_field": "carries",
+      "usage_status": "conditional_model"
+    },
+    {
+      "availability_evidence": {
+        "blocked": false,
+        "injury": null,
+        "observed_at": null,
+        "practice": null,
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "report_updated_at": null,
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
+      },
+      "baseline_usage": 4.0,
+      "game_id": "2026_12_CAR_TB",
+      "kickoff": "2026-12-01T01:15:00+00:00",
+      "kind": "rushing",
+      "opponent": "TB",
+      "player_id": "00-0036265",
+      "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
+      "role_evidence": {
+        "rank": 4,
+        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
+        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
+        "status": "listed_reserve",
+        "updated_at": "2026-11-29T07:01:16Z"
+      },
+      "role_rank": 4,
+      "team": "CAR",
+      "thresholds": [],
+      "usage": 4.0,
+      "usage_field": "carries",
+      "usage_status": "conditional_model"
+    },
+    {
+      "availability_evidence": {
+        "blocked": false,
+        "injury": null,
+        "observed_at": null,
+        "practice": null,
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "report_updated_at": null,
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
+      },
+      "baseline_usage": 3.3333333333333335,
+      "game_id": "2026_12_CAR_TB",
+      "kickoff": "2026-12-01T01:15:00+00:00",
+      "kind": "receiving",
+      "opponent": "TB",
+      "player_id": "00-0039342",
+      "role_adjustment": "Timestamped depth-rank model passed development gate",
+      "role_evidence": {
+        "rank": 5,
+        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
+        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
+        "status": "listed_reserve",
+        "updated_at": "2026-11-29T07:01:16Z"
+      },
+      "role_rank": 5,
+      "team": "CAR",
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.193711,
+          "threshold": 25
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.091478,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.059019,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.036044,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.013052,
+          "threshold": 100
+        }
+      ],
+      "usage": 3.0,
+      "usage_field": "targets",
+      "usage_status": "role_aware_conditional"
+    },
+    {
+      "availability_evidence": {
+        "blocked": false,
+        "injury": null,
+        "observed_at": null,
+        "practice": null,
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "report_updated_at": null,
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
+      },
+      "baseline_usage": 0.3333333333333333,
+      "game_id": "2026_12_CAR_TB",
+      "kickoff": "2026-12-01T01:15:00+00:00",
+      "kind": "receiving",
+      "opponent": "TB",
+      "player_id": "00-0033589",
+      "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
+      "role_evidence": null,
+      "role_rank": null,
+      "team": "CAR",
+      "thresholds": [
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.093818,
+          "threshold": 25
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.032602,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.02007,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.013021,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.00563,
+          "threshold": 100
+        }
+      ],
+      "usage": 1.0,
+      "usage_field": "targets",
+      "usage_status": "conditional_model"
+    },
+    {
+      "availability_evidence": {
+        "blocked": false,
+        "injury": null,
+        "observed_at": null,
+        "practice": null,
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "report_updated_at": null,
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
+      },
+      "baseline_usage": 1.3333333333333333,
+      "game_id": "2026_12_CAR_TB",
+      "kickoff": "2026-12-01T01:15:00+00:00",
+      "kind": "receiving",
+      "opponent": "TB",
+      "player_id": "00-0040218",
+      "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
+      "role_evidence": null,
+      "role_rank": null,
+      "team": "CAR",
+      "thresholds": [
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.102317,
+          "threshold": 25
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.036818,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.024329,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.015251,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.005899,
+          "threshold": 100
+        }
+      ],
+      "usage": 1.4,
+      "usage_field": "targets",
+      "usage_status": "conditional_model"
+    }
+  ],
+  "policy": "Experimental conditional-on-appearing estimates. Base models fit through 2023, calibrate 2024, evaluate 2025. Timestamped role candidates fit 2025 through W12, calibrate W13\u201318, evaluate completed current-season appearances. Development gates, not independent prospective validation. No heuristic injury penalties or inferred participation probabilities. Original forecasts unchanged. Thresholds use the observed yardage or passing-attempt count >= target; unsupported targets unavailable.",
+  "schema_version": 1,
+  "season": 2026,
+  "validation": [
+    {
+      "baseline_mae": 8.939978563772776,
+      "kind": "passing",
+      "mae": 7.871885434756477,
+      "promoted": true,
+      "samples": 622,
+      "target": "usage"
+    },
+    {
+      "baseline_mae": 8.948565776458949,
+      "calibration": "2025 W13\u201318",
+      "evaluation": "2026 completed weeks; development gate, not prospective validation",
+      "fit": "2025 through W12",
+      "kind": "passing",
+      "mae": 7.755966537433657,
+      "promoted": true,
+      "regular_usage_mae": 7.855314464145304,
+      "role_blind_mae": 8.275806151616505,
+      "samples": 337,
+      "target": "role_usage"
+    },
+    {
+      "baseline_brier": 0.20500222991962624,
+      "brier": 0.15186247807588457,
+      "kind": "passing",
+      "promoted": true,
+      "samples": 622,
+      "target": 150
+    },
+    {
+      "baseline_brier": 0.20235698044664277,
+      "brier": 0.14654872218066448,
+      "kind": "passing",
+      "promoted": true,
+      "regular_brier": 0.15211533692651008,
+      "role_blind_brier": 0.1707474842862154,
+      "samples": 337,
+      "target": "role_threshold_150"
+    },
+    {
+      "baseline_brier": 0.2497961418479442,
+      "brier": 0.21556142038524997,
+      "kind": "passing",
+      "promoted": true,
+      "samples": 622,
+      "target": 200
+    },
+    {
+      "baseline_brier": 0.2577787507613476,
+      "brier": 0.20971769997900627,
+      "kind": "passing",
+      "promoted": true,
+      "regular_brier": 0.21715303506440625,
+      "role_blind_brier": 0.2220627960032254,
+      "samples": 337,
+      "target": "role_threshold_200"
+    },
+    {
+      "baseline_brier": 0.21410938320162404,
+      "brier": 0.19643983655423092,
+      "kind": "passing",
+      "promoted": true,
+      "samples": 622,
+      "target": 250
+    },
+    {
+      "baseline_brier": 0.2263453605181089,
+      "brier": 0.2167173746014788,
+      "kind": "passing",
+      "promoted": false,
+      "regular_brier": 0.2006290545168089,
+      "role_blind_brier": 0.2181321085948199,
+      "samples": 337,
+      "target": "role_threshold_250"
+    },
+    {
+      "baseline_brier": 0.09775725348688459,
+      "brier": 0.09438128292268144,
+      "kind": "passing",
+      "promoted": true,
+      "samples": 622,
+      "target": 300
+    },
+    {
+      "baseline_brier": 0.1276333475186631,
+      "brier": 0.12257091979484383,
+      "kind": "passing",
+      "promoted": false,
+      "regular_brier": 0.11974348598974778,
+      "role_blind_brier": 0.12243560194584968,
+      "samples": 337,
+      "target": "role_threshold_300"
+    },
+    {
+      "baseline_brier": 0.16474435066889961,
+      "brier": 0.11534260545822306,
+      "kind": "passing_attempts",
+      "promoted": true,
+      "samples": 622,
+      "target": 20
+    },
+    {
+      "baseline_brier": 0.14618403791553203,
+      "brier": 0.08687929649114055,
+      "kind": "passing_attempts",
+      "promoted": true,
+      "regular_brier": 0.10149983478135242,
+      "role_blind_brier": 0.10549210765959963,
+      "samples": 337,
+      "target": "role_threshold_20"
+    },
+    {
+      "baseline_brier": 0.22426507248240388,
+      "brier": 0.17802634385136143,
+      "kind": "passing_attempts",
+      "promoted": true,
+      "samples": 622,
+      "target": 25
+    },
+    {
+      "baseline_brier": 0.2137560609771693,
+      "brier": 0.1448535194653772,
+      "kind": "passing_attempts",
+      "promoted": true,
+      "regular_brier": 0.14958690078643214,
+      "role_blind_brier": 0.16425801589954175,
+      "samples": 337,
+      "target": "role_threshold_25"
+    },
+    {
+      "baseline_brier": 0.24993674793075027,
+      "brier": 0.22570569308646088,
+      "kind": "passing_attempts",
+      "promoted": true,
+      "samples": 622,
+      "target": 30
+    },
+    {
+      "baseline_brier": 0.25812074003588964,
+      "brier": 0.23826259902603877,
+      "kind": "passing_attempts",
+      "promoted": false,
+      "regular_brier": 0.2263237896131127,
+      "role_blind_brier": 0.24375866386967762,
+      "samples": 337,
+      "target": "role_threshold_30"
+    },
+    {
+      "baseline_brier": 0.20219517192670783,
+      "brier": 0.18743864854856276,
+      "kind": "passing_attempts",
+      "promoted": true,
+      "samples": 622,
+      "target": 35
+    },
+    {
+      "baseline_brier": 0.20060422520523574,
+      "brier": 0.19069757881970711,
+      "kind": "passing_attempts",
+      "promoted": false,
+      "regular_brier": 0.18619769838425634,
+      "role_blind_brier": 0.19246626405947956,
+      "samples": 337,
+      "target": "role_threshold_35"
+    },
+    {
+      "baseline_brier": 0.12309775582262444,
+      "brier": 0.12022743992855738,
+      "kind": "passing_attempts",
+      "promoted": true,
+      "samples": 622,
+      "target": 40
+    },
+    {
+      "baseline_brier": 0.13414842382682624,
+      "brier": 0.13005954929628735,
+      "kind": "passing_attempts",
+      "promoted": false,
+      "regular_brier": 0.12655410848711898,
+      "role_blind_brier": 0.13071854974384184,
+      "samples": 337,
+      "target": "role_threshold_40"
+    },
+    {
+      "baseline_mae": 3.439476061427281,
+      "kind": "rushing",
+      "mae": 3.307046005914346,
+      "promoted": true,
+      "samples": 1476,
+      "target": "usage"
+    },
+    {
+      "baseline_mae": 3.7909530083443124,
+      "calibration": "2025 W13\u201318",
+      "evaluation": "2026 completed weeks; development gate, not prospective validation",
+      "fit": "2025 through W12",
+      "kind": "rushing",
+      "mae": 3.5822342950603066,
+      "promoted": false,
+      "regular_usage_mae": 3.540140305686467,
+      "role_blind_mae": 3.6844547727729,
+      "samples": 759,
+      "target": "role_usage"
+    },
+    {
+      "baseline_brier": 0.24931657225599016,
+      "brier": 0.1438662382872419,
+      "kind": "rushing",
+      "promoted": true,
+      "samples": 1476,
+      "target": 25
+    },
+    {
+      "baseline_brier": 0.2500718711079031,
+      "brier": 0.15839596599431655,
+      "kind": "rushing",
+      "promoted": true,
+      "regular_brier": 0.16370667239239836,
+      "role_blind_brier": 0.1636186676955552,
+      "samples": 759,
+      "target": "role_threshold_25"
+    },
+    {
+      "baseline_brier": 0.20002978969072113,
+      "brier": 0.13981210755344942,
+      "kind": "rushing",
+      "promoted": true,
+      "samples": 1476,
+      "target": 50
+    },
+    {
+      "baseline_brier": 0.2043756175889328,
+      "brier": 0.1390343149976309,
+      "kind": "rushing",
+      "promoted": true,
+      "regular_brier": 0.14288749271135684,
+      "role_blind_brier": 0.1426053918690393,
+      "samples": 759,
+      "target": "role_threshold_50"
+    },
+    {
+      "baseline_brier": 0.169802616405288,
+      "brier": 0.12683889617065916,
+      "kind": "rushing",
+      "promoted": true,
+      "samples": 1476,
+      "target": 60
+    },
+    {
+      "baseline_brier": 0.17142652428668478,
+      "brier": 0.12493828257448944,
+      "kind": "rushing",
+      "promoted": true,
+      "regular_brier": 0.12594407400768728,
+      "role_blind_brier": 0.1276802253992148,
+      "samples": 759,
+      "target": "role_threshold_60"
+    },
+    {
+      "baseline_brier": 0.11788431373734377,
+      "brier": 0.10065128045441084,
+      "kind": "rushing",
+      "promoted": true,
+      "samples": 1476,
+      "target": 75
+    },
+    {
+      "baseline_brier": 0.12485749919423944,
+      "brier": 0.10500305289904126,
+      "kind": "rushing",
+      "promoted": false,
+      "regular_brier": 0.1012015429265556,
+      "role_blind_brier": 0.10591473888520066,
+      "samples": 759,
+      "target": "role_threshold_75"
+    },
+    {
+      "baseline_brier": 0.05982664566877521,
+      "brier": 0.05720287427395235,
+      "kind": "rushing",
+      "promoted": true,
+      "samples": 1476,
+      "target": 100
+    },
+    {
+      "baseline_brier": 0.06496438490072258,
+      "brier": 0.05967653843840955,
+      "kind": "rushing",
+      "promoted": false,
+      "regular_brier": 0.05775092118949997,
+      "role_blind_brier": 0.05959825356279282,
+      "samples": 759,
+      "target": "role_threshold_100"
+    },
+    {
+      "baseline_mae": 1.804533630620587,
+      "kind": "receiving",
+      "mae": 1.7359557751088026,
+      "promoted": true,
+      "samples": 3588,
+      "target": "usage"
+    },
+    {
+      "baseline_mae": 1.8542407313357034,
+      "calibration": "2025 W13\u201318",
+      "evaluation": "2026 completed weeks; development gate, not prospective validation",
+      "fit": "2025 through W12",
+      "kind": "receiving",
+      "mae": 1.7550831299428502,
+      "promoted": true,
+      "regular_usage_mae": 1.7739754344932548,
+      "role_blind_mae": 1.792578839238238,
+      "samples": 1969,
+      "target": "role_usage"
+    },
+    {
+      "baseline_brier": 0.2446763991730528,
+      "brier": 0.16945882721860583,
+      "kind": "receiving",
+      "promoted": true,
+      "samples": 3588,
+      "target": 25
+    },
+    {
+      "baseline_brier": 0.2441205922249557,
+      "brier": 0.16692608323697275,
+      "kind": "receiving",
+      "promoted": true,
+      "regular_brier": 0.1693831025306524,
+      "role_blind_brier": 0.17082557978389737,
+      "samples": 1969,
+      "target": "role_threshold_25"
+    },
+    {
+      "baseline_brier": 0.16265234798950273,
+      "brier": 0.12580214829592698,
+      "kind": "receiving",
+      "promoted": true,
+      "samples": 3588,
+      "target": 50
+    },
+    {
+      "baseline_brier": 0.17592673817344348,
+      "brier": 0.13506588466076883,
+      "kind": "receiving",
+      "promoted": false,
+      "regular_brier": 0.13159602347730331,
+      "role_blind_brier": 0.13714449840631343,
+      "samples": 1969,
+      "target": "role_threshold_50"
+    },
+    {
+      "baseline_brier": 0.1291842325385742,
+      "brier": 0.10449801426483986,
+      "kind": "receiving",
+      "promoted": true,
+      "samples": 3588,
+      "target": 60
+    },
+    {
+      "baseline_brier": 0.13921838526079114,
+      "brier": 0.11056405578645584,
+      "kind": "receiving",
+      "promoted": false,
+      "regular_brier": 0.10976295232693978,
+      "role_blind_brier": 0.11212980689004942,
+      "samples": 1969,
+      "target": "role_threshold_60"
+    },
+    {
+      "baseline_brier": 0.08739124626901189,
+      "brier": 0.07324038832196142,
+      "kind": "receiving",
+      "promoted": true,
+      "samples": 3588,
+      "target": 75
+    },
+    {
+      "baseline_brier": 0.09383573108800507,
+      "brier": 0.07890799512896998,
+      "kind": "receiving",
+      "promoted": false,
+      "regular_brier": 0.07812716246666439,
+      "role_blind_brier": 0.07995620616606444,
+      "samples": 1969,
+      "target": "role_threshold_75"
+    },
+    {
+      "baseline_brier": 0.03884607426654325,
+      "brier": 0.03500280073976827,
+      "kind": "receiving",
+      "promoted": true,
+      "samples": 3588,
+      "target": 100
+    },
+    {
+      "baseline_brier": 0.04181457031648878,
+      "brier": 0.03597837181955779,
+      "kind": "receiving",
+      "promoted": false,
+      "regular_brier": 0.03579189082161802,
+      "role_blind_brier": 0.03620821627661804,
+      "samples": 1969,
+      "target": "role_threshold_100"
+    }
+  ],
+  "version": "player-extensions:5f6723e34dbbaa4e",
+  "week": 12
+}

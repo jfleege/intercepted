@@ -6,7 +6,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import mean_absolute_error, brier_score_loss, log_loss
-from src.ml.projection_features import SCORE_FEATURES, PLAYER_FEATURES, RECEPTION_FEATURES, TWO_TD_FEATURES
+from src.ml.projection_features import SCORE_FEATURES, PLAYER_FEATURES, RECEPTION_FEATURES, TWO_TD_FEATURES, running_back_receiving_rows
 
 REGRESSION_CONFIG = dict(max_iter=140, learning_rate=.06, max_leaf_nodes=15, min_samples_leaf=35, l2_regularization=10, random_state=42)
 
@@ -120,8 +120,10 @@ def benchmark(scoring, players):
     score = fit_regression(train_score, calibration_score, SCORE_FEATURES, 'y')
     report = {'policy': 'Fixed configurations; fit 2018–2023, calibrate 2024, test 2025. Test-year features use only earlier games. This is a retrospective development benchmark, not a prospective live record.',
               'scoring': scoring_metrics(score, calibration_score, test_score), 'yardage': {}, 'touchdowns': {}}
-    for kind in ['passing', 'rushing', 'receiving']:
-        rows = [r for r in players if r['kind'] == kind]
+    yardage_groups = {kind: [r for r in players if r['kind'] == kind] for kind in ('passing', 'rushing', 'receiving')}
+    if rb_receiving := running_back_receiving_rows(players):
+        yardage_groups['rb_receiving'] = rb_receiving
+    for kind, rows in yardage_groups.items():
         train, calibration, test = [r for r in rows if r['season'] <= 2023], split(rows, 2024), split(rows, 2025)
         fitted = fit_regression(train, calibration, PLAYER_FEATURES, 'yards')
         report['yardage'][kind] = regression_metrics(fitted, test)

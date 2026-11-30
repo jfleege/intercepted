@@ -3,7 +3,7 @@ import { availableModels, MODEL_LABELS, probability } from './predictionModels.t
 import type { Model } from './predictionModels.ts';
 import { decimalOdds, freshQuote } from './marketResearch.ts';
 import type { Line } from './marketResearch.ts';
-export type PlayerForecast={player_id:string;name:string;team:string;opponent:string;position:string;headshot?:string|null;status:string;stat?:string;expected_yards?:number;range_80?:number[];anytime_td_probability?:number;passing_td_probability?:number;passing_two_td_probability?:number;expected_receptions?:number};
+export type PlayerForecast={player_id:string;name:string;team:string;opponent:string;position:string;headshot?:string|null;status:string;stat?:string;expected_yards?:number;range_80?:number[];anytime_td_probability?:number;passing_td_probability?:number;passing_two_td_probability?:number;expected_receptions?:number;expected_receiving_yards?:number;receiving_yards_range_80?:number[];recent_receiving_yards?:number};
 export type Research={season:number;week:number;games:Record<string,{kickoff:string;generated_at:string;model_version:string;players:PlayerForecast[];scoring:{away:{team:string;expected_points:number};home:{team:string;expected_points:number};total:number;home_margin:number;total_range_80:number[];margin_range_80:number[]}}>};
 export type Quote={by_book?:Record<string,Quote>;over_line?:number|null;under_line?:number|null;bookmaker:string;commence_time:string;last_update:string|null;moneyline_last_update?:string;spreads_last_update?:string;totals_last_update?:string;home_moneyline:number|null;away_moneyline:number|null;home_spread:number|null;away_spread:number|null;home_spread_price?:number;away_spread_price?:number;over_under:number|null;over_price?:number;under_price?:number};
 export type Odds={exported_at:string;games:Record<string,Quote>};
@@ -50,6 +50,11 @@ export function buildOffers(data:PredictionData,research:Research|null,odds:Odds
    if(finite(p.expected_yards)&&['passing','rushing','receiving'].includes(p.stat??'')){
     const target=Math.max(0,Math.floor(p.expected_yards/10)*10);
     result.push({...player,id:`${game.game_id}:${p.player_id}:yards`,contract:`${game.game_id}:${p.player_id}:yards`,category:'yardage',target:p.stat!,market:`Over ${target} ${p.stat} yards`,direction:'over',line:target,custom:true,prediction:p.expected_yards,range:validRange(p.range_80)?p.range_80:null});
+   }
+   if(p.position==='RB' && finite(p.expected_receiving_yards)){
+    const target=Math.max(0,Math.floor(p.expected_receiving_yards/5)*5);
+    const id=`${game.game_id}:${p.player_id}:receiving_yards`;
+    result.push({...player,id,contract:id,category:'yardage',target:'receiving',market:`Over ${target} receiving yards`,direction:'over',line:target,custom:true,prediction:p.expected_receiving_yards,range:validRange(p.receiving_yards_range_80)?p.receiving_yards_range_80:null});
    }
    for(const [key,target,label] of [['anytime_td_probability','scoring_td','1+ rushing/receiving TD'],['passing_td_probability','passing_td','1+ passing TD']] as const){
     if(target==='passing_td'&&p.position!=='QB')continue;

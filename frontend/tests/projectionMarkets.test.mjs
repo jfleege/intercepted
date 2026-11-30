@@ -8,9 +8,23 @@ const now=Math.min(...Object.values(research.games).map(r=>Date.parse(r.kickoff)
 const offers=buildOffers(data,research,odds,[],'v5_qb_plus',now);
 test('real saved slate supplies each eligible tracked player without inventing yardage hit rates or prop prices',()=>{
  const eligible=Object.values(research.games).flatMap(g=>g.players).filter(p=>p.status==='available'&&Number.isFinite(p.expected_yards));
- const yards=offers.filter(o=>o.category==='yardage');assert.equal(yards.length,eligible.length);
+ const yards=offers.filter(o=>o.category==='yardage');assert.equal(yards.length,eligible.length+eligible.filter(p=>p.position==='RB'&&Number.isFinite(p.expected_receiving_yards)).length);
  for(const o of yards){assert.equal(o.probability,null);assert.equal(o.price,null);assert.equal(o.custom,true);assert.equal(estimatedEV(o,now),null);}
  assert.ok(offers.some(o=>o.target==='passing_td'&&o.probability>.5));
+});
+test('running back rushing and receiving are separate projection guides',()=>{
+ const slate=structuredClone(research);
+ const game=Object.values(slate.games).find(g=>g.players.some(p=>p.position==='RB'&&p.status==='available'));
+ const rb=game.players.find(p=>p.position==='RB'&&p.status==='available');
+ Object.assign(rb,{expected_receiving_yards:17.2,receiving_yards_range_80:[1,32]});
+ const [rush,receiving]=buildOffers(data,slate,null,[],'v5_qb_plus',now)
+   .filter(o=>o.player_id===rb.player_id&&o.category==='yardage');
+ assert.equal(rush.target,'rushing');
+ assert.equal(receiving.target,'receiving');
+ assert.equal(receiving.prediction,17.2);
+ assert.equal(receiving.probability,null);
+ assert.deepEqual(receiving.range,[1,32]);
+ assert.equal(selectLeg([rush],receiving).length,2);
 });
 test('wrong week and team identity cannot mix player forecasts with another slate',()=>{
  assert.ok(buildOffers(data,{...research,week:99},odds,[],'v5_qb_plus',now).every(o=>o.category==='moneyline'));

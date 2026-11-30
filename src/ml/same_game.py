@@ -68,6 +68,8 @@ def legs_for(game, report, extensions, contexts):
         kind = extension.get('kind')
         if kind in ('passing', 'rushing', 'receiving'):
             markets = [('thresholds', f'{kind}_yards', f'{kind} yards')]
+            if player['position'] == 'RB' and kind == 'rushing':
+                markets.append(('receiving_thresholds', 'receiving_yards', 'receiving yards'))
             if player['position'] == 'QB' and kind == 'passing':
                 markets.append(('attempt_thresholds', 'attempts', 'passing attempts'))
             for field, stat, unit in markets:

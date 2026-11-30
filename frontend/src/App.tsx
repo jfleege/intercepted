@@ -153,24 +153,24 @@ const focusedGame =
         </div>
         <nav className="dash-nav" aria-label="Main navigation">
           <a
-            href="#dashboard"
+            href="#dashboard" aria-label="Dashboard" title="Dashboard"
             className={`dash-nav-item${page === "dashboard" ? " active" : ""}`} aria-current={page === "dashboard" ? "page" : undefined}
           >
             <span className="dash-nav-icon"><InterfaceIcon name="dashboard" /></span>
             <span className="dash-nav-label">Dashboard</span>
           </a>
           <a
-            href="#matchups"
+            href="#matchups" aria-label="Matchups" title="Matchups"
             className={`dash-nav-item${page === "matchups" ? " active" : ""}`} aria-current={page === "matchups" ? "page" : undefined}
           >
             <span className="dash-nav-icon"><InterfaceIcon name="matchups" /></span>
             <span className="dash-nav-label">Matchups</span>
           </a>
-          <a href="#performance" className={`dash-nav-item${page === "performance" ? " active" : ""}`} aria-current={page === "performance" ? "page" : undefined}>
+          <a href="#performance" aria-label="Performance" title="Performance" className={`dash-nav-item${page === "performance" ? " active" : ""}`} aria-current={page === "performance" ? "page" : undefined}>
             <span className="dash-nav-icon"><InterfaceIcon name="performance" /></span><span className="dash-nav-label">Performance</span>
           </a>
-          <a href="#players" className={`dash-nav-item${page === "players" ? " active" : ""}`} aria-current={page === "players" ? "page" : undefined}><span className="dash-nav-icon"><InterfaceIcon name="players" /></span><span className="dash-nav-label">Players</span></a>
-          <a href="#markets" className={`dash-nav-item${page === "markets" ? " active" : ""}`} aria-current={page === "markets" ? "page" : undefined}>
+          <a href="#players" aria-label="Players" title="Players" className={`dash-nav-item${page === "players" ? " active" : ""}`} aria-current={page === "players" ? "page" : undefined}><span className="dash-nav-icon"><InterfaceIcon name="players" /></span><span className="dash-nav-label">Players</span></a>
+          <a href="#markets" aria-label="Markets" title="Markets" className={`dash-nav-item${page === "markets" ? " active" : ""}`} aria-current={page === "markets" ? "page" : undefined}>
             <span className="dash-nav-icon"><InterfaceIcon name="markets" /></span><span className="dash-nav-label">Markets</span>
           </a>
         </nav>

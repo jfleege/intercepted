@@ -47,6 +47,20 @@ class SameGameTests(unittest.TestCase):
         self.assertEqual([(leg['stat'], leg['threshold'], leg['label']) for leg in legs],
                          [('attempts', 30, '30+ passing attempts')])
 
+    def test_running_back_receiving_is_a_distinct_candidate(self):
+        start = '2026-11-20T01:15:00+00:00'
+        game = dict(game_id='g', home_team='HOU', away_team='IND')
+        report = dict(kickoff=start, players=[
+            dict(player_id='rb', name='RB', team='HOU', opponent='IND', position='RB', status='available'),
+        ])
+        extension = dict(kickoff=start, kind='rushing',
+                         thresholds=[dict(threshold=40, probability=.6, basis='conditional_baseline')],
+                         receiving_thresholds=[dict(threshold=15, probability=.8, basis='conditional_baseline')])
+        legs = legs_for(game, report, {('g','rb','HOU','IND'):extension}, {})
+        self.assertEqual([(leg['stat'], leg['label']) for leg in legs],
+                         [('rushing_yards','40+ rushing yards'), ('receiving_yards','15+ receiving yards')])
+        self.assertEqual(combinations(legs, 2), [])
+
     def test_freeze_and_grade_without_treating_missing_stats_as_zero(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

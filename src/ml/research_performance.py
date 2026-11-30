@@ -91,6 +91,9 @@ def extract(payload, identity, observed, schedules):
             kind=player.get('stat') or {'QB':'passing','RB':'rushing','WR':'receiving','TE':'receiving'}.get(player.get('position'))
             if kind not in ('passing','rushing','receiving'):continue
             add('yardage',kind,player['player_id'],player['name'],player.get('expected_yards') if available else None,player.get('range_80'),player.get('recent_yards'),**extra)
+            if available and player.get('position')=='RB' and finite(player.get('expected_receiving_yards')):
+                add('yardage','receiving',player['player_id'],player['name'],player['expected_receiving_yards'],
+                    player.get('receiving_yards_range_80'),player.get('recent_receiving_yards'),**extra)
             for target,key,baseline_key in [('any_td','anytime_td_probability','baseline_anytime_td_probability'),('pass_td','passing_td_probability','baseline_passing_td_probability')]:
                 if target=='pass_td' and player.get('position')!='QB':continue
                 p=player.get(key)

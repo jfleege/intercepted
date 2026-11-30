@@ -1,5 +1,5 @@
 import { eligible, probabilitySummary } from './likelihoodMarkets.ts';
-import type { Board } from './SameGamePicks.tsx';
+import type { Board } from './sameGameBoard.ts';
 import type { Offer } from './projectionMarkets.ts';
 
 const targets: Record<string, string> = {

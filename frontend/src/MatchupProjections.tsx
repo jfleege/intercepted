@@ -11,6 +11,7 @@ type PlayerProjection = {
   player_id: string; name: string; headshot: string | null; position: string; team: string; opponent: string;
   status: string; prior_appearances: number; stat?: string; expected_yards?: number; range_80?: number[];
   recent_yards?: number; anytime_td_probability?: number; passing_td_probability?: number; passing_two_td_probability?: number; expected_receptions?: number; receptions_range_80?: number[];
+  expected_receiving_yards?: number; receiving_yards_range_80?: number[]; recent_receiving_yards?: number;
 };
 type Period = { period: string; games: number; recent_games: number; points_for: number; points_against: number; recent_points_for: number; off_epa_per_play: number | null; success_rate: number | null };
 type TeamPeriods = { games: number; summary: Period[]; history: { game_id: string; week: number; opponent: string; overtime_points_for: number; periods: { period: string; points_for: number }[] }[] };
@@ -55,6 +56,11 @@ function PlayerDetails({player}: {player:PlayerProjection}) {
     [`Projected ${player.stat} yards`, fmt(player.expected_yards)],
     ['Last 3 appearances', fmt(player.recent_yards)],
     ['80% yardage range', player.range_80 ? range(player.range_80) : '—'],
+    ...(player.position === 'RB' && player.expected_receiving_yards != null ? [
+      ['Projected receiving yards', fmt(player.expected_receiving_yards)],
+      ['Receiving yards · last 3', fmt(player.recent_receiving_yards)],
+      ...(player.receiving_yards_range_80 ? [['80% receiving yards range', range(player.receiving_yards_range_80)]] : []),
+    ] : []),
     ['1+ rush/receiving TD', player.anytime_td_probability == null ? '—' : pct(player.anytime_td_probability)],
     ...(player.position === 'QB' ? [
       ['1+ passing TD', player.passing_td_probability == null ? '—' : pct(player.passing_td_probability)],
@@ -144,7 +150,7 @@ export default function MatchupProjections({ game, mode = 'forecasts' }: {game: 
       {drawer?.team && !drawer.player && prediction.players.filter(p => p.team === drawer.team).map(player => <PlayerRow key={player.player_id} player={player} onOpen={() => setDrawer({team:drawer.team, player})}/>)}
       {drawer?.validation && <div className="mr-method">
       <p>Development benchmark: fit 2018–2023, calibrate 2024, test 2025. This is retrospective evaluation, separate from the live winner-model record. Lower error and lower Brier scores are better.</p>
-      <div className="mr-table-scroll"><table><thead><tr><th>Forecast</th><th>Model error</th><th>Baseline error</th><th>Measure</th></tr></thead><tbody>{[['Team points', report.validation.scoring], ['Game total', report.validation.scoring.total], ['Home margin', report.validation.scoring.margin], ...(report.validation.receptions ? [['Receptions', report.validation.receptions]] : []), ...Object.entries(report.validation.yardage).map(([kind, m]) => [`${kind} yards`, m])].map(([name, metric]) => {const m = metric as Metric;return <tr key={String(name)}><th>{String(name)}</th><td>{m.mae.toFixed(2)}</td><td>{m.baseline_mae.toFixed(2)}</td><td>MAE</td></tr>;})}{Object.entries(report.validation.touchdowns).map(([name, m]) => <tr key={name}><th>{name === 'any_td' ? 'Rush/receiving TD' : name === 'pass_two_td' ? '2+ passing TD' : '1+ passing TD'}</th><td>{m.brier.toFixed(4)}</td><td>{m.baseline_brier.toFixed(4)}</td><td>Brier</td></tr>)}</tbody></table></div>
+      <div className="mr-table-scroll"><table><thead><tr><th>Forecast</th><th>Model error</th><th>Baseline error</th><th>Measure</th></tr></thead><tbody>{[['Team points', report.validation.scoring], ['Game total', report.validation.scoring.total], ['Home margin', report.validation.scoring.margin], ...(report.validation.receptions ? [['Receptions', report.validation.receptions]] : []), ...Object.entries(report.validation.yardage).map(([kind, m]) => [kind === 'rb_receiving' ? 'RB receiving yards' : `${kind} yards`, m])].map(([name, metric]) => {const m = metric as Metric;return <tr key={String(name)}><th>{String(name)}</th><td>{m.mae.toFixed(2)}</td><td>{m.baseline_mae.toFixed(2)}</td><td>MAE</td></tr>;})}{Object.entries(report.validation.touchdowns).map(([name, m]) => <tr key={name}><th>{name === 'any_td' ? 'Rush/receiving TD' : name === 'pass_two_td' ? '2+ passing TD' : '1+ passing TD'}</th><td>{m.brier.toFixed(4)}</td><td>{m.baseline_brier.toFixed(4)}</td><td>Brier</td></tr>)}</tbody></table></div>
       <p>Scoring baseline: average of the team’s recent points and its opponent’s recent points allowed. Yardage baseline: last three appearances. Receptions baseline: last three appearances. TD baseline: smoothed historical per-appearance rate. Full reliability bins and prediction-range coverage are in the saved validation export.</p>
       <p>Ranges target 80% coverage using a separate calibration period. They express outcome uncertainty and may include negative player yardage. They are not confidence ratings for a bet.</p>
       {lineage && <div className="mr-table-scroll"><table><thead><tr><th>Current model</th><th>Fit through</th><th>Calibrated through</th><th>Fit / calibration samples</th></tr></thead><tbody>{Object.entries(lineage.models).map(([name, m]) => <tr key={name}><th>{name.replaceAll('_', ' ')}</th><td>{m.training_cutoff[0]} W{m.training_cutoff[1]}</td><td>{m.calibration_cutoff[0]} W{m.calibration_cutoff[1]}</td><td>{m.training_samples} / {m.calibration_samples}</td></tr>)}</tbody></table></div>}

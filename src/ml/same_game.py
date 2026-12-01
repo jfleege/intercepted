@@ -1,4 +1,5 @@
 """Publish and grade saved same-game combinations on the existing refresh workflow."""
+import argparse
 import json
 import math
 from collections import defaultdict
@@ -244,5 +245,21 @@ def grade_saved(schedules, stats, now, root=PUBLIC):
     export_record(root)
 
 
+def grade_archive(root=PUBLIC):
+    import nflreadpy as nfl
+
+    years = sorted({read(path)['season'] for path in (root / 'same_game').glob('*.json')})
+    if not years:
+        return
+    schedules = {row['game_id']: row for row in nfl.load_schedules(years).to_dicts()}
+    stats = nfl.load_player_stats(seasons=years, summary_level='week').to_dicts()
+    grade_saved(schedules, stats, utcnow(), root)
+
+
 if __name__ == '__main__':
-    publish()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--grade', action='store_true', help='Grade archived options from final player stats.')
+    if parser.parse_args().grade:
+        grade_archive()
+    else:
+        publish()

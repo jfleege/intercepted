@@ -1,4 +1,6 @@
 import { memo, useId } from 'react';
+import ship from './assets/buccaneer-cove-ship.webp';
+import { Lighthouse, StadiumBackdrop } from './HeroArchitecture';
 import type { Venue } from './heroVenues';
 import { point, polygon, project } from './heroPerspective';
 
@@ -50,7 +52,8 @@ function Deck({ venue, side, tier, material }: { venue: Venue; side: Side; tier:
   const windows: string[] = [];
 
   for (let section = 0; section < sections; section += 1) {
-    if (side === 1 && (venue.feature === 'ship' || venue.feature === 'pools') && section >= 2 && section <= 6) continue;
+    if (side === 1 && ['ship', 'pools', 'lighthouse', 'renovation'].includes(venue.feature) && section >= 2 && section <= 6) continue;
+    if (side === 1 && venue.feature === 'hawks-nest' && (section < 3 || section > 6)) continue;
     const left = section / sections;
     const right = (section + 1) / sections;
     const aisle = (right - left) * .09;
@@ -101,9 +104,7 @@ function BuccaneerCove() {
   const anchor = point(project(648, 201, 12));
   return <g className="hp-buccaneer-cove" transform={`translate(${anchor}) scale(.73)`}>
     <path className="hp-ship-dock" d="M-65 37L62 23L86 43L-43 63Z M-43 63v9L86 53V43L-43 63 M-65 37v9l22 26"/>
-    <path className="hp-ship-hull" d="M-48 23Q-39 51-20 53L44 46Q63 36 73 16L44 25L27 22L15 31Z"/>
-    <path d="M-43 33Q0 51 55 36M-37 42Q2 56 46 44M-13 27v-63M22 30v-83M47 26V-16M-13-36L22-53L47-16M-13-27L-45 25M22-47L66 18"/>
-    <path className="hp-ship-sail" d="M-12-30l29-9q4 20-6 34l-28 5q8-16 5-30M23-39l26 7q2 14-7 28l-25-5q10-14 6-30"/>
+    <image className="hp-ship-image" href={ship} x="-59" y="-25" width="134" height="73"/>
   </g>;
 }
 
@@ -133,6 +134,7 @@ export const StadiumBowl = memo(function StadiumBowl({ venue }: { venue: Venue }
       </mask>
     </defs>
     <g mask={`url(#${fadeId}-bowl)`}><g mask={`url(#${fadeId}-edge-mask)`}>
+      {venue.name && <StadiumBackdrop venue={venue}/>}
       {sides.map(side => <g key={side}>
         {Array.from({ length: venue.decks[side] }, (_, index) => {
           const tier = venue.decks[side] - index - 1;
@@ -140,6 +142,7 @@ export const StadiumBowl = memo(function StadiumBowl({ venue }: { venue: Venue }
         })}
       </g>)}
       {venue.feature === 'ship' && <BuccaneerCove/>}
+      {venue.feature === 'lighthouse' && <Lighthouse/>}
       {venue.feature === 'pools' && <g className="hp-water"><polygon points={pool(642, 104)}/><polygon points={pool(642, 173)}/></g>}
     </g></g>
   </g>;

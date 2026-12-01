@@ -1,6 +1,6 @@
 type Point = [number, number];
 
-const yaw = 35 * Math.PI / 180;
+const yaw = 25 * Math.PI / 180;
 const elevation = 25 * Math.PI / 180;
 const cosYaw = Math.cos(yaw);
 const sinYaw = Math.sin(yaw);

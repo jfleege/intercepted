@@ -8,6 +8,7 @@ import type { Model } from './predictionModels';
 import { heroVenue } from './heroVenues';
 import { Goalposts, StadiumBowl } from './HeroStadium';
 import { pitch, point, project, projectRoute, surfaceTransform } from './heroPerspective';
+import { TEAM_COLORS, TEAM_NAMES } from './teams';
 import turfTexture from './assets/stadium-turf.webp';
 
 const PERIOD = 10000;
@@ -124,6 +125,8 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
   const turfId = useId();
   const { venue, homeLogo } = heroVenue(game);
   const logo = homeLogo ? `${import.meta.env.BASE_URL}logos/${homeLogo}.png` : null;
+  const endZoneColor = homeLogo ? TEAM_COLORS[homeLogo] : undefined;
+  const endZoneName = homeLogo ? TEAM_NAMES[homeLogo]?.toUpperCase() : undefined;
   const weeklyPlayers = !archived && players && players.season === season && players?.week === week && game ? players.games[game.game_id] : null;
   const trending = weeklyPlayers ? [...weeklyPlayers.away_players, ...weeklyPlayers.home_players]
     .filter(p => p.trend_pct !== null && Number.isFinite(p.trend_pct) && Number.isFinite(p.recent_average) && Number.isFinite(p.season_average))
@@ -153,8 +156,19 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
           <polygon points={pitch(28, 25, 612, 375)} fill={`url(#${turfId}-shade)`}/>
           {Array.from({length: 10}, (_, i) => <polygon key={i} className={i % 2 ? 'hp-turf-bright' : 'hp-turf-dark'}
             points={pitch(77 + i * 48.6, 25, 77 + (i + 1) * 48.6, 375)}/>)}
-          <polygon className="hp-end-zones" points={pitch(28, 25, 77, 375)}/>
-          <polygon className="hp-end-zones" points={pitch(563, 25, 612, 375)}/>
+          {[[28, 77], [563, 612]].map(([left, right], index) => {
+            const x = (left + right) / 2;
+            const direction = index === 0 ? -90 : 90;
+            const y = 200;
+            return <g key={left} className="hp-end-zone">
+              <polygon className="hp-end-zones" points={pitch(left, 25, right, 375)} fill={endZoneColor ?? '#102431'}/>
+              {endZoneName && <g transform={`${surfaceTransform(x, y)} rotate(${direction})`}>
+                <text className="hp-end-zone-name" textAnchor="middle" dominantBaseline="central"
+                  textLength={Math.min(181, endZoneName.length * 24)} lengthAdjust="spacingAndGlyphs">{endZoneName}</text>
+                {logo && [-115, 115].map(end => <image key={end} href={logo} x={end - 13} y="-13" width="26" height="26"/>)}
+              </g>}
+            </g>;
+          })}
           {Array.from({length: 9}, (_, i) => {
             const x = 125.6 + i * 48.6;
             const label = (i < 5 ? i + 1 : 9 - i) * 10;

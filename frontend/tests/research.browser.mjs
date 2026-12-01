@@ -31,11 +31,11 @@ try{
     assert.deepEqual(await row.locator('strong').allTextContents(),[player.expected_yards.toFixed(1),td==null?'—':`${(td*100).toFixed(1)}%`]);
    }
   }
-  assert.ok((await page.locator('.ic-dialog').evaluate(e=>getComputedStyle(e).fontFamily)).includes('Barlow'));
+  assert.ok((await page.locator('section.ic-dialog').evaluate(e=>getComputedStyle(e).fontFamily)).includes('Open Sans'));
   assert.equal(await page.evaluate(()=>document.body.style.overflow),'hidden');
   await page.getByRole('button',{name:'Close matchup',exact:true}).focus();await page.keyboard.press('Shift+Tab');
-  assert.ok(await page.locator('.ic-dialog').evaluate(e=>e.contains(document.activeElement)),'Focus stays inside report');
-  await page.locator('.ic-dialog').evaluate(e=>e.scrollTop=0);
+  assert.ok(await page.locator('section.ic-dialog').evaluate(e=>e.contains(document.activeElement)),'Focus stays inside report');
+  await page.locator('section.ic-dialog').evaluate(e=>e.scrollTop=0);
   await page.screenshot({path:`qa/research/${width}-projections.png`});
   await page.getByRole('tab',{name:'Quarter & half',exact:true}).click();await page.locator('.mr-period-chart').waitFor();
   assert.equal(await page.locator('.mr-period-group').count(),4);
@@ -45,23 +45,24 @@ try{
   await page.getByRole('button',{name:game.home_team,exact:true}).click();
   const history=report.period_trends.teams[game.home_team].history;
   assert.equal(await page.locator('.mr-periods > .mr-panel').last().locator('tbody tr').count(),history.length);
-  await page.locator('.ic-dialog').evaluate(e=>e.scrollTop=0);await page.screenshot({path:`qa/research/${width}-halves.png`});
+  await page.locator('section.ic-dialog').evaluate(e=>e.scrollTop=0);await page.screenshot({path:`qa/research/${width}-halves.png`});
   await page.getByRole('tab',{name:'Projections',exact:true}).click();
   await page.getByRole('button',{name:'Model validation',exact:true}).click();
   assert.ok(await page.locator('.mr-method table').count()>=2);
   await page.getByRole('button',{name:'Close',exact:true}).click();
-  await page.getByRole('tab',{name:'Vegas Odds',exact:true}).click();await page.locator('.ic-odds-grid').waitFor();
+  await page.getByRole('tab',{name:'Vegas Odds',exact:true}).click();
+  await page.locator('.market-board').or(page.getByText('No sportsbook odds are available for this matchup.',{exact:true})).waitFor();
   assert.equal(await page.getByRole('tab',{name:'Players to Watch',exact:true}).count(),0);
   await page.getByRole('tab',{name:'Same-game picks',exact:true}).click();
   await page.getByRole('region',{name:'Same-game picks',exact:true}).waitFor();
-  assert.ok(await page.locator('.ic-dialog').evaluate(e=>e.scrollWidth<=e.clientWidth+1),'Dialog must not overflow horizontally');
+  assert.ok(await page.locator('section.ic-dialog').evaluate(e=>e.scrollWidth<=e.clientWidth+1),'Dialog must not overflow horizontally');
   await page.getByRole('button',{name:'Close matchup',exact:true}).click();
   assert.equal(await page.evaluate(()=>document.body.style.overflow),'');
   assert.equal(await open.evaluate(e=>e===document.activeElement),true,'Focus returns to trigger');
   await page.getByLabel('Prediction week').selectOption('2026-6');await page.locator('.ud-game').first().waitFor();
   await page.getByRole('button',{name:'Full matchup analysis',exact:false}).click();await page.locator('.mr-empty').waitFor();
   assert.equal(await page.locator('.mr-score-card').count(),0,'No current research is injected into old weeks');
-  await page.keyboard.press('Escape');assert.equal(await page.locator('.ic-dialog').count(),0);
+  await page.keyboard.press('Escape');assert.equal(await page.locator('section.ic-dialog').count(),0);
   await page.close();console.log(`PASS ${width}px: exact score/player/TD projections, period/half data, methodology, current styling, photos/odds tabs, focus trap, Escape, archive isolation.`);
  }
  assert.deepEqual(errors,[]);

@@ -11,7 +11,7 @@
   position: relative;
   isolation: isolate;
   perspective: 1400px;
-  padding: 24px 0 40px;
+  padding: 14px 0 20px;
   overflow: hidden;
   touch-action: pan-y;
   user-select: none;
@@ -82,16 +82,12 @@
 }
 .dashboard-shell .dp-carousel-dot::after { content: ''; width: 5px; height: 5px; border-radius: 4px; background: #496371; }
 .dashboard-shell .dp-carousel-dot[aria-pressed=true]::after { width: 16px; background: var(--ud-blue); }
-.dashboard-shell .dp-carousel-position { margin: 8px 0 14px; color: var(--ud-muted); text-align: center; font-size: 12px; font-variant-numeric: tabular-nums; }
+.dashboard-shell .dp-carousel-position { margin: 6px 0 10px; color: var(--ud-muted); text-align: center; font-size: 12px; font-variant-numeric: tabular-nums; }
 @container (max-width: 480px) {
   .dashboard-shell .dp-carousel-dots { display: none; }
   .dashboard-shell .dp-carousel-navigation { gap: 18px; }
   .dashboard-shell .dp-carousel-slide { width: calc(100% - 32px); }
-  .dashboard-shell .dp-player-wheel .dp-player-top { flex-wrap: wrap; }
-  .dashboard-shell .dp-player-wheel .dp-player-identity { flex-basis: calc(100% - 90px); }
-  .dashboard-shell .dp-player-wheel .dp-player-context { flex-direction: row; align-items: center; width: 100%; margin: 3px 0 0; }
-  .dashboard-shell .dp-player-wheel .dp-player-opponent { margin: 0; }
-  .dashboard-shell .dp-player-wheel .dp-defense-ranks { min-width: 70px; justify-content: center; }
+  .dashboard-shell .ud-bottom-grid .dp-player-wheel .dp-player-identity strong { font-size: 18px; }
 }
 @media (pointer: coarse) {
   .dashboard-shell .dp-carousel-navigation .dp-scroll-button { width: 44px; height: 44px; flex-basis: 44px; }

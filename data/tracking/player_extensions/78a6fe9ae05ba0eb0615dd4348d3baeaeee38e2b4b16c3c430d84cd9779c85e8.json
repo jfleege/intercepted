@@ -1,0 +1,524 @@
+{
+  "generated_at": "2026-12-01T04:08:03.217115+00:00",
+  "players": [],
+  "policy": "Experimental conditional-on-appearing estimates. Base models fit through 2023, calibrate 2024, evaluate 2025. Timestamped role candidates fit 2025 through W12, calibrate W13\u201318, evaluate completed current-season appearances. Development gates, not independent prospective validation. No heuristic injury penalties or inferred participation probabilities. Original forecasts unchanged. Thresholds use the observed yardage or passing-attempt count >= target; unsupported targets unavailable.",
+  "schema_version": 1,
+  "season": 2026,
+  "validation": [
+    {
+      "baseline_mae": 8.939978563772776,
+      "kind": "passing",
+      "mae": 7.871885434756477,
+      "promoted": true,
+      "samples": 622,
+      "target": "usage"
+    },
+    {
+      "baseline_mae": 8.782924613987285,
+      "calibration": "2025 W13\u201318",
+      "evaluation": "2026 completed weeks; development gate, not prospective validation",
+      "fit": "2025 through W12",
+      "kind": "passing",
+      "mae": 7.901402188946678,
+      "promoted": false,
+      "regular_usage_mae": 7.826158410505637,
+      "role_blind_mae": 8.402543622030139,
+      "samples": 367,
+      "target": "role_usage"
+    },
+    {
+      "baseline_brier": 0.20500222991962624,
+      "brier": 0.15186247807588457,
+      "kind": "passing",
+      "promoted": true,
+      "samples": 622,
+      "target": 150
+    },
+    {
+      "baseline_brier": 0.20348391693851592,
+      "brier": 0.14263898211808765,
+      "kind": "passing",
+      "promoted": true,
+      "regular_brier": 0.14879893610271294,
+      "role_blind_brier": 0.1659262414839933,
+      "samples": 367,
+      "target": "role_threshold_150"
+    },
+    {
+      "baseline_brier": 0.2497961418479442,
+      "brier": 0.21556142038524997,
+      "kind": "passing",
+      "promoted": true,
+      "samples": 622,
+      "target": 200
+    },
+    {
+      "baseline_brier": 0.25727723452150875,
+      "brier": 0.20618382597334628,
+      "kind": "passing",
+      "promoted": true,
+      "regular_brier": 0.21141360270868895,
+      "role_blind_brier": 0.21696617679825572,
+      "samples": 367,
+      "target": "role_threshold_200"
+    },
+    {
+      "baseline_brier": 0.21410938320162404,
+      "brier": 0.19643983655423092,
+      "kind": "passing",
+      "promoted": true,
+      "samples": 622,
+      "target": 250
+    },
+    {
+      "baseline_brier": 0.22617418213559312,
+      "brier": 0.2130075956703278,
+      "kind": "passing",
+      "promoted": false,
+      "regular_brier": 0.1967268428328376,
+      "role_blind_brier": 0.21455059557013212,
+      "samples": 367,
+      "target": "role_threshold_250"
+    },
+    {
+      "baseline_brier": 0.09775725348688459,
+      "brier": 0.09438128292268144,
+      "kind": "passing",
+      "promoted": true,
+      "samples": 622,
+      "target": 300
+    },
+    {
+      "baseline_brier": 0.1287922615892275,
+      "brier": 0.12279868300207396,
+      "kind": "passing",
+      "promoted": false,
+      "regular_brier": 0.11902560653089816,
+      "role_blind_brier": 0.12267332118393999,
+      "samples": 367,
+      "target": "role_threshold_300"
+    },
+    {
+      "baseline_brier": 0.16474435066889961,
+      "brier": 0.11534260545822306,
+      "kind": "passing_attempts",
+      "promoted": true,
+      "samples": 622,
+      "target": 20
+    },
+    {
+      "baseline_brier": 0.14762018812390712,
+      "brier": 0.08265194163535439,
+      "kind": "passing_attempts",
+      "promoted": true,
+      "regular_brier": 0.09864008081974836,
+      "role_blind_brier": 0.10259376857455181,
+      "samples": 367,
+      "target": "role_threshold_20"
+    },
+    {
+      "baseline_brier": 0.22426507248240388,
+      "brier": 0.17802634385136143,
+      "kind": "passing_attempts",
+      "promoted": true,
+      "samples": 622,
+      "target": 25
+    },
+    {
+      "baseline_brier": 0.21487272676609148,
+      "brier": 0.14296943884517715,
+      "kind": "passing_attempts",
+      "promoted": true,
+      "regular_brier": 0.14900496353417697,
+      "role_blind_brier": 0.1619587577087225,
+      "samples": 367,
+      "target": "role_threshold_25"
+    },
+    {
+      "baseline_brier": 0.24993674793075027,
+      "brier": 0.22570569308646088,
+      "kind": "passing_attempts",
+      "promoted": true,
+      "samples": 622,
+      "target": 30
+    },
+    {
+      "baseline_brier": 0.2580563478273177,
+      "brier": 0.23578776499074097,
+      "kind": "passing_attempts",
+      "promoted": false,
+      "regular_brier": 0.22452639278492068,
+      "role_blind_brier": 0.2413432308878001,
+      "samples": 367,
+      "target": "role_threshold_30"
+    },
+    {
+      "baseline_brier": 0.20219517192670783,
+      "brier": 0.18743864854856276,
+      "kind": "passing_attempts",
+      "promoted": true,
+      "samples": 622,
+      "target": 35
+    },
+    {
+      "baseline_brier": 0.20434480065159794,
+      "brier": 0.1947194883639665,
+      "kind": "passing_attempts",
+      "promoted": false,
+      "regular_brier": 0.18835108818006138,
+      "role_blind_brier": 0.1963483139894643,
+      "samples": 367,
+      "target": "role_threshold_35"
+    },
+    {
+      "baseline_brier": 0.12309775582262444,
+      "brier": 0.12022743992855738,
+      "kind": "passing_attempts",
+      "promoted": true,
+      "samples": 622,
+      "target": 40
+    },
+    {
+      "baseline_brier": 0.1347366218858965,
+      "brier": 0.13154710723607557,
+      "kind": "passing_attempts",
+      "promoted": false,
+      "regular_brier": 0.12703633058083927,
+      "role_blind_brier": 0.13213579018269658,
+      "samples": 367,
+      "target": "role_threshold_40"
+    },
+    {
+      "baseline_mae": 3.439476061427281,
+      "kind": "rushing",
+      "mae": 3.307046005914346,
+      "promoted": true,
+      "samples": 1476,
+      "target": "usage"
+    },
+    {
+      "baseline_mae": 3.771233974358974,
+      "calibration": "2025 W13\u201318",
+      "evaluation": "2026 completed weeks; development gate, not prospective validation",
+      "fit": "2025 through W12",
+      "kind": "rushing",
+      "mae": 3.635836019265976,
+      "promoted": false,
+      "regular_usage_mae": 3.527216255782508,
+      "role_blind_mae": 3.7298317691334852,
+      "samples": 832,
+      "target": "role_usage"
+    },
+    {
+      "baseline_brier": 0.24931657225599016,
+      "brier": 0.1438662382872419,
+      "kind": "rushing",
+      "promoted": true,
+      "samples": 1476,
+      "target": 25
+    },
+    {
+      "baseline_brier": 0.2500715989332933,
+      "brier": 0.1599258975948482,
+      "kind": "rushing",
+      "promoted": true,
+      "regular_brier": 0.16430587174793337,
+      "role_blind_brier": 0.16481750865019065,
+      "samples": 832,
+      "target": "role_threshold_25"
+    },
+    {
+      "baseline_brier": 0.20002978969072113,
+      "brier": 0.13981210755344942,
+      "kind": "rushing",
+      "promoted": true,
+      "samples": 1476,
+      "target": 50
+    },
+    {
+      "baseline_brier": 0.20402644230769232,
+      "brier": 0.13790609176117827,
+      "kind": "rushing",
+      "promoted": true,
+      "regular_brier": 0.14146457314436692,
+      "role_blind_brier": 0.14123052271648665,
+      "samples": 832,
+      "target": "role_threshold_50"
+    },
+    {
+      "baseline_brier": 0.169802616405288,
+      "brier": 0.12683889617065916,
+      "kind": "rushing",
+      "promoted": true,
+      "samples": 1476,
+      "target": 60
+    },
+    {
+      "baseline_brier": 0.17268723707932693,
+      "brier": 0.12462986372188795,
+      "kind": "rushing",
+      "promoted": true,
+      "regular_brier": 0.12634106616486082,
+      "role_blind_brier": 0.1277467866300253,
+      "samples": 832,
+      "target": "role_threshold_60"
+    },
+    {
+      "baseline_brier": 0.11788431373734377,
+      "brier": 0.10065128045441084,
+      "kind": "rushing",
+      "promoted": true,
+      "samples": 1476,
+      "target": 75
+    },
+    {
+      "baseline_brier": 0.12768231905423677,
+      "brier": 0.1061956878560771,
+      "kind": "rushing",
+      "promoted": false,
+      "regular_brier": 0.10360815187698078,
+      "role_blind_brier": 0.10741429914091237,
+      "samples": 832,
+      "target": "role_threshold_75"
+    },
+    {
+      "baseline_brier": 0.05982664566877521,
+      "brier": 0.05720287427395235,
+      "kind": "rushing",
+      "promoted": true,
+      "samples": 1476,
+      "target": 100
+    },
+    {
+      "baseline_brier": 0.06486276479867789,
+      "brier": 0.05963132432774294,
+      "kind": "rushing",
+      "promoted": false,
+      "regular_brier": 0.0585219815044952,
+      "role_blind_brier": 0.05970760250191674,
+      "samples": 832,
+      "target": "role_threshold_100"
+    },
+    {
+      "baseline_mae": 1.804533630620587,
+      "kind": "receiving",
+      "mae": 1.7359557751088026,
+      "promoted": true,
+      "samples": 3588,
+      "target": "usage"
+    },
+    {
+      "baseline_mae": 1.8648062015503875,
+      "calibration": "2025 W13\u201318",
+      "evaluation": "2026 completed weeks; development gate, not prospective validation",
+      "fit": "2025 through W12",
+      "kind": "receiving",
+      "mae": 1.7567651661309702,
+      "promoted": true,
+      "regular_usage_mae": 1.7813113591810945,
+      "role_blind_mae": 1.7982835229011132,
+      "samples": 2150,
+      "target": "role_usage"
+    },
+    {
+      "baseline_brier": 0.2446763991730528,
+      "brier": 0.16945882721860583,
+      "kind": "receiving",
+      "promoted": true,
+      "samples": 3588,
+      "target": 25
+    },
+    {
+      "baseline_brier": 0.24453670223432794,
+      "brier": 0.16795092365999312,
+      "kind": "receiving",
+      "promoted": true,
+      "regular_brier": 0.1696760704822233,
+      "role_blind_brier": 0.1712577876060146,
+      "samples": 2150,
+      "target": "role_threshold_25"
+    },
+    {
+      "baseline_brier": 0.16265234798950273,
+      "brier": 0.12580214829592698,
+      "kind": "receiving",
+      "promoted": true,
+      "samples": 3588,
+      "target": 50
+    },
+    {
+      "baseline_brier": 0.17425900034771957,
+      "brier": 0.13408342365821777,
+      "kind": "receiving",
+      "promoted": false,
+      "regular_brier": 0.13108917585814808,
+      "role_blind_brier": 0.1362182126741725,
+      "samples": 2150,
+      "target": "role_threshold_50"
+    },
+    {
+      "baseline_brier": 0.1291842325385742,
+      "brier": 0.10449801426483986,
+      "kind": "receiving",
+      "promoted": true,
+      "samples": 3588,
+      "target": 60
+    },
+    {
+      "baseline_brier": 0.13718439794845472,
+      "brier": 0.10960423043097045,
+      "kind": "receiving",
+      "promoted": false,
+      "regular_brier": 0.10930059487194628,
+      "role_blind_brier": 0.11116123978374177,
+      "samples": 2150,
+      "target": "role_threshold_60"
+    },
+    {
+      "baseline_brier": 0.08739124626901189,
+      "brier": 0.07324038832196142,
+      "kind": "receiving",
+      "promoted": true,
+      "samples": 3588,
+      "target": 75
+    },
+    {
+      "baseline_brier": 0.09234161685446282,
+      "brier": 0.0776052287637989,
+      "kind": "receiving",
+      "promoted": false,
+      "regular_brier": 0.07692868278573183,
+      "role_blind_brier": 0.07862745470377766,
+      "samples": 2150,
+      "target": "role_threshold_75"
+    },
+    {
+      "baseline_brier": 0.03884607426654325,
+      "brier": 0.03500280073976827,
+      "kind": "receiving",
+      "promoted": true,
+      "samples": 3588,
+      "target": 100
+    },
+    {
+      "baseline_brier": 0.04142451576834519,
+      "brier": 0.03554327335084201,
+      "kind": "receiving",
+      "promoted": false,
+      "regular_brier": 0.035291525538236314,
+      "role_blind_brier": 0.035766575263585634,
+      "samples": 2150,
+      "target": "role_threshold_100"
+    },
+    {
+      "baseline_brier": 0.23250037952398236,
+      "brier": 0.17912884466101955,
+      "kind": "rb_receiving",
+      "promoted": true,
+      "samples": 1476,
+      "target": 10
+    },
+    {
+      "baseline_brier": 0.23732346754807693,
+      "brier": 0.2009786637687501,
+      "kind": "rb_receiving",
+      "promoted": false,
+      "regular_brier": 0.20071072421130587,
+      "role_blind_brier": 0.2024892950601666,
+      "samples": 832,
+      "target": "role_threshold_10"
+    },
+    {
+      "baseline_brier": 0.19682722232166988,
+      "brier": 0.16194757598985318,
+      "kind": "rb_receiving",
+      "promoted": true,
+      "samples": 1476,
+      "target": 15
+    },
+    {
+      "baseline_brier": 0.21366060697115385,
+      "brier": 0.17681433211395278,
+      "kind": "rb_receiving",
+      "promoted": false,
+      "regular_brier": 0.17595872188670794,
+      "role_blind_brier": 0.17953284863194668,
+      "samples": 832,
+      "target": "role_threshold_15"
+    },
+    {
+      "baseline_brier": 0.16220172154344772,
+      "brier": 0.13204078352014834,
+      "kind": "rb_receiving",
+      "promoted": true,
+      "samples": 1476,
+      "target": 20
+    },
+    {
+      "baseline_brier": 0.1737544719989483,
+      "brier": 0.15244029641936763,
+      "kind": "rb_receiving",
+      "promoted": false,
+      "regular_brier": 0.14882114047693623,
+      "role_blind_brier": 0.15468697278804855,
+      "samples": 832,
+      "target": "role_threshold_20"
+    },
+    {
+      "baseline_brier": 0.13107321244896497,
+      "brier": 0.10853438929766612,
+      "kind": "rb_receiving",
+      "promoted": true,
+      "samples": 1476,
+      "target": 25
+    },
+    {
+      "baseline_brier": 0.14288330078125,
+      "brier": 0.12818363107969927,
+      "kind": "rb_receiving",
+      "promoted": false,
+      "regular_brier": 0.12747856073685612,
+      "role_blind_brier": 0.12981620408382147,
+      "samples": 832,
+      "target": "role_threshold_25"
+    },
+    {
+      "baseline_brier": 0.08166127041940163,
+      "brier": 0.07092365995079952,
+      "kind": "rb_receiving",
+      "promoted": true,
+      "samples": 1476,
+      "target": 35
+    },
+    {
+      "baseline_brier": 0.09221385075495793,
+      "brier": 0.08555527456863704,
+      "kind": "rb_receiving",
+      "promoted": false,
+      "regular_brier": 0.08303496129957186,
+      "role_blind_brier": 0.08651684565617698,
+      "samples": 832,
+      "target": "role_threshold_35"
+    },
+    {
+      "baseline_brier": 0.04210043372360146,
+      "brier": 0.03719297041158052,
+      "kind": "rb_receiving",
+      "promoted": true,
+      "samples": 1476,
+      "target": 50
+    },
+    {
+      "baseline_brier": 0.04922397320087139,
+      "brier": 0.04733042770075924,
+      "kind": "rb_receiving",
+      "promoted": false,
+      "regular_brier": 0.045572886368995605,
+      "role_blind_brier": 0.047512143103203584,
+      "samples": 832,
+      "target": "role_threshold_50"
+    }
+  ],
+  "version": "player-extensions:0314f72dfd247af4",
+  "week": 12
+}

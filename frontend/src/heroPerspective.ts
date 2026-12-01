@@ -1,10 +1,7 @@
 type Point = [number, number];
 
-const yaw = 10 * Math.PI / 180;
 const elevation = 25 * Math.PI / 180;
-const cameraDistance = 1000;
-const cosYaw = Math.cos(yaw);
-const sinYaw = Math.sin(yaw);
+const cameraDistance = 900;
 const cosElevation = Math.cos(elevation);
 const sinElevation = Math.sin(elevation);
 
@@ -12,12 +9,11 @@ const sinElevation = Math.sin(elevation);
 export function project(x: number, y: number, height = 0): Point {
   const along = x - 320;
   const across = y - 200;
-  const right = along * cosYaw + across * sinYaw;
-  const away = along * sinYaw - across * cosYaw;
+  const away = -across;
   const scale = 1330 / (cameraDistance + away * cosElevation - height * sinElevation);
   return [
-    575 + right * scale,
-    236 - (away * sinElevation + height * cosElevation) * scale,
+    570 + along * scale,
+    259 - (away * sinElevation + height * cosElevation) * scale,
   ];
 }
 

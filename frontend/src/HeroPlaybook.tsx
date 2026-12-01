@@ -135,7 +135,7 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
 
   return <div ref={root} className="hero-playbook" aria-label="Weekly playbook preview" data-formation={playIndex} data-paused={reduced || hidden || !visible}>
     <div className="hp-field-space" aria-hidden="true">
-      <svg className="hp-field" viewBox="0 0 1140 530" fill="none">
+      <svg className="hp-field" viewBox="0 0 1140 530" preserveAspectRatio="xMaxYMid meet" fill="none">
         <defs>
           <radialGradient id={turfId} cx=".53" cy=".3" r=".75">
             <stop stopColor="#46613d"/><stop offset=".6" stopColor="#273f32"/><stop offset="1" stopColor="#12262a"/>

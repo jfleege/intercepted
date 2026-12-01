@@ -16,6 +16,13 @@ from src.features.quarter_trends import quarter_trends
 from src.features.player_pool import matchup_pool
 
 
+RECEPTION_LINES = (2, 3, 4, 5, 6, 8)
+SCORING_TD_EVENTS = {
+    'rushing_td_probability': 'rush_td',
+    'receiving_td_probability': 'receive_td',
+}
+
+
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -90,9 +97,17 @@ def validate_export(payload):
                     valid_range(player['receptions_range_80'])
                 if 'passing_two_td_probability' in player and player['passing_two_td_probability'] > player['passing_td_probability']:
                     raise ValueError('2+ passing TD probability exceeds 1+')
-                for key in ('anytime_td_probability', 'passing_td_probability', 'passing_two_td_probability'):
+                for key in ('anytime_td_probability', 'passing_td_probability', 'passing_two_td_probability', *SCORING_TD_EVENTS):
                     if key in player and not 0 <= player[key] <= 1:
                         raise ValueError('Invalid touchdown probability')
+                for key in SCORING_TD_EVENTS:
+                    if key in player and player[key] > player['anytime_td_probability']:
+                        raise ValueError('Specific scoring TD probability exceeds anytime TD')
+                previous = 1
+                for row in player.get('reception_thresholds', []):
+                    if not 0 <= row['probability'] <= previous:
+                        raise ValueError('Invalid reception threshold probability')
+                    previous = row['probability']
     for team in payload['period_trends']['teams'].values():
         for game in team['history']:
             if game['week'] >= target[1]:
@@ -139,9 +154,18 @@ def export(reuse=False, force=False):
         ('receptions', [r for r in player_data if r['position'] != 'QB'], RECEPTION_FEATURES, 'receptions'),
         ('passing_two_td', [r for r in player_data if r['position'] == 'QB'], TWO_TD_FEATURES, 'pass_two_td'),
     ]
+    receivers = [row for row in player_data if row['position'] != 'QB']
+    for line in RECEPTION_LINES:
+        target = f'receptions_{line}_plus'
+        for row in receivers:
+            row[target] = int(row['receptions'] >= line)
+        tasks.append((target, receivers, RECEPTION_FEATURES, target))
+    tasks.extend((target, player_data, PLAYER_FEATURES, target) for target in SCORING_TD_EVENTS.values())
+    event_targets = {'any_td', 'pass_td', 'pass_two_td', *SCORING_TD_EVENTS.values(),
+                     *(f'receptions_{line}_plus' for line in RECEPTION_LINES)}
     score_widths = None
     for name, rows, columns, target in tasks:
-        event = target if target in ('any_td', 'pass_td', 'pass_two_td') else None
+        event = target if target in event_targets else None
         train, calibration = production_split(rows, season, minimum=40 if name != 'anytime_td' else 100, event=event)
         model = fit_event(train, calibration, target, columns) if event else fit_regression(train, calibration, columns, target)
         fitted[name] = model
@@ -191,6 +215,9 @@ def export(reuse=False, force=False):
                     y = float(predict_regression(yardage_model, [{'x': x}])[0])
                     card.update(stat=KINDS[position], expected_yards=round(y, 1), range_80=[round(y - yardage_model['radius'], 1), round(y + yardage_model['radius'], 1)],
                                 recent_yards=round(x['recent_yards'], 1), baseline_anytime_td_probability=round(x['season_any_td'], 6), anytime_td_probability=round(float(predict_event(fitted['anytime_td'], [{'x': x}])[0]), 4))
+                    for key, target in SCORING_TD_EVENTS.items():
+                        p = float(predict_event(fitted[target], [{'x': x}])[0])
+                        card[key] = round(min(p, card['anytime_td_probability']), 4)
                     if position == 'RB':
                         receiving_x = player_features(history, 'receiving', position, season, summaries[team], summaries[opponent], side == 'home', week)
                         receiving_model = fitted['rb_receiving_yards']
@@ -210,6 +237,12 @@ def export(reuse=False, force=False):
                         width = receptions['radius']
                         card['expected_receptions'] = round(expected, 1)
                         card['receptions_range_80'] = [round(max(0, expected - width), 1), round(expected + width, 1)]
+                        previous = 1
+                        card['reception_thresholds'] = []
+                        for line in RECEPTION_LINES:
+                            p = float(predict_event(fitted[f'receptions_{line}_plus'], [{'x': x}])[0])
+                            previous = min(previous, round(p, 6))
+                            card['reception_thresholds'].append({'threshold': line, 'probability': previous})
                 cards.append(card)
         games[game['game_id']] = {'game_id': game['game_id'], 'model_version': version, 'generated_at': generated_at, 'kickoff': kickoff(source),
                                   'scoring': {**sides, 'home_margin': round(margin, 1), 'total': round(total, 1),

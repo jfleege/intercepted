@@ -11,7 +11,12 @@ from src.ml.projection_features import build_history, player_features, team_summ
 from src.ml.projection_models import fit_event, predict_event, fit_regression, predict_regression, PLAYER_FEATURES
 from src.features.player_pool import matchup_pool
 
-THRESHOLDS={'passing':[150,200,250,300], 'rushing':[25,50,60,75,100], 'receiving':[25,50,60,75,100], 'rb_receiving':[10,15,20,25,35,50]}
+THRESHOLDS = {
+ 'passing': [150, 175, 200, 225, 250, 275, 300],
+ 'rushing': [20, 25, 35, 50, 60, 75, 90, 100],
+ 'receiving': [20, 25, 35, 50, 60, 75, 90, 100],
+ 'rb_receiving': [10, 15, 20, 25, 35, 50],
+}
 
 PASS_ATTEMPT_THRESHOLDS = (20, 25, 30, 35, 40)
 
@@ -30,9 +35,11 @@ def predict_thresholds(kind, fitted, role_models, x, role_x):
   model = role or fitted.get((kind,line))
   if model:
    probability = float(predict_event(model,[{'x':role_x if role else x}])[0])
-   rows.append({'threshold':line,'probability':round(probability,6),'basis':'role_aware' if role else 'conditional_baseline'})
- # Separate classifiers can cross. Keep coherent curves only.
- return rows if all(b['probability'] <= a['probability'] for a,b in zip(rows,rows[1:])) else []
+   basis = 'role_aware' if role else 'conditional_baseline'
+   if rows and probability > rows[-1]['probability']:
+    probability, basis = rows[-1]['probability'], rows[-1]['basis']
+   rows.append({'threshold':line,'probability':round(probability,6),'basis':basis})
+ return rows
 
 
 def run(cache):

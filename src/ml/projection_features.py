@@ -120,7 +120,9 @@ def build_history(schedules, player_rows, season, week, now):
                 continue
             other = away if team == home else home
             record = {key: num(row.get(key)) for key in ['passing_yards', 'rushing_yards', 'receiving_yards', 'attempts', 'carries', 'targets', 'receptions']}
-            record.update(season=year, week=game_week, date=when, any_td=int(num(row.get('rushing_tds')) + num(row.get('receiving_tds')) > 0), pass_td=int(num(row.get('passing_tds')) > 0),
+            rush_td = int(num(row.get('rushing_tds')) > 0)
+            receive_td = int(num(row.get('receiving_tds')) > 0)
+            record.update(season=year, week=game_week, date=when, any_td=int(rush_td or receive_td), pass_td=int(num(row.get('passing_tds')) > 0),
                           pass_two_td=int(num(row.get('passing_tds')) >= 2))
             history = player_history[row['player_id']]
             features = player_features(history, KINDS[position], position, year, summaries[team], summaries[other], team == home, game_week)
@@ -129,7 +131,8 @@ def build_history(schedules, player_rows, season, week, now):
                                 'x': features, 'yards': record[f'{KINDS[position]}_yards'],
                                 **({'receiving_x': player_features(history, 'receiving', position, year, summaries[team], summaries[other], team == home, game_week),
                                     'receiving_yards': record['receiving_yards']} if position == 'RB' else {}), 'any_td': record['any_td'], 'pass_td': record['pass_td'],
-                                'pass_two_td': record['pass_two_td'], 'receptions': record['receptions'], 'baseline': features['recent_yards']})
+                                'pass_two_td': record['pass_two_td'], 'rush_td': rush_td, 'receive_td': receive_td,
+                                'receptions': record['receptions'], 'baseline': features['recent_yards']})
             history.append(record)
         for side, team, other, opposing in [('home', home, away, 'away'), ('away', away, home, 'home')]:
             team_history[team].append({'season': year, 'week': game_week, 'date': when, 'points': num(game[f'{side}_score']), 'allowed': num(game[f'{opposing}_score']),

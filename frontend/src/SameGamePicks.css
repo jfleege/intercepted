@@ -34,7 +34,17 @@
 .sgp-panel h4 { font-size:var(--type-panel-title); }
 .sgp-panel p, .sgp-panel small { color: #a9c2d2; }
 .sgp-panel .sgp-muted { font-size: .82rem; }
-.sgp-panel .sgp-count { margin-bottom: 8px; }
+.sgp-controls { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:8px; }
+.sgp-controls select {
+  max-width:100%;
+  min-height:36px;
+  padding:5px 9px;
+  border:1px solid #3a5969;
+  border-radius:8px;
+  background:#102532;
+  color:#e4eff8;
+  font:inherit;
+}
 .sgp-options { display:grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 220px),1fr)); gap:12px; }
 .sgp-options article { padding: 12px; border: 1px solid #304b5b; border-radius: 10px; background: #102532; }
 .sgp-options article header strong { color: var(--ud-text); font-weight: 600; font-variant-numeric: tabular-nums; }

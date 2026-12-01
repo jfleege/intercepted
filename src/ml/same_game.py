@@ -12,10 +12,14 @@ PUBLIC = ROOT / 'frontend/public'
 MAX_AGE = timedelta(hours=72)
 MIN_BOUND = .55
 MIN_GAMES = 30
+# Keep varied alternatives close to the best bundle's sum of marginal probabilities.
+MAX_ALTERNATIVE_GAP = .25
 TD_EVENTS = {
     'passing_td_probability': ('passing_tds', 1, '1+ passing TD'),
     'passing_two_td_probability': ('passing_tds', 2, '2+ passing TD'),
-    'anytime_td_probability': ('scoring_tds', 1, '1+ rush/receiving TD'),
+    'anytime_td_probability': ('scoring_tds', 1, 'Anytime TD (rush/receiving)'),
+    'rushing_td_probability': ('rushing_tds', 1, '1+ rushing TD'),
+    'receiving_td_probability': ('receiving_tds', 1, '1+ receiving TD'),
 }
 
 
@@ -66,6 +70,11 @@ def legs_for(game, report, extensions, contexts):
         role_verified = qb.get('status') == 'confirmed' if player['position'] == 'QB' else (context['starter'].get('rank') if context.get('starter') else extension.get('role_rank')) == 1
         options = [(stat, line, label, player.get(key)) for key, (stat, line, label) in TD_EVENTS.items()
                    if stat != 'passing_tds' or player['position'] == 'QB']
+        if player['position'] in ('RB', 'WR', 'TE'):
+            for row in player.get('reception_thresholds', []):
+                line = row['threshold']
+                if number(line) and line > 0:
+                    options.append(('receptions', line, f'{line:g}+ receptions', row['probability']))
         kind = extension.get('kind')
         if kind in ('passing', 'rushing', 'receiving'):
             markets = [('thresholds', f'{kind}_yards', f'{kind} yards')]
@@ -82,45 +91,110 @@ def legs_for(game, report, extensions, contexts):
             if number(probability) and 0 < probability <= 1:
                 candidates.append(dict(player_id=player_id, name=player['name'], team=team, stat=stat, threshold=line,
                                        label=label, probability=probability, role_verified=role_verified))
+    home_prob = game.get('home_win_prob_v5_qb_plus')
+    if number(home_prob) and 0 <= home_prob <= 1:
+        for side, probability in [('home', home_prob), ('away', 1 - home_prob)]:
+            team = game[f'{side}_team']
+            if probability > 0:
+                candidates.append(dict(player_id=f'team:{team}', name=team, team=team, stat='team_win',
+                                       threshold=1, label='To win', probability=probability, role_verified=True))
     return candidates
 
 
-def combinations(candidates, count):
-    # Each player contributes at most one leg. The largest marginals maximize the Fréchet lower bound.
-    ordered = sorted(candidates, key=lambda leg: (-leg['probability'], leg['player_id'], leg['stat'], leg['threshold']))
-    best = {}
+def leg_group(leg):
+    return 'team_win' if leg['stat'] == 'team_win' else leg['player_id']
+
+
+def leg_key(leg):
+    return (leg['player_id'], leg['stat'], leg['threshold'])
+
+
+def market_key(leg):
+    return (leg['stat'], leg['threshold'])
+
+
+def option_for(legs):
+    total = math.fsum(leg['probability'] for leg in legs)
+    return dict(legs=legs, lower=round(max(0, total - len(legs) + 1), 6),
+                upper=round(min(leg['probability'] for leg in legs), 6), result='pending')
+
+
+def combinations(candidates, count, market=None):
+    # One leg per player and at most one team winner. Selecting the largest
+    # available marginal within each group gives the best lower bound.
+    ordered = sorted(candidates, key=lambda leg: (-leg['probability'], leg_key(leg)))
+    pool = {}
     for leg in ordered:
-        best.setdefault(leg['player_id'], leg)
-    pool = list(best.values())
-    if len(pool) < count:
+        pool.setdefault(leg_group(leg), leg)
+    best = list(pool.values())[:count]
+    if len(best) < count:
         return []
-    groups = [pool[:count]]
-    # Show distinct player groups, with the next best replacement for each starting leg.
-    if len(pool) > count:
-        groups.extend(pool[:i] + pool[i + 1:count + 1] for i in range(count))
-    options = []
-    for legs in groups:
-        lower = max(0, math.fsum(l['probability'] for l in legs) - count + 1)
-        upper = min(l['probability'] for l in legs)
-        options.append(dict(legs=legs, lower=round(lower, 6), upper=round(upper, 6), result='pending'))
-    return sorted(options, key=lambda item: (-item['lower'], -sum(l['probability'] for l in item['legs']), -item['upper']))[:3]
+
+    def total(legs):
+        return math.fsum(leg['probability'] for leg in legs)
+
+    def with_leg(leg):
+        remaining = [other for group, other in pool.items() if group != leg_group(leg)]
+        return sorted([leg, *remaining[:count - 1]], key=lambda row: (-row['probability'], leg_key(row)))
+
+    if market is not None:
+        focused = max((with_leg(leg) for leg in ordered if leg['stat'] == market), key=total, default=None)
+        return [option_for(focused)] if focused else []
+
+    best_total = total(best)
+    selected = [best]
+    # Force in each candidate once to retain higher lines and secondary markets
+    # for a player, then complete that bundle with its best eligible legs.
+    alternatives = {}
+    for leg in ordered:
+        bundle = with_leg(leg)
+        key = tuple(leg_key(row) for row in bundle)
+        alternatives[key] = bundle
+    del alternatives[tuple(leg_key(leg) for leg in best)]
+    while alternatives and len(selected) < 3:
+        seen_markets = {market_key(leg) for bundle in selected for leg in bundle}
+        seen_stats = {stat for stat, _ in seen_markets}
+        seen_legs = {leg_key(leg) for bundle in selected for leg in bundle}
+
+        def rank(bundle):
+            gap = best_total - total(bundle)
+            novel_markets = {market_key(leg) for leg in bundle} - seen_markets
+            novel_legs = {leg_key(leg) for leg in bundle} - seen_legs
+            # Prefer a new stat, then a new line, among competitive alternatives.
+            if gap <= MAX_ALTERNATIVE_GAP:
+                return (True, len({stat for stat, _ in novel_markets} - seen_stats),
+                        len(novel_markets), len(novel_legs), -gap)
+            return (False, 0, 0, 0, -gap)
+
+        key = max(alternatives, key=lambda key: rank(alternatives[key]))
+        selected.append(alternatives.pop(key))
+    return [option_for(legs) for legs in selected]
 
 
 def board(game, report, extensions, now, validated, contexts=None):
     if not report or not fresh(report.get('generated_at'), now):
         return dict(signal='none', reason='Fresh pregame player projections are unavailable.', options={})
     candidates = legs_for(game, report, extensions, contexts or {})
-    options = {str(count): combos for count in (2, *range(5, 11)) if (combos := combinations(candidates, count))}
+    options = {str(count): combos for count in range(2, 11) if (combos := combinations(candidates, count))}
     top = options.get('2', [None])[0]
     if top is None:
-        return dict(signal='none', reason='Fewer than two distinct players have usable forecasts.', options={})
+        return dict(signal='none', reason='Fewer than two compatible legs have usable forecasts.', options={})
     qualifies = top['lower'] >= MIN_BOUND and all(leg['role_verified'] for leg in top['legs'])
-    strong = qualifies and validated
+    # Keep historical player-only evidence separate from bundles with a team-win leg.
+    has_team_leg = any(leg['stat'] == 'team_win' for leg in top['legs'])
+    strong = qualifies and validated and not has_team_leg
     reason = ('The leading two-leg option passed the bounds, role and historical checks.' if strong else
+              'The leading two-leg option includes an Updated QB+ team-win forecast.' if has_team_leg else
               'The leading two-leg option needs more graded games to validate the signal.' if qualifies else
               'The leading two-leg option has a lower bound below 55% or a role without first-unit evidence.')
+    markets = sorted({leg['stat'] for leg in candidates})
+    market_options = {
+        count: {market: combinations(candidates, int(count), market)[0] for market in markets}
+        for count in options
+    }
     return dict(signal='strong' if strong else 'limited', reason=reason, options=options,
-                eligible_for_validation=qualifies, forecast_at=report['generated_at'])
+                market_options=market_options, eligible_for_validation=qualifies and not has_team_leg,
+                forecast_at=report['generated_at'])
 
 
 def signal_evidence(root):
@@ -214,15 +288,26 @@ def grade_saved(schedules, stats, now, root=PUBLIC):
             source = schedules.get(gid)
             if not source or not stamp(game['saved_at']) < stamp(game['kickoff']):
                 continue
-            result = normalize_result(source, now)['status']
+            game_result = normalize_result(source, now)
+            result = game_result['status']
             if result not in ('final', 'cancelled'):
                 continue
-            for options in game['options'].values():
+            home_score, away_score = game_result['home_score'], game_result['away_score']
+            tied = result == 'final' and home_score == away_score
+            scores = {game_result['home_team']: home_score, game_result['away_team']: away_score}
+            focused_options = [list(markets.values()) for markets in game.get('market_options', {}).values()]
+            for options in [*game['options'].values(), *focused_options]:
                 for option in options:
                     for leg in option['legs']:
                         matches = index[(source['season'], source['week'], leg['team'], leg['player_id'])]
                         stats_row = matches[0] if len(matches) == 1 else {}
-                        if leg['stat'] == 'scoring_tds':
+                        if leg['stat'] == 'team_win':
+                            team_score = scores.get(leg['team'])
+                            actual = int(team_score == max(scores.values())) if result == 'final' and not tied and number(team_score) else None
+                            if tied and 'actual' in leg:
+                                del leg['actual']
+                                changed = True
+                        elif leg['stat'] == 'scoring_tds':
                             values = [stats_row.get(stat) for stat in ('rushing_tds', 'receiving_tds')]
                             actual = sum(values) if all(number(value) for value in values) else None
                         else:
@@ -233,6 +318,8 @@ def grade_saved(schedules, stats, now, root=PUBLIC):
                     legs = option['legs']
                     if result == 'cancelled':
                         status = 'cancelled'
+                    elif tied and any(leg['stat'] == 'team_win' for leg in legs):
+                        status = 'push'
                     elif any('actual' not in leg for leg in legs):
                         status = 'incomplete'
                     else:

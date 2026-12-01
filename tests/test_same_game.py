@@ -79,6 +79,63 @@ class SameGameTests(unittest.TestCase):
                          [('rushing_yards','40+ rushing yards'), ('receiving_yards','15+ receiving yards')])
         self.assertEqual(combinations(legs, 2), [])
 
+    def test_competitive_alternates_include_other_markets_and_lines(self):
+        kickoff = '2026-11-20T01:15:00+00:00'
+        game = dict(game_id='g', home_team='HOU', away_team='IND', home_win_prob_v5_qb_plus=.79)
+        report = dict(kickoff=kickoff, players=[
+            dict(player_id='a', name='A', team='HOU', opponent='IND', position='RB', status='available',
+                 anytime_td_probability=.45, rushing_td_probability=.40, receiving_td_probability=.10),
+            dict(player_id='b', name='B', team='IND', opponent='HOU', position='WR', status='available',
+                 reception_thresholds=[dict(threshold=4, probability=.78)]),
+        ])
+        extensions = {
+            ('g', 'a', 'HOU', 'IND'): dict(kickoff=kickoff, kind='rushing', thresholds=[
+                dict(threshold=25, probability=.91, basis='conditional_baseline'),
+                dict(threshold=50, probability=.8, basis='conditional_baseline'),
+            ]),
+            ('g', 'b', 'IND', 'HOU'): dict(kickoff=kickoff, kind='receiving', thresholds=[
+                dict(threshold=25, probability=.86, basis='conditional_baseline'),
+            ]),
+        }
+        legs = legs_for(game, report, extensions, {})
+        self.assertTrue({'receptions', 'scoring_tds', 'rushing_tds', 'receiving_tds', 'team_win'}
+                        <= {leg['stat'] for leg in legs})
+        picks = combinations(legs, 3)
+        self.assertEqual(len(picks), 3)
+        self.assertEqual(picks[0]['lower'], .56)
+        self.assertTrue(all(sum(leg['stat'] == 'team_win' for leg in pick['legs']) == 1 for pick in picks))
+        variations = {(leg['stat'], leg['threshold']) for pick in picks[1:] for leg in pick['legs']}
+        self.assertIn(('receptions', 4), variations)
+        self.assertIn(('rushing_yards', 50), variations)
+        for market in ('scoring_tds', 'rushing_tds', 'receiving_tds'):
+            (focused,) = combinations(legs, 3, market)
+            self.assertTrue(any(leg['stat'] == market for leg in focused['legs']))
+            self.assertLess(focused['lower'], picks[0]['lower'])
+
+    def test_team_results_use_final_scores_and_void_a_tie(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / 'same_game/2026-week-11.json'
+            leg = dict(player_id='team:IND', team='IND', stat='team_win', threshold=1)
+            reception = dict(player_id='wr', team='HOU', stat='receptions', threshold=4)
+            saved_game = dict(saved_at='2026-11-20T00:00:00+00:00', kickoff='2026-11-20T01:15:00+00:00',
+                              options={'2': [dict(result='pending', legs=[leg])]},
+                              market_options={'2': {'receptions': dict(result='pending', legs=[leg, reception])}})
+            write_json(path, dict(season=2026, week=11, games={'g': saved_game}))
+            game = dict(game_id='g', season=2026, week=11, home_team='HOU', away_team='IND',
+                        gameday='2026-11-19', gametime='19:15', home_score=20)
+            for away_score, status, actual in [(24, 'hit', 1), (17, 'miss', 0), (20, 'push', None)]:
+                schedules = {'g': dict(game, away_score=away_score, result=20-away_score)}
+                stats = [dict(season=2026, week=11, team='HOU', player_id='wr', receptions=4)]
+                grade_saved(schedules, stats, '2026-11-21T20:00:00+00:00', root)
+                saved = json.loads(path.read_text())['games']['g']
+                option = saved['options']['2'][0]
+                self.assertEqual(option['result'], status)
+                self.assertEqual(option['legs'][0].get('actual'), actual)
+                focused = saved['market_options']['2']['receptions']
+                self.assertEqual(focused['result'], status)
+                self.assertEqual(focused['legs'][1]['actual'], 4)
+
     def test_freeze_and_grade_without_treating_missing_stats_as_zero(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

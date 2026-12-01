@@ -87,11 +87,10 @@
 .dashboard-shell .pulse-ridge-touchdowns { --ridge-color:#8bdcff; }
 .dashboard-shell .pulse-ridge-yardage { --ridge-color:#73d9b3; }
 .dashboard-shell .pulse-ridge-receptions { --ridge-color:#b4a7f3; }
-.dashboard-shell .pulse-ridge-guide { stroke:#8eb3ca40; }
 .dashboard-shell .pulse-ridge-cursor { stroke:#cfe5f478; stroke-dasharray:3 3; }
-.dashboard-shell .pulse-ridge-fill { fill:var(--ridge-color); opacity:.22; }
-.dashboard-shell .pulse-ridge-line { fill:none; stroke:var(--ridge-color); stroke-width:1.5; vector-effect:non-scaling-stroke; }
-.dashboard-shell .pulse-ridge-point { fill:var(--ridge-color); }
+.dashboard-shell .pulse-ridge-line { fill:none; stroke:var(--ridge-color); stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
+.dashboard-shell .pulse-ridge-point { stroke:var(--ridge-color); stroke-width:3; stroke-linecap:round; vector-effect:non-scaling-stroke; }
+.dashboard-shell .pulse-ridge-point.is-highlighted { stroke-width:6; }
 .dashboard-shell .pulse-ridge-values { display:grid; gap:2px; grid-template-rows:repeat(3,1fr); color:#a9c1d0; font-size:9px; line-height:1.2; }
 .dashboard-shell .pulse-ridge-values b { display:block; color:var(--ridge-color); font-variant-numeric:tabular-nums; }
 .dashboard-shell .pulse-ridge-values small { font-size:9px; }

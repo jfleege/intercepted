@@ -5,21 +5,23 @@ import LoadingSurface from "./LoadingSurface";
 import { fetchSnapshot } from "./snapshotCache";
 import { useEffect, useRef, useState } from 'react';
 import WinnerPerformance from './WinnerPerformance';
+import PerformanceMetricCard from './PerformanceMetricCard';
+import type { MetricCardProps } from './PerformanceMetricCard';
+import { completedWeekMetrics } from './performanceWeeks';
 import { MODEL_LABELS } from './predictionModels';
 import type { Model } from './predictionModels';
 import './PerformanceHub.css';
 
 type Family = 'all'|'winners'|'scoring'|'yardage'|'touchdowns';
 type Health = {status:string; reason:string; minimum:number; unit:string; samples:number; windows:{samples:number;model_error:number;baseline_error:number;relative_error:number|null;start:string;end:string}[]};
-type RecordRow={game_id:string;away_team:string;home_team:string;date:string;family:string;target:string;subject:string;label:string;version:string;prediction:number|null;actual:number|null;error:number|null;status:string;range:number[]|null;saved_at:string;snapshot_id:string;eligibility_reason:string;inside_range:boolean|null;baseline_loss:number|null};
+type RecordRow={season:number;week:number;grade?:string|null;loss?:number|null;family:string;target:string;label:string;prediction:number|null;actual:number|null;error:number|null;status:string};
 type Group={family:string;target:string;version:string;versions:string[];samples:number;games:number;counts:Record<string,number>;error:number|null;baseline_error:number|null;paired_error:number|null;baseline_samples:number;bias:number|null;coverage:number|null;range_width:number|null;range_samples:number;accuracy:number|null;log_loss:number|null;rmse:number|null;health:Health;trend:{n:number;loss:number;label:string;date:string;prediction:number;actual:number}[];calibration:{bin:string;samples:number;predicted:number;observed:number;lower:number;upper:number}[]};
-type Benchmark={scoring:{mae:number;baseline_mae:number;total:{mae:number;baseline_mae:number};margin:{mae:number;baseline_mae:number}};yardage:Record<string,{mae:number;baseline_mae:number}>;touchdowns:Record<string,{brier:number;baseline_brier:number}>};
-type Payload={schema_version:number;updated_at:string;policy:{relative_error:number;minimum:Record<string,number>};datasets:Record<string,{rows:RecordRow[];groups:Group[]}>;benchmark:Benchmark|null};
+type Payload={schema_version:number;updated_at:string;datasets:{verified:{rows:RecordRow[];groups:Group[]}}};
 const labels:Record<string,string>={team_points:'Team points',total:'Game total',margin:'Home margin',passing:'Passing yards',rushing:'Rushing yards',receiving:'Receiving yards',any_td:'1+ rushing/receiving TD',pass_td:'1+ passing TD'};
 const name=(target:string)=>labels[target]??MODEL_LABELS[target.replace('winner:','') as Model]??target;
 const number=(v:number|null|undefined,d=2)=>typeof v==='number'&&Number.isFinite(v)?v.toFixed(d):'—';
 const percent=(v:number|null|undefined)=>typeof v==='number'?`${(v*100).toFixed(1)}%`:'—';
-const statusNames:Record<string,string>={sample_building:'Sample building',version_required:'Select a version',baseline_unavailable:'Baseline unavailable',review:'Review flagged',watch:'Watch',monitoring:'Monitoring'};
+const statusNames:Record<string,string>={sample_building:'Sample building',version_required:'Multiple versions',baseline_unavailable:'Baseline unavailable',review:'Review flagged',watch:'Watch',monitoring:'Monitoring'};
 function useWidth(){const ref=useRef<HTMLDivElement>(null);const [width,setWidth]=useState(400);useEffect(()=>{const node=ref.current;if(!node)return;const observer=new ResizeObserver(([entry])=>setWidth(Math.max(200,entry.contentRect.width)));observer.observe(node);return()=>observer.disconnect();},[]);return {ref,width};}
 function Empty({children}:{children:React.ReactNode}){return <p className="ph-empty">{children}</p>;}
 function Trend({group}:{group?:Group}){
@@ -33,7 +35,7 @@ function WinnerAccuracy({group}:{group?:Group}){
 }
 function Scatter({rows}:{rows:RecordRow[]}){
  const {ref,width}=useWidth();const points=rows.filter(r=>r.status==='graded'&&r.prediction!=null&&r.actual!=null);const values=points.flatMap(r=>[r.prediction!,r.actual!]);const low=Math.min(0,...values),high=Math.max(1,...values)*1.05,left=44,right=width-16,top=22,bottom=159;const x=(v:number)=>left+(v-low)/(high-low)*(right-left),y=(v:number)=>bottom-(v-low)/(high-low)*(bottom-top);
- return <div ref={ref}>{!points.length?<Empty>Final outcomes will populate this plot.</Empty>:<svg className="ph-chart" viewBox={`0 0 ${width} 202`} role="img" aria-label={`Projected versus actual values for ${points.length} estimates. Exact values are in the audit table.`}>{[low,(low+high)/2,high].map((v,i)=><g key={i}><line x1={left} x2={right} y1={y(v)} y2={y(v)}/><text x={left-6} y={y(v)+4} textAnchor="end">{number(v,0)}</text><text x={x(v)} y="179" textAnchor={i===0?'start':i===2?'end':'middle'}>{number(v,0)}</text></g>)}<line className="ph-reference" x1={left} y1={bottom} x2={right} y2={top}/>{points.map((r,i)=><circle key={i} className="ph-dot" cx={x(r.prediction!)} cy={y(r.actual!)} r="3.5"><title>{r.label}: projected {r.prediction}, actual {r.actual}</title></circle>)}<text x={left} y="13">Actual</text><text x={(left+right)/2} y="198" textAnchor="middle">Projected</text></svg>}</div>;
+ return <div ref={ref}>{!points.length?<Empty>Final outcomes will populate this plot.</Empty>:<svg className="ph-chart" viewBox={`0 0 ${width} 202`} role="img" aria-label={`Projected versus actual values for ${points.length} estimates. Hover over a point for the matchup and values.`}>{[low,(low+high)/2,high].map((v,i)=><g key={i}><line x1={left} x2={right} y1={y(v)} y2={y(v)}/><text x={left-6} y={y(v)+4} textAnchor="end">{number(v,0)}</text><text x={x(v)} y="179" textAnchor={i===0?'start':i===2?'end':'middle'}>{number(v,0)}</text></g>)}<line className="ph-reference" x1={left} y1={bottom} x2={right} y2={top}/>{points.map((r,i)=><circle key={i} className="ph-dot" cx={x(r.prediction!)} cy={y(r.actual!)} r="3.5"><title>{r.label}: projected {r.prediction}, actual {r.actual}</title></circle>)}<text x={left} y="13">Actual</text><text x={(left+right)/2} y="198" textAnchor="middle">Projected</text></svg>}</div>;
 }
 function Calibration({group}:{group?:Group}){
  const {ref,width}=useWidth();const bins=group?.calibration??[];const left=43,right=width-20,top=22,bottom=159,x=(v:number)=>left+v*(right-left),y=(v:number)=>bottom-v*(bottom-top);
@@ -45,51 +47,112 @@ function Residuals({rows}:{rows:RecordRow[]}){
  return !valid.length?<Empty>Prediction-error distribution pending.</Empty>:<div>{bins.map(b=><div className="ph-residual-row" key={b.label}><span>{b.label}</span><div className="ph-track"><i style={{width:`${b.count/max*100}%`}}/></div><b>{b.count}</b></div>)}<p className="ph-muted">Actual − projected. Positive means underprediction. Counts sum to {valid.length}.</p></div>;
 }
 function HealthPanel({groups}:{groups:Group[]}){
- return <section className="ph-panel ph-health"><header><div><p className="ud-eyebrow">MODEL HEALTH</p><h2>Monitor first. Recalibrate with evidence.</h2><p>Version-specific samples · paired pregame baselines · no automatic retraining</p></div><span className="ph-badge">PROVISIONAL POLICY</span></header><div className="ph-health-grid">{groups.length?groups.map(g=><details key={g.target} className="ph-health-item"><summary><span>{name(g.target)}</span><b className={`ph-status ph-${g.health.status}`}>{statusNames[g.health.status]??g.health.status}</b></summary><p>{g.health.reason}</p><small>{g.health.samples} graded {g.health.unit} · {g.health.minimum} required per window · version {g.version==='all'?g.versions.length===1?g.versions[0]:'mixed':g.version}</small>{g.health.windows.map((w,i)=><p key={i}>Window {i+1}: {w.samples} {g.health.unit} · model {number(w.model_error,3)} vs baseline {number(w.baseline_error,3)} · {w.relative_error==null?'—':`${number(w.relative_error*100,1)}% relative error`}</p>)}</details>):<Empty>Health assessment begins when forecasts have been archived and graded.</Empty>}</div><details className="ph-policy"><summary>Review policy & sample requirements</summary><p>Provisional rule: request review after error is at least 10% worse than a paired baseline in each of two non-overlapping windows, within the same weight version. Each window needs 100 games for winner/scoring models, 300 appearances for yardage models, or 500 appearances for TD events. Games are never split between windows.</p><p>Winner health uses Brier error versus a neutral 50% reference, not an arbitrary accuracy cutoff. Research uses its saved pregame baseline. Baselines missing from older snapshots are not reconstructed. New model fits restart the sample count; a weekly refit may remain sample-limited.</p><p>These thresholds are monitoring heuristics, not validated statistical tests. A flag asks for data-quality, usage, and calibration investigation. It does not retrain models or replace predictions. Candidate updates need later-game validation before promotion.</p></details></section>;
+ return <section className="ph-panel ph-health">
+  <header className="ph-card-header">
+   <div><h2>Model health</h2><p>Version-specific samples and paired pregame baselines</p></div>
+   <span className="ph-badge">PROVISIONAL POLICY</span>
+  </header>
+  <div className="ph-health-grid">
+   {groups.length ? groups.map(({target, health, version, versions, family}) => {
+    const building = health.status === 'sample_building' && !health.windows.length && health.minimum > 0;
+    const precision = family === 'winners' || family === 'touchdowns' ? 4 : 1;
+    return <div key={target} className="ph-health-item">
+     <details>
+     <summary><span>{name(target)}</span><b className={`ph-status ph-${health.status}`}>{statusNames[health.status]??health.status}</b></summary>
+     <p>{health.status==='version_required'?'Health checks require a sample from a single weight version. The verified report combines versions.':health.reason}</p>
+     <small>{health.samples} graded {health.unit} · {health.minimum} required per window · version {version==='all'?versions.length===1?versions[0]:'mixed':version}</small>
+     {health.windows.map((w,i) => {
+      const scale = Math.max(w.model_error, w.baseline_error, Number.EPSILON);
+      const relative = w.relative_error == null ? null : Number((w.relative_error * 100).toFixed(1));
+      const tone = relative == null || relative === 0 ? '' : relative < 0 ? 'ph-positive' : 'ph-negative';
+      return <div className="ph-health-window" key={w.start + w.end}>
+       <p><b>{i === 0 ? 'Latest window' : 'Prior window'}</b> · {w.start} to {w.end}</p>
+       <div className="ph-bar-row"><span>Model</span><div className="ph-track" aria-hidden="true"><i style={{width:`${w.model_error/scale*100}%`}}/></div><b>{number(w.model_error,precision)}</b></div>
+       <div className="ph-bar-row"><span>Baseline</span><div className="ph-track" aria-hidden="true"><i className="ph-baseline-bar" style={{width:`${w.baseline_error/scale*100}%`}}/></div><b>{number(w.baseline_error,precision)}</b></div>
+       <small>{w.samples} paired {health.unit}{relative != null && <> · <span className={tone}>{relative > 0 ? '+' : ''}{relative.toFixed(1)}% error vs baseline</span></>}</small>
+      </div>;
+     })}
+    </details>
+     {building && <div className="ph-health-progress">
+      <span>{health.samples} of {health.minimum} graded {health.unit} for the first window</span>
+      <progress max={health.minimum} value={health.samples} aria-label={`${name(target)} first window graded sample count`}/>
+     </div>}
+    </div>;
+   }) : <Empty>Health assessment begins when forecasts have been archived and graded.</Empty>}
+  </div>
+  <details className="ph-policy"><summary>Review policy & sample requirements</summary><p>Provisional rule: request review after error is at least 10% worse than a paired baseline in each of two non-overlapping windows, within the same weight version. Each window needs 100 games for winner/scoring models, 300 appearances for yardage models, or 500 appearances for TD events. Games are never split between windows.</p><p>Winner health uses Brier error versus a neutral 50% reference, not an arbitrary accuracy cutoff. Research uses its saved pregame baseline. Baselines missing from older snapshots are not reconstructed. New model fits restart the sample count; a weekly refit may remain sample-limited.</p><p>These thresholds are monitoring heuristics, not validated statistical tests. A flag asks for data-quality, usage, and calibration investigation. It does not retrain models or replace predictions. Candidate updates need later-game validation before promotion.</p></details></section>;
 }
-function BenchmarkView({data}:{data:Benchmark|null}){if(!data)return <Empty>No research benchmark export is available.</Empty>;const rows=[['Team points',data.scoring.mae,data.scoring.baseline_mae,'MAE'],['Game total',data.scoring.total.mae,data.scoring.total.baseline_mae,'MAE'],['Home margin',data.scoring.margin.mae,data.scoring.margin.baseline_mae,'MAE'],...Object.entries(data.yardage).map(([n,m])=>[name(n),m.mae,m.baseline_mae,'MAE']),...Object.entries(data.touchdowns).map(([n,m])=>[name(n),m.brier,m.baseline_brier,'Brier'])];return <section className="ph-panel"><h2>Retrospective research benchmark</h2><p className="ph-muted">Fit 2018–2023 · calibrate 2024 · test 2025. Separate from live pregame records; no health alerts or fabricated game-level charts.</p><div className="ph-table-wrap"><table><thead><tr><th>Forecast</th><th>Model error</th><th>Baseline error</th><th>Measure</th></tr></thead><tbody>{rows.map(r=><tr key={String(r[0])}><td>{String(r[0])}</td><td>{number(Number(r[1]),3)}</td><td>{number(Number(r[2]),3)}</td><td>{r[3]}</td></tr>)}</tbody></table></div></section>;}
+function RangeCoverage({groups}:{groups:Group[]}){
+ return <section className="ph-panel">
+  <header><div><h2>Prediction range coverage</h2><p>Nominal target 80% · coverage and width together</p></div></header>
+  {groups.map(g=><div className="ph-comparison" key={g.target}>
+   <h3>{name(g.target)}</h3>
+   <div className="ph-bar-row"><span>Coverage</span><div className="ph-track ph-coverage"><i style={{width:`${(g.coverage??0)*100}%`}}/></div><b>{percent(g.coverage)}</b></div>
+   <small>{g.range_samples} outcomes · mean width {number(g.range_width,1)} {g.family==='yardage'?'yards':'points'}</small>
+  </div>)}
+  {!groups.length&&<Empty>Graded ranges will appear here.</Empty>}
+ </section>;
+}
 export default function PerformancePage(){
  const pageActive = usePageActive();
- const [payload,setPayload]=useState<Payload|null>(null),[error,setError]=useState(''),[attempt,setAttempt]=useState(0),[family,setFamily]=useState<Family>('all'),[dataset,setDataset]=useState('verified'),[version,setVersion]=useState('all'),[target,setTarget]=useState('total'),[page,setPage]=useState(0);
+ const [payload,setPayload]=useState<Payload|null>(null),[error,setError]=useState(''),[attempt,setAttempt]=useState(0),[family,setFamily]=useState<Family>('all'),[target,setTarget]=useState('total');
  useEffect(()=>{if(!pageActive)return;const controller=new AbortController();fetchSnapshot(`${import.meta.env.BASE_URL}research_performance.json`,{signal:controller.signal,cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('The extended report has not been published. Winner records remain available under Winners.');return r.json();}).then((p:Payload)=>{if(p.schema_version!==1||!p.datasets?.verified)throw Error('Unsupported model report format');setPayload(p);}).catch((e:Error)=>{if(!controller.signal.aborted)setError(e.message);});return()=>controller.abort();},[attempt,pageActive]);
- const content=payload?.datasets[dataset],rows=content?.rows??[],all=content?.groups??[];
- const familyGroups=all.filter(g=>g.version==='all'&&(family==='all'||g.family===family));
- const versions=[...new Set(all.filter(g=>g.version!=='all'&&(family==='all'||g.family===family)).map(g=>g.version))];
- const currentVersion=versions.includes(version)?version:'all';
- const group=(t:string)=>all.find(g=>g.target===t&&g.version===currentVersion);
+ const content=payload?.datasets.verified,rows=content?.rows??[];
+ const groups=content?.groups.filter(g=>g.version==='all')??[];
+ const group=(t:string)=>groups.find(g=>g.target===t);
  const targets=family==='scoring'?['team_points','total','margin']:family==='yardage'?['passing','rushing','receiving']:['any_td','pass_td'];
  const activeTarget=targets.includes(target)?target:targets[0];
  const chosen=group(activeTarget),winner=group('winner:v5_qb_plus')??group('winner:v4_qb_plus'),scoring=group('total'),receiving=group('receiving'),td=group('any_td');
- const displayRows=rows.filter(r=>(family==='all'||r.family===family)&&(currentVersion==='all'||r.version===currentVersion)&&(family==='all'||family==='winners'||r.target===activeTarget));
- const selectedRows=(t:string)=>rows.filter(r=>r.target===t&&(currentVersion==='all'||r.version===currentVersion));
- const healthGroups=family==='all'?['winner:v5_qb_plus','total','margin','passing','rushing','receiving','any_td','pass_td'].map(group).filter((g):g is Group=>!!g):familyGroups.map(g=>group(g.target)).filter((g):g is Group=>!!g);
+ const selectedRows=(t:string)=>rows.filter(r=>r.target===t);
+ const healthGroups=family==='all'?['winner:v5_qb_plus','total','margin','passing','rushing','receiving','any_td','pass_td'].map(group).filter((g):g is Group=>!!g):groups.filter(g=>g.family===family);
+ const rangeGroups=(family==='all'?['team_points','total','receiving']:targets).map(group).filter((g):g is Group=>!!g);
  if(!payload&&!error)return <div className="ph-page"><header className="ph-heading"><div><p className="ud-eyebrow">THE MODEL REPORT CARD</p><h1>Every forecast accounted for</h1><p>Original predictions, actual outcomes, and signals worth investigating.</p></div></header><LoadingSurface label="Loading model performance"/></div>;
- const changeFamily=(f:Family)=>{setFamily(f);setVersion('all');setPage(0);};
+ const weeks = (g: Group | undefined, measure: 'accuracy' | 'loss' = 'loss') =>
+  g ? completedWeekMetrics(rows, selectedRows(g.target), measure) : [];
+ const errorTrend = (g: Group | undefined, brier: boolean, deltaUnit?: string): MetricCardProps['trend'] => ({
+  points: weeks(g), caption: brier ? 'Weekly Brier score' : 'Weekly absolute error',
+  kind: brier ? 'line' : 'bars', direction: 'lower', digits: brier ? 4 : 1, deltaUnit,
+ });
+ const metricCards: MetricCardProps[] = family === 'all' ? [
+  {title:'Winner accuracy', value:percent(winner?.accuracy), context:name(winner?.target??'winner:v5_qb_plus'), samples:`${winner?.games??0} graded games`,
+   trend:{points:weeks(winner,'accuracy'),caption:'Weekly accuracy',kind:'line',direction:'higher',digits:1,percent:true,deltaUnit:'pp'}},
+  {title:'Total points MAE', value:number(scoring?.error,1), context:'points per game', samples:`${scoring?.samples??0} game totals`, trend:errorTrend(scoring,false,'pts')},
+  {title:'Receiving yards MAE', value:number(receiving?.error,1), context:'yards per appearance', samples:`${receiving?.samples??0} appearances`, trend:errorTrend(receiving,false,'yds')},
+  {title:'Scoring TD Brier', value:number(td?.error,4), context:'probability error', samples:`${td?.samples??0} event outcomes`, trend:errorTrend(td,true)},
+ ] : [
+  {title:'Graded forecasts', value:String(chosen?.samples??0), context:`${chosen?.games??0} completed games`},
+  {title:family==='touchdowns'?'Brier error':'Mean absolute error', value:number(chosen?.error,family==='touchdowns'?4:1), context:name(activeTarget), trend:errorTrend(chosen,family==='touchdowns',family==='yardage'?'yds':family==='scoring'?'pts':undefined)},
+  {title:'Paired baseline error', value:number(chosen?.baseline_error,family==='touchdowns'?4:1), context:`${chosen?.baseline_samples??0} saved baseline comparisons`},
+  {title:family==='touchdowns'?'Log loss':'80% range coverage', value:family==='touchdowns'?number(chosen?.log_loss,4):percent(chosen?.coverage), context:family==='touchdowns'?'Probability quality':`${chosen?.range_samples??0} graded ranges`},
+ ];
  return <div className="ph-page"><header className="ph-heading"><div><p className="ud-eyebrow">THE MODEL REPORT CARD</p><h1>Every forecast accounted for</h1><p>Original predictions, actual outcomes, and signals worth investigating.</p></div><span className="ph-badge">{payload?new Date(payload.updated_at).toLocaleString():'MODEL EVALUATION'}</span></header>
  <ForecastMonitor/>
- <div className="ph-toolbar"><Segmented className="ph-family" aria-label="Forecast family">{([['all','Overview'],['winners','Winners'],['scoring','Scoring'],['yardage','Player yards'],['touchdowns','Touchdowns']] as [Family,string][]).map(([v,label])=><button type="button" key={v} aria-pressed={family===v} onClick={()=>changeFamily(v)}>{label}</button>)}</Segmented></div>
- {family==='winners'?<><div className="ph-toolbar"><p className="ph-muted">Model health uses verified pregame records only.</p><label>Health weight version<select aria-label="Winner health version" value={version} onChange={e=>setVersion(e.target.value)}><option value="all">All versions</option>{[...new Set((payload?.datasets.verified.groups??[]).filter(g=>g.family==='winners'&&g.version!=='all').map(g=>g.version))].map(v=><option key={v}>{v}</option>)}</select></label></div><HealthPanel groups={(payload?.datasets.verified.groups??[]).filter(g=>g.family==='winners'&&g.version===version)}/><WinnerPerformance/></>:<>
- <div className="ph-toolbar"><Segmented className="ph-sources" aria-label="Evaluation source">{[['verified','Verified pregame'],['retrospective','Late / unverified'],['backtest','Historical benchmark']].map(([v,l])=><button type="button" key={v} aria-pressed={dataset===v} onClick={()=>{setDataset(v);setPage(0);setVersion('all');}}>{l}</button>)}</Segmented>{dataset!=='backtest'&&<div className="ph-selectors">{family!=='all'&&<label>Forecast<select aria-label="Research forecast" value={activeTarget} onChange={e=>{setTarget(e.target.value);setPage(0);}}>{targets.map(t=><option key={t} value={t}>{name(t)}</option>)}</select></label>}<label>Weight version<select aria-label="Weight version" value={currentVersion} onChange={e=>{setVersion(e.target.value);setPage(0);}}><option value="all">All versions · descriptive only</option>{versions.map(v=><option key={v}>{v}</option>)}</select></label></div>}</div>
- <p className="ph-notice">{dataset==='verified'?'First eligible pregame estimate per game and forecast target. Only final outcomes grade.':dataset==='retrospective'?'Late or incomplete-evidence forecasts. Excluded from the verified record and health alerts.':'Retrospective development benchmarks remain separate from live forecasts.'} Player estimates are conditional on appearing; a missing player-stat row stays ungraded.</p>
- {error&&<p className="ph-notice" role="alert">{error} <button type="button" onClick={()=>{setError('');setAttempt(v=>v+1);}}>Retry</button></p>}{!payload&&!error&&<p role="status">Loading model results…</p>}
- {dataset==='backtest'?<BenchmarkView data={payload?.benchmark??null}/>:<>
- <div className="ph-kpis">{(family==='all'?[
- ['Winner accuracy',percent(winner?.accuracy),`${winner?.games??0} graded games · Updated QB+`],['Total points MAE',number(scoring?.error,1),`${scoring?.samples??0} game totals · points`],['Receiving yards MAE',number(receiving?.error,1),`${receiving?.samples??0} appearances · yards`],['Scoring TD Brier',number(td?.error,4),`${td?.samples??0} event outcomes`]
- ]:[['Graded forecasts',String(chosen?.samples??0),`${chosen?.games??0} completed games`],[family==='touchdowns'?'Brier error':'Mean absolute error',number(chosen?.error,family==='touchdowns'?4:1),'Lower is better'],['Paired baseline error',number(chosen?.baseline_error,family==='touchdowns'?4:1),`${chosen?.baseline_samples??0} saved baseline comparisons`],[family==='touchdowns'?'Log loss':'80% range coverage',family==='touchdowns'?number(chosen?.log_loss,4):percent(chosen?.coverage),family==='touchdowns'?'Probability quality':`${chosen?.range_samples??0} graded ranges`]]).map(([l,v,n])=><section className="ph-panel ph-kpi" key={l}><span>{l}</span><strong>{v}</strong><small>{n}</small></section>)}</div>
- {dataset==='verified'?<HealthPanel groups={healthGroups}/>:<p className="ph-notice">Health alerts are disabled for late / unverified forecasts.</p>}
- <div className="ph-grid">
- {family==='all'&&<section className="ph-panel"><header><div><h2>Winner model trajectory</h2><p>Updated QB+ · cumulative accuracy and recent form</p></div></header><WinnerAccuracy group={winner}/></section>}
- {(family==='all'||family==='scoring')&&<><section className="ph-panel"><header><div><h2>Projected vs actual points</h2><p>{name(family==='all'?'total':activeTarget)} · exact results in the audit trail</p></div></header><Scatter rows={selectedRows(family==='all'?'total':activeTarget)}/></section><section className="ph-panel"><header><div><h2>Scoring error trend</h2><p>Cumulative mean absolute error · lower is better</p></div></header><Trend group={family==='all'?scoring:chosen}/><p className="ph-muted">Forecast versions remain visible. Mixed-version curves are descriptive, not a health window.</p></section></>}
+ <div className="ph-toolbar"><Segmented className="ph-family" aria-label="Forecast family">{([['all','Overview'],['winners','Winners'],['scoring','Scoring'],['yardage','Player yards'],['touchdowns','Touchdowns']] as [Family,string][]).map(([v,label])=><button type="button" key={v} aria-pressed={family===v} onClick={()=>setFamily(v)}>{label}</button>)}</Segmented></div>
+ {error&&<p className="ph-notice" role="alert">{error} <button type="button" onClick={()=>{setError('');setAttempt(v=>v+1);}}>Retry</button></p>}
+ <div className="ph-kpi-heading">
+  <h2>Verified pregame</h2>
+  {family!=='all'&&family!=='winners'&&<label>Forecast<select aria-label="Research forecast" value={activeTarget} onChange={e=>setTarget(e.target.value)}>{targets.map(t=><option key={t} value={t}>{name(t)}</option>)}</select></label>}
+ </div>
+ <p className="ph-notice">First eligible pregame forecast per game and target, across weight versions. Only final outcomes grade. Player forecasts require a recorded appearance.</p>
+ {family==='winners'?<><HealthPanel groups={healthGroups}/><WinnerPerformance/></>:<>
+ {family==='all'&&<p className="ph-muted ph-week-note">Headline metrics use all graded forecasts. Weekly comparisons use completed weeks.</p>}
+ <div className={`ph-kpis${family==='all'?' ph-kpis-overview':''}`}>
+  {metricCards.map(metric=><PerformanceMetricCard key={metric.title} {...metric}/>)}
+ </div>
+ <HealthPanel groups={healthGroups}/>
+ <div className={`ph-grid ph-chart-grid${family==='all'?' ph-chart-overview':''}`}>
+ {family==='all'&&<section className="ph-panel"><header><div><h2>Winner model trajectory</h2><p>{name(winner?.target??'winner:v5_qb_plus')} · cumulative accuracy and recent form</p></div></header><WinnerAccuracy group={winner}/></section>}
+ {(family==='all'||family==='scoring')&&<><section className="ph-panel"><header><div><h2>Projected vs actual points</h2><p>{name(family==='all'?'total':activeTarget)} · one point per graded forecast</p></div></header><Scatter rows={selectedRows(family==='all'?'total':activeTarget)}/></section><section className="ph-panel"><header><div><h2>Scoring error trend</h2><p>Cumulative mean absolute error · lower is better</p></div></header><Trend group={family==='all'?scoring:chosen}/><p className="ph-muted">The trend combines verified forecasts across weight versions.</p></section></>}
  {(family==='all'||family==='yardage')&&<section className="ph-panel"><header><div><h2>Yardage error by model</h2><p>MAE in yards · paired forecasts only · each category has its own scale</p></div></header><Comparison groups={['passing','rushing','receiving'].map(group).filter((g):g is Group=>!!g)}/></section>}
- {(family==='all'||family==='touchdowns')&&<section className="ph-panel"><header><div><h2>Do TD probabilities hold up?</h2><p>{name(family==='all'?'any_td':activeTarget)} · 95% observed-rate intervals</p></div></header><Calibration group={family==='all'?td:chosen}/><p className="ph-muted">Small bins have wide uncertainty. Passing TDs and rushing/receiving TDs are separate events.</p></section>}
- {(family==='all'||family==='yardage')&&<section className="ph-panel"><header><div><h2>Where forecasts miss</h2><p>{name(family==='all'?'receiving':activeTarget)} · signed error distribution</p></div></header><Residuals rows={selectedRows(family==='all'?'receiving':activeTarget)}/></section>}
- {(family==='all'||family==='yardage'||family==='scoring')&&<section className="ph-panel"><header><div><h2>Are the ranges wide enough?</h2><p>Nominal target 80% · coverage and width together</p></div></header>{(family==='all'?['team_points','total','receiving']:targets).map(group).filter((g):g is Group=>!!g).map(g=><div className="ph-comparison" key={g.target}><h3>{name(g.target)}</h3><div className="ph-bar-row"><span>Coverage</span><div className="ph-track ph-coverage"><i style={{width:`${(g.coverage??0)*100}%`}}/></div><b>{percent(g.coverage)}</b></div><small>{g.range_samples} outcomes · mean width {number(g.range_width,1)} {g.family==='yardage'?'yards':'points'}</small></div>)}{!all.length&&<Empty>Graded ranges will appear here.</Empty>}</section>}
+ {(family==='all'||family==='touchdowns')&&<section className="ph-panel ph-td-calibration"><header><div><h2>Touchdown calibration</h2><p>{name(family==='all'?'any_td':activeTarget)} · 95% observed-rate intervals</p></div></header><Calibration group={family==='all'?td:chosen}/><p className="ph-muted">Small bins have wide uncertainty. Passing TDs and rushing/receiving TDs are separate events.</p></section>}
+ {(family==='all'||family==='yardage')&&<div className="ph-chart-stack">
+  <section className="ph-panel"><header><div><h2>Forecast error distribution</h2><p>{name(family==='all'?'receiving':activeTarget)} · signed error distribution</p></div></header><Residuals rows={selectedRows(family==='all'?'receiving':activeTarget)}/></section>
+  <RangeCoverage groups={rangeGroups}/>
+ </div>}
+ {family==='scoring'&&<RangeCoverage groups={rangeGroups}/>}
  {family==='yardage'&&<section className="ph-panel"><h2>Yardage error over time</h2><Trend group={chosen}/><p className="ph-muted">Signed bias {number(chosen?.bias,1)} yards · RMSE {number(chosen?.rmse,1)} yards</p></section>}
  {family==='touchdowns'&&<section className="ph-panel"><h2>Probability error over time</h2><Trend group={chosen}/><p className="ph-muted">Brier error on graded appearances; lower is better.</p></section>}
  </div>
- <section className="ph-panel ph-audit"><header><div><h2>Forecast audit trail</h2><p>Original estimates, actual outcomes, model version, and saved evidence</p></div><span className="ph-badge">{displayRows.length} RECORDS</span></header><div className="ph-table-wrap"><table><thead><tr><th>Forecast / matchup</th><th>Projected</th><th>Actual</th><th>Error / status</th><th>80% range</th><th>Evidence</th></tr></thead><tbody>{displayRows.slice(page*25,page*25+25).map(r=><tr key={`${r.game_id}-${r.target}-${r.subject}`}><td>{r.label}<small>{name(r.target)} · {r.date}<br/>{r.away_team} @ {r.home_team}</small></td><td>{r.family==='touchdowns'||r.family==='winners'?percent(r.prediction):number(r.prediction,1)}</td><td>{r.actual==null?'—':r.family==='touchdowns'?r.actual===1?'TD occurred':'No TD':r.family==='winners'?r.actual===1?'Home win':'Away win':number(r.actual,1)}</td><td>{r.status==='graded'?r.family==='touchdowns'?'Graded event':r.family==='winners'?((r.prediction!>=.5)===!!r.actual?'Correct':'Incorrect'):`${(r.error??0)>0?'+':''}${number(r.error,1)}`:r.status.replaceAll('_',' ')}</td><td>{r.range?r.range.map(v=>number(v,1)).join('–'):'—'}</td><td><details><summary>{r.version.slice(0,10)}</summary><small>Saved {new Date(r.saved_at).toLocaleString()}<br/>{r.eligibility_reason}<br/>Snapshot {r.snapshot_id}</small></details></td></tr>)}</tbody></table></div>{!displayRows.length&&<Empty>No saved forecasts in this selection.</Empty>}{displayRows.length>25&&<div className="ph-pagination"><button type="button" disabled={page===0} onClick={()=>setPage(page-1)}>Previous</button><span>{page+1} / {Math.ceil(displayRows.length/25)}</span><button type="button" disabled={(page+1)*25>=displayRows.length} onClick={()=>setPage(page+1)}>Next</button></div>}
- <p className="ph-muted">{displayRows.filter(r=>r.status==='pending').length} pending · {displayRows.filter(r=>r.status==='missing_stats').length} forecasts awaiting player stats · {displayRows.filter(r=>r.status==='unavailable').length} unavailable estimates. Actual minus projected defines signed regression error. Event outcomes are assessed collectively with Brier/log loss.</p></section>
- </>}
  </>}
  <p className="ph-footnote">Research baselines: recent appearances for yards; saved recent scoring/opponent averages for points; saved smoothed event rates for TDs. Older unsaved baselines remain unavailable. Stat corrections revise outcomes and grades while retaining the original forecast and evidence.</p>
  </div>;

@@ -1,12 +1,13 @@
 import { usePageActive } from "./pageActivity";
 import { fetchSnapshot } from "./snapshotCache";
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import type { Game } from './forecastTypes';
 import { MODEL_LABELS, probability } from './predictionModels';
 import type { Model } from './predictionModels';
 import { heroVenue } from './heroVenues';
-import { fieldPlane, Goalposts, StadiumBowl } from './HeroStadium';
+import { Goalposts, StadiumBowl } from './HeroStadium';
+import { pitch, point, project, projectRoute } from './heroPerspective';
 
 const PERIOD = 10000;
 const roles = ['WR', 'WR', 'TE', 'WR', 'RB', 'QB', 'LT', 'LG', 'C', 'RG', 'RT'];
@@ -119,7 +120,10 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
 
   const game = games.length ? games[cycle % games.length] : null;
   const home = game ? probability(game, model) : null;
+  const turfId = useId();
   const { venue, homeLogo } = heroVenue(game);
+  const logo = homeLogo ? `${import.meta.env.BASE_URL}logos/${homeLogo}.png` : null;
+  const [logoX, logoY] = project(320, 200);
   const weeklyPlayers = !archived && players && players.season === season && players?.week === week && game ? players.games[game.game_id] : null;
   const trending = weeklyPlayers ? [...weeklyPlayers.away_players, ...weeklyPlayers.home_players]
     .filter(p => p.trend_pct !== null && Number.isFinite(p.trend_pct) && Number.isFinite(p.recent_average) && Number.isFinite(p.season_average))
@@ -128,24 +132,49 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
 
   return <div ref={root} className="hero-playbook" aria-label="Weekly playbook preview" data-formation={playIndex} data-paused={reduced || hidden || !visible}>
     <div className="hp-field-space" aria-hidden="true">
-      <svg className="hp-field" viewBox="-115 -114 856 420" fill="none">
-        <StadiumBowl venue={venue}/>
-        <g className="hp-playing-surface" transform={fieldPlane}>
-          <rect x="28" y="25" width="584" height="350" rx="3" className="hp-boundary"/>
-          <path className="hp-end-zones" d="M28 25h49v350H28z M563 25h49v350h-49z"/>
-          {Array.from({ length: 9 }, (_, i) => {
+      <svg className="hp-field" viewBox="0 0 1140 444" fill="none">
+        <defs>
+          <radialGradient id={turfId} cx=".53" cy=".3" r=".75">
+            <stop stopColor="#46613d"/><stop offset=".6" stopColor="#273f32"/><stop offset="1" stopColor="#12262a"/>
+          </radialGradient>
+          <filter id={`${turfId}-grain`}>
+            <feTurbulence type="fractalNoise" baseFrequency=".73" numOctaves="2" stitchTiles="stitch"/>
+            <feColorMatrix type="saturate" values="0"/>
+            <feComposite in2="SourceGraphic" operator="in"/>
+          </filter>
+        </defs>
+        <StadiumBowl venue={venue} logo={logo}/>
+        <g className="hp-playing-surface">
+          <polygon className="hp-field-wall" points={pitch(23, 19, 617, 381)}/>
+          <polygon className="hp-boundary" points={pitch(28, 25, 612, 375)} fill={`url(#${turfId})`}/>
+          {Array.from({length: 10}, (_, i) => <polygon key={i} className={i % 2 ? 'hp-turf-bright' : 'hp-turf-dark'}
+            points={pitch(77 + i * 48.6, 25, 77 + (i + 1) * 48.6, 375)}/>)}
+          <polygon points={pitch(28, 25, 612, 375)} fill="white" filter={`url(#${turfId}-grain)`} opacity=".05"/>
+          <polygon className="hp-end-zones" points={pitch(28, 25, 77, 375)}/>
+          <polygon className="hp-end-zones" points={pitch(563, 25, 612, 375)}/>
+          {Array.from({length: 9}, (_, i) => {
             const x = 125.6 + i * 48.6;
-            return <g key={x} className="hp-yard-line"><path d={`M${x} 25V375`}/><text x={x} textAnchor="middle" y="60">{(i < 5 ? i + 1 : 9 - i) * 10}</text><text x={x} textAnchor="middle" y="355">{(i < 5 ? i + 1 : 9 - i) * 10}</text></g>;
+            const label = (i < 5 ? i + 1 : 9 - i) * 10;
+            return <g key={x} className="hp-yard-line">
+              <path d={`M${point(project(x, 25))}L${point(project(x, 375))}`}/>
+              {[60, 350].map(y => {
+                const [left, top] = project(x, y);
+                return <text key={y} x={left} y={top} textAnchor="middle">{label}</text>;
+              })}
+            </g>;
           })}
-          {Array.from({ length: 49 }, (_, i) => <path key={i} className="hp-hash" d={`M${86 + i * 9.75} 148v6 M${86 + i * 9.75} 246v6`}/>)}
-          {homeLogo && <image className="hp-midfield-logo" href={`${import.meta.env.BASE_URL}logos/${homeLogo}.png`}
-            x="258" y="137" width="124" height="126" preserveAspectRatio="xMidYMid meet"/>}
-          <path className="hp-scrimmage" d="M250 30V370"/>
+          <path className="hp-hash" d={Array.from({length: 49}, (_, i) => [148, 246].map(y => {
+            const x = 86 + i * 9.75;
+            return `M${point(project(x, y))}L${point(project(x, y + 6))}`;
+          }).join('')).join('')}/>
+          {logo && <image className="hp-midfield-logo" href={logo} width="118" height="74" x="-59" y="-37"
+            transform={`translate(${logoX} ${logoY}) skewX(11) rotate(-4)`}/>}
+          <path className="hp-scrimmage" d={`M${point(project(250, 30))}L${point(project(250, 370))}`}/>
           {plays.map((formation, index) => <g key={formation.name} className={`hp-routes${index === playIndex ? ' is-active' : ''}`}>
-            {formation.paths.map((d, i) => <path key={i} ref={node => { (routes.current[index] ??= [])[i] = node; }} d={d} className={i >= 6 ? 'hp-block' : 'hp-route'}/>)}
+            {formation.paths.map((d, i) => <path key={i} ref={node => { (routes.current[index] ??= [])[i] = node; }} d={projectRoute(d)} className={i >= 6 ? 'hp-block' : 'hp-route'}/>)}
           </g>)}
           {defensivePlays.map((paths, index) => <g key={index} visibility="hidden">
-            {paths.map((d, i) => <path key={i} ref={node => { (defenseRoutes.current[index] ??= [])[i] = node; }} d={d}/>)}
+            {paths.map((d, i) => <path key={i} ref={node => { (defenseRoutes.current[index] ??= [])[i] = node; }} d={projectRoute(d)}/>)}
           </g>)}
           {defensivePlays[playIndex].map((_, i) => <g key={i} ref={node => { defenders.current[i] = node; }} className="hp-defender">
             <path d="M-5-5L5 5M5-5L-5 5"/>

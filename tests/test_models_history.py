@@ -37,6 +37,17 @@ class ModelHistoryTests(unittest.TestCase):
             self.assertEqual(perf["datasets"]["verified"]["v5_boosted"]["summary"]["games"], 0)
             self.assertEqual(original_bytes, (root / "data/tracking/forecasts" / f'{old["snapshot_id"]}.json').read_bytes())
 
+    def test_stadium_metadata_survives_archive_and_week_export(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            game = {**GAME, "venue": "Wembley Stadium", "neutral_site": True}
+            archive({"games": [game]}, META, "2026-10-14T12:00:00+00:00", {}, root=root)
+            write_json(root / "data/tracking/results.json", {"games": {GAME["game_id"]: RESULT}})
+            export_history(root)
+            saved = json.loads((root / "frontend/public/predictions/2026-week-6.json").read_text())
+            self.assertEqual(saved["games"][0]["venue"], "Wembley Stadium")
+            self.assertIs(saved["games"][0]["neutral_site"], True)
+
     def test_each_model_has_its_own_cutoff_and_creation_date(self):
         with tempfile.TemporaryDirectory() as temp:
             metadata = {**META, "models": {"v5_boosted": {"latest_training_week": 6, "created_at_utc": "2026-10-20T12:00:00+00:00"}}}

@@ -10,6 +10,8 @@ export type Game = PredictionFields & AvailabilityImpactFields & {
   week: number;
   game_date: string;
   home_team: string;
+  venue?: string;
+  neutral_site?: boolean;
   away_team: string;
   predicted_winner: string;
   predicted_winner_probability: number;

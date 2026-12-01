@@ -5,6 +5,8 @@ import type { CSSProperties } from 'react';
 import type { Game } from './forecastTypes';
 import { MODEL_LABELS, probability } from './predictionModels';
 import type { Model } from './predictionModels';
+import { heroVenue } from './heroVenues';
+import { fieldPlane, Goalposts, StadiumBowl } from './HeroStadium';
 
 const PERIOD = 10000;
 const roles = ['WR', 'WR', 'TE', 'WR', 'RB', 'QB', 'LT', 'LG', 'C', 'RG', 'RT'];
@@ -117,6 +119,7 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
 
   const game = games.length ? games[cycle % games.length] : null;
   const home = game ? probability(game, model) : null;
+  const { venue, homeLogo } = heroVenue(game);
   const weeklyPlayers = !archived && players && players.season === season && players?.week === week && game ? players.games[game.game_id] : null;
   const trending = weeklyPlayers ? [...weeklyPlayers.away_players, ...weeklyPlayers.home_players]
     .filter(p => p.trend_pct !== null && Number.isFinite(p.trend_pct) && Number.isFinite(p.recent_average) && Number.isFinite(p.season_average))
@@ -125,26 +128,33 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
 
   return <div ref={root} className="hero-playbook" aria-label="Weekly playbook preview" data-formation={playIndex} data-paused={reduced || hidden || !visible}>
     <div className="hp-field-space" aria-hidden="true">
-      <svg className="hp-field" viewBox="0 0 640 400" fill="none">
-        <rect x="28" y="25" width="584" height="350" rx="3" className="hp-boundary"/>
-        {Array.from({ length: 9 }, (_, i) => {
-          const x = 76 + i * 61;
-          return <g key={x} className="hp-yard-line"><path d={`M${x} 25V375`}/><text x={x - 4} y="60">{(i < 5 ? i + 1 : 9 - i) * 10}</text><text x={x - 4} y="355">{(i < 5 ? i + 1 : 9 - i) * 10}</text></g>;
-        })}
-        {Array.from({ length: 46 }, (_, i) => <path key={i} className="hp-hash" d={`M${46 + i * 12} 148v6 M${46 + i * 12} 246v6`}/>)}
-        <path className="hp-scrimmage" d="M250 30V370"/>
-        {plays.map((formation, index) => <g key={formation.name} className={`hp-routes${index === playIndex ? ' is-active' : ''}`}>
-          {formation.paths.map((d, i) => <path key={i} ref={node => { (routes.current[index] ??= [])[i] = node; }} d={d} className={i >= 6 ? 'hp-block' : 'hp-route'}/>)}
-        </g>)}
-        {defensivePlays.map((paths, index) => <g key={index} visibility="hidden">
-          {paths.map((d, i) => <path key={i} ref={node => { (defenseRoutes.current[index] ??= [])[i] = node; }} d={d}/>)}
-        </g>)}
-        {defensivePlays[playIndex].map((_, i) => <g key={i} ref={node => { defenders.current[i] = node; }} className="hp-defender">
-          <path d="M-5-5L5 5M5-5L-5 5"/>
-        </g>)}
-        {roles.map((role, i) => <g key={i} ref={node => { markers.current[i] = node; }} className={`hp-player${i >= 6 ? ' hp-lineman' : ''}`}>
-          <circle r="10"/><text className="hp-number" textAnchor="middle" y="3">{play.numbers[i]}</text><text className="hp-role" textAnchor="middle" y="-16">{playIndex === 2 && i === 3 ? 'RB' : role}</text>
-        </g>)}
+      <svg className="hp-field" viewBox="-115 -114 856 420" fill="none">
+        <StadiumBowl venue={venue}/>
+        <g className="hp-playing-surface" transform={fieldPlane}>
+          <rect x="28" y="25" width="584" height="350" rx="3" className="hp-boundary"/>
+          <path className="hp-end-zones" d="M28 25h49v350H28z M563 25h49v350h-49z"/>
+          {Array.from({ length: 9 }, (_, i) => {
+            const x = 125.6 + i * 48.6;
+            return <g key={x} className="hp-yard-line"><path d={`M${x} 25V375`}/><text x={x} textAnchor="middle" y="60">{(i < 5 ? i + 1 : 9 - i) * 10}</text><text x={x} textAnchor="middle" y="355">{(i < 5 ? i + 1 : 9 - i) * 10}</text></g>;
+          })}
+          {Array.from({ length: 49 }, (_, i) => <path key={i} className="hp-hash" d={`M${86 + i * 9.75} 148v6 M${86 + i * 9.75} 246v6`}/>)}
+          {homeLogo && <image className="hp-midfield-logo" href={`${import.meta.env.BASE_URL}logos/${homeLogo}.png`}
+            x="258" y="137" width="124" height="126" preserveAspectRatio="xMidYMid meet"/>}
+          <path className="hp-scrimmage" d="M250 30V370"/>
+          {plays.map((formation, index) => <g key={formation.name} className={`hp-routes${index === playIndex ? ' is-active' : ''}`}>
+            {formation.paths.map((d, i) => <path key={i} ref={node => { (routes.current[index] ??= [])[i] = node; }} d={d} className={i >= 6 ? 'hp-block' : 'hp-route'}/>)}
+          </g>)}
+          {defensivePlays.map((paths, index) => <g key={index} visibility="hidden">
+            {paths.map((d, i) => <path key={i} ref={node => { (defenseRoutes.current[index] ??= [])[i] = node; }} d={d}/>)}
+          </g>)}
+          {defensivePlays[playIndex].map((_, i) => <g key={i} ref={node => { defenders.current[i] = node; }} className="hp-defender">
+            <path d="M-5-5L5 5M5-5L-5 5"/>
+          </g>)}
+          {roles.map((role, i) => <g key={i} ref={node => { markers.current[i] = node; }} className={`hp-player${i >= 6 ? ' hp-lineman' : ''}`}>
+            <circle r="10"/><text className="hp-number" textAnchor="middle" y="3">{play.numbers[i]}</text><text className="hp-role" textAnchor="middle" y="-16">{playIndex === 2 && i === 3 ? 'RB' : role}</text>
+          </g>)}
+        </g>
+        <Goalposts/>
       </svg>
     </div>
     <div className="hp-insight hp-matchup">
@@ -154,6 +164,7 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
         <div className="hp-probabilities"><strong>{((1 - home) * 100).toFixed(1)}%</strong><strong>{(home * 100).toFixed(1)}%</strong></div>
         <div className="hp-probability-track" aria-hidden="true"><i style={{width:`${(1 - home) * 100}%`}}/></div>
         <small>{MODEL_LABELS[model]} · saved prediction</small>
+        {venue.name && <small className="hp-venue-name">{venue.name}</small>}
       </> : <span className="hp-empty">Saved forecasts unavailable</span>}
     </div>
     <div className="hp-insight hp-trend">

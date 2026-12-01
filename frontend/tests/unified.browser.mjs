@@ -50,9 +50,14 @@ try {
    });
    assert.ok(fits,`${name}: matchup badge must fit beside the name and photo at ${width}px`);
   }
-  assert.ok((await page.locator('.ud-hero h1').evaluate(e=>getComputedStyle(e).fontFamily)).includes('Open Sans'));
-  assert.ok((await page.locator('.pulse-value').first().evaluate(e=>getComputedStyle(e).fontFamily)).includes('Open Sans'));
-  assert.ok(await page.evaluate(()=>[...document.fonts].some(face=>face.family==='Open Sans'&&face.status==='loaded')));
+  const heroTitle=page.locator('.ud-hero h1');
+  assert.deepEqual(await heroTitle.evaluate(e=>{
+   const style=getComputedStyle(e);
+   return [style.fontFamily.includes('Barlow Condensed'),style.fontStyle,style.fontWeight];
+  }),[true,'italic','800']);
+  assert.equal(await heroTitle.textContent(),'Gain more perspective with each matchup');
+  assert.ok((await page.locator('.pulse-value').first().evaluate(e=>getComputedStyle(e).fontFamily)).includes('IBM Plex Sans'));
+  assert.ok(await page.evaluate(()=>[...document.fonts].some(face=>face.family==='Barlow Condensed'&&face.style==='italic'&&face.status==='loaded')));
   await page.screenshot({path:`qa/unified/${width}-initial.png`,fullPage:true});
   for(const index of [1,4]){
    const row=page.locator('.ud-game').nth(index);

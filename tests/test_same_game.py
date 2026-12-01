@@ -3,10 +3,28 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from src.ml.same_game import board, combinations, grade_saved, legs_for, publish, stamp, write_json
+from src.ml.same_game import board, combinations, export_record, grade_saved, legs_for, publish, stamp, write_json
 
 
 class SameGameTests(unittest.TestCase):
+    def test_record_counts_all_pregame_options_across_leg_counts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            saved_at = '2026-11-20T00:00:00+00:00'
+            kickoff = '2026-11-20T01:15:00+00:00'
+            hit = {'actual': 25, 'threshold': 25}
+            missed = {'actual': 0, 'threshold': 25}
+            two_leg = [dict(result='hit', legs=[hit, hit]), dict(result='miss', legs=[hit, missed])]
+            five_leg = [dict(result='miss', legs=[hit, hit, hit, missed, missed]),
+                        dict(result='pending', legs=[]), dict(result='incomplete', legs=[])]
+            write_json(root / 'same_game/2026-week-11.json', dict(season=2026, week=11, games={
+                'pregame': dict(saved_at=saved_at, kickoff=kickoff, options={'2': two_leg, '5': five_leg}),
+                'late': dict(saved_at=kickoff, kickoff=kickoff, options={'2': two_leg}),
+            }))
+            export_record(root)
+            record = json.loads((root / 'same_game_record.json').read_text())
+            self.assertEqual(record['weeks'], [dict(season=2026, week=11, hit=1, close=1, off=1, pending=1, excluded=1)])
+
     def test_rankings_use_distinct_players_and_bounds(self):
         legs = [dict(player_id=str(i), stat='passing_tds', threshold=1, probability=p)
                 for i, p in enumerate([.8, .75, .7, .65, .6, .55])]

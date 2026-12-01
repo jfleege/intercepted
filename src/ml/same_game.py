@@ -139,6 +139,32 @@ def signal_evidence(root):
     return lower >= .5
 
 
+def export_record(root=PUBLIC):
+    weeks = []
+    for path in (root / 'same_game').glob('*.json'):
+        payload = read(path)
+        counts = dict(hit=0, close=0, off=0, pending=0, excluded=0)
+        for game in payload['games'].values():
+            saved_at = timestamp(game.get('saved_at'))
+            kickoff = timestamp(game.get('kickoff'))
+            if not saved_at or not kickoff or saved_at >= kickoff:
+                continue
+            for options in game['options'].values():
+                for option in options:
+                    result = option['result']
+                    if result in ('hit', 'pending'):
+                        counts[result] += 1
+                    elif result == 'miss' and all(number(leg.get('actual')) for leg in option['legs']):
+                        missed = sum(leg['actual'] < leg['threshold'] for leg in option['legs'])
+                        counts['close' if missed == 1 else 'off'] += 1
+                    else:
+                        counts['excluded'] += 1
+        if any(counts.values()):
+            weeks.append(dict(season=payload['season'], week=payload['week'], **counts))
+    weeks.sort(key=lambda row: (row['season'], row['week']))
+    write_json(root / 'same_game_record.json', dict(schema_version=1, weeks=weeks))
+
+
 def publish(root=PUBLIC, clock=None, validated=None):
     now = stamp(clock or utcnow())
     slate = read(root / 'predictions.json')
@@ -172,6 +198,7 @@ def publish(root=PUBLIC, clock=None, validated=None):
         snapshot = board(game, report, extensions, now, validated, contexts)
         games[gid] = dict(snapshot, kickoff=report['kickoff'], saved_at=now.isoformat())
     write_json(path, dict(season=season, week=week, games=games))
+    export_record(root)
 
 
 def grade_saved(schedules, stats, now, root=PUBLIC):
@@ -214,6 +241,7 @@ def grade_saved(schedules, stats, now, root=PUBLIC):
                         changed = True
         if changed:
             write_json(path, payload)
+    export_record(root)
 
 
 if __name__ == '__main__':

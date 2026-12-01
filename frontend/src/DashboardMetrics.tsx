@@ -1,12 +1,12 @@
 import InterfaceIcon from './InterfaceIcon';
 import AnimatedNumber from './AnimatedNumber';
 import { fetchSnapshot } from "./snapshotCache";
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { MODEL_LABELS, MODEL_ORDER } from './predictionModels';
 import type { Model } from './predictionModels';
 import type { PredictionData } from './forecastTypes';
-import { modelAgreement, seasonRecord } from './dashboardMetrics';
-import type { PerformanceFeed } from './dashboardMetrics';
+import { modelAgreement, sameGameRecord, seasonRecord } from './dashboardMetrics';
+import type { PerformanceFeed, SameGameRecordFeed } from './dashboardMetrics';
 import './DashboardMetrics.css';
 
 function AccuracyChart({ values }: { values: number[] }) {
@@ -21,11 +21,73 @@ function AccuracyChart({ values }: { values: number[] }) {
   </svg>;
 }
 
+function SameGameChart({ hit, close, off, graded }: ReturnType<typeof sameGameRecord>) {
+  const segments = [
+    { label: 'All legs hit', count: hit, color: 'hit' },
+    { label: 'One leg missed', count: close, color: 'close' },
+    { label: '2+ legs missed', count: off, color: 'off' },
+  ];
+  const arc = 'M16 79a64 64 0 0 1 128 0';
+  let offset = 0;
+  return <div className="pulse-sgp-visual">
+    <svg className="pulse-sgp-chart" viewBox="0 0 160 89" aria-hidden="true">
+      <path d={arc} className="pulse-sgp-track"/>
+      {segments.filter(({ count }) => count > 0).map(({ color, count }, index) => {
+        const length = count / graded * 100;
+        const gap = index ? Math.min(1.8, length / 2) : 0;
+        const start = offset + gap;
+        offset += length;
+        return <path key={color} className={`pulse-sgp-${color}`} d={arc} pathLength="100"
+          strokeDasharray={`${length - gap} 100`} strokeDashoffset={-start}/>;
+      })}
+    </svg>
+    <ul className="pulse-sgp-legend">
+      {segments.map(({ color, label, count }) => <li key={color}><i className={`pulse-sgp-${color}`} aria-hidden="true"/><span>{label}</span><b>{count}</b></li>)}
+    </ul>
+  </div>;
+}
+
+function PriorWeek({ week, priorWeek, priorRate, delta }: { week: number; priorWeek: number; priorRate: number; delta: number }) {
+  return <span className="pulse-prior">Prior W{priorWeek} {(priorRate * 100).toFixed(1)}% <span className={delta > 0 ? 'pulse-positive' : delta < 0 ? 'pulse-negative' : ''}>
+    {delta > 0 ? '+' : ''}{(delta * 100).toFixed(1)} pp in W{week}
+  </span></span>;
+}
+
 export default function DashboardMetrics({ data }: { data: PredictionData | null }) {
   const [feed, setFeed] = useState<PerformanceFeed | null>(null);
   const [failed, setFailed] = useState(false);
+  const [sameGameFeed, setSameGameFeed] = useState<SameGameRecordFeed | null>(null);
+  const [sameGameFailed, setSameGameFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [recordModel, setRecordModel] = useState<Model>('v5_qb_plus');
+  const [sameGameWeek, setSameGameWeek] = useState<number | null>(null);
+  const rail = useRef<HTMLDivElement>(null);
+  const railId = useId();
+  const [scrollEdges, setScrollEdges] = useState({ start: true, end: false });
+  useEffect(() => {
+    const element = rail.current;
+    if (!element) return;
+    const updateEdges = () => setScrollEdges({
+      start: element.scrollLeft <= 1,
+      end: element.scrollLeft >= element.scrollWidth - element.clientWidth - 1,
+    });
+    const observer = new ResizeObserver(updateEdges);
+    observer.observe(element);
+    element.addEventListener('scroll', updateEdges, { passive: true });
+    return () => {
+      observer.disconnect();
+      element.removeEventListener('scroll', updateEdges);
+    };
+  }, []);
+
+  function scrollCards(direction: number) {
+    const element = rail.current;
+    const first = element?.children[0];
+    const second = element?.children[1];
+    if (!element || !(first instanceof HTMLElement) || !(second instanceof HTMLElement)) return;
+    element.scrollBy({ left: (second.offsetLeft - first.offsetLeft) * direction });
+  }
+
   useEffect(() => {
     const controller = new AbortController();
     fetchSnapshot(`${import.meta.env.BASE_URL}performance.json`, { signal: controller.signal, cache: 'no-cache' })
@@ -34,25 +96,43 @@ export default function DashboardMetrics({ data }: { data: PredictionData | null
         if (value.schema_version !== 1 || !value.datasets?.verified) throw Error('Unsupported results');
         if (!controller.signal.aborted) { setFeed(value); setFailed(false); }
       }).catch(() => { if (!controller.signal.aborted) setFailed(true); });
+    fetchSnapshot(`${import.meta.env.BASE_URL}same_game_record.json`, { signal: controller.signal, cache: 'no-cache' })
+      .then(response => { if (!response.ok) throw Error('Same-game results unavailable'); return response.json(); })
+      .then((value: SameGameRecordFeed) => {
+        if (value.schema_version !== 1 || !Array.isArray(value.weeks)) throw Error('Unsupported same-game results');
+        if (!controller.signal.aborted) { setSameGameFeed(value); setSameGameFailed(false); }
+      }).catch(() => { if (!controller.signal.aborted) setSameGameFailed(true); });
     return () => controller.abort();
   }, [attempt]);
   const record = seasonRecord(feed?.datasets.verified[recordModel]?.rows ?? [], data?.season ?? 0, data?.week ?? 0);
+  const sameGameWeeks = sameGameFeed?.weeks ?? [];
+  const selectedWeek = sameGameWeeks.some(row => row.season === data?.season && row.week <= data.week && row.week === sameGameWeek) ? sameGameWeek : null;
+  const sameGame = sameGameRecord(sameGameWeeks, data?.season ?? 0, data?.week ?? 0, selectedWeek);
+  const sameGameStatus = sameGameFailed ? 'Results unavailable' : !sameGameFeed || !data ? 'Loading saved picks…'
+    : [`${sameGame.graded} graded`, `${sameGame.pending} pending`, sameGame.excluded ? `${sameGame.excluded} ungraded` : null].filter(Boolean).join(' · ');
   const agreement = modelAgreement(data?.games ?? []);
   const ready = !!feed && !!data;
   const maxWeek = Math.max(1, ...record.weekly.map(w => w.total));
   const status = failed ? 'Results unavailable' : !ready ? 'Loading verified record…' : `${record.graded} graded · ${record.pending} pending${record.excluded ? ` · ${record.excluded} ties/voids` : ''}`;
   return <section className="season-pulse" aria-label="Dashboard season metrics">
     <div className="pulse-heading"><span>SEASON PULSE <b> / {data?.season ?? '—'}</b></span>
-      <label><span className="sr-only">Record model</span><select aria-label="Record model" value={recordModel} onChange={event => setRecordModel(event.target.value as Model)}>{MODEL_ORDER.map(model => <option key={model} value={model}>{MODEL_LABELS[model]}</option>)}</select></label>
+      <div className="pulse-tools">
+        <label><span className="sr-only">Record model</span><select aria-label="Record model" value={recordModel} onChange={event => setRecordModel(event.target.value as Model)}>{MODEL_ORDER.map(model => <option key={model} value={model}>{MODEL_LABELS[model]}</option>)}</select></label>
+        <div className="pulse-navigation" role="group" aria-label="Season Pulse scroll controls">
+          <button type="button" aria-controls={railId} aria-label="Scroll Season Pulse left" disabled={scrollEdges.start} onClick={() => scrollCards(-1)}><InterfaceIcon name="chevron-left" size={14}/></button>
+          <button type="button" aria-controls={railId} aria-label="Scroll Season Pulse right" disabled={scrollEdges.end} onClick={() => scrollCards(1)}><InterfaceIcon name="chevron-right" size={14}/></button>
+        </div>
+      </div>
     </div>
-    <div className="pulse-grid">
+    <div ref={rail} id={railId} className="pulse-grid" tabIndex={0} role="group" aria-label="Scrollable Season Pulse cards">
       <article className="pulse-card">
         <div className="pulse-card-top"><h3>Model accuracy</h3><span className="pulse-badge">VERIFIED</span></div>
         <div className="pulse-card-main"><div><strong className="pulse-value"><AnimatedNumber value={ready && record.accuracy !== null ? record.accuracy * 100 : null} decimals={1} suffix="%"/></strong>
           <p className="pulse-support">{ready && record.graded ? `${record.correct}W – ${record.incorrect}L` : 'No graded games yet'}</p></div>
           <div className="pulse-visual"><AccuracyChart values={record.trend}/><span>Cumulative · game by game</span></div>
         </div>
-        <div className="pulse-card-foot"><span>{status}</span>{record.delta !== null && <span className={record.delta >= 0 ? 'pulse-positive' : 'pulse-negative'}>{record.delta >= 0 ? '+' : ''}{(record.delta * 100).toFixed(1)} pp vs prior graded week</span>}</div>
+        <div className="pulse-card-foot"><span>{status}</span>{record.delta !== null && record.priorRate !== null && record.latestWeek !== undefined && record.priorWeek !== undefined &&
+          <PriorWeek week={record.latestWeek} priorWeek={record.priorWeek} priorRate={record.priorRate} delta={record.delta}/>}</div>
         <div className="pulse-form" aria-label="Last 14 graded results">{record.form.map(row => <span key={row.gameId} className={row.correct ? 'won' : 'lost'} title={`${row.gameId}: ${row.correct ? 'Correct' : 'Incorrect'}`}><span className="sr-only">{row.gameId}: </span>{row.correct ? 'W' : 'L'}</span>)}</div>
       </article>
       <article className="pulse-card">
@@ -73,7 +153,37 @@ export default function DashboardMetrics({ data }: { data: PredictionData | null
         </div>
         <div className="pulse-card-foot"><span>{agreement.models.length} saved models · same winner</span><span>Agreement ≠ confidence</span></div>
       </article>
+      <article className="pulse-card">
+        <div className="pulse-card-top"><h3>Same-game parlay hit rate</h3>
+          <select className="pulse-week-select" aria-label="Same-game parlay period" value={selectedWeek ?? ''} onChange={event => setSameGameWeek(event.target.value ? Number(event.target.value) : null)}>
+            <option value="">Season to date</option>
+            {sameGame.available.map(row => <option key={row.week} value={row.week}>Week {row.week}</option>)}
+          </select>
+        </div>
+        <div className="pulse-card-main">
+          <div><strong className="pulse-value"><AnimatedNumber value={sameGame.rate === null ? null : sameGame.rate * 100} decimals={1} suffix="%"/></strong>
+            <p className="pulse-support">{sameGame.graded ? `${sameGame.hit} of ${sameGame.graded} hit every leg` : 'No graded picks'}</p>
+            <p className="pulse-support">All saved pregame options</p></div>
+          <SameGameChart {...sameGame}/>
+        </div>
+        <div className="pulse-card-foot"><span>{sameGameStatus}</span>{sameGame.comparison && <PriorWeek {...sameGame.comparison}/>}</div>
+      </article>
+      <article className="pulse-card">
+        <div className="pulse-card-top"><h3>Accuracy by confidence</h3><span className="pulse-badge">VERIFIED</span></div>
+        <div className="pulse-card-main pulse-confidence-main">
+          <div className="pulse-breakdown pulse-confidence">
+            {record.confidenceBands.map(band => {
+              const rate = band.total ? band.correct / band.total * 100 : null;
+              return <div key={band.label}><span>{band.label}</span>
+                <div className="pulse-confidence-track" aria-hidden="true"><i style={{ width: `${rate ?? 0}%` }}/></div>
+                <b>{rate === null ? '—' : `${rate.toFixed(1)}%`}</b><small>{band.correct}/{band.total} correct</small>
+              </div>;
+            })}
+          </div>
+        </div>
+        <div className="pulse-card-foot"><span>{MODEL_LABELS[recordModel]}</span><span>Pregame chance assigned to the pick</span></div>
+      </article>
     </div>
-    {failed && <p className="pulse-error" role="status">Could not load the saved record. <button type="button" onClick={() => setAttempt(n => n + 1)}>Retry</button></p>}
+    {(failed || sameGameFailed) && <p className="pulse-error" role="status">Some saved results could not load. <button type="button" onClick={() => setAttempt(n => n + 1)}>Retry</button></p>}
   </section>;
 }

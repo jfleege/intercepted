@@ -339,6 +339,7 @@ jobs:
           if [ -f frontend/public/player_extensions.json ]; then git add frontend/public/player_extensions.json; fi
           if [ -f frontend/public/game_schedule.json ]; then git add frontend/public/game_schedule.json; fi
           if [ -d frontend/public/same_game ]; then git add frontend/public/same_game; fi
+          if [ -f frontend/public/same_game_record.json ]; then git add frontend/public/same_game_record.json; fi
           if [ -d frontend/public/position_defense ]; then git add frontend/public/position_defense; fi
           git add frontend/public/team_insights data/tracking frontend/public/predictions frontend/public/prediction_weeks.json frontend/public/performance.json frontend/public/predictions.json frontend/public/markets.json frontend/public/odds.json frontend/public/odds_usage.json frontend/public/player_props.json frontend/public/players_watch.json frontend/public/player_intelligence.json frontend/public/matchup_research.json frontend/public/research models/research docs/research-validation.json
           if ! git diff --cached --quiet; then

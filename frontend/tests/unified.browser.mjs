@@ -124,7 +124,7 @@ try {
    assert.ok(page.url().endsWith('#markets/past-bets'));
    await page.getByLabel('Bet name',{exact:true}).fill('Dashboard journal example');
    await page.getByLabel('Stake ($)',{exact:true}).fill('5');
-   await page.getByLabel('Bet result',{exact:true}).selectOption('Won');
+   await page.getByRole('combobox',{name:/^Bet result/}).selectOption('Won');
    await page.getByLabel('Total returned ($)',{exact:true}).fill('27.25');
    await page.getByLabel('Leg 1',{exact:true}).fill('Carolina moneyline');
    await page.getByRole('button',{name:'Save bet',exact:true}).click();

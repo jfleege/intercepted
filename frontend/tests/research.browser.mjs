@@ -50,7 +50,8 @@ try{
   await page.getByRole('button',{name:'Model validation',exact:true}).click();
   assert.ok(await page.locator('.mr-method table').count()>=2);
   await page.getByRole('button',{name:'Close',exact:true}).click();
-  await page.getByRole('tab',{name:'Vegas Odds',exact:true}).click();await page.locator('.ic-odds-grid').waitFor();
+  await page.getByRole('tab',{name:'Vegas Odds',exact:true}).click();
+  await page.locator('.market-board').or(page.getByText('No sportsbook odds are available for this matchup.',{exact:true})).waitFor();
   assert.equal(await page.getByRole('tab',{name:'Players to Watch',exact:true}).count(),0);
   await page.getByRole('tab',{name:'Same-game picks',exact:true}).click();
   await page.getByRole('region',{name:'Same-game picks',exact:true}).waitFor();

@@ -229,6 +229,9 @@ jobs:
         if: github.event.schedule != '7,37 * * * *' || needs.postgame.outputs.finals == 'true'
         continue-on-error: true
         run: python -m src.ml.research_performance
+      - name: Grade saved same-game combinations
+        if: github.event.schedule != '7,37 * * * *' || needs.postgame.outputs.finals == 'true'
+        run: python -m src.ml.same_game --grade
       - name: Observe forecast changes and monitor input/model quality
         id: insights
         continue-on-error: true

@@ -129,6 +129,10 @@ def generate(rows, games, season, week, now, contexts=()):
             continue
         h, a = (ALIASES.get(game[f'{s}_team'], game[f'{s}_team']) for s in ('home', 'away'))
         record = dict(game_id=game['game_id'], season=season, week=week, game_date=str(game['gameday'])[:10], home_team=h, away_team=a)
+        if isinstance(game.get('stadium'), str) and game['stadium'].strip():
+            record['venue'] = game['stadium'].strip()
+        if game.get('location') in ('Home', 'Neutral'):
+            record['neutral_site'] = game['location'] == 'Neutral'
         record['roster_changes'] = game_transactions(game, transactions, now)
         features = {f'diff_{key}': ratings[h][key] - ratings[a][key] for key in ('blended_off_epa', 'blended_def_epa', *TEAM_EFFICIENCY)}
         features.update(context_features(game, rows))

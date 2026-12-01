@@ -36,7 +36,7 @@ def export_history(root=ROOT):
                 record[f"home_win_prob_{model}"] = p
                 record[f"away_win_prob_{model}"] = 1 - p
                 record["model_evidence"][model] = {"saved_at": snapshot["observed_at"], "snapshot_id": snapshot["snapshot_id"]}
-                for field in ('roster_changes', 'qb_scenarios'):
+                for field in ('roster_changes', 'qb_scenarios', 'venue', 'neutral_site'):
                     if field in game:
                         record[field] = game[field]
                 for side in ("home", "away"):

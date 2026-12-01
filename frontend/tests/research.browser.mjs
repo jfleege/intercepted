@@ -31,7 +31,7 @@ try{
     assert.deepEqual(await row.locator('strong').allTextContents(),[player.expected_yards.toFixed(1),td==null?'—':`${(td*100).toFixed(1)}%`]);
    }
   }
-  assert.ok((await page.locator('section.ic-dialog').evaluate(e=>getComputedStyle(e).fontFamily)).includes('Open Sans'));
+  assert.ok((await page.locator('section.ic-dialog').evaluate(e=>getComputedStyle(e).fontFamily)).includes('IBM Plex Sans'));
   assert.equal(await page.evaluate(()=>document.body.style.overflow),'hidden');
   await page.getByRole('button',{name:'Close matchup',exact:true}).focus();await page.keyboard.press('Shift+Tab');
   assert.ok(await page.locator('section.ic-dialog').evaluate(e=>e.contains(document.activeElement)),'Focus stays inside report');

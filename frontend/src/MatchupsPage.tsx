@@ -82,7 +82,7 @@ export default function MatchupsPage({data,games,game,model,onSelect,weekControl
   const score=game?research?.games[game.game_id]?.scoring:null;
   const periods=game?teams.map(t=>research?.period_trends.teams[t]):[];
   const periodLabels=period==='quarters'?['Q1','Q2','Q3','Q4']:['H1','H2'];
-  return <div className="mx-page"><header className="mx-page-heading"><div><p className="ud-eyebrow">THE MATCHUP DESK</p><h1>Every angle. One game.</h1><p>Team strengths, scoring outlooks, and how the game develops.</p></div>{weekControl}</header>
+  return <div className="mx-page"><header className="mx-page-heading"><div><p className="ud-eyebrow">THE MATCHUP DESK</p><h1>Every angle, one game</h1><p>Team strengths, scoring outlooks, and how the game develops.</p></div>{weekControl}</header>
     <MatchupSlate games={games} selected={game?.game_id} onSelect={onSelect} />
     {!game?<p className="mx-empty">No matchups match your search.</p>:<div className="mx-layout"><aside className="mx-rail" aria-label="Team power rankings">{matching?<>{(['off','def'] as const).map(kind=><Ranking key={kind} kind={kind} data={matching} teams={teams}/>)}</>:<section className="mx-panel"><h2>Team power rankings</h2><p>{loading?'Loading team context…':'No team ranking export is available for this week.'}</p></section>}</aside>
     <div className="mx-report" key={game.game_id}>

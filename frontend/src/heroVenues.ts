@@ -1,4 +1,4 @@
-type Feature = 'end-boards' | 'center-board' | 'halo' | 'ship' | 'pools' | 'tower' | 'end-deck' | 'colonnade' | 'windows';
+type Feature = 'end-boards' | 'center-board' | 'halo' | 'ship' | 'pools' | 'tower' | 'end-deck' | 'colonnade' | 'windows' | 'lighthouse' | 'warehouse' | 'hawks-nest' | 'renovation';
 
 type Venue = {
   name: string;
@@ -14,6 +14,8 @@ const venue = (name: string, decks: Venue['decks'], corner: number, seats: strin
 
 const metLife = venue('MetLife Stadium', [3, 3, 3, 3], 38, '#3e536a', 'end-boards');
 const soFi = venue('SoFi Stadium', [4, 2, 4, 2], 58, '#345486', 'halo');
+const everBank = venue('EverBank Stadium', [3, 1, 3, 2], 27, '#407b7c', 'pools');
+const everBank2026 = { ...everBank, decks: [2, 1, 2, 1] as const, feature: 'renovation' as const };
 const oldHighmark = venue('Highmark Stadium (1973)', [2, 1, 2, 1], 48, '#44638e', 'end-deck');
 
 // Seating layouts and landmarks, based on each venue's recognizable features.
@@ -28,24 +30,24 @@ const homeVenues: Readonly<Record<string, Venue>> = {
   CLE: venue('Huntington Bank Field', [3, 2, 3, 3], 27, '#8e523e', 'end-boards'),
   DAL: venue('AT&T Stadium', [4, 3, 4, 3], 40, '#415a75', 'center-board'),
   DEN: venue('Empower Field at Mile High', [3, 2, 3, 2], 62, '#986348', 'end-deck'),
-  DET: venue('Ford Field', [3, 2, 3, 1], 26, '#3c719e', 'tower'),
+  DET: venue('Ford Field', [3, 2, 3, 1], 26, '#3c719e', 'warehouse'),
   GB: venue('Lambeau Field', [2, 3, 3, 1], 28, '#53785d', 'end-deck'),
   HOU: venue('NRG Stadium', [3, 2, 3, 3], 31, '#445778', 'windows'),
   IND: venue('Lucas Oil Stadium', [3, 2, 3, 2], 25, '#436f9f', 'windows'),
-  JAX: venue('EverBank Stadium', [3, 1, 3, 2], 27, '#407b7c', 'pools'),
+  JAX: everBank,
   KC: venue('GEHA Field at Arrowhead Stadium', [2, 2, 2, 2], 66, '#a84946', 'end-boards'),
   LA: soFi,
   LAC: soFi,
   LV: venue('Allegiant Stadium', [3, 2, 3, 2], 61, '#586272', 'windows'),
   MIA: venue('Hard Rock Stadium', [2, 2, 2, 2], 38, '#478a89', 'end-boards'),
   MIN: venue('U.S. Bank Stadium', [3, 2, 3, 1], 29, '#6a5192', 'end-boards'),
-  NE: venue('Gillette Stadium', [3, 2, 3, 1], 32, '#495c80', 'tower'),
+  NE: venue('Gillette Stadium', [3, 2, 3, 1], 32, '#495c80', 'lighthouse'),
   NO: venue('Caesars Superdome', [3, 3, 3, 3], 90, '#87816e', 'end-boards'),
   NYG: metLife,
   NYJ: metLife,
   PHI: venue('Lincoln Financial Field', [3, 2, 3, 2], 24, '#3c6b66', 'end-boards'),
   PIT: venue('Acrisure Stadium', [2, 1, 2, 2], 28, '#a4833b', 'end-deck'),
-  SEA: venue('Lumen Field', [3, 1, 3, 2], 24, '#486681', 'end-deck'),
+  SEA: venue('Lumen Field', [3, 1, 3, 2], 24, '#486681', 'hawks-nest'),
   SF: venue("Levi’s Stadium", [3, 1, 3, 2], 22, '#9c514b', 'tower'),
   TB: venue('Raymond James Stadium', [3, 1, 3, 2], 30, '#9c4449', 'ship'),
   TEN: venue('Nissan Stadium', [3, 1, 3, 2], 25, '#587191', 'end-boards'),
@@ -85,7 +87,7 @@ export function heroVenue(game: { game_id: string; season: number; home_team: st
   const home = team === 'BUF' && game.season < 2026 ? oldHighmark : homeVenues[team];
   const venue = home === oldHighmark ? home : scheduled ?? home;
   return {
-    venue: venue ?? { ...generic, name: game.venue ?? '' },
+    venue: venue === everBank && game.season === 2026 ? everBank2026 : venue ?? { ...generic, name: game.venue ?? '' },
     homeLogo: home ? team : null,
   };
 }

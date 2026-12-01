@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { fetchSnapshot } from './snapshotCache';
 
 const series = [
@@ -14,6 +14,7 @@ type WeekResult = {
 export default function PlayerForecastTrends({ season, throughWeek }: { season: number; throughWeek: number }) {
   const [results, setResults] = useState<WeekResult[] | null>(null);
   const [failed, setFailed] = useState(false);
+  const gradientId = useId();
   const [selected, setSelected] = useState<number | null>(null);
 
   useEffect(() => {
@@ -47,9 +48,9 @@ export default function PlayerForecastTrends({ season, throughWeek }: { season: 
         {week !== null && <line className="pulse-ridge-cursor" x1={x(week)} x2={x(week)} y1="0" y2="97"/>}
         {series.map(({ family, label, unit, digits }, index) => {
           const values = rows.filter(row => row.family === family).sort((a, b) => a.week - b.week);
-          const base = 37 + index * 28;
+          const base = 30 + index * 32;
           const max = Math.max(.001, ...values.map(row => row.error));
-          const y = (error: number) => base - 32 * error / max;
+          const y = (error: number) => base - 24 * error / max;
           const runs: WeekResult[][] = [];
           for (const value of values) {
             const run = runs.at(-1);
@@ -57,17 +58,21 @@ export default function PlayerForecastTrends({ season, throughWeek }: { season: 
             else runs.push([value]);
           }
           return <g key={family} className={`pulse-ridge-${family}`}>
-            <line x1="5" x2="195" y1={base} y2={base} className="pulse-ridge-guide"/>
+            <defs><linearGradient id={`${gradientId}-${family}`} x1="0" y1="0" x2="0" y2="1">
+              <stop stopColor="var(--ridge-color)" stopOpacity=".25"/><stop offset="1" stopColor="var(--ridge-color)" stopOpacity="0"/>
+            </linearGradient></defs>
+            <line x1="5" x2="195" y1={base} y2={base} className="pulse-guide"/>
             {runs.map(run => {
               const line = run.map(row => `${x(row.week)},${y(row.error)}`).join(' ');
               return run.length > 1 && <g key={run[0].week}>
-                <polygon points={`${x(run[0].week)},${base} ${line} ${x(run[run.length - 1].week)},${base}`} className="pulse-ridge-fill"/>
+                <polygon points={`${x(run[0].week)},${base} ${line} ${x(run[run.length - 1].week)},${base}`} fill={`url(#${gradientId}-${family})`}/>
                 <polyline points={line} className="pulse-ridge-line"/>
               </g>;
             })}
-            {values.map(row => <circle key={row.week} cx={x(row.week)} cy={y(row.error)} r={row.week === (week ?? values.at(-1)?.week) ? 3 : 1.7} className="pulse-ridge-point">
+            {values.map(row => <path key={row.week} d={`M${x(row.week)},${y(row.error)}h0`}
+              className={`pulse-ridge-point${row.week === (week ?? values.at(-1)?.week) ? ' is-highlighted' : ''}`}>
               <title>{label} · W{row.week} · {row.error.toFixed(digits)} {unit} · {row.samples} graded</title>
-            </circle>)}
+            </path>)}
           </g>;
         })}
       </svg>

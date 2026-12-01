@@ -118,7 +118,7 @@ export const StadiumBowl = memo(function StadiumBowl({ venue }: { venue: Venue }
       <linearGradient id={materialId} x2="0" y1="0" y2="1">
         <stop stopColor="#46505a"/><stop offset=".44" stopColor="#262e37"/><stop offset="1" stopColor="#111a24"/>
       </linearGradient>
-      <radialGradient id={fadeId} cx="53%" cy="50%" r="59%">
+      <radialGradient id={fadeId} cx="54%" cy="50%" r="57%">
         <stop offset=".59" stopColor="white"/><stop offset=".82" stopColor="white" stopOpacity=".55"/>
         <stop offset="1" stopColor="white" stopOpacity="0"/>
       </radialGradient>
@@ -126,11 +126,11 @@ export const StadiumBowl = memo(function StadiumBowl({ venue }: { venue: Venue }
         <stop stopColor="white" stopOpacity="0"/><stop offset=".11" stopColor="white"/>
         <stop offset=".85" stopColor="white"/><stop offset="1" stopColor="white" stopOpacity="0"/>
       </linearGradient>
-      <mask id={`${fadeId}-edge-mask`} x="0" y="0" width="1140" height="530" maskUnits="userSpaceOnUse">
-        <rect width="1140" height="530" fill={`url(#${fadeId}-edge)`}/>
+      <mask id={`${fadeId}-edge-mask`} x="-220" y="0" width="1580" height="530" maskUnits="userSpaceOnUse">
+        <rect x="-220" width="1580" height="530" fill={`url(#${fadeId}-edge)`}/>
       </mask>
-      <mask id={`${fadeId}-bowl`} x="0" y="0" width="1140" height="530" maskUnits="userSpaceOnUse">
-        <rect width="1140" height="530" fill={`url(#${fadeId})`}/>
+      <mask id={`${fadeId}-bowl`} x="-220" y="0" width="1580" height="530" maskUnits="userSpaceOnUse">
+        <rect x="-220" width="1580" height="530" fill={`url(#${fadeId})`}/>
       </mask>
     </defs>
     <g mask={`url(#${fadeId}-bowl)`}><g mask={`url(#${fadeId}-edge-mask)`}>

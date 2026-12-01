@@ -336,6 +336,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add frontend/public/forecast_insights.json frontend/public/research_performance.json
+          if [ -f frontend/public/player_forecast_trends.json ]; then git add frontend/public/player_forecast_trends.json; fi
           if [ -f frontend/public/player_extensions.json ]; then git add frontend/public/player_extensions.json; fi
           if [ -f frontend/public/game_schedule.json ]; then git add frontend/public/game_schedule.json; fi
           if [ -d frontend/public/same_game ]; then git add frontend/public/same_game; fi

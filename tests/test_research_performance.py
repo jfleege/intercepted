@@ -2,7 +2,7 @@ import copy
 import unittest
 from pathlib import Path
 from unittest.mock import patch
-from src.ml.research_performance import eligible, extract, choose, grade, summarize, health, reliability, evidence, build_export
+from src.ml.research_performance import eligible, extract, choose, grade, summarize, health, reliability, evidence, build_export, build_player_trends
 NOW='2026-10-25T22:00:00+00:00'
 START='2026-10-25T17:00:00+00:00'
 
@@ -49,6 +49,19 @@ class ResearchGradingTests(unittest.TestCase):
         rows,s=self.records();out=grade(rows,s,[],NOW)
         self.assertTrue(all(r['actual'] is None and r['status']=='missing_stats' for r in out if r['family']!='scoring'))
         self.assertEqual(next(r for r in out if r['target']=='total')['actual'],35)
+    def test_weekly_trends_grade_saved_receptions_and_skip_missing_and_unverified_rows(self):
+        payload, observed, schedule = fixture()
+        player = payload['games']['g']['players'][0]
+        player.update(position='WR', stat='receiving', expected_receptions=3.5, receptions_range_80=[1, 7])
+        recorded = extract(payload, 'saved', observed, schedule)
+        stats = dict(season=2026, week=7, team='CHI', player_id='p', receptions=0)
+        row = next(r for r in grade(recorded, schedule, [stats], NOW) if r['family']=='receptions')
+        self.assertEqual((row['actual'], row['loss'], row['status']), (0, 3.5, 'graded'))
+        missing = grade(recorded, schedule, [], NOW)
+        self.assertEqual(build_player_trends(missing)['weeks'], [])
+        report = build_player_trends([row, {**row, 'loss': .5}, {**row, 'eligibility': 'retrospective'}])
+        self.assertEqual(report['weeks'], [dict(season=2026, week=7, family='receptions', error=2.0, samples=2)])
+        self.assertTrue(any(group['family']=='receptions' for group in build_export([row], {}, NOW)['datasets']['verified']['groups']))
     def test_pending_ties_cancellations_and_corrections(self):
         rows,s=self.records();before=grade(rows,s,[], '2026-10-25T12:00:00+00:00');self.assertTrue(all(r['status']=='pending' for r in before))
         s['g'].update(home_score=14,result=0);after=grade(rows,s,[],NOW);self.assertEqual(next(r for r in after if r['target']=='margin')['actual'],0)

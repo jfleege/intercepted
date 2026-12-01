@@ -1,5 +1,6 @@
 import InterfaceIcon from './InterfaceIcon';
 import AnimatedNumber from './AnimatedNumber';
+import PlayerForecastTrends from './PlayerForecastTrends';
 import { fetchSnapshot } from "./snapshotCache";
 import { useEffect, useId, useRef, useState } from 'react';
 import { MODEL_LABELS, MODEL_ORDER } from './predictionModels';
@@ -183,6 +184,7 @@ export default function DashboardMetrics({ data }: { data: PredictionData | null
         </div>
         <div className="pulse-card-foot"><span>{MODEL_LABELS[recordModel]}</span><span>Pregame chance assigned to the pick</span></div>
       </article>
+      <PlayerForecastTrends season={data?.season ?? 0} throughWeek={data?.week ?? 0}/>
     </div>
     {(failed || sameGameFailed) && <p className="pulse-error" role="status">Some saved results could not load. <button type="button" onClick={() => setAttempt(n => n + 1)}>Retry</button></p>}
   </section>;

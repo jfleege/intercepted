@@ -9,7 +9,7 @@ from src.ml.projection_features import team_name
 from src.ml.same_game import grade_saved
 
 POLICY = {'label': 'Provisional review heuristic, not a statistical significance test', 'relative_error': .10,
-          'minimum': {'winners': 100, 'scoring': 100, 'yardage': 300, 'touchdowns': 500},
+          'minimum': {'winners': 100, 'scoring': 100, 'yardage': 300, 'touchdowns': 500, 'receptions': 300},
           'windows': 2, 'automatic_retraining': False}
 
 
@@ -94,6 +94,10 @@ def extract(payload, identity, observed, schedules):
             if available and player.get('position')=='RB' and finite(player.get('expected_receiving_yards')):
                 add('yardage','receiving',player['player_id'],player['name'],player['expected_receiving_yards'],
                     player.get('receiving_yards_range_80'),player.get('recent_receiving_yards'),**extra)
+            receptions = player.get('expected_receptions')
+            if available and player.get('position') in ('RB', 'WR', 'TE') and finite(receptions) and receptions >= 0:
+                add('receptions','receptions',player['player_id'],player['name'],receptions,
+                    player.get('receptions_range_80'),**extra)
             for target,key,baseline_key in [('any_td','anytime_td_probability','baseline_anytime_td_probability'),('pass_td','passing_td_probability','baseline_passing_td_probability')]:
                 if target=='pass_td' and player.get('position')!='QB':continue
                 p=player.get(key)
@@ -133,6 +137,7 @@ def grade(records, schedules, player_rows, now):
                 if r['family']=='yardage' and r['target']=='passing' and finite(stats.get('attempts')):
                     r['actual_attempts']=stats['attempts']
                 if r['family']=='yardage':r['actual']=stats.get(f'{r["target"]}_yards')
+                elif r['family']=='receptions':r['actual']=stats.get('receptions')
                 elif r['target']=='pass_td':
                     v=stats.get('passing_tds');r['actual']=int(v>0) if finite(v) else None
                 else:
@@ -243,6 +248,19 @@ def build_export(records, winners, now):
             'notes':'Original estimates frozen per game and target; revisions regrade outcomes. Player estimates are conditional on appearing. Missing player-stat rows are ungraded, not zero or confirmed inactive. Health windows never pool weight versions.'}
 
 
+def build_player_trends(records):
+    buckets = defaultdict(list)
+    for row in records:
+        if (row['family'] in ('touchdowns', 'yardage', 'receptions') and row['eligibility'] == 'verified'
+                and row['status'] == 'graded' and finite(row.get('loss'))):
+            buckets[(row['season'], row['week'], row['family'])].append(row['loss'])
+    weeks = [
+        dict(season=season, week=week, family=family, error=round(mean(losses), 6), samples=len(losses))
+        for (season, week, family), losses in sorted(buckets.items())
+    ]
+    return dict(schema_version=1, weeks=weeks)
+
+
 def main():
     import nflreadpy as nfl
     now=utcnow();path=ROOT/'data/tracking/research_evidence.json'
@@ -277,6 +295,7 @@ def main():
             history['revisions'].append({'observed_at':now,'previous':previous,'result':r});history['records'][key]=r
     write_json(path,observed);write_json(revisions_path,history)
     write_json(ROOT/'frontend/public/research_performance.json',result)
+    write_json(ROOT/'frontend/public/player_forecast_trends.json',build_player_trends(records))
     grade_saved(by_id, stats, now)
     print('Research evaluation:',{name:sum(r['status']=='graded' for r in v['rows']) for name,v in result['datasets'].items()})
 

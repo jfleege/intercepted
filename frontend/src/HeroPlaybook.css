@@ -2,30 +2,29 @@
 .dashboard-shell .ud-hero { grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); align-items:center; gap:12px; min-height:0; padding:22px 26px; }
 .dashboard-shell .ud-hero-copy { min-width:0; }
 .dashboard-shell .ud-hero-copy > p:not(.ud-eyebrow) { max-width:390px; }
-.dashboard-shell .hero-playbook { position:relative; height:clamp(265px,22vw,400px); min-width:0; color:var(--ud-text); }
-.hp-field-space { position:absolute; inset:-14px -26px -22px -25%; pointer-events:none; mask-image:linear-gradient(90deg,transparent,#000 32%,#000 91%,#0009); }
+.dashboard-shell .hero-playbook { position:relative; height:clamp(268px,25vw,435px); min-width:0; color:var(--ud-text); }
+.hp-field-space { position:absolute; inset:-14px -26px -22px -25%; pointer-events:none; mask-image:linear-gradient(90deg,transparent,#000 24%,#000 92%,#000a); }
 .hp-field { display:block; width:100%; height:100%; }
 .hp-field-wall { fill:#647878; stroke:#8aa09e; stroke-width:1; }
 .hp-boundary { stroke:#b2c4bc; stroke-width:1.4; }
 .hp-turf-dark { fill:#06131b19; }
 .hp-turf-bright { fill:#9ec37813; }
 .hp-end-zones { fill:#10243155; stroke:#cbd9cf; stroke-width:1; }
-.hp-deck-face { fill:#0b1722; stroke:#687b8a; stroke-width:.7; }
-.hp-deck-tread { stroke:#556575; stroke-width:.4; }
-.hp-seat-shadow { stroke-width:1.25; opacity:.68; }
-.hp-seat-color { stroke-width:1.7; opacity:.95; }
-.hp-seat-light { stroke-width:1.7; filter:brightness(1.65); }
-.hp-bowl-rail { stroke:#a0b1bd; stroke-width:.85; opacity:.72; }
-.hp-aisle-steps { stroke:#a6a8a5; stroke-width:.95; opacity:.5; }
-.hp-suite-windows { stroke:#c29b71; stroke-width:1.35; opacity:.7; }
-.hp-venue-feature { stroke:#7797ac; stroke-width:1.8; }
-.hp-video-board { fill:#183351; stroke:#8296a4; stroke-width:2; }
-.hp-video-board image { stroke:none; }
-.hp-ship-hull { fill:#53382c; stroke:#b69168; }
-.hp-ship-sail { fill:#99645b; stroke:#c39b81; }
-.hp-water { fill:#366f7e; stroke:#7da4ab; }
-.hp-floodlights { fill:#d0ebff; stroke:#698a9e; stroke-width:1.6; }
-.hp-floodlights circle { stroke:none; }
+.hp-deck-face { fill:#0a141e; stroke:#65747e; stroke-width:.38; }
+.hp-deck-tread { stroke:#46535e; stroke-width:.32; }
+.hp-tread-edge { stroke:#111b27; opacity:.79; stroke-width:1.55; }
+.hp-seat-shadow { opacity:.46; }
+.hp-seat-color { opacity:.82; }
+.hp-seat-light { opacity:.95; }
+.hp-seat-edge { stroke:#becbd1; opacity:.19; stroke-width:.61; }
+.hp-bowl-rail { stroke:#a0b1bd; stroke-width:.65; opacity:.55; }
+.hp-aisle-steps { stroke:#acaba5; stroke-width:.9; opacity:.59; }
+.hp-suite-windows { stroke:#d5af81; stroke-width:1.4; opacity:.51; }
+.hp-buccaneer-cove { stroke:#a18d79; stroke-width:1.25; }
+.hp-ship-dock { fill:#2b3439; stroke:#788180; }
+.hp-ship-hull { fill:#4e382f; stroke:#b28b60; }
+.hp-ship-sail { fill:#785354; stroke:#b28b74; }
+.hp-water { fill:#366f7e; stroke:#7da4ab; stroke-width:1.3; }
 .hp-midfield-logo { opacity:.86; filter:drop-shadow(0 0 3px #a2d5eb54); }
 .hp-goalposts { stroke:#fde090; stroke-width:2.8; stroke-linejoin:round; stroke-linecap:round; }
 .hp-post-pad { stroke:#487591; stroke-width:5; }
@@ -75,7 +74,7 @@
  .dashboard-shell .ud-hero-copy { max-width:100%; }
  .dashboard-shell .ud-hero-copy > p:not(.ud-eyebrow) { max-width:440px; }
  .dashboard-shell .hero-playbook { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; height:auto; }
- .hp-field-space { grid-column:1 / -1; position:relative; inset:auto; aspect-ratio:1140 / 444; mask-image:linear-gradient(90deg,transparent,#000 8%,#000 94%,transparent); }
+ .hp-field-space { grid-column:1 / -1; position:relative; inset:auto; aspect-ratio:1140 / 530; mask-image:linear-gradient(90deg,transparent,#000 8%,#000 94%,transparent); }
  .hp-insight { position:relative; inset:auto; width:100%; }
 }
 @media(max-width:400px) {

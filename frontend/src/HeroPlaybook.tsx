@@ -7,7 +7,8 @@ import { MODEL_LABELS, probability } from './predictionModels';
 import type { Model } from './predictionModels';
 import { heroVenue } from './heroVenues';
 import { Goalposts, StadiumBowl } from './HeroStadium';
-import { pitch, point, project, projectRoute } from './heroPerspective';
+import { pitch, point, project, projectRoute, surfaceTransform } from './heroPerspective';
+import turfTexture from './assets/stadium-turf.webp';
 
 const PERIOD = 10000;
 const roles = ['WR', 'WR', 'TE', 'WR', 'RB', 'QB', 'LT', 'LG', 'C', 'RG', 'RT'];
@@ -123,7 +124,6 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
   const turfId = useId();
   const { venue, homeLogo } = heroVenue(game);
   const logo = homeLogo ? `${import.meta.env.BASE_URL}logos/${homeLogo}.png` : null;
-  const [logoX, logoY] = project(320, 200);
   const weeklyPlayers = !archived && players && players.season === season && players?.week === week && game ? players.games[game.game_id] : null;
   const trending = weeklyPlayers ? [...weeklyPlayers.away_players, ...weeklyPlayers.home_players]
     .filter(p => p.trend_pct !== null && Number.isFinite(p.trend_pct) && Number.isFinite(p.recent_average) && Number.isFinite(p.season_average))
@@ -132,24 +132,27 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
 
   return <div ref={root} className="hero-playbook" aria-label="Weekly playbook preview" data-formation={playIndex} data-paused={reduced || hidden || !visible}>
     <div className="hp-field-space" aria-hidden="true">
-      <svg className="hp-field" viewBox="0 0 1140 444" fill="none">
+      <svg className="hp-field" viewBox="0 0 1140 530" fill="none">
         <defs>
           <radialGradient id={turfId} cx=".53" cy=".3" r=".75">
             <stop stopColor="#46613d"/><stop offset=".6" stopColor="#273f32"/><stop offset="1" stopColor="#12262a"/>
           </radialGradient>
-          <filter id={`${turfId}-grain`}>
-            <feTurbulence type="fractalNoise" baseFrequency=".73" numOctaves="2" stitchTiles="stitch"/>
-            <feColorMatrix type="saturate" values="0"/>
-            <feComposite in2="SourceGraphic" operator="in"/>
-          </filter>
+          <pattern id={`${turfId}-grass`} patternUnits="userSpaceOnUse" width="168" height="118">
+            <image href={turfTexture} width="168" height="118" preserveAspectRatio="none"/>
+          </pattern>
+          <linearGradient id={`${turfId}-shade`} x2="0" y1="0" y2="1">
+            <stop stopColor="#071a27" stopOpacity=".67"/><stop offset=".42" stopColor="#0d2531" stopOpacity=".32"/>
+            <stop offset="1" stopColor="#0b1925" stopOpacity=".49"/>
+          </linearGradient>
         </defs>
-        <StadiumBowl venue={venue} logo={logo}/>
+        <StadiumBowl venue={venue}/>
         <g className="hp-playing-surface">
           <polygon className="hp-field-wall" points={pitch(23, 19, 617, 381)}/>
           <polygon className="hp-boundary" points={pitch(28, 25, 612, 375)} fill={`url(#${turfId})`}/>
+          <polygon points={pitch(28, 25, 612, 375)} fill={`url(#${turfId}-grass)`} opacity=".68"/>
+          <polygon points={pitch(28, 25, 612, 375)} fill={`url(#${turfId}-shade)`}/>
           {Array.from({length: 10}, (_, i) => <polygon key={i} className={i % 2 ? 'hp-turf-bright' : 'hp-turf-dark'}
             points={pitch(77 + i * 48.6, 25, 77 + (i + 1) * 48.6, 375)}/>)}
-          <polygon points={pitch(28, 25, 612, 375)} fill="white" filter={`url(#${turfId}-grain)`} opacity=".05"/>
           <polygon className="hp-end-zones" points={pitch(28, 25, 77, 375)}/>
           <polygon className="hp-end-zones" points={pitch(563, 25, 612, 375)}/>
           {Array.from({length: 9}, (_, i) => {
@@ -157,18 +160,15 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
             const label = (i < 5 ? i + 1 : 9 - i) * 10;
             return <g key={x} className="hp-yard-line">
               <path d={`M${point(project(x, 25))}L${point(project(x, 375))}`}/>
-              {[60, 350].map(y => {
-                const [left, top] = project(x, y);
-                return <text key={y} x={left} y={top} textAnchor="middle">{label}</text>;
-              })}
+              {[57, 348].map(y => <text key={y} transform={surfaceTransform(x, y)} textAnchor="middle">{label}</text>)}
             </g>;
           })}
           <path className="hp-hash" d={Array.from({length: 49}, (_, i) => [148, 246].map(y => {
             const x = 86 + i * 9.75;
             return `M${point(project(x, y))}L${point(project(x, y + 6))}`;
           }).join('')).join('')}/>
-          {logo && <image className="hp-midfield-logo" href={logo} width="118" height="74" x="-59" y="-37"
-            transform={`translate(${logoX} ${logoY}) skewX(11) rotate(-4)`}/>}
+          {logo && <image className="hp-midfield-logo" href={logo} width="114" height="114" x="-57" y="-57"
+            transform={surfaceTransform(320, 200)}/>}
           <path className="hp-scrimmage" d={`M${point(project(250, 30))}L${point(project(250, 370))}`}/>
           {plays.map((formation, index) => <g key={formation.name} className={`hp-routes${index === playIndex ? ' is-active' : ''}`}>
             {formation.paths.map((d, i) => <path key={i} ref={node => { (routes.current[index] ??= [])[i] = node; }} d={projectRoute(d)} className={i >= 6 ? 'hp-block' : 'hp-route'}/>)}

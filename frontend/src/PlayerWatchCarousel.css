@@ -11,7 +11,7 @@
   position: relative;
   isolation: isolate;
   perspective: 1400px;
-  padding: 24px 0 40px;
+  padding: 14px 0 20px;
   overflow: hidden;
   touch-action: pan-y;
   user-select: none;
@@ -82,7 +82,7 @@
 }
 .dashboard-shell .dp-carousel-dot::after { content: ''; width: 5px; height: 5px; border-radius: 4px; background: #496371; }
 .dashboard-shell .dp-carousel-dot[aria-pressed=true]::after { width: 16px; background: var(--ud-blue); }
-.dashboard-shell .dp-carousel-position { margin: 8px 0 14px; color: var(--ud-muted); text-align: center; font-size: 12px; font-variant-numeric: tabular-nums; }
+.dashboard-shell .dp-carousel-position { margin: 6px 0 10px; color: var(--ud-muted); text-align: center; font-size: 12px; font-variant-numeric: tabular-nums; }
 @container (max-width: 480px) {
   .dashboard-shell .dp-carousel-dots { display: none; }
   .dashboard-shell .dp-carousel-navigation { gap: 18px; }

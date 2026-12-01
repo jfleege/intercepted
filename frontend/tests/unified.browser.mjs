@@ -45,9 +45,9 @@ try {
    const fits=await card.evaluate(e=>{const identity=e.querySelector('.dp-player-identity').getBoundingClientRect(),badge=e.querySelector('.dp-player-opponent').getBoundingClientRect(),photo=e.querySelector('.dp-headshot').getBoundingClientRect();return identity.width>=65&&identity.right<=badge.left&&badge.top>=photo.top&&badge.bottom<=photo.bottom+1;});
    assert.ok(fits,`${name}: matchup badge must fit beside the name and photo at ${width}px`);
   }
-  assert.ok((await page.locator('.ud-hero h1').evaluate(e=>getComputedStyle(e).fontFamily)).includes('Barlow Condensed'));
-  assert.ok((await page.locator('.pulse-value').first().evaluate(e=>getComputedStyle(e).fontFamily)).includes('Barlow'));
-  assert.ok(await page.evaluate(()=>document.fonts.check('600 16px Barlow')&&document.fonts.check('600 16px "Barlow Condensed"')));
+  assert.ok((await page.locator('.ud-hero h1').evaluate(e=>getComputedStyle(e).fontFamily)).includes('Open Sans'));
+  assert.ok((await page.locator('.pulse-value').first().evaluate(e=>getComputedStyle(e).fontFamily)).includes('Open Sans'));
+  assert.ok(await page.evaluate(()=>[...document.fonts].some(face=>face.family==='Open Sans'&&face.status==='loaded')));
   await page.screenshot({path:`qa/unified/${width}-initial.png`,fullPage:true});
   for(const index of [1,4]){
    const row=page.locator('.ud-game').nth(index);

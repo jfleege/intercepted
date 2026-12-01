@@ -1,9 +1,9 @@
 .dashboard-shell.unified-dashboard { --ud-panel:#122530; --ud-muted:#a5bdcc; --ud-border:#304b5b; --ud-text:#edf5fa; --ud-blue:#80d5ff; color:var(--ud-text); font-family:var(--font-ui); }
 .dashboard-shell.unified-dashboard button,.dashboard-shell.unified-dashboard select,.dashboard-shell.unified-dashboard input { font-family:var(--font-ui); }
-.dashboard-shell .ud-hero { position:relative; display:grid; grid-template-columns:1.3fr 1fr; min-height:255px; overflow:hidden; padding:28px 30px; margin:0 0 18px; background:radial-gradient(ellipse at 90% 60%,#28506966,transparent 65%),linear-gradient(105deg,#102b3c,#112430); border:1px solid var(--ud-border); border-radius:12px; }
+.dashboard-shell .ud-hero { position:relative; display:grid; grid-template-columns:1.3fr 1fr; min-height:255px; overflow:hidden; padding:28px 30px; margin:0 0 14px; background:radial-gradient(ellipse at 90% 60%,#28506966,transparent 65%),linear-gradient(105deg,#102b3c,#112430); border:1px solid var(--ud-border); border-radius:12px; }
 .dashboard-shell .ud-hero-copy { position:relative; z-index:2; }
 .dashboard-shell .ud-eyebrow { color:var(--ud-blue); font:600 11px/1.3 var(--font-ui); letter-spacing:1.7px; text-transform:uppercase; margin:0 0 9px; }
-.dashboard-shell .ud-hero h1 { color:var(--ud-text); font:700 clamp(40px,4.4vw,62px)/.98 var(--font-display); letter-spacing:-.4px; margin:0 0 13px; text-transform:uppercase; }
+.dashboard-shell .ud-hero h1 { color:var(--ud-text); font:700 clamp(30px,3.4vw,52px)/1.08 var(--font-display); letter-spacing:-.4px; margin:0 0 13px; text-transform:uppercase; }
 .dashboard-shell .ud-hero h1 em { color:var(--ud-blue); font-style:normal; }
 .dashboard-shell .ud-hero-copy > p:not(.ud-eyebrow) { max-width:340px; margin:0; color:var(--ud-muted); font-size:13px; line-height:1.5; }
 .dashboard-shell .ud-hero-meta { display:flex; flex-wrap:wrap; gap:20px; margin-top:22px; font-size:11px; color:var(--ud-muted); }
@@ -15,7 +15,7 @@
 .dashboard-shell .score-ticker-team,.dashboard-shell .score-ticker-label strong,.dashboard-shell .score-ticker-label > span,.dashboard-shell .score-ticker-status { font-family:var(--font-ui); }
 .dashboard-shell .score-ticker-team { font-size:14px; }
 .dashboard-shell .score-ticker-status { font-size:10px; }
-.dashboard-shell .forecast-section.ud-forecast { background:transparent; padding:0; border:0; box-shadow:none; margin-top:0; margin-bottom:24px; overflow:visible; }
+.dashboard-shell .forecast-section.ud-forecast { background:transparent; padding:0; border:0; box-shadow:none; margin-top:0; margin-bottom:18px; overflow:visible; }
 .dashboard-shell .ud-section-heading { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:14px; margin-bottom:14px; }
 .dashboard-shell .ud-section-heading h2 { color:var(--ud-text); font:600 var(--type-section-title)/1.15 var(--font-display); margin:0; }
 .dashboard-shell .ud-section-kicker { margin:0 0 5px; font-style:italic; }
@@ -27,7 +27,7 @@
 .dashboard-shell .ud-forecast .model-switch button.active { background:var(--ud-blue); color:#102532; }
 .dashboard-shell .ud-matchup-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:stretch; }
 .dashboard-shell .ud-panel { min-width:0; color:var(--ud-text); border:1px solid var(--ud-border); border-radius:11px; background:linear-gradient(120deg,#142934,#101f29); overflow:hidden; }
-.dashboard-shell .ud-panel-heading { padding:17px 19px; border-bottom:1px solid var(--ud-border); display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.dashboard-shell .ud-panel-heading { padding:13px 17px; border-bottom:1px solid var(--ud-border); display:flex; align-items:center; justify-content:space-between; gap:10px; }
 .dashboard-shell .ud-panel-heading h3 { color:var(--ud-text); font:600 var(--type-panel-title)/1.15 var(--font-display); margin:0; }
 .dashboard-shell .ud-panel-heading p { margin:4px 0 0; font-size:11px; color:var(--ud-muted); }
 .dashboard-shell .ud-panel-heading > span:not(.ud-tag) { color:var(--ud-muted); font-size:10px; letter-spacing:.7px; }
@@ -54,7 +54,7 @@
 .dashboard-shell .ud-result.is-correct { color:#79dbb8; }
 .dashboard-shell .ud-result.is-incorrect { color:#f4a59d; }
 .dashboard-shell .ud-focus { display:flex; flex-direction:column; padding-bottom:18px; }
-.dashboard-shell .ud-wheel { display:grid; grid-template-columns:minmax(0,1fr) 174px minmax(0,1fr); align-items:center; gap:8px; padding:0 17px; margin:21px 0 12px; }
+.dashboard-shell .ud-wheel { display:grid; grid-template-columns:minmax(0,1fr) 174px minmax(0,1fr); align-items:center; gap:8px; padding:0 17px; margin:14px 0 10px; }
 .dashboard-shell .ud-wheel-center { position:relative; width:174px; height:174px; }
 .dashboard-shell .ud-wheel-svg { display:block; width:100%; height:100%; }
 .dashboard-shell .ud-wheel-logos { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:9px; pointer-events:none; }
@@ -168,16 +168,16 @@
 @media(max-width:850px) {
  .dashboard-shell .ud-matchup-grid { grid-template-columns:1fr; }
  .dashboard-shell .ud-game-list { max-height:440px; }
- .dashboard-shell .ud-wheel { grid-template-columns:minmax(0,1fr) 174px minmax(0,1fr); max-width:420px; margin:20px auto 12px; }
+ .dashboard-shell .ud-wheel { grid-template-columns:minmax(0,1fr) 174px minmax(0,1fr); max-width:420px; margin:14px auto 10px; }
  .dashboard-shell .ud-wheel-center { width:174px; height:174px; }
  .dashboard-shell .ud-betting-grid { grid-template-columns:1fr; grid-auto-rows:1fr; }
- .dashboard-shell .ud-focus .ud-panel-heading { padding:17px 19px; }
+ .dashboard-shell .ud-focus .ud-panel-heading { padding:13px 16px; }
  .dashboard-shell .ud-panel-heading > span:not(.ud-tag) { font-size:10px; }
 }
 @media(max-width:650px) {
  .dashboard-shell .ud-hero { display:block; padding:23px 20px; min-height:240px; }
  .dashboard-shell .ud-hero-copy { max-width:88%; }
- .dashboard-shell .ud-hero h1 { font-size:clamp(26px, 7.2vw, 44px); }
+ .dashboard-shell .ud-hero h1 { font-size:clamp(24px, 6.2vw, 38px); }
  .dashboard-shell .ud-hero-meta { gap:13px; margin-top:18px; }
  .dashboard-shell .ud-section-heading h2 { font-size:var(--type-section-title); }
  .dashboard-shell .ud-forecast .forecast-controls { justify-content:flex-start; width:100%; }

@@ -1,10 +1,17 @@
-.dashboard-shell .season-pulse { margin: 0 0 18px; }
+.dashboard-shell .season-pulse { position:relative; min-width:0; margin:0 0 18px; }
 .dashboard-shell .pulse-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; color:#b7cad7; font-size:10px; font-weight:700; letter-spacing:1.5px; }
 .dashboard-shell .pulse-heading b { color:#698395; font-weight:500; }
 .dashboard-shell .pulse-heading label { display:flex; align-items:center; gap:8px; font-size:10px; letter-spacing:.2px; }
-.dashboard-shell .pulse-heading select { max-width:160px; border:1px solid #365061; border-radius:6px; padding:5px 8px; color:#dceaf3; background:#102432; font:inherit; }
-.dashboard-shell .pulse-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.dashboard-shell .pulse-heading select,.dashboard-shell .pulse-week-select { max-width:160px; border:1px solid #365061; border-radius:6px; padding:5px 8px; color:#dceaf3; background:#102432; font:inherit; }
+.dashboard-shell .pulse-week-select { font:500 10px var(--font-ui); }
+.dashboard-shell .pulse-tools,.dashboard-shell .pulse-navigation { display:flex; align-items:center; gap:6px; }
+.dashboard-shell .pulse-navigation button { display:grid; place-items:center; width:30px; height:30px; padding:0; border:1px solid #365061; border-radius:6px; background:#102432; color:#b7d9ec; cursor:pointer; }
+.dashboard-shell .pulse-navigation button:hover:not(:disabled) { color:#a5e3ff; border-color:#73d0ff; }
+.dashboard-shell .pulse-navigation button:disabled { opacity:.4; cursor:default; }
+.dashboard-shell .pulse-navigation button:focus-visible,.dashboard-shell .pulse-grid:focus-visible { outline:2px solid #73d0ff; outline-offset:2px; }
+.dashboard-shell .pulse-grid { --pulse-gap:14px; position:relative; display:grid; grid-auto-flow:column; grid-auto-columns:calc((100% - 2 * var(--pulse-gap)) / 3); gap:var(--pulse-gap); overflow-x:auto; padding-bottom:6px; scroll-snap-type:x mandatory; scroll-behavior:smooth; scrollbar-width:thin; scrollbar-color:#365061 transparent; }
 .dashboard-shell .pulse-card { min-width:0; padding:16px 18px 12px; border:1px solid #344b58; border-radius:12px; background:linear-gradient(120deg,#152732,#101e27); box-shadow:inset 0 1px 0 #ffffff08,0 6px 18px #00000014; color:#edf5fa; }
+.dashboard-shell .pulse-grid > .pulse-card { scroll-snap-align:start; }
 .dashboard-shell .pulse-card-top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
 .dashboard-shell .pulse-card h3 { color:#e4ecf1; margin:0; font:600 12px/1.4 var(--font-display); letter-spacing:.9px; text-transform:uppercase; }
 .dashboard-shell .pulse-badge { color:#8eaaba; font:600 8px/1.4 var(--font-ui); letter-spacing:.5px; white-space:nowrap; }
@@ -20,6 +27,7 @@
 .dashboard-shell .pulse-card-foot a { color:#7dcfff; text-decoration:none; }
 .dashboard-shell .pulse-positive { color:#6dd5ad; }
 .dashboard-shell .pulse-negative { color:#f49a96; }
+.dashboard-shell .pulse-prior { display:inline-flex; flex-wrap:wrap; gap:3px 7px; }
 .dashboard-shell .pulse-form { display:flex; flex-wrap:wrap; gap:3px; margin-top:9px; }
 .dashboard-shell .pulse-form > span { display:grid; place-items:center; width:17px; height:17px; border-radius:3px; font:700 8px var(--font-ui); }
 .dashboard-shell .pulse-form .won { background:#65d2ab24; color:#77dbb6; }
@@ -34,10 +42,30 @@
 .dashboard-shell .pulse-consensus { height:76px; display:flex; align-items:flex-end; justify-content:flex-end; gap:3px; }
 .dashboard-shell .pulse-consensus > span { flex:1; max-width:13px; min-width:2px; background:#437791; border-radius:2px 2px 0 0; }
 .dashboard-shell .pulse-consensus .unanimous { background:linear-gradient(#a3e7ff,#4db3e5); box-shadow:0 0 7px #6ccaff18; }
+.dashboard-shell .pulse-sgp-visual { min-width:0; }
+.dashboard-shell .pulse-sgp-chart { display:block; width:min(100%,118px); margin-inline:auto; fill:none; stroke-width:17; }
+.dashboard-shell .pulse-sgp-track { stroke:#294756; }
+.dashboard-shell .pulse-sgp-hit { --pulse-sgp-color:#73d9b3; }
+.dashboard-shell .pulse-sgp-close { --pulse-sgp-color:#f2c77f; }
+.dashboard-shell .pulse-sgp-off { --pulse-sgp-color:#ed8d89; }
+.dashboard-shell .pulse-sgp-chart path:not(.pulse-sgp-track) { stroke:var(--pulse-sgp-color); }
+.dashboard-shell .pulse-sgp-legend { display:grid; gap:3px; max-width:156px; padding:0; margin:2px auto 0; list-style:none; color:#afc2cf; font-size:10px; }
+.dashboard-shell .pulse-sgp-legend li { display:grid; grid-template-columns:6px minmax(0,1fr) auto; align-items:center; gap:5px; }
+.dashboard-shell .pulse-sgp-legend i { width:6px; height:6px; border-radius:50%; background:var(--pulse-sgp-color); }
+.dashboard-shell .pulse-sgp-legend b { color:#e4ecf1; font-variant-numeric:tabular-nums; }
+.dashboard-shell .pulse-breakdown { display:grid; gap:5px; text-align:left; color:#afc2cf; font-size:11px; font-variant-numeric:tabular-nums; }
+.dashboard-shell .pulse-breakdown > div { display:grid; grid-template-columns:1fr auto; gap:8px; align-items:center; padding:5px 0; }
+.dashboard-shell .pulse-breakdown b { color:#e4ecf1; text-align:right; }
+.dashboard-shell .pulse-card-main.pulse-confidence-main { grid-template-columns:minmax(0,1fr); }
+.dashboard-shell .pulse-confidence > div { grid-template-columns:58px minmax(18px,1fr) 40px minmax(64px,auto); }
+.dashboard-shell .pulse-confidence small { color:#afc2cf; text-align:right; white-space:nowrap; }
+.dashboard-shell .pulse-confidence-track { height:5px; border-radius:4px; background:#69cfff24; overflow:hidden; }
+.dashboard-shell .pulse-confidence-track i { display:block; height:100%; border-radius:inherit; background:#73d0ff; }
 .dashboard-shell .pulse-error { color:#c6d6e0; font-size:12px; }
 .dashboard-shell .pulse-error button { color:#85d2ff; background:none; border:0; text-decoration:underline; cursor:pointer; }
 .dashboard-shell .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
 @media (max-width:1100px) and (min-width:651px) {
+ .dashboard-shell .pulse-grid { grid-auto-columns:calc((100% - var(--pulse-gap)) / 2); }
  .dashboard-shell .pulse-card { padding:12px; }
  .dashboard-shell .pulse-card-main { grid-template-columns:1fr; gap:2px; }
  .dashboard-shell .pulse-value { font-size:36px; }
@@ -45,9 +73,26 @@
  .dashboard-shell .pulse-badge { font-size:7px; }
 }
 @media (max-width:650px) {
- .dashboard-shell .pulse-grid { grid-template-columns:1fr; gap:10px; }
+ .dashboard-shell .pulse-grid { --pulse-gap:10px; grid-auto-columns:min(92%,420px); }
  .dashboard-shell .pulse-card-main { grid-template-columns:minmax(115px,1fr) minmax(90px,1fr); min-height:85px; }
  .dashboard-shell .pulse-value { font-size:38px; }
  .dashboard-shell .pulse-heading { flex-wrap:wrap; }
  .dashboard-shell .pulse-card { padding:15px 16px 12px; }
 }
+@media (prefers-reduced-motion: reduce) {
+ .dashboard-shell .pulse-grid { scroll-behavior:auto; }
+}
+.dashboard-shell .pulse-ridges { display:grid; grid-template-columns:minmax(0,1fr) minmax(82px,auto); column-gap:10px; margin-top:10px; }
+.dashboard-shell .pulse-ridge-chart { display:block; width:100%; height:100px; overflow:visible; }
+.dashboard-shell .pulse-ridge-touchdowns { --ridge-color:#8bdcff; }
+.dashboard-shell .pulse-ridge-yardage { --ridge-color:#73d9b3; }
+.dashboard-shell .pulse-ridge-receptions { --ridge-color:#b4a7f3; }
+.dashboard-shell .pulse-ridge-guide { stroke:#8eb3ca40; }
+.dashboard-shell .pulse-ridge-cursor { stroke:#cfe5f478; stroke-dasharray:3 3; }
+.dashboard-shell .pulse-ridge-fill { fill:var(--ridge-color); opacity:.22; }
+.dashboard-shell .pulse-ridge-line { fill:none; stroke:var(--ridge-color); stroke-width:1.5; vector-effect:non-scaling-stroke; }
+.dashboard-shell .pulse-ridge-point { fill:var(--ridge-color); }
+.dashboard-shell .pulse-ridge-values { display:grid; gap:2px; grid-template-rows:repeat(3,1fr); color:#a9c1d0; font-size:9px; line-height:1.2; }
+.dashboard-shell .pulse-ridge-values b { display:block; color:var(--ridge-color); font-variant-numeric:tabular-nums; }
+.dashboard-shell .pulse-ridge-values small { font-size:9px; }
+.dashboard-shell .pulse-ridge-weeks { display:flex; justify-content:space-between; color:#8ba6b7; font-size:9px; padding-inline:2.5%; }

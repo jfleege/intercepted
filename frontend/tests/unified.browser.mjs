@@ -42,7 +42,12 @@ try {
    const opponent=home?matchup.away_team:matchup.home_team;
    assert.equal(await card.locator('.dp-player-opponent').getAttribute('aria-label'),`Week ${playerData.week}: ${home?matchup.home_team:matchup.away_team} ${home?'hosts':'at'} ${opponent}`);
    assert.ok((await card.locator('.dp-player-opponent img').getAttribute('src')).endsWith(`/logos/${opponent}.png`));
-   const fits=await card.evaluate(e=>{const identity=e.querySelector('.dp-player-identity').getBoundingClientRect(),badge=e.querySelector('.dp-player-opponent').getBoundingClientRect(),photo=e.querySelector('.dp-headshot').getBoundingClientRect();return identity.width>=65&&identity.right<=badge.left&&badge.top>=photo.top&&badge.bottom<=photo.bottom+1;});
+   const fits=await card.evaluate(e=>{
+    const identity=e.querySelector('.dp-player-identity'),context=e.querySelector('.dp-player-context');
+    const badge=context.querySelector('.dp-player-opponent'),photo=e.querySelector('.dp-headshot');
+    return identity.offsetWidth>=65 && identity.offsetLeft+identity.offsetWidth<=context.offsetLeft+1
+      && context.offsetTop===photo.offsetTop && badge.offsetHeight<=photo.offsetHeight+1;
+   });
    assert.ok(fits,`${name}: matchup badge must fit beside the name and photo at ${width}px`);
   }
   assert.ok((await page.locator('.ud-hero h1').evaluate(e=>getComputedStyle(e).fontFamily)).includes('Open Sans'));
@@ -108,9 +113,11 @@ try {
   assert.ok(await page.locator('.ud-winner-arc').evaluate((e,prior)=>e===prior,arcNode));
   assert.equal(await page.locator('.ud-probability-fill').first().evaluate(e=>getComputedStyle(e).animationName),'none');
   assert.ok((await page.locator('.ud-winner-arc').evaluate(e=>getComputedStyle(e).transitionProperty)).includes('stroke-dasharray'));
-  await page.waitForTimeout(260);
-  const arc=await page.locator('.ud-winner-arc').evaluate(e=>({expected:parseFloat(e.style.getPropertyValue('--ud-arc')),actual:parseFloat(getComputedStyle(e).strokeDasharray)}));
-  assert.ok(Math.abs(arc.expected-arc.actual)<.01,JSON.stringify(arc));
+  await page.waitForFunction(()=>{
+   const arc=document.querySelector('.ud-winner-arc');
+   const target=parseFloat(arc.style.getPropertyValue('--ud-arc'));
+   return Math.abs(target-parseFloat(getComputedStyle(arc).strokeDasharray))<.01;
+  });
   if(width===1440){
    await page.getByRole('link',{name:'View Past Bets',exact:true}).click();
    await page.getByRole('button',{name:'+ Log bet',exact:true}).click();

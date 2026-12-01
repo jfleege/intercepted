@@ -1,12 +1,12 @@
 {
-  "created_at": "2026-11-30T20:50:15.861930+00:00",
+  "created_at": "2026-12-01T07:05:24.841651+00:00",
   "models": {
     "anytime_td": {
       "calibration_cutoff": [
         2026,
-        11
+        12
       ],
-      "calibration_samples": 3382,
+      "calibration_samples": 3722,
       "features": [
         "recent_yards",
         "season_yards",
@@ -33,7 +33,7 @@
         "is_te"
       ],
       "method": "standardized logistic regression + held-out sigmoid calibration",
-      "sha256": "2300636967e2adb1a1c94cb76161e27b649145c3d815b196d07ab1c38692eea6",
+      "sha256": "b4b686c0db4e3106abe2c3e0803c43f473fdbc5808d4814894e3dc66c8b89438",
       "training_cutoff": [
         2025,
         18
@@ -43,9 +43,9 @@
     "passing_td": {
       "calibration_cutoff": [
         2026,
-        11
+        12
       ],
-      "calibration_samples": 367,
+      "calibration_samples": 401,
       "features": [
         "recent_yards",
         "season_yards",
@@ -72,7 +72,7 @@
         "is_te"
       ],
       "method": "standardized logistic regression + held-out sigmoid calibration",
-      "sha256": "2f18c9eaf7283cadadafc85375bebd04789c36ce59c5d65268b372c2af06806b",
+      "sha256": "726d3342a4e0b1a26d720da7a59beb72be1f17a816cc5c7fe1b5d2ff99c7f3b9",
       "training_cutoff": [
         2025,
         18
@@ -82,9 +82,9 @@
     "passing_two_td": {
       "calibration_cutoff": [
         2026,
-        11
+        12
       ],
-      "calibration_samples": 367,
+      "calibration_samples": 401,
       "features": [
         "recent_yards",
         "season_yards",
@@ -113,7 +113,7 @@
         "season_pass_two_td"
       ],
       "method": "standardized logistic regression + held-out sigmoid calibration",
-      "sha256": "cd01ca34bdc3a1f6a4120e24859e026ab365a4cd7fc5577f61b6040dcf8fa251",
+      "sha256": "086b45cb0a2e6ef145b6d7704be4a926c41feb38e9819192f8f8e6f6d4884fae",
       "training_cutoff": [
         2025,
         18
@@ -123,9 +123,9 @@
     "passing_yards": {
       "calibration_cutoff": [
         2026,
-        11
+        12
       ],
-      "calibration_samples": 367,
+      "calibration_samples": 401,
       "features": [
         "recent_yards",
         "season_yards",
@@ -152,7 +152,7 @@
         "is_te"
       ],
       "method": "histogram gradient boosting + held-out absolute-residual intervals",
-      "sha256": "12cab028e03a188931e78fb02ed73e180be8eca6b934b186a9996db716844c30",
+      "sha256": "7c65bd049a488bd6cec298ab65529511a86d776949740cf7f73905084d20fc30",
       "training_cutoff": [
         2025,
         18
@@ -162,9 +162,9 @@
     "rb_receiving_yards": {
       "calibration_cutoff": [
         2026,
-        11
+        12
       ],
-      "calibration_samples": 858,
+      "calibration_samples": 949,
       "features": [
         "recent_yards",
         "season_yards",
@@ -191,7 +191,7 @@
         "is_te"
       ],
       "method": "histogram gradient boosting + held-out absolute-residual intervals",
-      "sha256": "447bd42f99c54ea77043fb95ae58569b9f109b62d5eab4120505cdbb1aafbb97",
+      "sha256": "8f8c7a8fcb7f509c3d3c78373eb74c6e8f45faa5892118921b79a1be98235571",
       "training_cutoff": [
         2025,
         18
@@ -201,9 +201,9 @@
     "receiving_yards": {
       "calibration_cutoff": [
         2026,
-        11
+        12
       ],
-      "calibration_samples": 2157,
+      "calibration_samples": 2372,
       "features": [
         "recent_yards",
         "season_yards",
@@ -230,7 +230,7 @@
         "is_te"
       ],
       "method": "histogram gradient boosting + held-out absolute-residual intervals",
-      "sha256": "f7e3be089a245a55b1e81dfa6ceac5fbedad157f565740185ad13d05f1e32f74",
+      "sha256": "a43869098d1a42fa576a73f0ea15a6df00452bc8adc829d7ccc77ff96d224f09",
       "training_cutoff": [
         2025,
         18
@@ -240,9 +240,9 @@
     "receptions": {
       "calibration_cutoff": [
         2026,
-        11
+        12
       ],
-      "calibration_samples": 3015,
+      "calibration_samples": 3321,
       "features": [
         "recent_yards",
         "season_yards",
@@ -273,7 +273,7 @@
         "season_targets"
       ],
       "method": "histogram gradient boosting + held-out absolute-residual intervals",
-      "sha256": "03ee050efea5c6e97115edf9e051b8ab1359a3265babe7d05331d86e503d80e7",
+      "sha256": "dee7fccfb638bf0484f7d16f85cc6351716e4b2df39667f1da46c0f49cba3b86",
       "training_cutoff": [
         2025,
         18
@@ -283,9 +283,9 @@
     "rushing_yards": {
       "calibration_cutoff": [
         2026,
-        11
+        12
       ],
-      "calibration_samples": 858,
+      "calibration_samples": 949,
       "features": [
         "recent_yards",
         "season_yards",
@@ -312,7 +312,7 @@
         "is_te"
       ],
       "method": "histogram gradient boosting + held-out absolute-residual intervals",
-      "sha256": "326cf2b83ae946e7f6047f3a27e23f84b321bb05f4160c611780f22b8999b98c",
+      "sha256": "c10e79cbcbc10cabc8ab87c78954bb72e4a3e53d6b53bfb74cc06edfe1bd3c75",
       "training_cutoff": [
         2025,
         18
@@ -322,9 +322,9 @@
     "scoring": {
       "calibration_cutoff": [
         2026,
-        11
+        12
       ],
-      "calibration_samples": 326,
+      "calibration_samples": 358,
       "features": [
         "own_points_recent",
         "own_points_season",
@@ -341,7 +341,7 @@
         "week"
       ],
       "method": "histogram gradient boosting + held-out absolute-residual intervals",
-      "sha256": "79d594b3077be96ce16380335159a47e3becfc413c8813b7bd570e6a54a6cba8",
+      "sha256": "df8cc96c7338c4b453f41dfb5abe1cbb1fd2c159d808958661a98c777edc808e",
       "training_cutoff": [
         2025,
         18
@@ -351,10 +351,10 @@
   },
   "notes": "Player estimates are conditional on appearing in the game, not an availability model. Anytime TD means rushing/receiving TD; passing TD is a separate QB event. Ranges target 80% coverage, not guarantees.",
   "source_sha256": {
-    "pbp_current": "01eae41b0df6ace6e0a15755bc65174cdb12b0cc74f437757ec229763be1ef51",
-    "players_current": "56bd5a0718463935591672a48e73f8f5a1c23bb1d0066baeeaa09f47b20b3e3d",
+    "pbp_current": "bcaa942070097b8ce8210f84c20b45a4195370116d79ed3a20e999b6e08b9ff1",
+    "players_current": "c1935e48cb64225a9873e525cd1ea6603e3acde1a6b16eb8f6a6bfa09332b175",
     "players_historical": "f198cfe1a734cd1946aa12a857c52209e70a11376288cb63a4dc71a0fcc9543c",
-    "schedules_current": "55938e632748856010bf28dcccd58b7332d17c5b269ef0c93e47573fcd6cfa7a",
+    "schedules_current": "3bb5cf9046652bb1143f6d7c1ede756499b349262cd980840dc131c382d4952c",
     "schedules_historical": "9cd42f6c4b09527de338db17383a0e170530e6a34065036ab17b0566daf1778e"
   },
   "status": "experimental",
@@ -684,5 +684,5 @@
       }
     }
   },
-  "version": "c5f8da2d84aa8241"
+  "version": "ab22fd798e1a5f9a"
 }

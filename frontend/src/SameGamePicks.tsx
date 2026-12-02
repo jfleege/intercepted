@@ -60,10 +60,10 @@ export default function SameGamePicks({season, week, gameId, compact = false}: {
         : !counts.length && <p className="sgp-muted">{board.reason}</p>}
       {counts.length > 0 && <>
         <div className="sgp-controls">
-          <label><span>Legs</span><select value={activeCount} onChange={event => setCount(Number(event.target.value))}>
+          <label><span>Legs</span><select aria-label="Legs" value={activeCount} onChange={event => setCount(Number(event.target.value))}>
             {counts.map(n => <option key={n} value={n}>{n}</option>)}
           </select></label>
-          {marketOptions && <label><span>Include market</span><select value={focused ? market : ''} onChange={event => setMarket(event.target.value)}>
+          {marketOptions && <label><span>Include market</span><select aria-label="Include market" value={focused ? market : ''} onChange={event => setMarket(event.target.value)}>
             <option value="">All markets</option>
             {Object.entries(marketLabels).filter(([stat]) => marketOptions[stat]).map(([stat, label]) => <option key={stat} value={stat}>{label}</option>)}
           </select></label>}

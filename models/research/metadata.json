@@ -1,5 +1,5 @@
 {
-  "created_at": "2026-12-02T05:00:50.526687+00:00",
+  "created_at": "2026-12-02T07:42:09.812353+00:00",
   "models": {
     "anytime_td": {
       "calibration_cutoff": [
@@ -33,7 +33,7 @@
         "is_te"
       ],
       "method": "standardized logistic regression + held-out sigmoid calibration",
-      "sha256": "2e5d7133e0adf5d553e17149b9851112374020e947c11409dc8bd46770d26308",
+      "sha256": "b4b686c0db4e3106abe2c3e0803c43f473fdbc5808d4814894e3dc66c8b89438",
       "training_cutoff": [
         2025,
         18
@@ -72,7 +72,7 @@
         "is_te"
       ],
       "method": "standardized logistic regression + held-out sigmoid calibration",
-      "sha256": "16336977cecc6610a22295b6c8c058ee7a42dd1b395ffd765299bcf1b3107fc0",
+      "sha256": "726d3342a4e0b1a26d720da7a59beb72be1f17a816cc5c7fe1b5d2ff99c7f3b9",
       "training_cutoff": [
         2025,
         18
@@ -113,7 +113,7 @@
         "season_pass_two_td"
       ],
       "method": "standardized logistic regression + held-out sigmoid calibration",
-      "sha256": "b20f3e4e44af7ca79fc84e46f21ead919a4941ce7c38824ad5af48b3d1126528",
+      "sha256": "086b45cb0a2e6ef145b6d7704be4a926c41feb38e9819192f8f8e6f6d4884fae",
       "training_cutoff": [
         2025,
         18
@@ -230,7 +230,7 @@
         "is_te"
       ],
       "method": "standardized logistic regression + held-out sigmoid calibration",
-      "sha256": "e5743fe0c6e1752fee3d2f8958bd71757f8e1a119efc5458f95e77b037f0d5d4",
+      "sha256": "46a52edbf258066cb2aaae4f826052c02cc5ba9da9b5b647d9e307e61e4cb6f4",
       "training_cutoff": [
         2025,
         18
@@ -319,6 +319,49 @@
       ],
       "training_samples": 36915
     },
+    "receptions_1_plus": {
+      "calibration_cutoff": [
+        2026,
+        12
+      ],
+      "calibration_samples": 3321,
+      "features": [
+        "recent_yards",
+        "season_yards",
+        "last10_yards",
+        "recent_usage",
+        "season_usage",
+        "yards_per_opportunity",
+        "recent_any_td",
+        "recent_pass_td",
+        "season_any_td",
+        "season_pass_td",
+        "appearances",
+        "season_appearances",
+        "opp_pass",
+        "opp_rush",
+        "opp_points",
+        "team_points",
+        "home",
+        "rest",
+        "week",
+        "is_qb",
+        "is_rb",
+        "is_wr",
+        "is_te",
+        "recent_receptions",
+        "season_receptions",
+        "recent_targets",
+        "season_targets"
+      ],
+      "method": "standardized logistic regression + held-out sigmoid calibration",
+      "sha256": "cea7b4ba28d35a8a7f07c622ea7feccd7a379d4123afd2c3eb21ac1dcaa37b94",
+      "training_cutoff": [
+        2025,
+        18
+      ],
+      "training_samples": 36915
+    },
     "receptions_2_plus": {
       "calibration_cutoff": [
         2026,
@@ -355,7 +398,7 @@
         "season_targets"
       ],
       "method": "standardized logistic regression + held-out sigmoid calibration",
-      "sha256": "a91e569e984525825eaf5483c235b520983e7c73abb2fe8f8186775accc2905b",
+      "sha256": "ea9c182423aba6d7093a10fca3b66053392fd65ebf977e4fb16182dfd7afae61",
       "training_cutoff": [
         2025,
         18
@@ -398,7 +441,7 @@
         "season_targets"
       ],
       "method": "standardized logistic regression + held-out sigmoid calibration",
-      "sha256": "2d62e33c239fe6bbcd242d5f7b31ebcd57814872b44123639891380d90552e8a",
+      "sha256": "916c0790404b07d4ee5e74c725940c90460368f4f088b3dea8a895db16bd4ce8",
       "training_cutoff": [
         2025,
         18
@@ -441,7 +484,7 @@
         "season_targets"
       ],
       "method": "standardized logistic regression + held-out sigmoid calibration",
-      "sha256": "d22b0b6556f9ef514e8757cf470e395d216a26b782e242da81c74c2da60861dd",
+      "sha256": "954f3d5c7f56c959d4e237eb2468f58546ecdc431d6f24796a670615fc82932b",
       "training_cutoff": [
         2025,
         18
@@ -484,7 +527,7 @@
         "season_targets"
       ],
       "method": "standardized logistic regression + held-out sigmoid calibration",
-      "sha256": "bd5deaa635358098ec8c1916b488a7122caa36387ec53effb07a8a25e1cae8a9",
+      "sha256": "7ad126ff11dff427ca58352820eec779acff29b89c35850ec991ce6c93bf406e",
       "training_cutoff": [
         2025,
         18
@@ -527,7 +570,50 @@
         "season_targets"
       ],
       "method": "standardized logistic regression + held-out sigmoid calibration",
-      "sha256": "d9a55fa8fc86861523b269552df9740f5c9033c6bd69089b36760bd40b04f953",
+      "sha256": "a33936090e59f0acc9402bfb0d899716a8e3fb6b634be5d7b0b671f7201cd52b",
+      "training_cutoff": [
+        2025,
+        18
+      ],
+      "training_samples": 36915
+    },
+    "receptions_7_plus": {
+      "calibration_cutoff": [
+        2026,
+        12
+      ],
+      "calibration_samples": 3321,
+      "features": [
+        "recent_yards",
+        "season_yards",
+        "last10_yards",
+        "recent_usage",
+        "season_usage",
+        "yards_per_opportunity",
+        "recent_any_td",
+        "recent_pass_td",
+        "season_any_td",
+        "season_pass_td",
+        "appearances",
+        "season_appearances",
+        "opp_pass",
+        "opp_rush",
+        "opp_points",
+        "team_points",
+        "home",
+        "rest",
+        "week",
+        "is_qb",
+        "is_rb",
+        "is_wr",
+        "is_te",
+        "recent_receptions",
+        "season_receptions",
+        "recent_targets",
+        "season_targets"
+      ],
+      "method": "standardized logistic regression + held-out sigmoid calibration",
+      "sha256": "af020a5efc92118c68224b315114c398ce6af197b7ecaf055bd8ac623e3c0abe",
       "training_cutoff": [
         2025,
         18
@@ -570,7 +656,7 @@
         "season_targets"
       ],
       "method": "standardized logistic regression + held-out sigmoid calibration",
-      "sha256": "1202b2c3f729dbadade5682e4ab65b0ba929624ca70b17c85beb57a30b4b0244",
+      "sha256": "3b159572c97bd1ac0d9b719139b59d9f6fe684c51ba46595a07b4a49e8451fd3",
       "training_cutoff": [
         2025,
         18
@@ -609,7 +695,7 @@
         "is_te"
       ],
       "method": "standardized logistic regression + held-out sigmoid calibration",
-      "sha256": "910100f6a105e48e640f034a8dc51125c3b92fafbfeb311a46777dee038963ee",
+      "sha256": "a37ef019bb17905df56d662c059e675d4b23d204e442c579a1e71529bca066e8",
       "training_cutoff": [
         2025,
         18
@@ -688,9 +774,9 @@
   "notes": "Player estimates are conditional on appearing in the game, not an availability model. Anytime TD means rushing/receiving TD; passing TD is a separate QB event. Ranges target 80% coverage, not guarantees.",
   "source_sha256": {
     "pbp_current": "ba914804e65361b511bf5ae4bae19a34d724cd7f31e418fb9ad64a7989be1592",
-    "players_current": "8b28beb371dd87b491dd7fc0b612da3249e81fce87c1f6f5fcb75c6167c11cbc",
+    "players_current": "c7902bf5b65ba81a8475ac3f34b54030f7bca85bb637d280d703563d3cf97f3b",
     "players_historical": "f198cfe1a734cd1946aa12a857c52209e70a11376288cb63a4dc71a0fcc9543c",
-    "schedules_current": "9a8aff3e85e258b28106e548f3d970d66d0fe17e18af4f6661e0073cf8638120",
+    "schedules_current": "678394377552943dba14cf37de039842221042adea86e8e5710dc6b949520184",
     "schedules_historical": "9cd42f6c4b09527de338db17383a0e170530e6a34065036ab17b0566daf1778e"
   },
   "status": "experimental",
@@ -1020,5 +1106,5 @@
       }
     }
   },
-  "version": "618c91b59de88599"
+  "version": "73e0b1c7d3d92f64"
 }

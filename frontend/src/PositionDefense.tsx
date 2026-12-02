@@ -36,9 +36,10 @@ export default function PositionDefense({season, week, opponents, position}: {se
   const first = coverage[0];
   const shared = first && coverage.every(v => v?.games === first.games && v.window_games === first.window_games);
   return <section className="mr-defense" aria-label="Opponent defense by position">
-    <div className="mr-defense-controls"><h4>Opponent defense by position</h4>
-      <Segmented role="group" aria-label="Defense position">{(Object.keys(fields) as Position[]).map(p => <button type="button" key={p} aria-pressed={selected === p} onClick={() => setOverride({filter:position, position:p})}>{p}</button>)}</Segmented>
-      <Segmented role="group" aria-label="Defense history window">{[['last3','Last 3'],['last5','Last 5'],['season','Season']].map(([key,label]) => <button type="button" key={key} aria-pressed={window === key} onClick={() => setWindow(key)}>{label}</button>)}</Segmented>
+    <h4>Opponent defense by position</h4>
+    <div className="mr-defense-controls">
+      <Segmented className="mr-compact-segments" role="group" aria-label="Defense position">{(Object.keys(fields) as Position[]).map(p => <button type="button" key={p} aria-pressed={selected === p} onClick={() => setOverride({filter:position, position:p})}>{p}</button>)}</Segmented>
+      <Segmented className="mr-compact-segments" role="group" aria-label="Defense history window">{[['last3','Last 3'],['last5','Last 5'],['season','Season']].map(([key,label]) => <button type="button" key={key} aria-pressed={window === key} onClick={() => setWindow(key)}>{label}</button>)}</Segmented>
     </div>
     {values.some(Boolean) ? <><div className="mr-table-scroll"><table>
       <thead><tr><th scope="col">Allowed per game</th>{opponents.map((code,i) => <th scope="col" key={code}>{code} defense <small>vs {opponents[1-i]} {selected}s</small></th>)}</tr></thead>

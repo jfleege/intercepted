@@ -43,6 +43,18 @@ def read(path):
     return json.loads(path.read_text()) if path.exists() else {}
 
 
+def receiver_line_minimums(player):
+    # Each market uses its own projected workload so receiving backs and tight
+    # ends can qualify without inheriting a wide receiver's line.
+    receptions = player.get('expected_receptions')
+    yards = player.get('expected_receiving_yards' if player['position'] == 'RB' else 'expected_yards')
+    receptions = receptions if number(receptions) else 0
+    yards = yards if number(yards) else 0
+    catch_minimum = 4 if receptions >= 5 else 3 if receptions >= 3.5 else 2 if receptions >= 2.5 else 1
+    yard_minimum = 40 if yards >= 45 else 25 if yards >= 30 else 15 if yards >= 15 else 10
+    return {'receptions': catch_minimum, 'receiving_yards': yard_minimum}
+
+
 def legs_for(game, report, extensions, contexts):
     candidates = []
     for player in report['players']:
@@ -87,8 +99,9 @@ def legs_for(game, report, extensions, contexts):
                     line = row['threshold']
                     if number(line) and line > 0 and row['basis'] in ('role_aware', 'conditional_baseline'):
                         options.append((stat, line, f'{line:g}+ {unit}', row['probability']))
+        minimums = receiver_line_minimums(player) if player['position'] in ('RB', 'WR', 'TE') else {}
         for stat, line, label, probability in options:
-            if number(probability) and 0 < probability <= 1:
+            if line >= minimums.get(stat, 0) and number(probability) and 0 < probability <= 1:
                 candidates.append(dict(player_id=player_id, name=player['name'], team=team, stat=stat, threshold=line,
                                        label=label, probability=probability, role_verified=role_verified))
     home_prob = game.get('home_win_prob_v5_qb_plus')
@@ -192,8 +205,28 @@ def board(game, report, extensions, now, validated, contexts=None):
         count: {market: combinations(candidates, int(count), market)[0] for market in markets}
         for count in options
     }
+    receivers = {}
+    for leg in candidates:
+        stat = leg['stat']
+        if stat not in ('receptions', 'receiving_yards'):
+            continue
+        player_id = leg['player_id']
+        receiver = receivers.setdefault(player_id, dict(player_id=player_id, name=leg['name'], team=leg['team'],
+                                                        receptions=[], receiving_yards=[]))
+        receiver[stat].append(leg['threshold'])
+    # Use the pregame workload to order the line preview, independently of the selected bundle.
+    def projected_receptions(player):
+        expected = player.get('expected_receptions')
+        return expected if number(expected) else 0
+
+    receiver_lines = []
+    for player in sorted(report['players'], key=projected_receptions, reverse=True):
+        if receiver := receivers.pop(player['player_id'], None):
+            for stat in ('receptions', 'receiving_yards'):
+                receiver[stat] = sorted(set(receiver[stat]))
+            receiver_lines.append(receiver)
     return dict(signal='strong' if strong else 'limited', reason=reason, options=options,
-                market_options=market_options, eligible_for_validation=qualifies and not has_team_leg,
+                market_options=market_options, receiver_lines=receiver_lines, eligible_for_validation=qualifies and not has_team_leg,
                 forecast_at=report['generated_at'])
 
 

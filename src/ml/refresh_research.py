@@ -16,7 +16,7 @@ from src.features.quarter_trends import quarter_trends
 from src.features.player_pool import matchup_pool
 
 
-RECEPTION_LINES = (2, 3, 4, 5, 6, 8)
+RECEPTION_LINES = (1, 2, 3, 4, 5, 6, 7, 8)
 SCORING_TD_EVENTS = {
     'rushing_td_probability': 'rush_td',
     'receiving_td_probability': 'receive_td',

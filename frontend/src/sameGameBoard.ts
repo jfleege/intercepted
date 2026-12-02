@@ -3,8 +3,9 @@ import {fetchSnapshot} from './snapshotCache';
 
 type Signal = 'strong' | 'limited' | 'none';
 type Leg = {stat:string; threshold:number; player_id:string; name:string; team:string; label:string; probability:number; actual?:number};
+type ReceiverLines = {player_id:string; name:string; team:string; receptions:number[]; receiving_yards:number[]};
 type Option = {legs:Leg[]; lower:number; upper:number; result:'pending' | 'hit' | 'miss' | 'incomplete' | 'cancelled' | 'push'};
-export type Board = {signal:Signal; reason:string; options:Record<string, Option[]>; market_options?:Record<string, Record<string, Option>>; kickoff:string; forecast_at?:string; saved_at:string};
+export type Board = {signal:Signal; reason:string; options:Record<string, Option[]>; market_options?:Record<string, Record<string, Option>>; receiver_lines?:ReceiverLines[]; kickoff:string; forecast_at?:string; saved_at:string};
 type Snapshot = {season:number; week:number; games:Record<string, Board>};
 const maxAge = 72 * 60 * 60 * 1000;
 

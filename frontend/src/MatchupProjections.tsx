@@ -4,6 +4,7 @@ import TeamMark from './TeamMark';
 import { teamStyle } from './teamPalette';
 import type { CSSProperties } from 'react';
 import PositionDefense from './PositionDefense';
+import SameGamePicks from './SameGamePicks';
 import { fetchSnapshot } from "./snapshotCache";
 import { useEffect, useId, useRef, useState } from 'react';
 
@@ -125,8 +126,10 @@ export default function MatchupProjections({ game, mode = 'forecasts' }: {game: 
     <div className="mr-score-grid">{(['away', 'home'] as const).map(s => <section className="mr-score-card" key={s}><span><img src={`${import.meta.env.BASE_URL}logos/${scoring[s].team}.png`} alt=""/>{scoring[s].team} expected points</span><strong>{scoring[s].expected_points.toFixed(1)}</strong><small>80% range {range(scoring[s].range_80)}</small></section>)}<section className="mr-score-card"><span>Expected game total</span><strong>{scoring.total.toFixed(1)}</strong><small>80% range {range(scoring.total_range_80)}</small></section><section className="mr-score-card"><span>{game.home_team} scoring margin</span><strong>{signed(scoring.home_margin)}</strong><small>80% range {range(scoring.margin_range_80)}</small></section></div>
     <p className="mr-muted">Expected points are averages, not an exact score prediction. Positive home margin means {game.home_team} scores more. {report.validation.scoring.margin.mae >= report.validation.scoring.margin.baseline_mae ? "Margin error did not beat the baseline in the 2025 benchmark." : "See the validation details for benchmark errors."}</p>
     </>}
+    <div className={mode === 'forecasts' ? "mr-matchup-picks-layout" : undefined}>
+    <div className="mr-matchup-outlook">
     <div className="mr-section-title"><div><h3>Individual player outlook</h3><p>Projections assume the player appears.</p></div><button className="mr-show-players" type="button" onClick={e => open({validation:true}, e.currentTarget)}>Model validation</button></div>
-    <Segmented role="group" aria-label="Matchup player position">{['all', ...positions].map(p => <button type="button" key={p} aria-pressed={playerPosition === p} onClick={() => setPlayerPosition(p)}>{p === 'all' ? 'All' : p}</button>)}</Segmented>
+    <Segmented className="mr-compact-segments" role="group" aria-label="Matchup player position">{['all', ...positions].map(p => <button type="button" key={p} aria-pressed={playerPosition === p} onClick={() => setPlayerPosition(p)}>{p === 'all' ? 'All' : p}</button>)}</Segmented>
     <div className="mr-team-columns">{teams.map((team, index) => {
       const roster = prediction.players.filter(p => p.team === team && p.opponent === teams[1-index])
         .sort((a,b) => positions.indexOf(a.position) - positions.indexOf(b.position) || (b.expected_yards ?? -1) - (a.expected_yards ?? -1));
@@ -140,6 +143,9 @@ export default function MatchupProjections({ game, mode = 'forecasts' }: {game: 
       </section>;
     })}</div>
     <PositionDefense season={game.season} week={game.week} opponents={[game.home_team, game.away_team]} position={playerPosition}/>
+    </div>
+    {mode === 'forecasts' && <SameGamePicks season={game.season} week={game.week} gameId={game.game_id} compact/>}
+    </div>
     <dialog ref={dialog} className="mr-outlook-drawer" aria-labelledby={drawerTitle}
       onKeyDown={event => {if (event.key === 'Escape' || event.key === 'Tab') event.stopPropagation();}}
       onClose={() => {setDrawer(null); opener.current?.focus();}}

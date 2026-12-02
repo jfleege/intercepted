@@ -112,6 +112,36 @@ class SameGameTests(unittest.TestCase):
             self.assertTrue(any(leg['stat'] == market for leg in focused['legs']))
             self.assertLess(focused['lower'], picks[0]['lower'])
 
+    def test_receiver_floors_apply_to_both_bundle_search_and_line_preview(self):
+        kickoff = '2026-12-03T01:15:00+00:00'
+        generated = '2026-12-02T20:00:00+00:00'
+        game = dict(game_id='g', home_team='HOU', away_team='IND')
+        players = []
+        extensions = {}
+        for pid, catches, yards in [('lead', 5.1, 60), ('starter', 3.8, 49), ('depth', 1.7, 20)]:
+            players.append(dict(
+                player_id=pid, name=pid, team='HOU', opponent='IND', position='WR', status='available',
+                expected_receptions=catches, expected_yards=yards,
+                reception_thresholds=[dict(threshold=line, probability=1 - .1 * line)
+                                      for line in (1, 2, 3, 4, 5)],
+            ))
+            extensions[('g', pid, 'HOU', 'IND')] = dict(
+                kickoff=kickoff, kind='receiving',
+                thresholds=[dict(threshold=line, probability=p, basis='conditional_baseline')
+                            for line, p in [(15, .9), (25, .85), (40, .8), (50, .6)]],
+            )
+        snapshot = board(game, dict(kickoff=kickoff, generated_at=generated, players=players),
+                         extensions, stamp(generated), False)
+        lines = snapshot['receiver_lines']
+        self.assertEqual([(r['player_id'], r['receptions'][0], r['receiving_yards'][0]) for r in lines],
+                         [('lead', 4, 40), ('starter', 3, 40), ('depth', 1, 15)])
+        by_player = {row['player_id']: row for row in lines}
+        focused = snapshot['market_options']['3']
+        for option in [*snapshot['options']['3'], *focused.values()]:
+            for leg in option['legs']:
+                self.assertIn(leg['threshold'], by_player[leg['player_id']][leg['stat']])
+        self.assertEqual(focused['receiving_yards']['lower'], .5)
+
     def test_team_results_use_final_scores_and_void_a_tie(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

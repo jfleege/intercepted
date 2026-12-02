@@ -202,8 +202,7 @@ button.mr-player-row { cursor: pointer; }
 .mr-player-name { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .mr-player-name b { font-weight: 600; overflow-wrap: anywhere; }
 .mr-player-row .mr-avatar { width: 34px; height: 38px; flex: 0 0 34px; }
-.mr-defense-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
-.mr-defense-controls h4 { margin: 0; }
+.mr-defense-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
 .mr-defense table small { display: block; color: #a5bdcc; font-weight: normal; }
 .mr-defense table td { color: var(--ud-text); font-variant-numeric: tabular-nums; }
 .mr-outlook-drawer {
@@ -247,4 +246,25 @@ button.mr-player-row { cursor: pointer; }
 @media (max-width: 650px) {
   .mr-outlook-drawer { inset: auto 0 0; width: 100%; height: auto; max-height: 85dvh; border-radius: 14px 14px 0 0; box-sizing: border-box; }
   .mr-drawer-content { padding-inline: 14px; padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+}
+
+.mr-matchup-picks-layout { display:grid; gap:14px; align-items:start; }
+.mr-matchup-outlook { min-width:0; }
+.mr-defense > h4 { margin:0 0 8px; }
+.dashboard-shell .mr-compact-segments > button {
+  min-height:26px;
+  padding:0 8px;
+  font:600 .82rem/1.2 var(--font-ui);
+}
+@media (min-width:1100px) {
+  .mr-matchup-picks-layout { grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); }
+  .mr-matchup-picks-layout .mr-player-row { grid-template-columns:minmax(0,1fr) 68px 74px 7px; gap:5px; }
+  .mr-matchup-picks-layout .mr-player-head { font-size:.7rem; }
+  .mr-matchup-picks-layout .mr-player-name { gap:5px; }
+  .mr-matchup-picks-layout .mr-player-name b { overflow-wrap:anywhere; }
+  .mr-matchup-picks-layout .mr-player-row .mr-avatar { width:24px; height:28px; flex-basis:24px; }
+}
+@media (pointer:coarse) {
+  .dashboard-shell .mr-compact-segments > button { min-height:36px; }
+  .dashboard-shell .sgp-controls select { min-height:40px; }
 }

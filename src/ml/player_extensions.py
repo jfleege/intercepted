@@ -14,8 +14,8 @@ from src.features.player_pool import matchup_pool
 THRESHOLDS = {
  'passing': [150, 175, 200, 225, 250, 275, 300],
  'rushing': [20, 25, 35, 50, 60, 75, 90, 100],
- 'receiving': [20, 25, 35, 50, 60, 75, 90, 100],
- 'rb_receiving': [10, 15, 20, 25, 35, 50],
+ 'receiving': [15, 20, 25, 30, 35, 40, 50, 60, 75, 90, 100],
+ 'rb_receiving': [10, 15, 20, 25, 30, 35, 40, 50, 60],
 }
 
 PASS_ATTEMPT_THRESHOLDS = (20, 25, 30, 35, 40)

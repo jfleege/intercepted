@@ -2,8 +2,8 @@ import {useState} from 'react';
 import {useForecastInsights} from './forecastInsightsStore';
 import {sameGameBoardStale, useSameGame} from './sameGameBoard';
 import type {Board} from './sameGameBoard';
-import Segmented from './Segmented';
 import InterfaceIcon from './InterfaceIcon';
+import TeamMark from './TeamMark';
 import ParlayLegs from './ParlayLegs';
 import {sameGameSignal} from './sameGameSignal';
 import './SameGamePicks.css';
@@ -31,7 +31,7 @@ export function SameGameBadge({board}: {board?:Board}) {
   </span>;
 }
 
-export default function SameGamePicks({season, week, gameId}: {season:number; week:number; gameId:string}) {
+export default function SameGamePicks({season, week, gameId, compact = false}: {season:number; week:number; gameId:string; compact?:boolean}) {
   const board = useSameGame(season,week)?.[gameId];
   const {now} = useForecastInsights();
   const [count,setCount] = useState(2);
@@ -42,30 +42,53 @@ export default function SameGamePicks({season, week, gameId}: {season:number; we
   const focused = marketOptions?.[market];
   const options = focused ? [focused] : board?.options[activeCount] ?? [];
   const hasTeamWin = options.some(option => option.legs.some(leg => leg.stat === 'team_win'));
-  return <section className="sgp-panel" aria-label="Same-game picks">
-    <header><div><h3>Same-game picks</h3><p>The strongest lower all-hit bound appears first, followed by alternate markets and lines.</p></div><SameGameBadge board={board}/></header>
+  const receiverLines = board?.receiver_lines ?? [];
+  const renderOption = (option: (typeof options)[number], index: number) =>
+    <article key={option.legs.map(leg => `${leg.player_id}/${leg.stat}/${leg.threshold}`).join(':')}>
+      <header>
+        <h4>{focused ? `Best with ${marketLabels[market as keyof typeof marketLabels].toLowerCase()}` : index === 0 ? 'Top bundle' : `Option ${index + 1}`}</h4>
+        <strong>{pct(option.lower)}–{pct(option.upper)}</strong>
+      </header>
+      <small>All-hit model bounds</small>
+      <ParlayLegs legs={option.legs.map(leg => ({id:leg.player_id,context:leg.stat === 'team_win' ? undefined : leg.team,name:leg.name,market:leg.label,probability:leg.probability,actual:leg.actual}))}/>
+      <small className="sgp-result">{statusLabels[option.result]}</small>
+    </article>;
+  return <section className={`sgp-panel${compact ? ' sgp-compact' : ''}`} aria-label="Same-game picks">
+    <header><h3>Same-game picks</h3><SameGameBadge board={board}/></header>
     {!board ? <p className="sgp-muted">No saved same-game board for this matchup.</p> : <>
       {sameGameBoardStale(board,now) ? <p className="sgp-muted">Pregame projections have aged out. The saved options are shown for reference.</p>
-        : !board.options['2'] && <p className="sgp-muted">{board.reason}</p>}
-      {board.options['2'] && <>
+        : !counts.length && <p className="sgp-muted">{board.reason}</p>}
+      {counts.length > 0 && <>
         <div className="sgp-controls">
-          <Segmented className="sgp-count" role="group" aria-label="Same-game leg count">
-            {counts.map(n => <button key={n} type="button" aria-pressed={activeCount===n} onClick={() => setCount(n)}>{n} legs</button>)}
-          </Segmented>
-          {marketOptions && <select aria-label="Same-game market focus" value={focused ? market : ''} onChange={event => setMarket(event.target.value)}>
+          <label><span>Legs</span><select aria-label="Legs" value={activeCount} onChange={event => setCount(Number(event.target.value))}>
+            {counts.map(n => <option key={n} value={n}>{n}</option>)}
+          </select></label>
+          {marketOptions && <label><span>Include market</span><select aria-label="Include market" value={focused ? market : ''} onChange={event => setMarket(event.target.value)}>
             <option value="">All markets</option>
             {Object.entries(marketLabels).filter(([stat]) => marketOptions[stat]).map(([stat, label]) => <option key={stat} value={stat}>{label}</option>)}
-          </select>}
+          </select></label>}
         </div>
-        <p className="sgp-muted">Chip color uses the leading two-leg option’s lower bound. Green starts at 80%, amber at 70%, and red is below 70% or has no available combo. Longer combinations have their own bounds.</p>
-        <div className="sgp-options">{options.map((option,index) => <article key={option.legs.map(leg => `${leg.player_id}/${leg.stat}/${leg.threshold}`).join(':')}>
-          <header><h4>{focused ? `Best with ${marketLabels[market as keyof typeof marketLabels].toLowerCase()}` : `Option ${index+1}${index===0?' · Best model':''}`}</h4><strong>{pct(option.lower)}–{pct(option.upper)}</strong></header>
-          <small>All-hit bounds given model probabilities</small>
-          <ParlayLegs legs={option.legs.map(leg => ({id:leg.player_id,context:leg.stat === 'team_win' ? undefined : leg.team,name:leg.name,market:leg.label,probability:leg.probability,actual:leg.actual}))}/>
-          <small className="sgp-result">{statusLabels[option.result]}</small>
-        </article>)}</div>
-        {hasTeamWin && <p className="sgp-muted">Team wins use Updated QB+. A tied game voids bundles with a team-win leg for tracking.</p>}
-        <p className="sgp-muted">Player estimates assume those players appear. Bounds allow for dependence between legs and rely on the individual model probabilities. A 0% lower bound means the inputs alone provide no positive floor.</p>
+        <div className="sgp-options">{(compact ? options.slice(0,1) : options).map(renderOption)}</div>
+        {compact && options.length > 1 && <details className="sgp-details">
+          <summary>More bundles</summary>
+          <div className="sgp-options">{options.slice(1).map((option, index) => renderOption(option, index + 1))}</div>
+        </details>}
+        {receiverLines.length > 0 && <div className="sgp-receiver-lines">
+          <h4>Receiver lines</h4>
+          <table><thead><tr><th scope="col">Player</th><th scope="col">Receptions</th><th scope="col">Receiving yards</th></tr></thead>
+            <tbody>{receiverLines.slice(0,3).map(receiver => <tr key={receiver.player_id}>
+              <th scope="row"><span className="sgp-receiver-name"><TeamMark team={receiver.team}/>{receiver.name}</span></th>
+              <td>{receiver.receptions.length ? receiver.receptions.slice(0,3).map(line => <span key={line}>{line}+</span>) : '—'}</td>
+              <td>{receiver.receiving_yards.length ? receiver.receiving_yards.slice(0,3).map(line => <span key={line}>{line}+</span>) : '—'}</td>
+            </tr>)}</tbody>
+          </table>
+        </div>}
+        <details className="sgp-details">
+          <summary>How to read these picks</summary>
+          <p className="sgp-muted">Bundles rank by the lower all-hit bound. Bounds allow for dependence between legs and use individual model probabilities conditional on players appearing. A 0% lower bound means the inputs alone provide no positive floor.</p>
+          <p className="sgp-muted">The chip color uses the leading two-leg option’s lower bound. Green starts at 80%, amber at 70%, and red indicates a lower bound below 70% or no available combo.</p>
+          {hasTeamWin && <p className="sgp-muted">Team wins use Updated QB+. A tied game voids bundles with a team-win leg for tracking.</p>}
+        </details>
       </>}
     </>}
   </section>;

@@ -6,10 +6,12 @@ import type { Game } from './forecastTypes';
 import { MODEL_LABELS, probability } from './predictionModels';
 import type { Model } from './predictionModels';
 import { heroVenue } from './heroVenues';
-import { Goalposts, StadiumBowl, SuperdomeArtwork } from './HeroStadium';
+import { BuccaneerCove, Goalposts, StadiumBowl, StadiumArtwork } from './HeroStadium';
 import { pitch, point, project, projectRoute, surfaceTransform } from './heroPerspective';
 import { TEAM_COLORS, TEAM_NAMES } from './teams';
 import turfTexture from './assets/stadium-turf.webp';
+import superdome from './assets/caesars-superdome.webp';
+import { stadiumRenderFor } from './stadiumRenderFor';
 
 const PERIOD = 10000;
 const roles = ['WR', 'WR', 'TE', 'WR', 'RB', 'QB', 'LT', 'LG', 'C', 'RG', 'RT'];
@@ -58,7 +60,7 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
   const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [visible, setVisible] = useState(true);
   const [hidden, setHidden] = useState(() => document.hidden);
-  const [superdomeReady, setSuperdomeReady] = useState(false);
+  const [loadedArtwork, setLoadedArtwork] = useState<string>();
   const [players, setPlayers] = useState<PlayerExport | null>(null);
   const playIndex = cycle % plays.length;
   const play = plays[playIndex];
@@ -125,8 +127,21 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
   const home = game ? probability(game, model) : null;
   const turfId = useId();
   const { venue, homeLogo } = heroVenue(game);
-  const rendersSuperdome = homeLogo === 'NO' && venue.name === 'Caesars Superdome';
-  const showSuperdome = rendersSuperdome && superdomeReady;
+  const render = stadiumRenderFor(venue.name, game?.season, homeLogo);
+  const isSuperdome = homeLogo === 'NO' && venue.name === 'Caesars Superdome';
+  const artwork = isSuperdome ? superdome : render && `${import.meta.env.BASE_URL}stadiums/${render.slug}.webp`;
+  useEffect(() => {
+    if (!artwork) return;
+    let active = true;
+    const image = new Image();
+    image.src = artwork;
+    image.decode().then(() => {
+      if (active) setLoadedArtwork(artwork);
+    }).catch(() => {}); // Leave the vector stadium visible if the artwork cannot be loaded.
+    return () => { active = false; };
+  }, [artwork]);
+  const showArtwork = !!artwork && artwork === loadedArtwork;
+  const showPaintedField = !isSuperdome || !showArtwork;
   const logo = homeLogo ? `${import.meta.env.BASE_URL}logos/${homeLogo}.png` : null;
   const endZoneColor = homeLogo ? TEAM_COLORS[homeLogo] : undefined;
   const endZoneName = homeLogo ? TEAM_NAMES[homeLogo]?.toUpperCase() : undefined;
@@ -151,10 +166,11 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
             <stop offset="1" stopColor="#0b1925" stopOpacity=".49"/>
           </linearGradient>
         </defs>
-        {(rendersSuperdome || superdomeReady) && <SuperdomeArtwork ready={showSuperdome} onLoad={() => setSuperdomeReady(true)}/>}
-        {!showSuperdome && <StadiumBowl venue={venue}/>}
+        {showArtwork && <StadiumArtwork href={artwork}/>}
+        {!showArtwork && <StadiumBowl venue={venue}/>}
+        {showArtwork && venue.feature === 'ship' && <BuccaneerCove/>}
         <g className="hp-playing-surface">
-          {!showSuperdome && <g className="hp-vector-field">
+          {showPaintedField && <g className={`hp-vector-field${render?.surface === 'turf' ? ' hp-synthetic-turf' : ''}`}>
             <polygon className="hp-field-wall" points={pitch(23, 19, 617, 381)}/>
             <polygon className="hp-boundary" points={pitch(28, 25, 612, 375)} fill={`url(#${turfId})`}/>
             <polygon points={pitch(28, 25, 612, 375)} fill={`url(#${turfId}-grass)`} opacity=".68"/>
@@ -174,18 +190,21 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
                 </g>}
               </g>;
             })}
-            {Array.from({length: 9}, (_, i) => {
-              const x = 125.6 + i * 48.6;
-              const label = (i < 5 ? i + 1 : 9 - i) * 10;
+            {Array.from({length: 19}, (_, i) => {
+              const yards = (i + 1) * 5;
+              const x = 77 + yards * 4.86;
+              const label = Math.min(yards, 100 - yards);
               return <g key={x} className="hp-yard-line">
                 <path d={`M${point(project(x, 25))}L${point(project(x, 375))}`}/>
-                {[57, 348].map(y => <text key={y} transform={surfaceTransform(x, y)} textAnchor="middle">{label}</text>)}
+                {yards % 10 === 0 && [90, 310].map(y => <text key={y}
+                  transform={`${surfaceTransform(x, y)}${y === 90 ? ' rotate(180)' : ''}`} textAnchor="middle">{label}</text>)}
               </g>;
             })}
-            <path className="hp-hash" d={Array.from({length: 49}, (_, i) => [148, 246].map(y => {
-              const x = 86 + i * 9.75;
-              return `M${point(project(x, y))}L${point(project(x, y + 6))}`;
-            }).join('')).join('')}/>
+            <path className="hp-hash" d={Array.from({length: 99}, (_, i) => i + 1).filter(yards => yards % 5 !== 0)
+              .map(yards => [179.77, 220.23].map(y => {
+                const x = 77 + yards * 4.86;
+                return `M${point(project(x, y - 2.19))}L${point(project(x, y + 2.19))}`;
+              }).join('')).join('')}/>
             {logo && <image className="hp-midfield-logo" href={logo} width="114" height="114" x="-57" y="-57"
               transform={surfaceTransform(320, 200)}/>}
           </g>}
@@ -203,7 +222,7 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
             <circle r="10"/><text className="hp-number" textAnchor="middle" y="3">{play.numbers[i]}</text><text className="hp-role" textAnchor="middle" y="-16">{playIndex === 2 && i === 3 ? 'RB' : role}</text>
           </g>)}
         </g>
-        {!showSuperdome && <Goalposts/>}
+        {showPaintedField && <Goalposts/>}
       </svg>
     </div>
     <div className="hp-insight hp-matchup">

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 import test from 'node:test';
 import { heroVenue } from '../src/heroVenues.ts';
+import { stadiumRenderFor } from '../src/stadiumRenderFor.ts';
 
 const game = (home_team, details = {}) => ({game_id: 'fixture', season: 2026, home_team, ...details});
 
@@ -23,4 +24,36 @@ test('international and neutral games use the scheduled venue without a home log
   assert.equal(future.venue, archive.venue);
   assert.equal(heroVenue(game('BUF', {venue:'New Venue',neutral_site:true})).venue.name, 'New Venue');
   assert.equal(heroVenue(game('BUF', {season:2025})).venue.name, 'Highmark Stadium (1973)');
+});
+
+
+const artwork = (team, season = 2026, details = {}) => {
+  const {venue, homeLogo} = heroVenue(game(team, {season, ...details}));
+  return stadiumRenderFor(venue.name, season, homeLogo);
+};
+
+test('every home venue besides the full Superdome render has one matching bowl asset', () => {
+  const teams = readdirSync(new URL('../public/logos', import.meta.url))
+    .filter(file => !/^(OAK|SD|STL)\.png$/.test(file))
+    .map(file => file.slice(0,-4));
+  const files = new Set(readdirSync(new URL('../public/stadiums', import.meta.url)));
+  const expected = new Set();
+  for (const team of teams.filter(team => team !== 'NO')) {
+    const render = artwork(team);
+    assert.ok(render, `Missing render for ${team}`);
+    expected.add(`${render.slug}.webp`);
+  }
+  assert.equal(expected.size, 29);
+  assert.deepEqual(expected, files);
+  assert.equal(artwork('LA'), artwork('LAC'));
+  assert.equal(artwork('NYG'), artwork('NYJ'));
+  assert.equal(artwork('BUF').surface, 'grass');
+  assert.equal(artwork('NYJ').surface, 'turf');
+});
+
+test('historic, neutral-site and changed venues skip current venue artwork', () => {
+  assert.equal(artwork('BUF', 2025), undefined);
+  assert.equal(artwork('LAC', 2026, {venue:'SoFi Stadium', neutral_site:true}), undefined);
+  assert.equal(artwork('JAX', 2027), undefined);
+  assert.equal(artwork('TEN', 2027), undefined);
 });

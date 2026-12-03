@@ -49,15 +49,11 @@
 .hp-routes.is-active { visibility:visible; }
 .hp-route { stroke:#80d5ff; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 0 3px #80d5ff77); }
 .hp-block { stroke:#8eafc1; stroke-width:1; }
-.hp-player path { fill:#123b50; stroke:#95e0ff; stroke-width:1.5; }
-.hp-player .hp-number { fill:#effaff; font:600 8px var(--font-ui); }
-.hp-player .hp-role { fill:#abd5e8; font:600 8px var(--font-ui); letter-spacing:.5px; }
-.hp-lineman path { fill:#122a38; stroke:#6a8c9f; stroke-width:1; }
-.hp-defender path { transform:scale(.77); fill:#553e28; stroke:#e6b65e; stroke-width:1.65; stroke-linejoin:round; }
-.hp-player path { stroke-linejoin:round; }
-.hp-ball { opacity:0; filter:drop-shadow(0 1px 2px #081719); }
-.hp-ball path:first-child { fill:#b97548; stroke:#fff0ce; stroke-width:.85; }
-.hp-ball path:last-child { stroke:#fff0ce; stroke-width:.5; stroke-linecap:round; }
+.hp-player-shadow { fill:#020b15; opacity:.43; }
+.hp-player svg,.hp-defender svg { overflow:hidden; }
+.hp-ball { opacity:0; filter:drop-shadow(0 .5px .35px #081719b0); }
+.hp-ball path:first-child { fill:#75432d; stroke:#492d24; stroke-width:.075; }
+.hp-ball path:last-child { stroke:#d5b99e; stroke-width:.055; stroke-linecap:round; }
 .hp-stand-flash { opacity:0; visibility:hidden; pointer-events:none; }
 .hp-stand-flash.is-on-artwork { visibility:visible; }
 .hp-stand-flash circle:first-child { fill:#c2ddf0; opacity:.28; }
@@ -85,6 +81,7 @@
 .hp-form-row.is-recent i { background:#80d5ff; }
 .hp-empty { display:block; color:#a5bdcc; font:400 11px/1.4 var(--font-ui); }
 @media(min-width:851px) {
+ .hero-playbook.has-buccaneer-cove .hp-matchup { right:clamp(70px,10vw,150px); }
  .dashboard-shell .ud-hero h1 { font-size:clamp(26px,3.32vw,60px); }
 }
 @media(max-width:1100px) {

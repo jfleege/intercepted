@@ -13,6 +13,9 @@ import sys
 from pathlib import Path
 
 import bpy
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from blender_buccaneer_cove import build_buccaneer_cove
 from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Vector
 
@@ -161,7 +164,7 @@ def build_seating(profile, mesh, corner):
             a, b = (axis + tier * 40 for axis in LOWER_AXES)
             height = 5 + tier * 24
             rows = 16 if tier == 0 else 13
-            sections = 10 if side % 2 == 0 else 8
+            sections = 12 if side % 2 == 0 else 8
             left = center - math.pi / 4
             if tier and profile["end"] in ("open-deck", "hawks-nest", "pirate-cove") and side == 3:
                 sections -= 2
@@ -173,6 +176,10 @@ def build_seating(profile, mesh, corner):
                 p = (a + depth, b + depth, height + row * (1.25 + .12 * tier))
                 q = (p[0] + 2.85, p[1] + 2.85, p[2])
                 for section, (start, end) in enumerate(zip(section_angles, section_angles[1:])):
+                    if profile["end"] == "pirate-cove" and side == 1:
+                        midpoint_y = bowl_point((start + end) / 2, a, b, 0, corner).y
+                        if -122 < midpoint_y < 105:
+                            continue
                     section_arc = end - start
                     subdivisions = 4
                     for i in range(subdivisions):
@@ -181,7 +188,11 @@ def build_seating(profile, mesh, corner):
                         strip(mesh, span, p, q, corner, 0)
                         strip(mesh, span, (p[0], p[1], p[2] - 1.25), p, corner, 0)
                         if row == rows - 1:
-                            strip(mesh, span, q, (q[0], q[1], q[2] + 1.5), corner, 1)
+                            strip(mesh, span, q, (q[0], q[1], q[2] + 2.1), corner, 2)
+                            strip(mesh, span, (q[0]-.25, q[1]-.25, q[2]+2.1),
+                                  (q[0]+1.4, q[1]+1.4, q[2]+2.3), corner, 3)
+                            strip(mesh, span, (q[0]+.4, q[1]+.4, q[2]-1.5),
+                                  (q[0]+.4, q[1]+.4, q[2]-.8), corner, 1)
                         if tier and row == 0:
                             previous_rows = 16 if tier == 1 else 13
                             previous_height = 5 + (tier - 1) * 24
@@ -190,21 +201,26 @@ def build_seating(profile, mesh, corner):
                             recess = (a - 1.8, b - 1.8, p[2] - 2.25)
                             strip(mesh, span, previous_edge, recess, corner, 2)
                             strip(mesh, span, recess, p, corner, 3)
-                    if row % 2 == 0:
-                        step = bowl_point(start + .007, *p, corner)
-                        mesh.block(step, tangent(start, p, corner), 3, 3.2, .27, 1)
+                    step = bowl_point(start + .004, p[0]+1.4, p[1]+1.4, p[2], corner)
+                    mesh.block(step, tangent(start, p, corner), 3.5, 2.7, .16, 1)
+                    if row % 4 == 0:
+                        landing = bowl_point(start + .004, p[0]+1.6, p[1]+1.6, p[2], corner)
+                        mesh.block(landing, tangent(start, p, corner), .30, .30, 2.68, 3)
                     span_length = (bowl_point(end, *p, corner) - bowl_point(start, *p, corner)).length
-                    seats = max(6, round(span_length / 2.65))
+                    seats = max(6, round(span_length / 2.38))
                     for angle in arc_spacing(start, end, p, corner, seats)[2:-1]:
                         obj = bowl_point(angle, p[0] + 1.25, p[1] + 1.25, p[2] + .27, corner)
-                        tone = randomizer.choices((4, 5, 6), weights=(6, 2, 1))[0]
+                        tone = randomizer.choices((4, 5, 6), weights=(12, 4, 1))[0]
                         if profile["feature"] == "bleachers":
                             mesh.block(obj, tangent(angle, p, corner), 2.44, 1.23, .29, tone)
                         else:
                             axis = tangent(angle, p, corner)
                             rim = Vector((axis.y, -axis.x, 0))
-                            mesh.block(obj, axis, 1.66, 1.30, .28, tone)
-                            mesh.block(obj + rim * .52 + Vector((0,0,.23)), axis, 1.66,.34,1.02,tone)
+                            mesh.block(obj, axis, 1.84, 1.43, .28, tone)
+                            mesh.block(obj + rim * .52 + Vector((0,0,.23)), axis, 1.84,.42,1.20,tone)
+                        if randomizer.random() < .012:
+                            mesh.block(obj + Vector((0,0,.91)), tangent(angle, p, corner),
+                                       .8,.75,.50,13)
                     if row in (0, rows - 1) and (section + tier) % 3 == 0:
                         theta = (start + end) / 2
                         portal = bowl_point(theta, p[0] - 1.6, p[1] - 1.6, p[2] - 1.3, corner)
@@ -242,9 +258,11 @@ def build_architecture(profile, mesh, corner):
         if roof in ("colonnade", "warehouse", "suite-tower"):
             mesh.block((0, 332, z+20),x_axis,length+8,14,2.7,1)
 
+    if end == "pirate-cove":
+        build_buccaneer_cove(mesh)
     sides = (1,) if end == "south-video" else (-1,) if end == "west-video" else (-1,1)
     for sign in sides:
-        if end not in ("glass","open-deck"):
+        if end not in ("glass","open-deck") and not (end == "pirate-cove" and sign == 1):
             x = sign * (382 if end == "corner-video" else 399)
             y = 150 if end == "corner-video" else 100
             angle = Vector((-.33*sign, 1, 0)).normalized()
@@ -301,22 +319,27 @@ def render(profile, path):
     scene = bpy.context.scene
     seats, accent = srgb(profile["seats"]), srgb(profile["accent"])
     # Mix venue colors into a restrained charcoal base, matching the Superdome palette.
-    seats = tuple(.035 + v * .54 for v in seats)
+    seats = tuple(base + v * .31 for base, v in zip((.038,.051,.063), seats))
     palette = [
         material("Concrete", (.031,.042,.052)),
-        material("Aisles and fascia", (.134,.146,.149)),
+        material("Aisles and fascia", (.092,.104,.114)),
         material("Recessed structure", (.009,.017,.024)),
         material("Roof and steelwork", (.12,.157,.183), metallic=.38),
         material("Seats", seats),
         material("Seats in shadow", tuple(v * .65 for v in seats)),
         material("Seats in light", tuple(v * 1.36 for v in seats)),
-        material("Team ribbon", accent, glow=.65),
+        material("Team ribbon", tuple(.12 + v * .32 for v in accent), glow=.36),
         material("Fixtures", (.65,.78,1), glow=3.2),
         material("Glazing and LED panels", (.045,.087,.12), glow=.25),
         material("Brick facade", (.153,.081,.061)),
         material("Service apron", (.038,.048,.055)),
         material("Equipment and staff", tuple(.041 + v * .58 for v in accent)),
-        material("Staff and equipment highlights", (.26,.22,.17)),
+        material("Staff and equipment highlights", (.32,.27,.19)),
+        material("Ship hull · stained oak", (.13,.056,.025)),
+        material("Ship deck · worn planks", (.25,.136,.062)),
+        material("Ship trim · bronze", (.48,.24,.072), metallic=.30),
+        material("Ship · furled canvas and figurehead", (.57,.45,.32)),
+        material("Ship pennants", (.48,.025,.025)),
     ]
     mesh = Mesh()
     corner = min(.38, .32 + (profile["corner"] - .43) * .22)
@@ -334,7 +357,7 @@ def render(profile, path):
     sun = bpy.data.objects.new("Key light", source)
     scene.collection.objects.link(sun)
     sun.rotation_euler = (.46,-.46,-.30)
-    source.energy = 1.48
+    source.energy = 1.68
     source.angle = .24
     fill = bpy.data.lights.new("Bowl fill", "AREA")
     fill_obj = bpy.data.objects.new("Bowl fill",fill)
@@ -343,7 +366,7 @@ def render(profile, path):
     fill.energy = 2300000
     fill.shape,fill.size = "DISK",320
     scene.render.engine = "CYCLES"
-    scene.cycles.samples = 24
+    scene.cycles.samples = 16
     scene.cycles.adaptive_threshold = .075
     scene.cycles.use_denoising = False
     scene.view_settings.view_transform = "AgX"

@@ -6,7 +6,7 @@ import type { Game } from './forecastTypes';
 import { MODEL_LABELS, probability } from './predictionModels';
 import type { Model } from './predictionModels';
 import { heroVenue } from './heroVenues';
-import { Goalposts, StadiumBowl } from './HeroStadium';
+import { Goalposts, StadiumBowl, SuperdomeArtwork } from './HeroStadium';
 import { pitch, point, project, projectRoute, surfaceTransform } from './heroPerspective';
 import { TEAM_COLORS, TEAM_NAMES } from './teams';
 import turfTexture from './assets/stadium-turf.webp';
@@ -58,6 +58,7 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
   const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [visible, setVisible] = useState(true);
   const [hidden, setHidden] = useState(() => document.hidden);
+  const [superdomeReady, setSuperdomeReady] = useState(false);
   const [players, setPlayers] = useState<PlayerExport | null>(null);
   const playIndex = cycle % plays.length;
   const play = plays[playIndex];
@@ -124,6 +125,8 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
   const home = game ? probability(game, model) : null;
   const turfId = useId();
   const { venue, homeLogo } = heroVenue(game);
+  const rendersSuperdome = homeLogo === 'NO' && venue.name === 'Caesars Superdome';
+  const showSuperdome = rendersSuperdome && superdomeReady;
   const logo = homeLogo ? `${import.meta.env.BASE_URL}logos/${homeLogo}.png` : null;
   const endZoneColor = homeLogo ? TEAM_COLORS[homeLogo] : undefined;
   const endZoneName = homeLogo ? TEAM_NAMES[homeLogo]?.toUpperCase() : undefined;
@@ -148,41 +151,44 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
             <stop offset="1" stopColor="#0b1925" stopOpacity=".49"/>
           </linearGradient>
         </defs>
-        <StadiumBowl venue={venue}/>
+        {(rendersSuperdome || superdomeReady) && <SuperdomeArtwork ready={showSuperdome} onLoad={() => setSuperdomeReady(true)}/>}
+        {!showSuperdome && <StadiumBowl venue={venue}/>}
         <g className="hp-playing-surface">
-          <polygon className="hp-field-wall" points={pitch(23, 19, 617, 381)}/>
-          <polygon className="hp-boundary" points={pitch(28, 25, 612, 375)} fill={`url(#${turfId})`}/>
-          <polygon points={pitch(28, 25, 612, 375)} fill={`url(#${turfId}-grass)`} opacity=".68"/>
-          <polygon points={pitch(28, 25, 612, 375)} fill={`url(#${turfId}-shade)`}/>
-          {Array.from({length: 10}, (_, i) => <polygon key={i} className={i % 2 ? 'hp-turf-bright' : 'hp-turf-dark'}
-            points={pitch(77 + i * 48.6, 25, 77 + (i + 1) * 48.6, 375)}/>)}
-          {[[28, 77], [563, 612]].map(([left, right], index) => {
-            const x = (left + right) / 2;
-            const direction = index === 0 ? -90 : 90;
-            const y = 200;
-            return <g key={left} className="hp-end-zone">
-              <polygon className="hp-end-zones" points={pitch(left, 25, right, 375)} fill={endZoneColor ?? '#102431'}/>
-              {endZoneName && <g transform={`${surfaceTransform(x, y)} rotate(${direction})`}>
-                <text className="hp-end-zone-name" textAnchor="middle" dominantBaseline="central"
-                  textLength={Math.min(181, endZoneName.length * 24)} lengthAdjust="spacingAndGlyphs">{endZoneName}</text>
-                {logo && [-115, 115].map(end => <image key={end} href={logo} x={end - 13} y="-13" width="26" height="26"/>)}
-              </g>}
-            </g>;
-          })}
-          {Array.from({length: 9}, (_, i) => {
-            const x = 125.6 + i * 48.6;
-            const label = (i < 5 ? i + 1 : 9 - i) * 10;
-            return <g key={x} className="hp-yard-line">
-              <path d={`M${point(project(x, 25))}L${point(project(x, 375))}`}/>
-              {[57, 348].map(y => <text key={y} transform={surfaceTransform(x, y)} textAnchor="middle">{label}</text>)}
-            </g>;
-          })}
-          <path className="hp-hash" d={Array.from({length: 49}, (_, i) => [148, 246].map(y => {
-            const x = 86 + i * 9.75;
-            return `M${point(project(x, y))}L${point(project(x, y + 6))}`;
-          }).join('')).join('')}/>
-          {logo && <image className="hp-midfield-logo" href={logo} width="114" height="114" x="-57" y="-57"
-            transform={surfaceTransform(320, 200)}/>}
+          {!showSuperdome && <g className="hp-vector-field">
+            <polygon className="hp-field-wall" points={pitch(23, 19, 617, 381)}/>
+            <polygon className="hp-boundary" points={pitch(28, 25, 612, 375)} fill={`url(#${turfId})`}/>
+            <polygon points={pitch(28, 25, 612, 375)} fill={`url(#${turfId}-grass)`} opacity=".68"/>
+            <polygon points={pitch(28, 25, 612, 375)} fill={`url(#${turfId}-shade)`}/>
+            {Array.from({length: 10}, (_, i) => <polygon key={i} className={i % 2 ? 'hp-turf-bright' : 'hp-turf-dark'}
+              points={pitch(77 + i * 48.6, 25, 77 + (i + 1) * 48.6, 375)}/>)}
+            {[[28, 77], [563, 612]].map(([left, right], index) => {
+              const x = (left + right) / 2;
+              const direction = index === 0 ? -90 : 90;
+              const y = 200;
+              return <g key={left} className="hp-end-zone">
+                <polygon className="hp-end-zones" points={pitch(left, 25, right, 375)} fill={endZoneColor ?? '#102431'}/>
+                {endZoneName && <g transform={`${surfaceTransform(x, y)} rotate(${direction})`}>
+                  <text className="hp-end-zone-name" textAnchor="middle" dominantBaseline="central"
+                    textLength={Math.min(181, endZoneName.length * 24)} lengthAdjust="spacingAndGlyphs">{endZoneName}</text>
+                  {logo && [-115, 115].map(end => <image key={end} href={logo} x={end - 13} y="-13" width="26" height="26"/>)}
+                </g>}
+              </g>;
+            })}
+            {Array.from({length: 9}, (_, i) => {
+              const x = 125.6 + i * 48.6;
+              const label = (i < 5 ? i + 1 : 9 - i) * 10;
+              return <g key={x} className="hp-yard-line">
+                <path d={`M${point(project(x, 25))}L${point(project(x, 375))}`}/>
+                {[57, 348].map(y => <text key={y} transform={surfaceTransform(x, y)} textAnchor="middle">{label}</text>)}
+              </g>;
+            })}
+            <path className="hp-hash" d={Array.from({length: 49}, (_, i) => [148, 246].map(y => {
+              const x = 86 + i * 9.75;
+              return `M${point(project(x, y))}L${point(project(x, y + 6))}`;
+            }).join('')).join('')}/>
+            {logo && <image className="hp-midfield-logo" href={logo} width="114" height="114" x="-57" y="-57"
+              transform={surfaceTransform(320, 200)}/>}
+          </g>}
           <path className="hp-scrimmage" d={`M${point(project(250, 30))}L${point(project(250, 370))}`}/>
           {plays.map((formation, index) => <g key={formation.name} className={`hp-routes${index === playIndex ? ' is-active' : ''}`}>
             {formation.paths.map((d, i) => <path key={i} ref={node => { (routes.current[index] ??= [])[i] = node; }} d={projectRoute(d)} className={i >= 6 ? 'hp-block' : 'hp-route'}/>)}
@@ -197,7 +203,7 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
             <circle r="10"/><text className="hp-number" textAnchor="middle" y="3">{play.numbers[i]}</text><text className="hp-role" textAnchor="middle" y="-16">{playIndex === 2 && i === 3 ? 'RB' : role}</text>
           </g>)}
         </g>
-        <Goalposts/>
+        {!showSuperdome && <Goalposts/>}
       </svg>
     </div>
     <div className="hp-insight hp-matchup">

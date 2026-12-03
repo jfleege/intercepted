@@ -1,5 +1,6 @@
 import { memo, useId } from 'react';
 import ship from './assets/buccaneer-cove-ship.webp';
+import superdome from './assets/caesars-superdome.webp';
 import { Lighthouse, StadiumBackdrop } from './HeroArchitecture';
 import type { Venue } from './heroVenues';
 import { point, polygon, project } from './heroPerspective';
@@ -147,6 +148,37 @@ export const StadiumBowl = memo(function StadiumBowl({ venue }: { venue: Venue }
     </g></g>
   </g>;
 });
+
+export function SuperdomeArtwork({ready, onLoad}: {ready: boolean; onLoad: () => void}) {
+  const id = useId();
+  // The Blender viewport includes 180 units of overscan on both sides of the playbook.
+  return <g className="hp-superdome-artwork" visibility={ready ? 'visible' : 'hidden'}>
+    <defs>
+      <linearGradient id={`${id}-vertical`} x2="0" y2="1">
+        <stop offset="0" stopColor="white" stopOpacity=".07"/>
+        <stop offset=".13" stopColor="white"/>
+        <stop offset=".79" stopColor="white"/>
+        <stop offset=".96" stopColor="white" stopOpacity="0"/>
+      </linearGradient>
+      <linearGradient id={`${id}-horizontal`}>
+        <stop offset="0" stopColor="white" stopOpacity="0"/>
+        <stop offset=".13" stopColor="white"/>
+        <stop offset=".89" stopColor="white"/>
+        <stop offset="1" stopColor="white" stopOpacity="0"/>
+      </linearGradient>
+      <mask id={`${id}-vertical-mask`} maskUnits="userSpaceOnUse" x="-180" y="0" width="1500" height="530">
+        <rect x="-180" width="1500" height="530" fill={`url(#${id}-vertical)`}/>
+      </mask>
+      <mask id={`${id}-horizontal-mask`} maskUnits="userSpaceOnUse" x="-180" y="0" width="1500" height="530">
+        <rect x="-180" width="1500" height="530" fill={`url(#${id}-horizontal)`}/>
+      </mask>
+    </defs>
+    <g mask={`url(#${id}-horizontal-mask)`}>
+      <image href={superdome} x="-180" width="1500" height="530" preserveAspectRatio="none"
+        mask={`url(#${id}-vertical-mask)`} onLoad={onLoad}/>
+    </g>
+  </g>;
+}
 
 export function Goalposts() {
   return <g className="hp-goalposts">

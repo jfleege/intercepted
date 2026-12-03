@@ -6,80 +6,49 @@ import type { Game } from './forecastTypes';
 import { MODEL_LABELS, probability } from './predictionModels';
 import type { Model } from './predictionModels';
 import { heroVenue } from './heroVenues';
-import { BuccaneerCove, Goalposts, StadiumBowl, StadiumArtwork } from './HeroStadium';
+import { Goalposts, StadiumBowl, StadiumArtwork } from './HeroStadium';
 import { pitch, point, project, projectRoute, surfaceTransform } from './heroPerspective';
+import { ballExchange, fraction, QB, screen, SNAP, spriteSize, trackingPath, trackBall, uniformMatrix, yardRoute } from './heroPlayerMotion';
+import playerAtlas from './assets/playbook-players.webp';
 import { TEAM_COLORS, TEAM_NAMES } from './teams';
 import turfTexture from './assets/stadium-turf.webp';
 import superdome from './assets/caesars-superdome.webp';
 import { stadiumRenderFor } from './stadiumRenderFor';
 
 const PERIOD = 10000;
-const QB = 5;
-const CENTER = 8;
-const jersey = 'M-3.5-6.8-8-4.5-7.2-.5-4.8-1-4.8 6.5H4.8V-1L7.2-.5 8-4.5 3.5-6.8Q0-4.4-3.5-6.8Z';
 const flashes = [
   {at: 1150, x: 357, y: 115},
   {at: 3530, x: 784, y: 136},
   {at: 6600, x: 558, y: 75},
   {at: 8850, x: 917, y: 123},
 ];
-const roles = ['WR', 'WR', 'TE', 'WR', 'RB', 'QB', 'LT', 'LG', 'C', 'RG', 'RT'];
+const offenseSpeeds = [9.4, 8.9, 7.8, 9, 8.7, 5.4, 4, 4.2, 4, 4.1, 4.2];
+const defenseSpeeds = [7, 4.4, 4.3, 7.1, 7.5, 7.2, 7.3, 9.1, 9.5, 8.7, 8.5];
+const CELL = 80;
+const ATLAS_ROWS = 15;
+const PLAYER_TILE_METRES = 2.75;
 const plays = [
-  { name: 'Shotgun spread', kind: 'pass', target: 0, numbers: [11, 18, 87, 14, 26, 9, 72, 66, 63, 70, 75], paths: [
+  { name: 'Shotgun spread', kind: 'pass', target: 0, paths: [
     'M250 55 L340 55 Q365 55 385 80 L500 135', 'M235 110 L320 110 Q340 110 350 90 L385 40',
     'M250 280 L320 280 Q340 280 360 250 L440 190', 'M250 340 L390 340 L510 290',
     'M175 240 Q180 300 250 310 L350 310', 'M200 200 L175 200',
     'M250 160 L270 153', 'M250 180 L270 177', 'M250 200 L270 200', 'M250 220 L270 223', 'M250 240 L270 247',
   ]},
-  { name: 'Trips right', kind: 'pass', target: 2, numbers: [13, 10, 85, 17, 22, 12, 71, 68, 60, 74, 79], paths: [
+  { name: 'Trips right', kind: 'pass', target: 2, paths: [
     'M250 60 L410 60 Q430 60 450 90 L490 140', 'M240 285 L330 285 L420 200',
     'M235 320 L360 320 Q380 320 395 295 L480 180', 'M215 345 L280 345 L340 355',
     'M175 165 Q190 100 260 105 L345 105', 'M200 200 L170 210',
     'M250 160 L270 153', 'M250 180 L270 177', 'M250 200 L270 200', 'M250 220 L270 223', 'M250 240 L270 247',
   ]},
-  { name: 'Inside zone', kind: 'run', target: 4, numbers: [19, 16, 88, 15, 28, 7, 73, 65, 62, 76, 78], paths: [
+  { name: 'Inside zone', kind: 'run', target: 4, paths: [
     'M250 65 L355 65 L355 155', 'M250 340 L420 340 L500 300',
     'M250 275 L315 275 Q340 275 360 250 L475 140', 'M170 240 Q195 290 255 295 L340 295',
-    'M165 172 Q190 175 218 193 Q230 198 246 190 Q289 173 335 176', 'M220 200 L185 200',
+    'M168 184 Q187 187 198 197 Q214 206 242 193 Q289 173 335 176', 'M199 200 L193 200',
     'M250 160 L270 153', 'M250 180 L270 177', 'M250 200 L270 200', 'M250 220 L270 223', 'M250 240 L270 247',
   ]},
 ];
 type TrendPlayer = { player_id: string; name: string; stat_label: string; recent_average: number; season_average: number; trend_pct: number | null; games_sampled: number };
 type PlayerExport = { season: number; week: number; games: Record<string, { away_players: TrendPlayer[]; home_players: TrendPlayer[] }> };
-const ease = (n: number) => n * n * (3 - 2 * n);
-const fraction = (value: number, start: number, end: number) => Math.max(0, Math.min(1, (value - start) / (end - start)));
-const routeProgress = (phase: number) => ease(fraction(phase, .24, .75));
-
-function trackBall(paths: (SVGPathElement | null)[], phase: number, target: number, isPass: boolean) {
-  const center = paths[CENTER]?.getPointAtLength(0);
-  const qb = paths[QB];
-  const receiver = paths[target];
-  if (!center || !qb || !receiver) return;
-  const start = .17;
-  const snapped = .24;
-  const release = isPass ? .46 : .30;
-  const arrival = isPass ? .62 : .36;
-  const position = (path: SVGPathElement, time: number) =>
-    path.getPointAtLength(routeProgress(time) * path.getTotalLength());
-  if (phase < start) return {x: center.x + 7, y: center.y - 3, angle: 0};
-  if (phase < snapped) {
-    const back = position(qb, snapped);
-    const t = fraction(phase, start, snapped);
-    return {x: center.x + (back.x - center.x) * t + 7, y: center.y + (back.y - center.y) * t - 3 - t, angle: 0};
-  }
-  if (phase < release || phase >= arrival) {
-    const carrier = position(phase < release ? qb : receiver, phase);
-    return {x: carrier.x + 7, y: carrier.y - 4, angle: 0};
-  }
-  const from = position(qb, release);
-  const to = position(receiver, arrival);
-  const t = fraction(phase, release, arrival);
-  const arc = isPass ? 20 * Math.sin(Math.PI * t) : 0;
-  const angle = Math.atan2(to.y - from.y - (isPass ? 20 * Math.PI * Math.cos(Math.PI * t) : 0), to.x - from.x);
-  return {x: from.x + (to.x - from.x) * t + 7, y: from.y + (to.y - from.y) * t - 4 - arc,
-    angle: angle * 180 / Math.PI};
-}
-
 // Decorative eleven-on-eleven motion; these paths do not represent model outputs.
 const defensivePlays = [
   ['M285 150 Q245 110 175 180','M280 182 L262 177','M280 218 L262 223','M285 250 Q245 290 175 220','M340 135 L415 110','M345 200 L410 200','M340 265 L420 290','M295 55 L420 95','M295 340 L440 310','M450 115 L505 70','M450 285 L505 325'],
@@ -87,12 +56,24 @@ const defensivePlays = [
   ['M285 150 Q240 120 185 180','M280 182 L262 177','M280 218 L262 223','M285 250 Q240 280 185 220','M340 140 L415 120','M345 200 L410 215','M340 260 L420 280','M295 65 L395 130','M295 340 L450 320','M450 115 L510 155','M450 285 L510 250'],
 ];
 
+function PlayerSprite({atlas, uniform, initialDirection}: {atlas: string; uniform: string; initialDirection: number}) {
+  return <>
+    <ellipse className="hp-player-shadow" rx="1.9" ry=".85"/>
+    <g filter={`url(#${uniform})`}>
+      <svg x="-9" y="-14.4" width="18" height="18" viewBox={`${initialDirection * CELL} ${6 * CELL} ${CELL} ${CELL}`}>
+        <use href={`#${atlas}`}/>
+      </svg>
+    </g>
+  </>;
+}
+
 export default function HeroPlaybook({ games, model, archived, season, week }: {
   games: Game[]; model: Model; archived: boolean; season?: number; week?: number;
 }) {
   const pageActive = usePageActive();
   const root = useRef<HTMLDivElement>(null);
   const routes = useRef<(SVGPathElement | null)[][]>([]);
+  const offenseRoutes = useRef<(SVGPathElement | null)[][]>([]);
   const markers = useRef<(SVGGElement | null)[]>([]);
   const defenseRoutes = useRef<(SVGPathElement | null)[][]>([]);
   const defenders = useRef<(SVGGElement | null)[]>([]);
@@ -131,12 +112,19 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
 
   useEffect(() => {
     let frame = 0, previous: number | undefined;
-    const groups = [[routes.current, markers.current], [defenseRoutes.current, defenders.current]] as const;
+    const measured = [offenseRoutes.current[playIndex], defenseRoutes.current[playIndex]];
+    if (measured.some(group => !group || group.some(path => !path))) return;
+    const isPass = play.kind === 'pass';
+    const offense = measured[0].map((path, i) => trackingPath(path!, offenseSpeeds[i], i === QB ? .48 : 1.18));
+    const defense = measured[1].map((path, i) => trackingPath(path!, defenseSpeeds[i], .97, .16));
+    const groups = [[offense, markers.current], [defense, defenders.current]] as const;
+    const exchange = ballExchange(offense[QB], offense[play.target], isPass);
+    const routeLengths = routes.current[playIndex].map(path => path?.getTotalLength() ?? 0);
     const draw = () => {
       const time = elapsed.current % PERIOD;
-      const phase = time / PERIOD;
-      const progress = routeProgress(phase);
-      const setup = ease(fraction(phase, 0, .16));
+      const playTime = reduced ? 0 : time / 1000;
+      const playOpacity = reduced ? 1 : Math.min(1 - fraction(playTime, 9.08, 9.87),
+        cycle === 0 ? 1 : fraction(playTime, 0, .32));
       const stopFlashes = reduced || hidden || !visible || !pageActive;
       const flashIndex = stopFlashes ? -1 : flashes.findIndex(({at}) => time >= at && time < at + 115);
       if (standFlash.current) {
@@ -148,24 +136,42 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
           standFlash.current.style.opacity = String(.8 * (1 - fraction(time, flashes[flashIndex].at, flashes[flashIndex].at + 115)));
         }
       }
-      const flight = trackBall(routes.current[playIndex] ?? [], reduced ? 0 : phase, play.target, play.kind === 'pass');
-      if (ball.current && flight) {
-        ball.current.setAttribute('transform', `translate(${flight.x} ${flight.y}) rotate(${flight.angle})`);
-        ball.current.style.opacity = !reduced && cycle > 0 && phase < .16 ? '0' : '1';
+      if (ball.current) {
+        const flight = trackBall(offense, playTime, play.target, isPass, exchange);
+        const [x, y] = screen(flight.position, flight.height);
+        const size = spriteSize(flight.position, .31);
+        ball.current.setAttribute('transform', `translate(${x} ${y}) rotate(${flight.angle}) scale(${size})`);
+        ball.current.style.opacity = String(playOpacity);
       }
-      groups.forEach(([paths, pieces]) => paths[playIndex]?.forEach((path, i) => {
-        if (!path) return;
-        const length = path.getTotalLength();
-        path.style.strokeDasharray = `${length}`;
-        path.style.strokeDashoffset = `${reduced ? 0 : length * (1 - progress)}`;
-        path.style.opacity = `${reduced ? 1 : phase < .16 ? 0 : 1}`;
-        const start = path.getPointAtLength(0);
-        const prior = paths[(playIndex + plays.length - 1) % plays.length][i];
-        const end = prior?.getPointAtLength(prior.getTotalLength()) ?? start;
-        const point = reduced ? start : phase < .16 && cycle > 0
-          ? { x: end.x + (start.x - end.x) * setup, y: end.y + (start.y - end.y) * setup }
-          : path.getPointAtLength(progress * length);
-        pieces[i]?.setAttribute('transform', `translate(${point.x} ${point.y})`);
+      groups.forEach(([tracks, pieces], group) => tracks.forEach((track, i) => {
+        const piece = pieces[i];
+        const sprite = piece?.querySelector('svg');
+        if (!piece || !sprite) return;
+        const distance = track.distanceAt(playTime);
+        const position = track.positionAt(playTime);
+        const [x, y] = screen(position);
+        const size = spriteSize(position, PLAYER_TILE_METRES);
+        const moving = distance > .04 && distance < track.length - .04;
+        const windup = group === 0 && i === QB && isPass && playTime >= exchange.release - .22 && playTime < exchange.release + .11;
+        const possession = group === 0 && ((i === QB && playTime > SNAP + .23 && playTime < exchange.release) ||
+          (i === play.target && playTime >= exchange.arrival));
+        const shortStride = group === 0 && i >= QB;
+        const strideFrame = Math.floor(distance / (shortStride ? 2.45 : 3.85) * 6) % 6;
+        const pose = windup ? 8 : moving ? strideFrame + (possession ? 9 : 0) : possession ? 7 : 6;
+        const heading = group === 0 && i === QB ? 0
+          : playTime <= SNAP ? (group === 0 ? 0 : 4) : track.directionAt(playTime);
+        piece.setAttribute('transform', `translate(${x} ${y}) scale(${size / 18})`);
+        piece.style.opacity = String(playOpacity);
+        sprite.setAttribute('viewBox', `${heading * CELL} ${pose * CELL} ${CELL} ${CELL}`);
+        if (group === 0) {
+          const trace = routes.current[playIndex][i];
+          const routeLength = routeLengths[i];
+          if (trace) {
+            trace.style.strokeDasharray = String(routeLength);
+            trace.style.strokeDashoffset = String(reduced ? 0 : routeLength * (1 - distance / track.length));
+            trace.style.opacity = String(playOpacity * (reduced ? .65 : .93 - .38 * fraction(playTime, 5.5, 8.5)));
+          }
+        }
       }));
     };
     if (!pageActive) return;
@@ -215,6 +221,12 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
     <div className="hp-field-space" aria-hidden="true">
       <svg className="hp-field" viewBox="0 0 1140 530" preserveAspectRatio="xMaxYMid meet" fill="none">
         <defs>
+          <image id={`${turfId}-players`} href={playerAtlas} width={8 * CELL} height={ATLAS_ROWS * CELL}/>
+          {([['home', game?.home_team], ['away', game?.away_team]] as const).map(([side, team]) =>
+            <filter key={side} id={`${turfId}-${side}-uniform`} colorInterpolationFilters="sRGB">
+              <feColorMatrix type="matrix" values={uniformMatrix(team, side === 'away')}/>
+            </filter>
+          )}
           <radialGradient id={turfId} cx=".53" cy=".3" r=".75">
             <stop stopColor="#46613d"/><stop offset=".6" stopColor="#273f32"/><stop offset="1" stopColor="#12262a"/>
           </radialGradient>
@@ -228,7 +240,6 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
         </defs>
         {showArtwork && <StadiumArtwork href={artwork}/>}
         {!showArtwork && <StadiumBowl venue={venue}/>}
-        {showArtwork && venue.feature === 'ship' && <BuccaneerCove/>}
         <g className={`hp-stand-flash${showArtwork ? ' is-on-artwork' : ''}`} ref={standFlash}>
           <circle r="4.4"/><circle r="1.25"/>
         </g>
@@ -275,18 +286,21 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
           {plays.map((formation, index) => <g key={formation.name} className={`hp-routes${index === playIndex ? ' is-active' : ''}`}>
             {formation.paths.map((d, i) => <path key={i} ref={node => { (routes.current[index] ??= [])[i] = node; }} d={projectRoute(d)} className={i >= 6 ? 'hp-block' : 'hp-route'}/>)}
           </g>)}
-          {defensivePlays.map((paths, index) => <g key={index} visibility="hidden">
-            {paths.map((d, i) => <path key={i} ref={node => { (defenseRoutes.current[index] ??= [])[i] = node; }} d={projectRoute(d)}/>)}
+          {[plays.map(formation => formation.paths), defensivePlays].map((formations, side) => <g key={side} visibility="hidden">
+            {formations[playIndex].map((d, i) => <path key={i} ref={node => {
+              const ref = side === 0 ? offenseRoutes : defenseRoutes;
+              (ref.current[playIndex] ??= [])[i] = node;
+            }} d={yardRoute(d)}/>)}
           </g>)}
           {defensivePlays[playIndex].map((_, i) => <g key={i} ref={node => { defenders.current[i] = node; }} className="hp-defender">
-            <path d="M-5-5L5 5M5-5L-5 5"/>
+            <PlayerSprite atlas={`${turfId}-players`} uniform={`${turfId}-home-uniform`} initialDirection={4}/>
           </g>)}
-          {roles.map((role, i) => <g key={i} ref={node => { markers.current[i] = node; }} className={`hp-player${i >= 6 ? ' hp-lineman' : ''}`}>
-            <path d={jersey}/><text className="hp-number" textAnchor="middle" y="3">{play.numbers[i]}</text><text className="hp-role" textAnchor="middle" y="-12">{role}</text>
+          {play.paths.map((_, i) => <g key={i} ref={node => { markers.current[i] = node; }} className="hp-player">
+            <PlayerSprite atlas={`${turfId}-players`} uniform={`${turfId}-away-uniform`} initialDirection={0}/>
           </g>)}
           <g className="hp-ball" ref={ball}>
-            <path d="M-5.8 0Q0-6.4 5.8 0Q0 6.4-5.8 0Z"/>
-            <path d="M-2.4 0H2.4M-.8-1.1V1.1M.8-1.1V1.1"/>
+            <path d="M-.5 0Q0-.55 .5 0Q0 .55-.5 0Z"/>
+            <path d="M-.20 -.075H.20M-.085-.13v.11M.08-.13v.11"/>
           </g>
         </g>
         {showPaintedField && <Goalposts/>}

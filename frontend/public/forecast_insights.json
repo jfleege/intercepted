@@ -2731,7 +2731,7 @@
       "week": 13
     }
   ],
-  "exported_at": "2026-12-02T18:09:23.592723+00:00",
+  "exported_at": "2026-12-03T09:28:24.749322+00:00",
   "monitoring": {
     "alerts": [
       {
@@ -3040,6 +3040,11 @@
         "severity": "info"
       },
       {
+        "id": "pipeline:research_results",
+        "message": "research_results input refresh failed; older data may have been retained.",
+        "severity": "review"
+      },
+      {
         "id": "results_age",
         "message": "Model performance export is more than 30 hours old or has an invalid/future timestamp.",
         "severity": "watch"
@@ -3214,7 +3219,7 @@
         "windows": []
       }
     ],
-    "checked_at": "2026-12-02T18:09:23.592723+00:00",
+    "checked_at": "2026-12-03T09:28:24.749322+00:00",
     "policy": {
       "automatic_retraining": false,
       "calibration_gap": 0.1,

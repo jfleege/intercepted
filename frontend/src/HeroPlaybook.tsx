@@ -208,6 +208,7 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
   }, [artwork]);
   const showArtwork = !!artwork && artwork === loadedArtwork;
   const showPaintedField = !isSuperdome || !showArtwork;
+  const showCove = render?.slug === 'raymond-james';
   const logo = homeLogo ? `${import.meta.env.BASE_URL}logos/${homeLogo}.png` : null;
   const endZoneColor = homeLogo ? TEAM_COLORS[homeLogo] : undefined;
   const endZoneName = homeLogo ? TEAM_NAMES[homeLogo]?.toUpperCase() : undefined;
@@ -217,9 +218,9 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
     .sort((a, b) => (b.trend_pct ?? 0) - (a.trend_pct ?? 0))[0] : null;
   const maxYards = trending ? Math.max(1, trending.recent_average, trending.season_average) : 1;
 
-  return <div ref={root} className="hero-playbook" aria-label="Weekly playbook preview" data-formation={playIndex} data-paused={reduced || hidden || !visible || !pageActive}>
+  return <div ref={root} className={`hero-playbook${showCove ? ' has-buccaneer-cove' : ''}`} aria-label="Weekly playbook preview" data-formation={playIndex} data-paused={reduced || hidden || !visible || !pageActive}>
     <div className="hp-field-space" aria-hidden="true">
-      <svg className="hp-field" viewBox="0 0 1140 530" preserveAspectRatio="xMaxYMid meet" fill="none">
+      <svg className="hp-field" viewBox={showCove ? '0 0 1255 530' : '0 0 1140 530'} preserveAspectRatio="xMaxYMid meet" fill="none">
         <defs>
           <image id={`${turfId}-players`} href={playerAtlas} width={8 * CELL} height={ATLAS_ROWS * CELL}/>
           {([['home', game?.home_team], ['away', game?.away_team]] as const).map(([side, team]) =>

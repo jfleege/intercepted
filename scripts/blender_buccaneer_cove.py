@@ -7,9 +7,10 @@ from mathutils import Vector
 def build_buccaneer_cove(mesh):
     # 103 ft along the north-end concourse, using the field's 4.87 units/yard.
     # Pull the stadium-facing bow into sight from the cutaway's low sideline camera.
-    origin = Vector((375, 38, 14))
-    along = Vector((.8, .6, 0))
-    across = Vector((-.6, .8, 0))
+    origin = Vector((371, -10, 12))
+    slope = math.sqrt(1 - .56 ** 2)
+    along = Vector((.56, slope, 0))
+    across = Vector((-slope, .56, 0))
 
     def at(x, y, z):
         return origin + x * along + y * across + Vector((0, 0, z))

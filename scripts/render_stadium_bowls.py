@@ -178,7 +178,7 @@ def build_seating(profile, mesh, corner):
                 for section, (start, end) in enumerate(zip(section_angles, section_angles[1:])):
                     if profile["end"] == "pirate-cove" and side == 1:
                         midpoint_y = bowl_point((start + end) / 2, a, b, 0, corner).y
-                        if -96 < midpoint_y < 135:
+                        if -122 < midpoint_y < 105:
                             continue
                     section_arc = end - start
                     subdivisions = 4

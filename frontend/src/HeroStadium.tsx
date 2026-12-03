@@ -1,6 +1,5 @@
 import { memo, useId } from 'react';
 import ship from './assets/buccaneer-cove-ship.webp';
-import superdome from './assets/caesars-superdome.webp';
 import { Lighthouse, StadiumBackdrop } from './HeroArchitecture';
 import type { Venue } from './heroVenues';
 import { point, polygon, project } from './heroPerspective';
@@ -101,7 +100,7 @@ function Deck({ venue, side, tier, material }: { venue: Venue; side: Side; tier:
   </g>;
 }
 
-function BuccaneerCove() {
+export function BuccaneerCove() {
   const anchor = point(project(648, 201, 12));
   return <g className="hp-buccaneer-cove" transform={`translate(${anchor}) scale(.73)`}>
     <path className="hp-ship-dock" d="M-65 37L62 23L86 43L-43 63Z M-43 63v9L86 53V43L-43 63 M-65 37v9l22 26"/>
@@ -149,10 +148,10 @@ export const StadiumBowl = memo(function StadiumBowl({ venue }: { venue: Venue }
   </g>;
 });
 
-export function SuperdomeArtwork({ready, onLoad}: {ready: boolean; onLoad: () => void}) {
+export function StadiumArtwork({href, ready, onLoad}: {href: string; ready: boolean; onLoad: () => void}) {
   const id = useId();
   // The Blender viewport includes 180 units of overscan on both sides of the playbook.
-  return <g className="hp-superdome-artwork" visibility={ready ? 'visible' : 'hidden'}>
+  return <g className="hp-stadium-artwork" visibility={ready ? 'visible' : 'hidden'}>
     <defs>
       <linearGradient id={`${id}-vertical`} x2="0" y2="1">
         <stop offset="0" stopColor="white" stopOpacity=".07"/>
@@ -174,7 +173,7 @@ export function SuperdomeArtwork({ready, onLoad}: {ready: boolean; onLoad: () =>
       </mask>
     </defs>
     <g mask={`url(#${id}-horizontal-mask)`}>
-      <image href={superdome} x="-180" width="1500" height="530" preserveAspectRatio="none"
+      <image href={href} x="-180" width="1500" height="530" preserveAspectRatio="none"
         mask={`url(#${id}-vertical-mask)`} onLoad={onLoad}/>
     </g>
   </g>;

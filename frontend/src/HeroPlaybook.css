@@ -49,11 +49,21 @@
 .hp-routes.is-active { visibility:visible; }
 .hp-route { stroke:#80d5ff; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 0 3px #80d5ff77); }
 .hp-block { stroke:#8eafc1; stroke-width:1; }
-.hp-player circle { fill:#123b50; stroke:#95e0ff; stroke-width:1.5; }
+.hp-player path { fill:#123b50; stroke:#95e0ff; stroke-width:1.5; }
 .hp-player .hp-number { fill:#effaff; font:600 8px var(--font-ui); }
 .hp-player .hp-role { fill:#abd5e8; font:600 8px var(--font-ui); letter-spacing:.5px; }
-.hp-lineman circle { fill:#122a38; stroke:#6a8c9f; stroke-width:1; }
-.hp-defender { fill:none; stroke:#f5c56e; stroke-width:2.5; stroke-linecap:round; filter:drop-shadow(0 0 3px #f5c56e55); }
+.hp-lineman path { fill:#122a38; stroke:#6a8c9f; stroke-width:1; }
+.hp-defender path { transform:scale(.77); fill:#553e28; stroke:#e6b65e; stroke-width:1.65; stroke-linejoin:round; }
+.hp-player path { stroke-linejoin:round; }
+.hp-ball { opacity:0; filter:drop-shadow(0 1px 2px #081719); }
+.hp-ball path:first-child { fill:#b97548; stroke:#fff0ce; stroke-width:.85; }
+.hp-ball path:last-child { stroke:#fff0ce; stroke-width:.5; stroke-linecap:round; }
+.hp-stand-flash { opacity:0; visibility:hidden; pointer-events:none; }
+.hp-stand-flash.is-on-artwork { visibility:visible; }
+.hp-stand-flash circle:first-child { fill:#c2ddf0; opacity:.28; }
+.hp-stand-flash circle:last-child { fill:#e4eff7; }
+.hero-playbook[data-paused="true"] .hp-stand-flash { visibility:hidden; }
+@media(prefers-reduced-motion:reduce) { .hp-stand-flash.is-on-artwork { visibility:hidden; } }
 .hp-insight { position:absolute; width:min(31%, 181px); min-width:0; padding:10px; background:linear-gradient(125deg,#122e3ec9,#0b1e29db); backdrop-filter:blur(4px); border:1px solid var(--glass-soft-edge); border-radius:9px; box-shadow:0 8px 24px #050e1740; box-sizing:border-box; }
 .hp-insight p { color:#80d5ff; font:600 9px/1.3 var(--font-ui); letter-spacing:1.2px; margin:0 0 6px; }
 .hp-insight small { display:block; color:#a5bdcc; font:400 10px/1.4 var(--font-ui); }

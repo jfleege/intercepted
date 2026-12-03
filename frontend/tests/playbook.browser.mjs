@@ -63,7 +63,10 @@ try {
  await page.locator('.ud-hero').screenshot({path:'qa/playbook/1440-motion.png'});
  await page.emulateMedia({reducedMotion:'reduce'});await page.clock.runFor(50);const still=await positions();await page.clock.runFor(12000);assert.deepEqual(await positions(),still);
  await page.emulateMedia({reducedMotion:'no-preference'});await page.clock.runFor(300);
- await page.locator('.dp-panel').scrollIntoViewIfNeeded();await page.clock.runFor(100);const offscreen=await positions();await page.clock.runFor(1500);assert.deepEqual(await positions(),offscreen,'Offscreen playbook must stop animating');
+ await page.evaluate(()=>window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'}));
+ await page.locator('.hero-playbook[data-paused="true"]').waitFor({state:'attached'});
+ assert.ok(await page.locator('.hero-playbook').evaluate(el=>el.getBoundingClientRect().bottom<=0),'The playbook must be offscreen');
+ const offscreen=await positions();await page.clock.runFor(1500);assert.deepEqual(await positions(),offscreen,'Offscreen playbook must stop animating');
  await page.close();
  const failed=await browser.newPage({reducedMotion:'reduce'});await route(failed);await failed.route('**/players_watch.json',r=>r.fulfill({status:503,body:'Unavailable'}));await failed.goto(origin);await failed.locator('.hp-teams').waitFor();await failed.locator('.hp-trend .hp-empty').waitFor();assert.equal(await failed.locator('.hp-player-name').count(),0);await failed.close();
  assert.deepEqual(errors,[]);console.log('PASS playbook: route tracing, moving players, automatic formation changes, reduced motion changes, offscreen suspension, unavailable player data, no browser errors.');

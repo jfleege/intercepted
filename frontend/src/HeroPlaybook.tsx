@@ -130,6 +130,16 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
   const render = stadiumRenderFor(venue.name, game?.season, homeLogo);
   const isSuperdome = homeLogo === 'NO' && venue.name === 'Caesars Superdome';
   const artwork = isSuperdome ? superdome : render && `${import.meta.env.BASE_URL}stadiums/${render.slug}.webp`;
+  useEffect(() => {
+    if (!artwork) return;
+    let active = true;
+    const image = new Image();
+    image.src = artwork;
+    image.decode().then(() => {
+      if (active) setLoadedArtwork(artwork);
+    }).catch(() => {}); // Leave the vector stadium visible if the artwork cannot be loaded.
+    return () => { active = false; };
+  }, [artwork]);
   const showArtwork = !!artwork && artwork === loadedArtwork;
   const showPaintedField = !isSuperdome || !showArtwork;
   const logo = homeLogo ? `${import.meta.env.BASE_URL}logos/${homeLogo}.png` : null;
@@ -156,7 +166,7 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
             <stop offset="1" stopColor="#0b1925" stopOpacity=".49"/>
           </linearGradient>
         </defs>
-        {artwork && <StadiumArtwork key={artwork} href={artwork} ready={showArtwork} onLoad={() => setLoadedArtwork(artwork)}/>}
+        {showArtwork && <StadiumArtwork href={artwork}/>}
         {!showArtwork && <StadiumBowl venue={venue}/>}
         {showArtwork && venue.feature === 'ship' && <BuccaneerCove/>}
         <g className="hp-playing-surface">

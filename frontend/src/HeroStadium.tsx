@@ -148,10 +148,10 @@ export const StadiumBowl = memo(function StadiumBowl({ venue }: { venue: Venue }
   </g>;
 });
 
-export function StadiumArtwork({href, ready, onLoad}: {href: string; ready: boolean; onLoad: () => void}) {
+export function StadiumArtwork({href}: {href: string}) {
   const id = useId();
   // The Blender viewport includes 180 units of overscan on both sides of the playbook.
-  return <g className="hp-stadium-artwork" visibility={ready ? 'visible' : 'hidden'}>
+  return <g className="hp-stadium-artwork">
     <defs>
       <linearGradient id={`${id}-vertical`} x2="0" y2="1">
         <stop offset="0" stopColor="white" stopOpacity=".07"/>
@@ -174,7 +174,7 @@ export function StadiumArtwork({href, ready, onLoad}: {href: string; ready: bool
     </defs>
     <g mask={`url(#${id}-horizontal-mask)`}>
       <image href={href} x="-180" width="1500" height="530" preserveAspectRatio="none"
-        mask={`url(#${id}-vertical-mask)`} onLoad={onLoad}/>
+        mask={`url(#${id}-vertical-mask)`}/>
     </g>
   </g>;
 }

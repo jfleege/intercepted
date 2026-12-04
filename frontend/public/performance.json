@@ -60253,11 +60253,11 @@
           },
           {
             "bin": "50\u201360%",
-            "games": 18,
-            "lower": 0.3861866858065617,
-            "observed": 0.6111111111111112,
-            "predicted": 0.5454981549761878,
-            "upper": 0.7969500807306884
+            "games": 19,
+            "lower": 0.36275551465160105,
+            "observed": 0.5789473684210527,
+            "predicted": 0.5467918390287697,
+            "upper": 0.7685837960796962
           },
           {
             "bin": "60\u201370%",
@@ -63200,21 +63200,21 @@
             "week": 12
           },
           {
-            "away_score": null,
+            "away_score": 17,
             "away_team": "KC",
-            "brier": null,
+            "brier": 0.32498909935950954,
             "eligibility": "verified",
             "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
             "game_date": "2026-12-03",
             "game_id": "2026_13_KC_LA",
-            "grade": "pending",
-            "home_score": null,
+            "grade": "incorrect",
+            "home_score": 10,
             "home_team": "LA",
             "kickoff": "2026-12-04T01:15:00+00:00",
-            "log_loss": null,
+            "log_loss": 0.8441518355924774,
             "model": "v4_a",
             "model_version": "ac161c2fa5d3",
-            "outcome": null,
+            "outcome": 0,
             "pick": "LA",
             "probability": 0.5700781519752441,
             "provenance": {
@@ -63224,7 +63224,7 @@
             "saved_at": "2026-12-01T07:05:18.048350+00:00",
             "season": 2026,
             "snapshot_id": "e06bb4168748a3d9903af794621d8fff08909d9a872a984036588279787cf7bc",
-            "status": "pending",
+            "status": "final",
             "training_cutoff": "2026 W5",
             "week": 13
           },
@@ -63607,14 +63607,14 @@
           }
         ],
         "summary": {
-          "accuracy": 0.68,
-          "brier": 0.21769225946120666,
+          "accuracy": 0.6732673267326733,
+          "brier": 0.2187546044106948,
           "cancelled": 0,
           "correct": 68,
-          "games": 100,
-          "incorrect": 32,
-          "log_loss": 0.6238031249405611,
-          "pending": 14,
+          "games": 101,
+          "incorrect": 33,
+          "log_loss": 0.6259847953430553,
+          "pending": 13,
           "ties": 0
         },
         "trend": [
@@ -64717,6 +64717,17 @@
             "game_number": 100,
             "label": "CAR @ TB",
             "log_loss": 0.6238031249405611
+          },
+          {
+            "accuracy": 0.6732673267326733,
+            "brier": 0.2187546044106948,
+            "correct": false,
+            "date": "2026-12-03",
+            "game_brier": 0.32498909935950954,
+            "game_id": "2026_13_KC_LA",
+            "game_number": 101,
+            "label": "KC @ LA",
+            "log_loss": 0.6259847953430553
           }
         ],
         "weekly": [
@@ -64812,14 +64823,14 @@
             "week": 12
           },
           {
-            "accuracy": null,
-            "brier": null,
+            "accuracy": 0.0,
+            "brier": 0.32498909935950954,
             "cancelled": 0,
             "correct": 0,
-            "games": 0,
-            "incorrect": 0,
-            "log_loss": null,
-            "pending": 14,
+            "games": 1,
+            "incorrect": 1,
+            "log_loss": 0.8441518355924774,
+            "pending": 13,
             "season": 2026,
             "ties": 0,
             "week": 13
@@ -64862,11 +64873,11 @@
           },
           {
             "bin": "50\u201360%",
-            "games": 15,
-            "lower": 0.357464427565077,
-            "observed": 0.6,
-            "predicted": 0.5513443096953262,
-            "upper": 0.8017577191740534
+            "games": 16,
+            "lower": 0.33178195606776517,
+            "observed": 0.5625,
+            "predicted": 0.5536273408930904,
+            "upper": 0.7690163666481448
           },
           {
             "bin": "60\u201370%",
@@ -67809,21 +67820,21 @@
             "week": 12
           },
           {
-            "away_score": null,
+            "away_score": 17,
             "away_team": "KC",
-            "brier": null,
+            "brier": 0.345594439396421,
             "eligibility": "verified",
             "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
             "game_date": "2026-12-03",
             "game_id": "2026_13_KC_LA",
-            "grade": "pending",
-            "home_score": null,
+            "grade": "incorrect",
+            "home_score": 10,
             "home_team": "LA",
             "kickoff": "2026-12-04T01:15:00+00:00",
-            "log_loss": null,
+            "log_loss": 0.8864232609153937,
             "model": "v4_qb_plus",
             "model_version": "ac161c2fa5d3",
-            "outcome": null,
+            "outcome": 0,
             "pick": "LA",
             "probability": 0.5878728088595534,
             "provenance": {
@@ -67833,7 +67844,7 @@
             "saved_at": "2026-12-01T07:05:18.048350+00:00",
             "season": 2026,
             "snapshot_id": "e06bb4168748a3d9903af794621d8fff08909d9a872a984036588279787cf7bc",
-            "status": "pending",
+            "status": "final",
             "training_cutoff": "2026 W5",
             "week": 13
           },
@@ -68216,14 +68227,14 @@
           }
         ],
         "summary": {
-          "accuracy": 0.68,
-          "brier": 0.21853595870891887,
+          "accuracy": 0.6732673267326733,
+          "brier": 0.21979396346820107,
           "cancelled": 0,
           "correct": 68,
-          "games": 100,
-          "incorrect": 32,
-          "log_loss": 0.6253705238231305,
-          "pending": 14,
+          "games": 101,
+          "incorrect": 33,
+          "log_loss": 0.6279552043884005,
+          "pending": 13,
           "ties": 0
         },
         "trend": [
@@ -69326,6 +69337,17 @@
             "game_number": 100,
             "label": "CAR @ TB",
             "log_loss": 0.6253705238231305
+          },
+          {
+            "accuracy": 0.6732673267326733,
+            "brier": 0.21979396346820107,
+            "correct": false,
+            "date": "2026-12-03",
+            "game_brier": 0.345594439396421,
+            "game_id": "2026_13_KC_LA",
+            "game_number": 101,
+            "label": "KC @ LA",
+            "log_loss": 0.6279552043884005
           }
         ],
         "weekly": [
@@ -69421,14 +69443,14 @@
             "week": 12
           },
           {
-            "accuracy": null,
-            "brier": null,
+            "accuracy": 0.0,
+            "brier": 0.345594439396421,
             "cancelled": 0,
             "correct": 0,
-            "games": 0,
-            "incorrect": 0,
-            "log_loss": null,
-            "pending": 14,
+            "games": 1,
+            "incorrect": 1,
+            "log_loss": 0.8864232609153937,
+            "pending": 13,
             "season": 2026,
             "ties": 0,
             "week": 13
@@ -69471,11 +69493,11 @@
           },
           {
             "bin": "60\u201370%",
-            "games": 15,
-            "lower": 0.24809225259746442,
-            "observed": 0.4666666666666667,
-            "predicted": 0.6452623570607356,
-            "upper": 0.6988336984894921
+            "games": 16,
+            "lower": 0.2309836333518552,
+            "observed": 0.4375,
+            "predicted": 0.6428307496236604,
+            "upper": 0.6682180439322347
           },
           {
             "bin": "70\u201380%",
@@ -71990,21 +72012,21 @@
             "week": 12
           },
           {
-            "away_score": null,
+            "away_score": 17,
             "away_team": "KC",
-            "brier": null,
+            "brier": 0.3676683725285594,
             "eligibility": "verified",
             "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
             "game_date": "2026-12-03",
             "game_id": "2026_13_KC_LA",
-            "grade": "pending",
-            "home_score": null,
+            "grade": "incorrect",
+            "home_score": 10,
             "home_team": "LA",
             "kickoff": "2026-12-04T01:15:00+00:00",
-            "log_loss": null,
+            "log_loss": 0.9323099523606804,
             "model": "v5_boosted",
             "model_version": "ac161c2fa5d3",
-            "outcome": null,
+            "outcome": 0,
             "pick": "LA",
             "probability": 0.6063566380675315,
             "provenance": {
@@ -72014,7 +72036,7 @@
             "saved_at": "2026-12-01T07:05:18.048350+00:00",
             "season": 2026,
             "snapshot_id": "e06bb4168748a3d9903af794621d8fff08909d9a872a984036588279787cf7bc",
-            "status": "pending",
+            "status": "final",
             "training_cutoff": "2026 W6",
             "week": 13
           },
@@ -72397,14 +72419,14 @@
           }
         ],
         "summary": {
-          "accuracy": 0.686046511627907,
-          "brier": 0.2079238696350472,
+          "accuracy": 0.6781609195402298,
+          "brier": 0.20976001334646688,
           "cancelled": 0,
           "correct": 59,
-          "games": 86,
-          "incorrect": 27,
-          "log_loss": 0.602441546687898,
-          "pending": 14,
+          "games": 87,
+          "incorrect": 28,
+          "log_loss": 0.6062331375577,
+          "pending": 13,
           "ties": 0
         },
         "trend": [
@@ -73353,6 +73375,17 @@
             "game_number": 86,
             "label": "CAR @ TB",
             "log_loss": 0.602441546687898
+          },
+          {
+            "accuracy": 0.6781609195402298,
+            "brier": 0.20976001334646688,
+            "correct": false,
+            "date": "2026-12-03",
+            "game_brier": 0.3676683725285594,
+            "game_id": "2026_13_KC_LA",
+            "game_number": 87,
+            "label": "KC @ LA",
+            "log_loss": 0.6062331375577
           }
         ],
         "weekly": [
@@ -73435,14 +73468,14 @@
             "week": 12
           },
           {
-            "accuracy": null,
-            "brier": null,
+            "accuracy": 0.0,
+            "brier": 0.3676683725285594,
             "cancelled": 0,
             "correct": 0,
-            "games": 0,
-            "incorrect": 0,
-            "log_loss": null,
-            "pending": 14,
+            "games": 1,
+            "incorrect": 1,
+            "log_loss": 0.9323099523606804,
+            "pending": 13,
             "season": 2026,
             "ties": 0,
             "week": 13
@@ -73485,11 +73518,11 @@
           },
           {
             "bin": "50\u201360%",
-            "games": 11,
-            "lower": 0.4343497069897537,
-            "observed": 0.7272727272727273,
-            "predicted": 0.5500151129146185,
-            "upper": 0.9025411942607853
+            "games": 12,
+            "lower": 0.3906175873976139,
+            "observed": 0.6666666666666666,
+            "predicted": 0.5527472489468873,
+            "upper": 0.8618821601026385
           },
           {
             "bin": "60\u201370%",
@@ -76012,21 +76045,21 @@
             "week": 12
           },
           {
-            "away_score": null,
+            "away_score": 17,
             "away_team": "KC",
-            "brier": null,
+            "brier": 0.3396567087243851,
             "eligibility": "verified",
             "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
             "game_date": "2026-12-03",
             "game_id": "2026_13_KC_LA",
-            "grade": "pending",
-            "home_score": null,
+            "grade": "incorrect",
+            "home_score": 10,
             "home_team": "LA",
             "kickoff": "2026-12-04T01:15:00+00:00",
-            "log_loss": null,
+            "log_loss": 0.8741913422949011,
             "model": "v5_qb_plus",
             "model_version": "ac161c2fa5d3",
-            "outcome": null,
+            "outcome": 0,
             "pick": "LA",
             "probability": 0.5828007453018442,
             "provenance": {
@@ -76036,7 +76069,7 @@
             "saved_at": "2026-12-01T07:05:18.048350+00:00",
             "season": 2026,
             "snapshot_id": "e06bb4168748a3d9903af794621d8fff08909d9a872a984036588279787cf7bc",
-            "status": "pending",
+            "status": "final",
             "training_cutoff": "2026 W6",
             "week": 13
           },
@@ -76419,14 +76452,14 @@
           }
         ],
         "summary": {
-          "accuracy": 0.7209302325581395,
-          "brier": 0.20495870655582807,
+          "accuracy": 0.7126436781609196,
+          "brier": 0.2065069594543172,
           "cancelled": 0,
           "correct": 62,
-          "games": 86,
-          "incorrect": 24,
-          "log_loss": 0.596523888437044,
-          "pending": 14,
+          "games": 87,
+          "incorrect": 25,
+          "log_loss": 0.5997154683664446,
+          "pending": 13,
           "ties": 0
         },
         "trend": [
@@ -77375,6 +77408,17 @@
             "game_number": 86,
             "label": "CAR @ TB",
             "log_loss": 0.596523888437044
+          },
+          {
+            "accuracy": 0.7126436781609196,
+            "brier": 0.2065069594543172,
+            "correct": false,
+            "date": "2026-12-03",
+            "game_brier": 0.3396567087243851,
+            "game_id": "2026_13_KC_LA",
+            "game_number": 87,
+            "label": "KC @ LA",
+            "log_loss": 0.5997154683664446
           }
         ],
         "weekly": [
@@ -77457,14 +77501,14 @@
             "week": 12
           },
           {
-            "accuracy": null,
-            "brier": null,
+            "accuracy": 0.0,
+            "brier": 0.3396567087243851,
             "cancelled": 0,
             "correct": 0,
-            "games": 0,
-            "incorrect": 0,
-            "log_loss": null,
-            "pending": 14,
+            "games": 1,
+            "incorrect": 1,
+            "log_loss": 0.8741913422949011,
+            "pending": 13,
             "season": 2026,
             "ties": 0,
             "week": 13
@@ -77477,5 +77521,5 @@
   "schema_version": 1,
   "snapshot_count": 95,
   "source": "nflverse schedules / repository forecast archive",
-  "updated_at": "2026-12-04T00:09:04.881645+00:00"
+  "updated_at": "2026-12-04T10:14:17.740267+00:00"
 }

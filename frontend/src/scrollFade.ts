@@ -18,8 +18,8 @@ export function observeScrollFade(panel: HTMLElement, seen: WeakSet<Element>) {
       observer.unobserve(target);
       seen.add(target);
       if (motion.matches || target.contains(document.activeElement)) continue;
-      const animation = target.animate([{opacity: 0.74}, {opacity: 1}], {
-        duration: 650,
+      const animation = target.animate([{opacity: 0.55}, {opacity: 1}], {
+        duration: 900,
         easing: 'ease-out',
       });
       animations.set(target, animation);
@@ -29,7 +29,7 @@ export function observeScrollFade(panel: HTMLElement, seen: WeakSet<Element>) {
 
   const scan = () => {
     for (const target of pending) {
-      if (panel.contains(target)) continue;
+      if (panel.contains(target) && !target.closest('[hidden]')) continue;
       observer.unobserve(target);
       pending.delete(target);
     }

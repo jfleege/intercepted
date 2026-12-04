@@ -164,7 +164,7 @@ def monitor(predictions,research,directory,contexts,events,performance,sources,n
         for c in group:
             if c['availability']['status'] in ('Questionable','Doubtful') and within(c['availability'].get('observed_at'),now):
                 alert('availability_watch:'+g['game_id']+':'+c['player_id'],'watch',f'{c["name"]}: {c["availability"]["status"]} ({c["availability"].get("injury") or "injury detail unavailable"}). Forecasts remain conditional on the displayed starters; review backup scenarios where available.',game_id=g['game_id'])
-            if c['availability']['blocked'] and within(c['availability'].get('observed_at'),now):alert('reported_out:'+g['game_id']+':'+c['player_id'],'watch',f'{c["name"]} is reported out. Saved projections remain conditional; current recommendations exclude this player.',game_id=g['game_id'])
+            if c['availability']['blocked'] and not c['availability'].get('inactive') and within(c['availability'].get('observed_at'),now):alert('reported_out:'+g['game_id']+':'+c['player_id'],'watch',f'{c["name"]} is reported out. Saved projections remain conditional; current recommendations exclude this player.',game_id=g['game_id'])
     for name,s in sources.items():
         if s.get('status')!='available':alert('source:'+name,'watch',f'{name.replace("_"," ").title()} source unavailable; availability is not inferred.')
         elif not within(s.get('observed_at'),now):alert('source_age:'+name,'watch',f'{name.replace("_"," ").title()} source observation is stale; current availability cannot be inferred.')
@@ -207,7 +207,7 @@ def source_tables(season,now):
 
 def load_context(predictions, directory, research, now=None):
     """Collect the same pregame evidence for the probe and the export."""
-    from src.features.injury_updates import fetch_supplement, supplement
+    from src.features.injury_updates import apply_official_reports, fetch_supplement, supplement
     tables, sources = source_tables(predictions['season'], now or utcnow())
     extra, sources['espn_injuries'] = fetch_supplement(directory, predictions['season'], predictions['week'], now)
     now = now or utcnow()
@@ -215,6 +215,11 @@ def load_context(predictions, directory, research, now=None):
     contexts, validation = build_context(
         predictions, directory, research, injuries, tables.get('depth_charts', []), sources, now,
     )
+    snapshot = read(ROOT / f"frontend/public/injury_reports/{predictions['season']}-week-{predictions['week']}.json")
+    if snapshot:
+        apply_official_reports(contexts, snapshot, now)
+        sources["official_weekly_report"] = {"status": "available", "observed_at": snapshot["observed_at"],
+                                           "rows": sum(len(game["reports"]) for game in snapshot["games"].values())}
     return contexts, validation, sources, now
 
 

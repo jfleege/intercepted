@@ -17,6 +17,7 @@
   user-select: none;
   cursor: grab;
 }
+.dashboard-shell .dp-carousel-slide.is-recycling { transition-property: opacity; }
 .dashboard-shell .dp-carousel-stage.is-dragging { cursor: grabbing; }
 .dashboard-shell .dp-carousel-stage::after {
   content: '';
@@ -33,7 +34,7 @@
   min-width: 0;
   position: relative;
   transform-origin: center;
-  transition: transform 360ms cubic-bezier(.22, .7, .22, 1), opacity 360ms ease;
+  transition: transform 560ms cubic-bezier(.22, .7, .22, 1), opacity 480ms ease;
 }
 .dashboard-shell .dp-carousel-stage.is-dragging .dp-carousel-slide { transition: none; }
 .dashboard-shell .dp-carousel-card { height: 100%; }
@@ -65,7 +66,7 @@
   cursor: pointer;
 }
 .dashboard-shell .dp-carousel-navigation { display: flex; align-items: center; justify-content: center; gap: 12px; }
-.dashboard-shell .dp-carousel-dots { display: flex; align-items: center; }
+.dashboard-shell .dp-carousel-dots { display: flex; align-items: center; max-width: 100%; }
 .dashboard-shell.unified-dashboard .dp-player-wheel .dp-carousel-dot {
   --button-hover-fill: transparent;
   --button-hover-scale: 1;
@@ -84,14 +85,11 @@
 .dashboard-shell .dp-carousel-dot[aria-pressed=true]::after { width: 16px; background: var(--ud-blue); }
 .dashboard-shell .dp-carousel-position { margin: 6px 0 10px; color: var(--ud-muted); text-align: center; font-size: 12px; font-variant-numeric: tabular-nums; }
 @container (max-width: 480px) {
-  .dashboard-shell .dp-carousel-dots { display: none; }
-  .dashboard-shell .dp-carousel-navigation { gap: 18px; }
   .dashboard-shell .dp-carousel-slide { width: calc(100% - 32px); }
   .dashboard-shell .ud-bottom-grid .dp-player-wheel .dp-player-identity strong { font-size: 18px; }
 }
 @media (pointer: coarse) {
-  .dashboard-shell .dp-carousel-navigation .dp-scroll-button { width: 44px; height: 44px; flex-basis: 44px; }
-  .dashboard-shell .dp-player-wheel .dp-carousel-dot { width: 44px; height: 44px; }
+  .dashboard-shell .dp-player-wheel .dp-carousel-dot { width: 44px; height: 44px; min-width: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .dashboard-shell .dp-carousel-slide { transition: none; }

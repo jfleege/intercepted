@@ -1,4 +1,3 @@
-import InterfaceIcon from './InterfaceIcon';
 import { useCallback, useEffect, useEffectEvent, useId, useRef, useState } from 'react';
 import type { CSSProperties, PointerEvent, ReactNode } from 'react';
 import './PlayerWatchCarousel.css';
@@ -13,7 +12,7 @@ export default function PlayerWatchCarousel({ slides }: { slides: Slide[] }) {
   const drag = useRef<Drag | null>(null);
   const suppressClickUntil = useRef(0);
   const wheel = useRef({ total: 0, lastEvent: 0, lastStep: -Infinity });
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selection, setSelection] = useState<{id: string; previousIndex: number} | null>(null);
   const [dragOffset, setDragOffset] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [pageVisible, setPageVisible] = useState(() => !document.hidden);
@@ -23,15 +22,19 @@ export default function PlayerWatchCarousel({ slides }: { slides: Slide[] }) {
   const rotating = !reducedMotion && pageVisible && onScreen && !hovered && !focusWithin && slides.length > 1;
 
   const descriptionId = useId();
-  const activeIndex = Math.max(0, slides.findIndex(slide => slide.id === selectedId));
+  const activeIndex = Math.max(0, slides.findIndex(slide => slide.id === selection?.id));
   const count = slides.length;
+
+  const select = useCallback((index: number) => {
+    if (index !== activeIndex) setSelection({id: slides[index].id, previousIndex: activeIndex});
+    setDragOffset(0);
+  }, [activeIndex, slides]);
 
   const move = useCallback((direction: number) => {
     if (count < 2) return;
     const index = (activeIndex + direction + count) % count;
-    setSelectedId(slides[index].id);
-    setDragOffset(0);
-  }, [activeIndex, count, slides]);
+    select(index);
+  }, [activeIndex, count, select]);
 
   useEffect(() => {
     const element = stage.current;
@@ -115,8 +118,7 @@ export default function PlayerWatchCarousel({ slides }: { slides: Slide[] }) {
         event.preventDefault();
         event.currentTarget.focus({ preventScroll: true });
         if (event.key === 'Home' || event.key === 'End') {
-          setSelectedId(slides[event.key === 'Home' ? 0 : count - 1].id);
-          setDragOffset(0);
+          select(event.key === 'Home' ? 0 : count - 1);
         } else move(event.key === 'ArrowRight' ? 1 : -1);
       }}
       onPointerDown={event => {
@@ -135,7 +137,7 @@ export default function PlayerWatchCarousel({ slides }: { slides: Slide[] }) {
           if (Math.abs(event.clientY - current.y) > Math.abs(delta)) { drag.current = null; return; }
           current.moving = true;
           event.currentTarget.setPointerCapture(event.pointerId);
-          event.currentTarget.focus({ preventScroll: true });
+          if (event.pointerType !== 'touch') event.currentTarget.focus({ preventScroll: true });
         }
         current.lastX = event.clientX;
         if (!current.reducedMotion) setDragOffset(Math.max(-1, Math.min(1, delta / current.spacing)));
@@ -143,7 +145,12 @@ export default function PlayerWatchCarousel({ slides }: { slides: Slide[] }) {
       onPointerUp={event => finishDrag(event)} onPointerCancel={event => finishDrag(event, true)}
       onLostPointerCapture={event => finishDrag(event, true)}>
       {slides.map((slide, index) => {
-        const distance = ((index - activeIndex + count + Math.floor(count / 2)) % count) - Math.floor(count / 2);
+        const offset = (center: number) => ((index - center + count + Math.floor(count / 2)) % count) - Math.floor(count / 2);
+        const distance = offset(activeIndex);
+        const previous = offset(selection?.previousIndex ?? activeIndex);
+        // Cards recycling behind the center must never animate across the foreground.
+        const recycling = Math.abs(previous - distance) > 2 && Math.abs(previous) > 1
+          && Math.abs(distance) > 1 && Math.sign(previous) !== Math.sign(distance);
         const position = distance + dragOffset;
         const depth = Math.abs(position);
         const active = index === activeIndex;
@@ -154,7 +161,7 @@ export default function PlayerWatchCarousel({ slides }: { slides: Slide[] }) {
           opacity: Math.max(0, depth <= 1 ? 1 - depth * .38 : .62 - (depth - 1) * .32),
           zIndex: Math.round(100 - depth * 20),
         } as CSSProperties;
-        return <div key={slide.id} className={`dp-carousel-slide${active ? ' is-active' : ''}`} style={style}
+        return <div key={slide.id} className={`dp-carousel-slide${active ? ' is-active' : ''}${recycling ? ' is-recycling' : ''}`} style={style}
           data-carousel-index={index} data-active={active} role="group" aria-roledescription="slide"
           aria-label={`${index + 1} of ${count}: ${slide.name}`} aria-hidden={hidden} inert={hidden}>
           <div className="dp-carousel-card" aria-hidden={!active}>{slide.content}</div>
@@ -162,20 +169,17 @@ export default function PlayerWatchCarousel({ slides }: { slides: Slide[] }) {
             onClick={() => {
               if (performance.now() < suppressClickUntil.current) return;
               stage.current?.focus({ preventScroll: true });
-              setSelectedId(slide.id);
-              setDragOffset(0);
+              select(index);
             }} />}
         </div>;
       })}
     </div>
     <div className="dp-carousel-navigation" role="group" aria-label="Player carousel controls">
-      <button type="button" className="dp-scroll-button" onClick={() => move(-1)} disabled={count < 2} aria-label="Scroll players left"><InterfaceIcon name="chevron-left" size="1em"/></button>
       <div className="dp-carousel-dots">{slides.map((slide, index) => <button type="button" key={slide.id}
         className="dp-carousel-dot" aria-label={`Show player ${index + 1}, ${slide.name}`} aria-pressed={index === activeIndex}
-        onClick={() => { setSelectedId(slide.id); setDragOffset(0); }} />)}</div>
-      <button type="button" className="dp-scroll-button" onClick={() => move(1)} disabled={count < 2} aria-label="Scroll players right"><InterfaceIcon name="chevron-right" size="1em"/></button>
+        onClick={() => select(index)} />)}</div>
     </div>
     <p className="dp-carousel-position" role="status" aria-live={rotating ? "off" : "polite"} aria-atomic="true">{activeIndex + 1} / {count} · {slides[activeIndex].name}</p>
-    <p id={descriptionId} className="sr-only">Drag or swipe left and right, scroll horizontally, or use the arrow buttons. When focused, use the arrow keys or mouse wheel. Home and End select the first and last players.</p>
+    <p id={descriptionId} className="sr-only">Drag or swipe left and right, scroll horizontally, or select a player using the dots. When focused, use the arrow keys or mouse wheel. Home and End select the first and last players.</p>
   </div>;
 }

@@ -18,9 +18,9 @@ export function observeScrollFade(panel: HTMLElement, seen: WeakSet<Element>) {
       observer.unobserve(target);
       seen.add(target);
       if (motion.matches || target.contains(document.activeElement)) continue;
-      const animation = target.animate([{opacity: 0.55, translate: '0 24px'}, {opacity: 1, translate: '0 0'}], {
-        duration: 1000,
-        easing: 'ease-out',
+      const animation = target.animate([{opacity: 0.42, translate: '0 40px'}, {opacity: 1, translate: '0 0'}], {
+        duration: 1150,
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
       });
       animations.set(target, animation);
       animation.onfinish = () => { animations.delete(target); };

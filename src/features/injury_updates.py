@@ -79,19 +79,43 @@ def game_evidence(game, contexts, now):
         a = c['availability']
         if c['game_id'] != game['game_id'] or not start or stamp(now) >= stamp(start):
             continue
-        if a['status'] not in CONCERNS or not within(a.get('observed_at'), now) or not within(a.get('report_updated_at'), now):
+        status, source = a['status'], a.get('source')
+        updated = a.get('report_updated_at')
+        observed = a.get('observed_at')
+        if a.get('inactive'):
+            status, source = 'Inactive', a['inactive_source']
+            updated = observed = a['inactive_published_at']
+        official = a.get('official_report', False)
+        practice = a.get('practice')
+        if status == 'unknown' and official and c['position'] == 'QB' and practice and (
+                practice.startswith(('Limited', 'Did Not Participate')) or a.get('injury')):
+            status = f'{practice} · game status pending'
+        elif status not in (*CONCERNS, 'Inactive'):
+            continue
+        if not within(observed, now) or not within(updated or (observed if official else None), now):
             continue
         result.append({k: c[k] for k in ('player_id', 'name', 'team', 'position')} | {
-            'status': a['status'], 'injury': a.get('injury'), 'source': a['source'], 'report_updated_at': a['report_updated_at']})
+            'status': status, 'injury': a.get('injury'), 'source': source, 'report_updated_at': updated})
     return sorted(result, key=lambda r: r['player_id'])
 
 
+
+def unavailable_qb(player_id, evidence):
+    return next((row for row in evidence if row['player_id'] == player_id and row['position'] == 'QB'
+                 and row['status'] in ('Out', 'Injured Reserve', 'Inactive')), None)
+
 def backup_candidates(game, side, evidence, contexts, now):
     current = game.get(f'{side}_projected_qb_id')
-    reserves = [c for c in contexts if c['game_id'] == game['game_id'] and c['team'] == game[f'{side}_team'] and c['position'] == 'QB'
-                and c['starter'].get('rank') == 2 and within(c['starter'].get('updated_at'), now)
-                and not c['availability'].get('inactive') and c['availability']['status'] not in ('Out', 'Doubtful', 'Injured Reserve')]
-    candidates = reserves if len(reserves) == 1 and any(r['player_id'] == current and r['position'] == 'QB' for r in evidence) else []
+    qb_evidence = {row['player_id'] for row in evidence if row['position'] == 'QB'}
+    selection = game.get(f'{side}_qb_selection', {})
+    ranks = (2,) if selection.get('status') == 'confirmed' else (1, 2)
+    alternatives = [c for c in contexts if c['game_id'] == game['game_id'] and c['team'] == game[f'{side}_team']
+                    and c['position'] == 'QB' and c['player_id'] != current
+                    and c['starter'].get('rank') in ranks and within(c['starter'].get('updated_at'), now)
+                    and not c['availability'].get('inactive')
+                    and c['availability']['status'] not in ('Out', 'Doubtful', 'Injured Reserve')
+                    and (current in qb_evidence or (c['starter']['rank'] == 1 and c['player_id'] in qb_evidence))]
+    candidates = alternatives if len(alternatives) == 1 else []
     moves = active_transactions(game.get('roster_changes', []), game.get('season'), now)
     for move in moves:
         if move['position'] == 'QB' and move['to_team'] == game[f'{side}_team'] \
@@ -120,6 +144,10 @@ def replace_qb_features(features, home, away, metrics):
 
 def availability_changed(previous, game, contexts, now):
     evidence = game_evidence(game, contexts, now)
+    if any(unavailable_qb(previous.get(f'{side}_projected_qb_id'), evidence)
+           and previous.get(f'{side}_qb_selection', {}).get('status') != 'unavailable'
+           for side in ('home', 'away')):
+        return True
     if evidence != previous.get('availability_watch', []):
         return True
     candidates = [c['player_id'] for side in ('home', 'away')
@@ -147,9 +175,9 @@ def apply_official_reports(contexts, snapshot, now):
         key = (player['game_id'], player['team'], normalized(player['name']))
         identities[key].append(player)
 
-    observed = snapshot['observed_at']
     for gid, game in snapshot['games'].items():
         for row in game['reports']:
+            observed = row.get('observed_at', snapshot['observed_at'])
             matches = identities[gid, row['team'], normalized(row['name'])]
             if len(matches) != 1 or matches[0]['position'] != row['position']:
                 continue
@@ -168,6 +196,7 @@ def apply_official_reports(contexts, snapshot, now):
             availability.update(status=status, practice=row['practice'], injury=row['injury'],
                                 observed_at=observed, report_updated_at=row.get('published_at'),
                                 source=row.get('source', snapshot['source']), blocked=status == 'Out',
+                                official_report=True,
                                 reason='Official weekly practice and game designation report.')
         for team, names in game.get('inactives', {}).items():
             published = game['inactive_published_at']

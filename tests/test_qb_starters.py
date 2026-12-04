@@ -73,3 +73,23 @@ class StarterTests(unittest.TestCase):
         self.assertEqual(watch_players(legacy,'away',candidates)[0]['player_id'],'bagent')
 
 if __name__ == '__main__': unittest.main()
+
+
+class StarterRevisionSafetyTests(unittest.TestCase):
+    def test_stale_explicit_report_keeps_proxy_unconfirmed(self):
+        stale = {**REPORT, 'status': 'confirmed', 'observed_at': '2026-10-01T15:00:00Z'}
+        reports = {GAME['game_id']: {'CHI': stale}}
+        self.assertEqual(resolve_qb(GAME, 'CHI', ROWS, reports, NOW)['status'], 'unconfirmed_proxy')
+
+    def test_future_revision_updates_scored_qb_variant_and_preserves_base(self):
+        old = {**GAME, 'away_projected_qb_name': 'Tyson Bagent',
+               'home_win_prob_v4_a': .55, 'home_win_prob_v5_qb_plus': .60}
+        new = {**old, 'away_projected_qb_name': 'Caleb Williams',
+               'home_win_prob_v4_a': .56, 'home_win_prob_v5_qb_plus': .48}
+        current, regenerated = {'games': [old]}, {'games': [new]}
+        revised = merge_revisions(current, regenerated, [GAME], NOW)['games'][0]
+        self.assertEqual(revised['home_win_prob_v4_a'], .55)
+        self.assertEqual(revised['home_win_prob_v5_qb_plus'], .48)
+        self.assertEqual(current['games'][0]['home_win_prob_v5_qb_plus'], .60)
+        after_kickoff = '2026-10-18T18:00:00Z'
+        self.assertEqual(merge_revisions(current, regenerated, [GAME], after_kickoff)['games'], [old])

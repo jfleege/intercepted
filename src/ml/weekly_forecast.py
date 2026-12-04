@@ -122,7 +122,7 @@ def generate(rows, games, season, week, now, contexts=()):
     now = utcnow()  # Data downloads may cross kickoff; use the actual serving clock.
     records, matrices = [], {model: [] for model in models}
     scenario_inputs = []
-    from src.features.injury_updates import game_evidence, backup_candidates, replace_qb_features
+    from src.features.injury_updates import game_evidence, backup_candidates, replace_qb_features, unavailable_qb
     for game in games:
         start = kickoff(game)
         if not start or stamp(start) <= stamp(now):
@@ -136,10 +136,17 @@ def generate(rows, games, season, week, now, contexts=()):
         record['roster_changes'] = game_transactions(game, transactions, now)
         features = {f'diff_{key}': ratings[h][key] - ratings[a][key] for key in ('blended_off_epa', 'blended_def_epa', *TEAM_EFFICIENCY)}
         features.update(context_features(game, rows))
+        record['availability_watch'] = game_evidence(game, contexts, now)
         qb_features = {}
         for side, team in [('home', h), ('away', a)]:
             qb = resolve_qb(game, team, ngs_rows, reports, now, coverage_exclusions, transactions)
-            history = histories.get(qb['player_id'])
+            absence = unavailable_qb(qb['player_id'], record['availability_watch'])
+            if absence:
+                qb = {**qb, 'starter_report': qb, 'status': 'unavailable', 'source': absence['source'],
+                      'observed_at': absence['report_updated_at'] or now,
+                      'history_status': 'insufficient_history',
+                      'ngs_coverage_note': 'Reported unavailable. QB models use missing inputs pending a supported replacement.'}
+            history = histories.get(qb['player_id']) if not absence else None
             record[f'{side}_projected_qb_name'] = qb['name']
             record[f'{side}_projected_qb_id'] = qb['player_id']
             record[f'{side}_qb_selection'] = qb
@@ -147,7 +154,6 @@ def generate(rows, games, season, week, now, contexts=()):
             features[f'{side}_qb_projection_missing'] = float(not history)
             qb_features[side] = history or {}
         features = replace_qb_features(features, qb_features['home'], qb_features['away'], QB_METRICS)
-        record['availability_watch'] = game_evidence(game, contexts, now)
         record['availability_checked_at'] = now
         record['qb_scenarios'] = []
         for side in ('home', 'away'):
@@ -161,7 +167,7 @@ def generate(rows, games, season, week, now, contexts=()):
                 scenario = {'team': candidate['team'], 'name': candidate['name'], 'player_id': candidate['player_id'],
                             'status': 'conditional', 'source': candidate['starter']['source'],
                             'observed_at': candidate['starter']['updated_at'], 'generated_at': now,
-                            'assumption': candidate.get('assumption', 'If this depth-chart reserve starts; not a starter announcement or an availability probability.')}
+                            'assumption': candidate.get('assumption', 'If this listed quarterback starts; not a starter announcement or an availability probability.')}
                 record['qb_scenarios'].append(scenario)
                 scenario_inputs.append((scenario, inputs))
         for model in models:
@@ -220,7 +226,7 @@ def main():
     roster_revisions = changed_transaction_games(current, games, load_transactions(), now)
     revisions = list(starter_revisions)
     revisions.extend(game for game in roster_revisions if game not in revisions)
-    from src.features.injury_updates import availability_revision_games, backup_candidates, game_evidence
+    from src.features.injury_updates import availability_revision_games, backup_candidates, game_evidence, unavailable_qb
     insight_path = ROOT / 'frontend/public/forecast_insights.json'
     insights = json.loads(insight_path.read_text()) if insight_path.exists() else {}
     contexts = insights.get('players', []) if (insights.get('season'), insights.get('week')) == (season, week) else []
@@ -262,7 +268,10 @@ def main():
                           for c in backup_candidates(old, side, evidence, contexts, now)}
             scenarios = old.get('qb_scenarios', [])
             saved_ids = {scenario.get('player_id') for scenario in scenarios}
-            if game in starter_revisions or game in roster_revisions or candidates - saved_ids:
+            new_absence = any(unavailable_qb(old.get(f'{side}_projected_qb_id'), evidence)
+                              and old.get(f'{side}_qb_selection', {}).get('status') != 'unavailable'
+                              for side in ('home', 'away'))
+            if game in starter_revisions or game in roster_revisions or candidates - saved_ids or new_absence:
                 model_games.append(game)
             else:
                 context_updates.append({

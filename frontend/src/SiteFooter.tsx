@@ -1,4 +1,3 @@
-import InterfaceIcon from './InterfaceIcon';
 import './SiteInfo.css';
 
 export default function SiteFooter({inert}: {inert: boolean}) {
@@ -20,7 +19,7 @@ export default function SiteFooter({inert}: {inert: boolean}) {
           event.currentTarget.focus({ preventScroll: true });
           document.getElementById('refresh-status')?.click();
         }}>Data status</button>
-        <a href="https://github.com/jfleege/intercepted/issues/new" target="_blank" rel="noreferrer">Report an issue <span className="sr-only">(opens GitHub in a new tab)</span><InterfaceIcon name="external" /></a>
+        <a href="https://github.com/jfleege/intercepted/issues/new" target="_blank" rel="noreferrer">Report an issue <span className="sr-only">(opens GitHub in a new tab)</span></a>
       </nav>
     </div>
     <div className="site-footer-bottom">

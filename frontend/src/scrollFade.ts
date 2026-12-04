@@ -18,8 +18,8 @@ export function observeScrollFade(panel: HTMLElement, seen: WeakSet<Element>) {
       observer.unobserve(target);
       seen.add(target);
       if (motion.matches || target.contains(document.activeElement)) continue;
-      const animation = target.animate([{opacity: 0.55}, {opacity: 1}], {
-        duration: 900,
+      const animation = target.animate([{opacity: 0.55, translate: '0 24px'}, {opacity: 1, translate: '0 0'}], {
+        duration: 1000,
         easing: 'ease-out',
       });
       animations.set(target, animation);

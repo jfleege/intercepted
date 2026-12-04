@@ -164,7 +164,10 @@ export default function PlayerWatchCarousel({ slides }: { slides: Slide[] }) {
         if (!reducedMotion) paint(current.start - Math.max(-1, Math.min(1, delta / current.spacing)));
       }}
       onPointerUp={event => finishDrag(event)} onPointerCancel={event => finishDrag(event, true)}
-      onLostPointerCapture={event => finishDrag(event, true)}
+      onLostPointerCapture={event => {
+        // Touch initially captures on the touched child before the stage takes over.
+        if (event.target === event.currentTarget) finishDrag(event, true);
+      }}
       onPointerLeave={event => { if (!drag.current?.moving) finishDrag(event, true); }}>
       {slides.map((slide, index) => {
         const active = index === activeIndex;

@@ -1,7 +1,9 @@
 import InterfaceIcon from './InterfaceIcon';
-import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { useCallback, useEffect, useEffectEvent, useId, useRef, useState } from 'react';
 import type { CSSProperties, PointerEvent, ReactNode } from 'react';
 import './PlayerWatchCarousel.css';
+
+const ROTATION_DELAY_MS = 8000;
 
 type Slide = { id: string; name: string; content: ReactNode };
 type Drag = { pointerId: number; x: number; y: number; lastX: number; spacing: number; moving: boolean; reducedMotion: boolean };
@@ -13,6 +15,13 @@ export default function PlayerWatchCarousel({ slides }: { slides: Slide[] }) {
   const wheel = useRef({ total: 0, lastEvent: 0, lastStep: -Infinity });
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [dragOffset, setDragOffset] = useState(0);
+  const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [pageVisible, setPageVisible] = useState(() => !document.hidden);
+  const [onScreen, setOnScreen] = useState(() => typeof IntersectionObserver === 'undefined');
+  const [hovered, setHovered] = useState(false);
+  const [focusWithin, setFocusWithin] = useState(false);
+  const rotating = !reducedMotion && pageVisible && onScreen && !hovered && !focusWithin && slides.length > 1;
+
   const descriptionId = useId();
   const activeIndex = Math.max(0, slides.findIndex(slide => slide.id === selectedId));
   const count = slides.length;
@@ -51,6 +60,36 @@ export default function PlayerWatchCarousel({ slides }: { slides: Slide[] }) {
     return () => element.removeEventListener('wheel', onWheel);
   }, [count, move]);
 
+  useEffect(() => {
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const updateMotion = () => setReducedMotion(preference.matches);
+    const updateVisibility = () => setPageVisible(!document.hidden);
+    preference.addEventListener('change', updateMotion);
+    document.addEventListener('visibilitychange', updateVisibility);
+    return () => {
+      preference.removeEventListener('change', updateMotion);
+      document.removeEventListener('visibilitychange', updateVisibility);
+    };
+  }, []);
+
+  useEffect(() => {
+    const element = stage.current;
+    if (!element || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting));
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [count]);
+
+  const advance = useEffectEvent(() => {
+    if (!drag.current && !document.hidden) move(1);
+  });
+
+  useEffect(() => {
+    if (!rotating) return;
+    const timer = window.setInterval(() => advance(), ROTATION_DELAY_MS);
+    return () => window.clearInterval(timer);
+  }, [activeIndex, rotating]);
+
   const finishDrag = (event: PointerEvent<HTMLDivElement>, cancelled = false) => {
     const current = drag.current;
     if (!current || current.pointerId !== event.pointerId) return;
@@ -64,7 +103,11 @@ export default function PlayerWatchCarousel({ slides }: { slides: Slide[] }) {
 
   if (!count) return null;
 
-  return <div className="dp-player-wheel">
+  return <div className="dp-player-wheel"
+    onPointerEnter={event => { if (event.pointerType !== 'touch') setHovered(true); }}
+    onPointerLeave={event => { if (event.pointerType !== 'touch') setHovered(false); }}
+    onFocus={() => setFocusWithin(true)}
+    onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocusWithin(false); }}>
     <div ref={stage} className={`dp-carousel-stage${dragOffset ? ' is-dragging' : ''}`}
       role="region" aria-roledescription="carousel" aria-label="Players to Watch" aria-describedby={descriptionId} tabIndex={0}
       onKeyDown={event => {
@@ -132,7 +175,7 @@ export default function PlayerWatchCarousel({ slides }: { slides: Slide[] }) {
         onClick={() => { setSelectedId(slide.id); setDragOffset(0); }} />)}</div>
       <button type="button" className="dp-scroll-button" onClick={() => move(1)} disabled={count < 2} aria-label="Scroll players right"><InterfaceIcon name="chevron-right" size="1em"/></button>
     </div>
-    <p className="dp-carousel-position" role="status" aria-live="polite" aria-atomic="true">{activeIndex + 1} / {count} · {slides[activeIndex].name}</p>
+    <p className="dp-carousel-position" role="status" aria-live={rotating ? "off" : "polite"} aria-atomic="true">{activeIndex + 1} / {count} · {slides[activeIndex].name}</p>
     <p id={descriptionId} className="sr-only">Drag or swipe left and right, scroll horizontally, or use the arrow buttons. When focused, use the arrow keys or mouse wheel. Home and End select the first and last players.</p>
   </div>;
 }

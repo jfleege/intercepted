@@ -130,7 +130,7 @@ jobs:
       - name: Install pregame source readers
         continue-on-error: true
         if: github.event.schedule == '7,37 * * * *'
-        run: python -m pip install $(sed -n '/^nflreadpy==/p; /^polars==/p' requirements-automation.txt)
+        run: python -m pip install $(sed -n '/^nflreadpy==/p; /^polars==/p; /^beautifulsoup4==/p' requirements-automation.txt)
       - name: Check for injury and supported starter changes
         id: pregame
         if: github.event.schedule == '7,37 * * * *'
@@ -185,7 +185,11 @@ jobs:
       - name: Apply supported pregame revisions to the published slate
         id: pregame_forecast
         if: github.event.schedule == '7,37 * * * *' && needs.postgame.outputs.pregame == 'true'
-        run: python -m src.ml.weekly_forecast --revisions-only
+        run: |
+          python -m src.ml.weekly_forecast --revisions-only
+          if ! git diff --quiet -- frontend/public/predictions.json; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Archive forecasts and refresh final results
         id: results
         if: github.event.schedule != '7,37 * * * *' || needs.postgame.outputs.finals == 'true'
@@ -337,17 +341,20 @@ jobs:
             git push origin HEAD:main
           fi
       - uses: actions/setup-node@v4
+        if: github.event.schedule != '7,37 * * * *' || needs.postgame.outputs.finals == 'true' || steps.pregame_forecast.outputs.changed == 'true'
         with:
           node-version: "22"
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - name: Build frontend
+        if: github.event.schedule != '7,37 * * * *' || needs.postgame.outputs.finals == 'true' || steps.pregame_forecast.outputs.changed == 'true'
         working-directory: frontend
         run: |
           npm ci
           npm test
           npm run build
       - name: Persist forecast archive and results
+        if: github.event.schedule != '7,37 * * * *' || needs.postgame.outputs.finals == 'true' || steps.pregame_forecast.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -364,16 +371,19 @@ jobs:
             git push origin HEAD:main
           fi
       - name: Record the snapshot checksums in the Pages build
+        if: github.event.schedule != '7,37 * * * *' || needs.postgame.outputs.finals == 'true' || steps.pregame_forecast.outputs.changed == 'true'
         id: release
         run: |
           manifest="$(python -m scripts.check_pages_release manifest frontend/dist)"
           echo "manifest=$manifest" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v3
+        if: github.event.schedule != '7,37 * * * *' || needs.postgame.outputs.finals == 'true' || steps.pregame_forecast.outputs.changed == 'true'
         with:
           path: frontend/dist
 
   deploy:
     needs: build
+    if: needs.build.outputs.release_manifest != ''
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

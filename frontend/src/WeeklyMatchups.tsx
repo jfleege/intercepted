@@ -13,7 +13,7 @@ import type { ScheduleSnapshot } from './gameSchedule';
 
 const pct = (p: number) => `${(p * 100).toFixed(1)}%`;
 const logo = (team: string) => `${import.meta.env.BASE_URL}logos/${team}.png`;
-const qbStatus = (status?: string) => status === 'reported_expected' ? 'Expected starter' : status === 'confirmed' ? 'Confirmed starter' : null;
+const qbStatus = (status?: string) => status === 'reported_expected' ? 'Expected starter' : status === 'confirmed' ? 'Confirmed starter' : status === 'injury_projected' ? 'Projected replacement' : status === 'unavailable' ? 'Unavailable · replacement unresolved' : null;
 function Chance({ chance, active, winner }: { chance: number; active: boolean; winner: string }) {
   const shown = useAnimatedNumber(chance * 100) ?? chance * 100;
   return <span className="ud-game-probability" aria-hidden="true"><span><small>{winner} PICK</small><b style={{fontVariantNumeric:'tabular-nums'}}>{shown.toFixed(1)}%</b></span><span className="ud-chance-track"><span className={active ? 'ud-selected-fill' : ''} style={{width:`${shown}%`}}/></span></span>;

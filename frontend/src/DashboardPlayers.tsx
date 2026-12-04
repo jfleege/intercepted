@@ -3,6 +3,7 @@ import {availabilityLabel,findContext,reportedOut,starterLabel} from './forecast
 import { fetchSnapshot } from "./snapshotCache";
 
 import { useEffect, useMemo, useState } from "react";
+import { teamPalette } from './teamPalette';
 import PlayerWatchCarousel from './PlayerWatchCarousel';
 import { rankWatchPlayers, watchTouchdown } from "./playerWatchRanking";
 import type { WatchProjection, WatchReport } from "./playerWatchRanking";
@@ -84,7 +85,7 @@ function PlayerHeadshot({ player }: { player: Player }) {
 }
 
 // compact player card
-function PlayerCard({ player, week, season, gameId, defense, leagueSize }: { player: WeeklyPlayer; week: number; season:number; gameId:string; defense?: DefenseRank; leagueSize?: number }) {
+function PlayerCard({ player, week, season, gameId, defense, leagueSize, rank }: { player: WeeklyPlayer; week: number; season:number; gameId:string; defense?: DefenseRank; leagueSize?: number; rank: number }) {
   const insights=useForecastInsights();
   const context=findContext(insights.data,{season,week},player.player_id,gameId,player.team,player.opponent,insights.now);
   const hasPregameContext = context?.kickoff && insights.now < Date.parse(context.kickoff);
@@ -119,6 +120,10 @@ function PlayerCard({ player, week, season, gameId, defense, leagueSize }: { pla
   return (
     <article className="dp-player-card">
       <div className="dp-player-top">
+        <div className="dp-player-rank" style={{ color: teamPalette(player.team).shade }}>
+          <span>Rank</span>
+          <strong>{String(rank).padStart(2, '0')}</strong>
+        </div>
         <PlayerHeadshot player={player} />
 
         <div className="dp-player-identity">
@@ -251,11 +256,12 @@ export default function DashboardPlayers() {
 
       {players.length > 0 && (
         <>
-          <PlayerWatchCarousel key={`${data?.season}-${data?.week}-${mode}`} slides={players.map(player => ({
+          <PlayerWatchCarousel key={`${data?.season}-${data?.week}-${mode}`} slides={players.map((player, index) => ({
             id: player.player_id,
             name: player.name,
             content: <PlayerCard
               player={player}
+              rank={index + 1}
               week={data!.week}
               season={data!.season}
               gameId={Object.keys(data!.games).find(gid=>[...data!.games[gid].away_players,...data!.games[gid].home_players].some(p=>p.player_id===player.player_id))??''}

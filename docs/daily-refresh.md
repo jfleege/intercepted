@@ -36,3 +36,11 @@ Markets now uses forecasts only (see `likelihood-markets.md`). The daily morning
 Dashboard forecasts and Season Pulse both start on Updated QB+. Users can still switch models; archived weeks only offer models actually saved there.
 
 The postgame gate checks ESPN final scores for archived games with kickoffs today or yesterday in America/Chicago. It matches teams and kickoff, rejects ambiguous/live entries, and detects corrections. If nothing changed, the expensive build/deploy job is skipped. ESPN is a signal only: existing nflverse grading remains authoritative, preserving original forecasts and pending results when official stats are delayed. Checks retry while the published final differs; ordinary morning/overnight runs remain as coverage for late player stats and later corrections. GitHub scheduling and source delays mean this is not an immediate final-whistle webhook.
+
+### Pregame quarterback availability
+
+At :07 and :37 UTC, the pregame check fetches the official NFL regular-season injury table for the published week before deciding whether a refresh is needed. The normal daytime forecast refreshes also use these tables. Schedule kickoffs are checked so game evidence cannot revise a started matchup.
+
+A fresh Out designation, a game-day inactive from a sourced list, or a dated injured-reserve record can remove the incumbent quarterback's inputs. If the fresh depth chart identifies a unique highest eligible option, the forecast uses that quarterback and labels them a projected replacement. An uncertain or ambiguous next option remains conditional or unresolved. The Base probability and original archived forecasts are preserved.
+
+The NFL weekly table automates practice and game designations. It does not provide a dependable league-wide game-day inactive list or confirmed starting lineup. Supplemental injured-reserve news is freshness- and identity-checked. Separate club inactive lists and named starter announcements can still be supplied as sourced inputs. Only an explicit report can confer confirmed-starter status.

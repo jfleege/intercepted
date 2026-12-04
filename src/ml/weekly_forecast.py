@@ -62,7 +62,7 @@ def check_coverage(rows, weekly, expanded, ngs, season, week, now, boxscores=Non
         raise DataPending(f'QB statistics missing: {labels}. {error}') from error
 
 
-def generate(rows, games, season, week, now, contexts=()):
+def generate(rows, games, season, week, now, contexts=(), previous_games=None, complete=True):
     import joblib
     import numpy as np
     import polars as pl
@@ -122,7 +122,7 @@ def generate(rows, games, season, week, now, contexts=()):
     now = utcnow()  # Data downloads may cross kickoff; use the actual serving clock.
     records, matrices = [], {model: [] for model in models}
     scenario_inputs = []
-    from src.features.injury_updates import game_evidence, backup_candidates, replace_qb_features
+    from src.features.injury_updates import effective_game_evidence, backup_candidates, replace_qb_features, unavailable_qb, injury_replacement
     for game in games:
         start = kickoff(game)
         if not start or stamp(start) <= stamp(now):
@@ -136,10 +136,32 @@ def generate(rows, games, season, week, now, contexts=()):
         record['roster_changes'] = game_transactions(game, transactions, now)
         features = {f'diff_{key}': ratings[h][key] - ratings[a][key] for key in ('blended_off_epa', 'blended_def_epa', *TEAM_EFFICIENCY)}
         features.update(context_features(game, rows))
+        previous_game = (previous_games or {}).get(game['game_id'])
+        record['availability_watch'] = effective_game_evidence(game, contexts, now, previous_game, complete)
         qb_features = {}
         for side, team in [('home', h), ('away', a)]:
             qb = resolve_qb(game, team, ngs_rows, reports, now, coverage_exclusions, transactions)
-            history = histories.get(qb['player_id'])
+            absence = unavailable_qb(qb['player_id'], record['availability_watch'])
+            candidate = injury_replacement(record, side, qb['player_id'], record['availability_watch'], contexts, now)
+            if candidate:
+                qb = {'player_id': candidate['player_id'], 'name': candidate['name'],
+                      'status': 'injury_projected', 'source': candidate['starter']['source'],
+                      'observed_at': candidate['starter']['updated_at'], 'replaces_player_id': qb['player_id'],
+                      'starter_report': qb, 'availability_evidence': absence}
+            elif absence and previous_game:
+                prior = previous_game.get(f'{side}_qb_selection', {})
+                if (prior.get('status') == 'injury_projected' and prior.get('replaces_player_id') == qb['player_id']
+                        and not unavailable_qb(prior['player_id'], record['availability_watch'])):
+                    qb = prior
+            if absence and qb['player_id'] == absence['player_id']:
+                qb = {**qb, 'starter_report': qb, 'status': 'unavailable', 'source': absence['source'],
+                      'observed_at': absence['report_updated_at'] or now,
+                      'history_status': 'insufficient_history',
+                      'ngs_coverage_note': 'Reported unavailable. QB models use missing inputs pending a supported replacement.'}
+            history = histories.get(qb['player_id']) if qb['status'] != 'unavailable' else None
+            if candidate and not history:
+                qb.update(history_status='insufficient_history',
+                          ngs_coverage_note='Projected replacement has no qualified tracking history. QB models use missing inputs.')
             record[f'{side}_projected_qb_name'] = qb['name']
             record[f'{side}_projected_qb_id'] = qb['player_id']
             record[f'{side}_qb_selection'] = qb
@@ -147,7 +169,6 @@ def generate(rows, games, season, week, now, contexts=()):
             features[f'{side}_qb_projection_missing'] = float(not history)
             qb_features[side] = history or {}
         features = replace_qb_features(features, qb_features['home'], qb_features['away'], QB_METRICS)
-        record['availability_watch'] = game_evidence(game, contexts, now)
         record['availability_checked_at'] = now
         record['qb_scenarios'] = []
         for side in ('home', 'away'):
@@ -161,7 +182,7 @@ def generate(rows, games, season, week, now, contexts=()):
                 scenario = {'team': candidate['team'], 'name': candidate['name'], 'player_id': candidate['player_id'],
                             'status': 'conditional', 'source': candidate['starter']['source'],
                             'observed_at': candidate['starter']['updated_at'], 'generated_at': now,
-                            'assumption': candidate.get('assumption', 'If this depth-chart reserve starts; not a starter announcement or an availability probability.')}
+                            'assumption': candidate.get('assumption', 'If this listed quarterback starts; not a starter announcement or an availability probability.')}
                 record['qb_scenarios'].append(scenario)
                 scenario_inputs.append((scenario, inputs))
         for model in models:
@@ -220,13 +241,14 @@ def main():
     roster_revisions = changed_transaction_games(current, games, load_transactions(), now)
     revisions = list(starter_revisions)
     revisions.extend(game for game in roster_revisions if game not in revisions)
-    from src.features.injury_updates import availability_revision_games, backup_candidates, game_evidence
+    from src.features.injury_updates import availability_revision_games, backup_candidates, effective_game_evidence, qb_availability_changed, availability_sources_complete
     insight_path = ROOT / 'frontend/public/forecast_insights.json'
     insights = json.loads(insight_path.read_text()) if insight_path.exists() else {}
     contexts = insights.get('players', []) if (insights.get('season'), insights.get('week')) == (season, week) else []
     for game in availability_revision_games(current, games, contexts, insights.get('sources', {}), now):
         if game not in revisions:
             revisions.append(game)
+    complete = availability_sources_complete(insights.get('sources', {}))
     configured = available_models(json.loads((ROOT / 'models/model_metadata.json').read_text()))
     upgrade = (current['season'], current['week']) == (season, week) and any(
         f'home_win_prob_{m}' not in g for g in current['games'] for m in configured)
@@ -250,19 +272,20 @@ def main():
         return
     if is_revision:
         games = revisions
+    previous = {game['game_id']: game for game in current['games']} if is_revision else {}
     pending_error = None
     context_updates = []
-    if args.revisions_only and not args.validate_current:
-        previous = {game['game_id']: game for game in current['games']}
+    if is_revision and not upgrade and not args.validate_current:
         model_games = []
         for game in games:
             old = previous[game['game_id']]
-            evidence = game_evidence(game, contexts, now)
+            evidence = effective_game_evidence(game, contexts, now, old, complete)
             candidates = {c['player_id'] for side in ('home', 'away')
                           for c in backup_candidates(old, side, evidence, contexts, now)}
             scenarios = old.get('qb_scenarios', [])
             saved_ids = {scenario.get('player_id') for scenario in scenarios}
-            if game in starter_revisions or game in roster_revisions or candidates - saved_ids:
+            qb_change = qb_availability_changed(old, evidence, contexts, now)
+            if game in starter_revisions or game in roster_revisions or candidates - saved_ids or qb_change:
                 model_games.append(game)
             else:
                 context_updates.append({
@@ -274,7 +297,7 @@ def main():
         games = model_games
     try:
         if games or not context_updates:
-            payload, metadata = generate(rows, games, season, week, now, contexts)
+            payload, metadata = generate(rows, games, season, week, now, contexts, previous, complete)
             payload['games'].extend(context_updates)
         else:
             metadata = json.loads((ROOT / 'models/model_metadata.json').read_text())

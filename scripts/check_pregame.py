@@ -8,12 +8,12 @@ from src.features.roster_transactions import changed_transaction_games, load_tra
 from src.ml.forecast_insights import ROOT, load_context, read, stamp, utcnow
 
 
-def pending_games(predictions, research, now):
-    if (predictions['season'], predictions['week']) != (research.get('season'), research.get('week')):
-        return []
+def pending_games(predictions, research, now, schedule=None):
+    from src.ml.forecast_insights import slate_kickoffs
+    kickoffs = slate_kickoffs(predictions, research, schedule or {})
     pending = []
     for game in predictions['games']:
-        start = research.get('games', {}).get(game['game_id'], {}).get('kickoff')
+        start = kickoffs.get(game['game_id'])
         if not start or stamp(start) <= stamp(now):
             continue
         eastern = stamp(start).astimezone(ZoneInfo('America/New_York'))
@@ -26,7 +26,7 @@ def main():
     current = read(public / 'predictions.json')
     research = read(public / 'matchup_research.json')
     now = utcnow()
-    pending = pending_games(current, research, now)
+    pending = pending_games(current, research, now, read(public / 'game_schedule.json'))
     changed = []
     if pending:
         directory = read(public / 'player_intelligence.json')

@@ -1,5 +1,6 @@
 """Game-scoped, sourced starter reports override the explicitly unconfirmed passer proxy."""
 import json
+from datetime import timedelta
 from src.ml.refresh_performance import ROOT, ALIASES, kickoff, stamp
 from src.features.roster_transactions import active_transactions, assigned_team
 
@@ -26,6 +27,8 @@ def current_report(game, team, reports, now):
     start = kickoff(game)
     if not start or observed >= stamp(start):
         return None  # Late evidence must not change pregame assumptions.
+    if stamp(start) - observed > timedelta(days=7):
+        return None
     if observed > stamp(now):
         raise ValueError('Starter report observation time is in the future')
     return report
@@ -53,7 +56,8 @@ def resolve_qb(game, team, ngs_rows, reports, now, coverage_exclusions=(), trans
     moves = active_transactions(transactions, season, now)
     if report:
         matches = [r for r in history if r.get('player_display_name') == report['name']
-                   and r['season'] == season and ALIASES.get(r['team_abbr'], r['team_abbr']) == team]
+                   and (r['season'] == season or r['player_gsis_id'] == report.get('player_id'))
+                   and ALIASES.get(r['team_abbr'], r['team_abbr']) == team]
         if not matches:
             acquired_ids = {r['player_id'] for r in moves if r['to_team'] == team and r['name'] == report['name']}
             matches = [r for r in history if r['player_gsis_id'] in acquired_ids
@@ -109,8 +113,11 @@ def changed_report_games(current, schedules, reports, now):
         for side in ('home', 'away'):
             team = game[f'{side}_team']
             report = current_report(game, team, reports, now)
-            if report and (old.get(f'{side}_projected_qb_name') != report['name']
-                           or old.get(f'{side}_qb_selection', {}).get('observed_at') != report['observed_at']):
+            selection = old.get(f'{side}_qb_selection', {})
+            applied = selection.get('starter_report', selection)
+            if report and ((applied.get('name') or old.get(f'{side}_projected_qb_name')) != report['name']
+                           or any(applied.get(key) != report[key]
+                                  for key in ('observed_at', 'status', 'source'))):
                 changed.append(game)
                 break
     return changed
@@ -120,6 +127,10 @@ def merge_revisions(current, regenerated, schedules, now):
     by_id = {g['game_id']: g for g in schedules}
     replacement = {g['game_id']: g for g in regenerated['games']
                    if g['game_id'] in by_id and kickoff(by_id[g['game_id']]) and stamp(kickoff(by_id[g['game_id']])) > stamp(now)}
+    for game in current['games']:
+        revised = replacement.get(game['game_id'])
+        if revised is not None and 'home_win_prob_v4_a' in game:
+            replacement[game['game_id']] = {**revised, 'home_win_prob_v4_a': game['home_win_prob_v4_a']}
     result = {**current, 'generated_at': now, 'revision_reason': 'Sourced starter, roster or availability update',
               'games': [replacement.get(g['game_id'], g) for g in current['games']]}
     if 'qb_coverage' in current or 'qb_coverage' in regenerated:

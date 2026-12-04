@@ -90,3 +90,23 @@ class InjuryUpdateTests(unittest.TestCase):
         self.assertEqual(primary['diff_qb_recent_epa'],2)
 
 if __name__=='__main__':unittest.main()
+
+
+class QBAvailabilityScenarioTests(unittest.TestCase):
+    def test_official_practice_observation_can_trigger_conditional_first_unit(self):
+        predictions, directory, research, sources, row, chart = fixtures()
+        row.update(date_modified=NOW, report_status='Questionable')
+        contexts = build_context(predictions, directory, research, [row], [chart], sources, NOW)[0]
+        alternate = contexts[0]
+        alternate['availability'].update(status='unknown', official_report=True,
+                                         practice='Limited Participation in Practice',
+                                         report_updated_at=None, observed_at=NOW)
+        alternate['starter']['rank'] = 1
+        game = {**predictions['games'][0], 'gameday': '2026-10-29', 'gametime': '16:00',
+                'home_projected_qb_id': 'incumbent'}
+        evidence = game_evidence(game, contexts, NOW)
+        self.assertEqual(evidence[0]['status'], 'Limited Participation in Practice · game status pending')
+        self.assertIsNone(evidence[0]['report_updated_at'])
+        self.assertEqual(backup_candidates(game, 'home', evidence, contexts, NOW), [alternate])
+        game['home_qb_selection'] = {'status': 'confirmed'}
+        self.assertEqual(backup_candidates(game, 'home', evidence, contexts, NOW), [])

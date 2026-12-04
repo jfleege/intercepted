@@ -54,10 +54,19 @@ def main():
         ('Push deployment', 'push', None, {}, (False, True, False, False)),
     ]
     for label, event, cron, inputs, expected in cases:
-        context = {'github': {'event_name': event, 'event': {'schedule': cron}}, 'inputs': inputs}
+        context = {'github': {'event_name': event, 'event': {'schedule': cron}}, 'inputs': inputs,
+                   'steps': {'rollover_odds': {'outputs': {}}}}
         actual = tuple(evaluate(indexed[key]['if'], context) for key in ('pre_rollover', 'forecast', 'odds', 'props'))
         assert actual == expected, (label, actual, expected)
         print(f'PASS {label}: archive/forecast/odds/props = {actual}')
+    release = indexed['release']['if']
+    for finals, changed, expected in [('false', 'false', False), ('false', 'true', True), ('true', 'false', True)]:
+        context = {
+            'github': {'event': {'schedule': '7,37 * * * *'}},
+            'needs': {'postgame': {'outputs': {'finals': finals}}},
+            'steps': {'pregame_forecast': {'outputs': {'changed': changed}}},
+        }
+        assert evaluate(release, context) == expected
     # The workflow must record a failed checkpoint instead of reporting full success.
     status = next(step for step in steps if step.get('name') == 'Export refresh status and source timestamps')
     assert 'steps.pre_rollover.outcome' in status['env']['REFRESH_OUTCOMES']

@@ -90,7 +90,7 @@ def backup_candidates(game, side, evidence, contexts, now):
     current = game.get(f'{side}_projected_qb_id')
     reserves = [c for c in contexts if c['game_id'] == game['game_id'] and c['team'] == game[f'{side}_team'] and c['position'] == 'QB'
                 and c['starter'].get('rank') == 2 and within(c['starter'].get('updated_at'), now)
-                and c['availability']['status'] not in ('Out', 'Doubtful', 'Injured Reserve')]
+                and not c['availability'].get('inactive') and c['availability']['status'] not in ('Out', 'Doubtful', 'Injured Reserve')]
     candidates = reserves if len(reserves) == 1 and any(r['player_id'] == current and r['position'] == 'QB' for r in evidence) else []
     moves = active_transactions(game.get('roster_changes', []), game.get('season'), now)
     for move in moves:
@@ -138,3 +138,46 @@ def availability_revision_games(current, games, contexts, sources, now):
         if game['game_id'] in previous and kickoff(game) and stamp(kickoff(game)) > stamp(now)
         and availability_changed(previous[game['game_id']], game, contexts, now)
     ]
+
+
+def apply_official_reports(contexts, snapshot, now):
+    """Apply reviewed, game-specific evidence to unambiguous player identities."""
+    identities = defaultdict(list)
+    for player in contexts:
+        key = (player['game_id'], player['team'], normalized(player['name']))
+        identities[key].append(player)
+
+    observed = snapshot['observed_at']
+    for gid, game in snapshot['games'].items():
+        for row in game['reports']:
+            matches = identities[gid, row['team'], normalized(row['name'])]
+            if len(matches) != 1 or matches[0]['position'] != row['position']:
+                continue
+            player = matches[0]
+            availability = player['availability']
+            if not player['kickoff'] or stamp(now) >= stamp(player['kickoff']) or not within(observed, now):
+                continue
+            updated = availability.get('report_updated_at')
+            if updated and stamp(updated) > stamp(observed):
+                continue
+            if availability.get('status') == 'Injured Reserve' and not row['designation']:
+                availability.update(practice=row['practice'], practice_source=row.get('source', snapshot['source']),
+                                    practice_observed_at=observed)
+                continue
+            status = row['designation'] or 'unknown'
+            availability.update(status=status, practice=row['practice'], injury=row['injury'],
+                                observed_at=observed, report_updated_at=row.get('published_at'),
+                                source=row.get('source', snapshot['source']), blocked=status == 'Out',
+                                reason='Official weekly practice and game designation report.')
+        for team, names in game.get('inactives', {}).items():
+            published = game['inactive_published_at']
+            for name in names:
+                matches = identities[gid, team, normalized(name)]
+                if len(matches) != 1:
+                    continue
+                player = matches[0]
+                if player['kickoff'] and stamp(published) <= stamp(now) < stamp(player['kickoff']):
+                    player['availability'].update(
+                        inactive=True, inactive_source=game['inactive_source'],
+                        inactive_published_at=published, blocked=True,
+                        emergency_third_qb=name in game.get('emergency_third_qbs', []))

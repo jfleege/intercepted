@@ -104,6 +104,41 @@ def unavailable_qb(player_id, evidence):
     return next((row for row in evidence if row['player_id'] == player_id and row['position'] == 'QB'
                  and row['status'] in ('Out', 'Injured Reserve', 'Inactive')), None)
 
+def injury_replacement(game, side, incumbent, evidence, contexts, now):
+    """Only use an unambiguous, fresh first option after a documented hard absence."""
+    if not unavailable_qb(incumbent, evidence):
+        return None
+    eligible = [c for c in contexts if c['game_id'] == game['game_id']
+                and c['team'] == game[f'{side}_team'] and c['position'] == 'QB'
+                and c['player_id'] != incumbent and c['starter'].get('rank') in (1, 2)
+                and within(c['starter'].get('updated_at'), now)
+                and not c['availability'].get('inactive')
+                and c['availability']['status'] not in CONCERNS
+                and not any(row['player_id'] == c['player_id'] for row in evidence)]
+    best_rank = min((c['starter']['rank'] for c in eligible), default=None)
+    best = [c for c in eligible if c['starter']['rank'] == best_rank]
+    return best[0] if len(best) == 1 else None
+
+
+def qb_availability_changed(previous, evidence, contexts, now):
+    for side in ('home', 'away'):
+        selection = previous.get(f'{side}_qb_selection', {})
+        current = previous.get(f'{side}_projected_qb_id')
+        incumbent = selection.get('replaces_player_id', current)
+        if not unavailable_qb(incumbent, evidence):
+            if unavailable_qb(current, evidence) and selection.get('status') != 'unavailable':
+                return True
+            continue
+        candidate = injury_replacement(previous, side, incumbent, evidence, contexts, now)
+        if selection.get('status') == 'injury_projected' and candidate is None and not unavailable_qb(current, evidence):
+            continue
+        expected = candidate['player_id'] if candidate else incumbent
+        status = 'injury_projected' if candidate else 'unavailable'
+        if (current, selection.get('status')) != (expected, status):
+            return True
+    return False
+
+
 def backup_candidates(game, side, evidence, contexts, now):
     current = game.get(f'{side}_projected_qb_id')
     qb_evidence = {row['player_id'] for row in evidence if row['position'] == 'QB'}
@@ -142,14 +177,32 @@ def replace_qb_features(features, home, away, metrics):
     return result
 
 
-def availability_changed(previous, game, contexts, now):
-    evidence = game_evidence(game, contexts, now)
-    if any(unavailable_qb(previous.get(f'{side}_projected_qb_id'), evidence)
-           and previous.get(f'{side}_qb_selection', {}).get('status') != 'unavailable'
-           for side in ('home', 'away')):
+
+def effective_game_evidence(game, contexts, now, previous=None, complete=True):
+    fresh = {row['player_id']: row for row in game_evidence(game, contexts, now)}
+    for row in (previous or {}).get('availability_watch', []):
+        # An outage or expiration alone does not clear a documented same-game QB absence.
+        if not complete or unavailable_qb(row['player_id'], [row]):
+            fresh.setdefault(row['player_id'], row)
+    return sorted(fresh.values(), key=lambda row: row['player_id'])
+
+
+def availability_sources_complete(sources):
+    return all(sources.get(key, {}).get('status') == 'available'
+               for key in ('injuries', 'depth_charts', 'espn_injuries', 'nfl_weekly_injuries'))
+
+def availability_changed(previous, game, contexts, now, complete=True):
+    evidence = effective_game_evidence(game, contexts, now, previous, complete)
+    if qb_availability_changed(previous, evidence, contexts, now):
         return True
-    if evidence != previous.get('availability_watch', []):
+    saved = previous.get('availability_watch', [])
+    def effective(rows):
+        return [{key: value for key, value in row.items() if key != 'report_updated_at'} for row in rows]
+
+    if effective(evidence) != effective(saved):
         return True
+    if not complete:
+        return False
     candidates = [c['player_id'] for side in ('home', 'away')
                   for c in backup_candidates(previous, side, evidence, contexts, now)]
     return sorted(candidates) != sorted(c.get('player_id', '') for c in previous.get('qb_scenarios', []))
@@ -157,14 +210,14 @@ def availability_changed(previous, game, contexts, now):
 
 def availability_revision_games(current, games, contexts, sources, now):
     """Use the same revision gate in the polling job and the forecast generator."""
-    if not contexts or any(sources.get(key, {}).get('status') != 'available'
-                           for key in ('injuries', 'depth_charts', 'espn_injuries')):
+    if not contexts:
         return []
+    complete = availability_sources_complete(sources)
     previous = {g['game_id']: g for g in current['games']}
     return [
         game for game in games
         if game['game_id'] in previous and kickoff(game) and stamp(kickoff(game)) > stamp(now)
-        and availability_changed(previous[game['game_id']], game, contexts, now)
+        and availability_changed(previous[game['game_id']], game, contexts, now, complete)
     ]
 
 

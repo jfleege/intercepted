@@ -205,21 +205,48 @@ def source_tables(season,now):
     return tables,sources
 
 
+def slate_kickoffs(predictions, research, schedule):
+    result = {}
+    if (research.get('season'), research.get('week')) == (predictions['season'], predictions['week']):
+        result.update({gid: game.get('kickoff') for gid, game in research.get('games', {}).items()})
+    for game in predictions['games']:
+        entry = schedule.get('games', {}).get(game['game_id'], {})
+        if entry.get('kickoff') and all(entry.get(side) == game[side] for side in ('away_team', 'home_team')):
+            result[game['game_id']] = entry['kickoff']
+    return result
+
+
 def load_context(predictions, directory, research, now=None):
     """Collect the same pregame evidence for the probe and the export."""
     from src.features.injury_updates import apply_official_reports, fetch_supplement, supplement
+    from src.features.official_injuries import fetch_weekly_report
+    official, official_error = fetch_weekly_report(predictions, now)
     tables, sources = source_tables(predictions['season'], now or utcnow())
     extra, sources['espn_injuries'] = fetch_supplement(directory, predictions['season'], predictions['week'], now)
     now = now or utcnow()
     injuries = supplement(tables.get('injuries', []), extra)
+    kickoffs = slate_kickoffs(predictions, research, read(ROOT / 'frontend/public/game_schedule.json'))
+    with_kickoffs = {**predictions, 'games': [{**game, 'kickoff': kickoffs.get(game['game_id'])}
+                                            for game in predictions['games']]}
     contexts, validation = build_context(
-        predictions, directory, research, injuries, tables.get('depth_charts', []), sources, now,
+        with_kickoffs, directory, research, injuries, tables.get('depth_charts', []), sources, now,
     )
     snapshot = read(ROOT / f"frontend/public/injury_reports/{predictions['season']}-week-{predictions['week']}.json")
     if snapshot:
         apply_official_reports(contexts, snapshot, now)
-        sources["official_weekly_report"] = {"status": "available", "observed_at": snapshot["observed_at"],
-                                           "rows": sum(len(game["reports"]) for game in snapshot["games"].values())}
+    if official:
+        apply_official_reports(contexts, official, now)
+    sources['nfl_weekly_injuries'] = {
+        'status': 'available' if official else 'unavailable',
+        'observed_at': official.get('observed_at', now),
+        'source': official.get('source'),
+        'rows': sum(len(game['reports']) for game in official.get('games', {}).values()),
+    }
+    if official_error:
+        sources['nfl_weekly_injuries']['error'] = official_error
+    if snapshot:
+        sources['official_weekly_report'] = {'status': 'available', 'observed_at': snapshot['observed_at'],
+                                             'rows': sum(len(game['reports']) for game in snapshot['games'].values())}
     return contexts, validation, sources, now
 
 

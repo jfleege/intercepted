@@ -115,7 +115,7 @@ def changed_report_games(current, schedules, reports, now):
             report = current_report(game, team, reports, now)
             selection = old.get(f'{side}_qb_selection', {})
             applied = selection.get('starter_report', selection)
-            if report and (old.get(f'{side}_projected_qb_name') != report['name']
+            if report and ((applied.get('name') or old.get(f'{side}_projected_qb_name')) != report['name']
                            or any(applied.get(key) != report[key]
                                   for key in ('observed_at', 'status', 'source'))):
                 changed.append(game)

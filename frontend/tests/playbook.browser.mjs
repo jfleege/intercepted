@@ -13,7 +13,7 @@ try {
  for(const width of [375,650,900,1051,1440]){
   const page=await browser.newPage({viewport:{width,height:1000},reducedMotion:'reduce'});
   page.on('pageerror',e=>errors.push(e.message));await route(page);await page.goto(origin);
-  await page.locator('.hp-teams').waitFor();await page.locator('.hp-player-name').waitFor();
+  await page.locator('.hero-playbook[aria-busy="false"]').waitFor();await page.locator('.hp-player-name').waitFor();
   await page.evaluate(()=>document.fonts.ready);
   assert.equal(await page.locator('.hp-player').count(),11);
   assert.equal(await page.locator('.hp-defender').count(),11);
@@ -48,7 +48,7 @@ try {
   await page.close();console.log(`PASS playbook ${width}px: forecasts, model switch, real trends, reduced motion, archive isolation, card fit.`);
  }
  const page=await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:'no-preference'});
- page.on('pageerror',e=>errors.push(e.message));await route(page);await page.clock.install();await page.goto(origin);await page.locator('.hp-teams').waitFor();
+ page.on('pageerror',e=>errors.push(e.message));await route(page);await page.clock.install();await page.goto(origin);await page.locator('.hero-playbook[aria-busy="false"]').waitFor();
  const positions=()=>page.locator('.hp-player').evaluateAll(els=>els.map(e=>e.getAttribute('transform')));
  const defenders=()=>page.locator('.hp-defender').evaluateAll(els=>els.map(e=>e.getAttribute('transform')));
  const defenseBefore=await defenders();const before=await positions();await page.clock.runFor(4200);

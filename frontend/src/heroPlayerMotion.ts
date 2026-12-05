@@ -1,5 +1,6 @@
-import { project } from './heroPerspective';
-import { TEAM_COLORS } from './teams';
+import { project } from './heroPerspective.ts';
+import type { PlayKind } from './heroPlays';
+import { TEAM_COLORS } from './teams.ts';
 
 const X_PER_YARD = 584 / 120;
 const Y_PER_YARD = 350 / (160 / 3);
@@ -45,41 +46,69 @@ export const spriteSize = ({x, y}: FieldPoint, metres: number) =>
 
 type Track = ReturnType<typeof trackingPath>;
 
-export function ballExchange(qb: Track, receiver: Track, isPass: boolean) {
-  const release = SNAP + (isPass ? 2.48 : .99);
-  if (!isPass) return {release, arrival: release + .14};
-  const from = qb.positionAt(release);
-  // Solve for a throw to where the receiver will be when the ball arrives.
-  let duration = .9;
-  for (let i = 0; i < 5; i++) {
-    const to = receiver.positionAt(release + duration);
-    duration = Math.max(.35, Math.hypot(to.x - from.x, to.y - from.y) / 24);
-  }
-  return {release, arrival: release + duration};
+type Carrier = readonly [side: 0 | 1, player: number];
+type BallState = { position: FieldPoint; height: number; angle: number; carrier?: Carrier; visible?: boolean };
+const passer: Carrier = [0, QB];
+export const PUNT_ARRIVAL = SNAP + 3.8;
+
+function flight(from: FieldPoint, to: FieldPoint, progress: number, startHeight: number, endHeight: number, arc: number) {
+  const [ax, ay] = screen(from, startHeight);
+  const [bx, by] = screen(to, endHeight);
+  return {
+    position: {x: from.x + (to.x - from.x) * progress, y: from.y + (to.y - from.y) * progress},
+    height: startHeight * (1 - progress) + endHeight * progress + arc * 4 * progress * (1 - progress),
+    angle: Math.atan2(by - ay, bx - ax) * 180 / Math.PI,
+  };
 }
 
-export function trackBall(offense: Track[], time: number, target: number, isPass: boolean,
-                          {release, arrival}: ReturnType<typeof ballExchange>) {
+export function createBallPlay(offense: Track[], defense: Track[], kind: PlayKind, target: number, recovery?: number) {
+  const groups = [offense, defense] as const;
   const snapped = SNAP + .23;
   const center = offense[CENTER].positionAt(0);
   const qb = offense[QB];
-  const receiver = offense[target];
-  if (time < SNAP) return {position: {x: center.x - .20, y: center.y}, height: .13, angle: 0};
-  if (time >= snapped && (time < release || time >= arrival)) {
-    const carrier = time < release ? qb.positionAt(time) : receiver.positionAt(time);
-    return {position: {x: carrier.x + .26, y: carrier.y + .14}, height: 1.23, angle: -13};
+  const isPass = kind === 'pass' || kind === 'interception';
+  const receiver: Carrier = [kind === 'punt' || kind === 'interception' ? 1 : 0, target];
+  const receiverTrack = groups[receiver[0]][receiver[1]];
+  const release = SNAP + (isPass ? 2.48 : kind === 'punt' ? 1.45 : kind === 'field-goal' ? 1.33 : .99);
+  const from = qb.positionAt(release);
+  let arrival = kind === 'punt' ? PUNT_ARRIVAL : release + (kind === 'field-goal' ? 1.22 : .14);
+  if (isPass) {
+    arrival = release + .9;
+    for (let i = 0; i < 5; i++) {
+      const to = receiverTrack.positionAt(arrival);
+      arrival = release + Math.max(.35, Math.hypot(to.x - from.x, to.y - from.y) / 24);
+    }
   }
-  const snapping = time < snapped;
-  const from = snapping ? center : qb.positionAt(release);
-  const to = snapping ? qb.positionAt(snapped) : receiver.positionAt(arrival);
-  const t = snapping ? fraction(time, SNAP, snapped) : fraction(time, release, arrival);
-  const startHeight = snapping ? .13 : isPass ? 1.80 : 1.23;
-  const arc = !snapping && isPass ? 4.9 * (arrival - release) ** 2 * t * (1 - t) : 0;
-  const height = startHeight * (1 - t) + 1.23 * t + arc;
-  const a = screen(from, startHeight);
-  const b = screen(to, 1.23);
-  return {position: {x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t},
-    height, angle: Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI};
+  const carried = (carrier: Carrier, time: number) => {
+    const point = groups[carrier[0]][carrier[1]].positionAt(time);
+    return {position: {x: point.x + .26, y: point.y + .14}, height: 1.23, angle: -13, carrier};
+  };
+  const looseAt = SNAP + 3.55;
+  const recoveredAt = looseAt + .64;
+  return {
+    windupAt: isPass ? release : undefined,
+    sample(time: number): BallState {
+      if (time < SNAP) return {position: {x: center.x - .20, y: center.y}, height: .13, angle: 0};
+      if (time < snapped) return flight(center, qb.positionAt(snapped), fraction(time, SNAP, snapped), .13, 1.23, 0);
+      if (time < release) return carried(passer, time);
+      if (time < arrival || kind === 'field-goal') {
+        const to = kind === 'field-goal' ? {x: 626 / X_PER_YARD, y: 200 / Y_PER_YARD} : receiverTrack.positionAt(arrival);
+        const arc = kind === 'punt' ? 11 : kind === 'field-goal' ? 8 : isPass ? 2.6 : 0;
+        const startHeight = kind === 'field-goal' ? .16 : isPass ? 1.8 : 1.23;
+        const endHeight = kind === 'field-goal' ? 5 : 1.23;
+        return {...flight(from, to, fraction(time, release, arrival), startHeight, endHeight, arc),
+          visible: kind !== 'field-goal' || time < arrival + .12};
+      }
+      if (kind === 'fumble' && time >= looseAt && recovery !== undefined) {
+        const recovering: Carrier = [1, recovery];
+        if (time >= recoveredAt) return carried(recovering, time);
+        const progress = fraction(time, looseAt, recoveredAt);
+        const bounce = flight(receiverTrack.positionAt(looseAt), defense[recovery].positionAt(recoveredAt), progress, .55, .15, .23);
+        return {...bounce, angle: progress * 510};
+      }
+      return carried(receiver, time);
+    },
+  };
 }
 
 const uniformColors: Record<string, [helmet: string, pants: string, jersey?: string]> = {

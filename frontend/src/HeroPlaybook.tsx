@@ -1,6 +1,6 @@
 import { usePageActive } from "./pageActivity";
 import { fetchSnapshot } from "./snapshotCache";
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import type { Game } from './forecastTypes';
 import { MODEL_LABELS, probability } from './predictionModels';
@@ -8,54 +8,41 @@ import type { Model } from './predictionModels';
 import { heroVenue } from './heroVenues';
 import { Goalposts, StadiumBowl, StadiumArtwork } from './HeroStadium';
 import { pitch, point, project, projectRoute, surfaceTransform } from './heroPerspective';
-import { ballExchange, fraction, QB, screen, SNAP, spriteSize, trackingPath, trackBall, uniformMatrix, yardRoute } from './heroPlayerMotion';
+import { createBallPlay, fraction, PUNT_ARRIVAL, QB, screen, SNAP, spriteSize, trackingPath, uniformMatrix, yardRoute } from './heroPlayerMotion';
 import playerAtlas from './assets/playbook-players.webp';
 import { TEAM_COLORS, TEAM_NAMES } from './teams';
 import turfTexture from './assets/stadium-turf.webp';
 import superdome from './assets/caesars-superdome.webp';
 import { stadiumRenderFor } from './stadiumRenderFor';
+import { plays } from './heroPlays';
+import { createArtworkCache, decodeHeroImage } from './heroArtwork';
 
 const PERIOD = 10000;
-const flashes = [
-  {at: 1150, x: 357, y: 115},
-  {at: 3530, x: 784, y: 136},
-  {at: 6600, x: 558, y: 75},
-  {at: 8850, x: 917, y: 123},
-];
+const flashTimes = [830, 2430, 3810, 5570, 7410, 8950];
+const flashSeats = [[331, 121], [403, 102], [495, 88], [575, 94], [659, 86], [754, 104], [843, 121], [917, 139]];
+const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
+const logoFor = (team?: string | null) => team ? asset(`logos/${team}.png`) : undefined;
+
+function describeScene(game: Game | null) {
+  const {venue, homeLogo} = heroVenue(game);
+  const render = stadiumRenderFor(venue.name, game?.season, homeLogo);
+  const fullField = homeLogo === 'NO' && venue.name === 'Caesars Superdome';
+  const artwork = fullField ? superdome : render && asset(`stadiums/${render.slug}.webp`);
+  const away = logoFor(game?.away_team);
+  const home = logoFor(game?.home_team);
+  return {venue, homeLogo, render, fullField, artwork, away, home,
+    key: [game?.game_id, venue.name, artwork, away, home].join('|')};
+}
+
+type PreparedScene = {key: string; artwork?: string; away?: string; home?: string};
 const offenseSpeeds = [9.4, 8.9, 7.8, 9, 8.7, 5.4, 4, 4.2, 4, 4.1, 4.2];
 const defenseSpeeds = [7, 4.4, 4.3, 7.1, 7.5, 7.2, 7.3, 9.1, 9.5, 8.7, 8.5];
 const CELL = 80;
 const ATLAS_ROWS = 15;
 const PLAYER_TILE_METRES = 2.75;
-const plays = [
-  { name: 'Shotgun spread', kind: 'pass', target: 0, paths: [
-    'M250 55 L340 55 Q365 55 385 80 L500 135', 'M235 110 L320 110 Q340 110 350 90 L385 40',
-    'M250 280 L320 280 Q340 280 360 250 L440 190', 'M250 340 L390 340 L510 290',
-    'M175 240 Q180 300 250 310 L350 310', 'M200 200 L175 200',
-    'M250 160 L270 153', 'M250 180 L270 177', 'M250 200 L270 200', 'M250 220 L270 223', 'M250 240 L270 247',
-  ]},
-  { name: 'Trips right', kind: 'pass', target: 2, paths: [
-    'M250 60 L410 60 Q430 60 450 90 L490 140', 'M240 285 L330 285 L420 200',
-    'M235 320 L360 320 Q380 320 395 295 L480 180', 'M215 345 L280 345 L340 355',
-    'M175 165 Q190 100 260 105 L345 105', 'M200 200 L170 210',
-    'M250 160 L270 153', 'M250 180 L270 177', 'M250 200 L270 200', 'M250 220 L270 223', 'M250 240 L270 247',
-  ]},
-  { name: 'Inside zone', kind: 'run', target: 4, paths: [
-    'M250 65 L355 65 L355 155', 'M250 340 L420 340 L500 300',
-    'M250 275 L315 275 Q340 275 360 250 L475 140', 'M170 240 Q195 290 255 295 L340 295',
-    'M168 184 Q187 187 198 197 Q214 206 242 193 Q289 173 335 176', 'M199 200 L193 200',
-    'M250 160 L270 153', 'M250 180 L270 177', 'M250 200 L270 200', 'M250 220 L270 223', 'M250 240 L270 247',
-  ]},
-];
 type TrendPlayer = { player_id: string; name: string; stat_label: string; recent_average: number; season_average: number; trend_pct: number | null; games_sampled: number };
 type PlayerExport = { season: number; week: number; games: Record<string, { away_players: TrendPlayer[]; home_players: TrendPlayer[] }> };
 // Decorative eleven-on-eleven motion; these paths do not represent model outputs.
-const defensivePlays = [
-  ['M285 150 Q245 110 175 180','M280 182 L262 177','M280 218 L262 223','M285 250 Q245 290 175 220','M340 135 L415 110','M345 200 L410 200','M340 265 L420 290','M295 55 L420 95','M295 340 L440 310','M450 115 L505 70','M450 285 L505 325'],
-  ['M285 150 Q240 125 170 190','M280 182 L262 177','M280 218 L262 223','M285 250 Q230 270 170 230','M340 130 L415 100','M345 220 L420 210','M340 280 L430 310','M295 60 L460 100','M295 330 L430 275','M460 120 L520 160','M460 280 L520 235'],
-  ['M285 150 Q240 120 185 180','M280 182 L262 177','M280 218 L262 223','M285 250 Q240 280 185 220','M340 140 L415 120','M345 200 L410 215','M340 260 L420 280','M295 65 L395 130','M295 340 L450 320','M450 115 L510 155','M450 285 L510 250'],
-];
-
 function PlayerSprite({atlas, uniform, initialDirection}: {atlas: string; uniform: string; initialDirection: number}) {
   return <>
     <ellipse className="hp-player-shadow" rx="1.9" ry=".85"/>
@@ -84,10 +71,40 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
   const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [visible, setVisible] = useState(true);
   const [hidden, setHidden] = useState(() => document.hidden);
-  const [loadedArtwork, setLoadedArtwork] = useState<string>();
+  const [loadAsset] = useState(() => createArtworkCache(decodeHeroImage));
+  const [prepared, setPrepared] = useState<PreparedScene>();
+  const queued = useRef<PreparedScene | undefined>(undefined);
   const [players, setPlayers] = useState<PlayerExport | null>(null);
   const playIndex = cycle % plays.length;
   const play = plays[playIndex];
+  const homePossession = cycle % 3 === 1;
+
+  const game = games.length ? games[cycle % games.length] : null;
+  const currentScene = describeScene(game);
+  const upcoming = describeScene(games.length ? games[(cycle + 1) % games.length] : null);
+  const currentReady = game !== null && prepared?.key === currentScene.key;
+  const {key: currentKey, artwork: currentArtwork, away: currentAway, home: currentHome} = currentScene;
+  const {key: nextKey, artwork: nextArtwork, away: nextAway, home: nextHome} = upcoming;
+
+  useEffect(() => {
+    if (!pageActive) return;
+    let active = true;
+    async function prepare(key: string, artwork?: string, away?: string, home?: string) {
+      const images = await Promise.all([artwork, away, home].map(url => url ? loadAsset(url) : null));
+      return {key, artwork: images[0] ? artwork : undefined, away: images[1] ? away : undefined,
+        home: images[2] ? home : undefined};
+    }
+    void prepare(currentKey, currentArtwork, currentAway, currentHome).then(scene => {
+      if (!active) return;
+      setPrepared(previous => previous?.key === scene.key ? previous : scene);
+      if (!visible || reduced || hidden) return;
+      void prepare(nextKey, nextArtwork, nextAway, nextHome).then(next => {
+        if (active) queued.current = next;
+      });
+    });
+    return () => { active = false; };
+  }, [currentKey, currentArtwork, currentAway, currentHome, nextKey, nextArtwork, nextAway, nextHome,
+    loadAsset, pageActive, visible, reduced, hidden]);
 
   useEffect(() => {
     const query = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -95,9 +112,9 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
     const visibility = () => setHidden(document.hidden);
     query.addEventListener('change', motion);
     document.addEventListener('visibilitychange', visibility);
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
-    if (root.current) observer.observe(root.current);
-    return () => { query.removeEventListener('change', motion); document.removeEventListener('visibilitychange', visibility); observer.disconnect(); };
+    const observer = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    if (root.current) observer?.observe(root.current);
+    return () => { query.removeEventListener('change', motion); document.removeEventListener('visibilitychange', visibility); observer?.disconnect(); };
   }, []);
 
   useEffect(() => {
@@ -110,38 +127,41 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
     return () => controller.abort();
   }, [archived]);
 
-  useEffect(() => {
-    let frame = 0, previous: number | undefined;
+  useLayoutEffect(() => {
+    let frame = 0, previous: number | undefined, lastPaint = -Infinity;
     const measured = [offenseRoutes.current[playIndex], defenseRoutes.current[playIndex]];
     if (measured.some(group => !group || group.some(path => !path))) return;
-    const isPass = play.kind === 'pass';
+    if (!currentReady) return;
     const offense = measured[0].map((path, i) => trackingPath(path!, offenseSpeeds[i], i === QB ? .48 : 1.18));
-    const defense = measured[1].map((path, i) => trackingPath(path!, defenseSpeeds[i], .97, .16));
+    const defense = measured[1].map((path, i) => trackingPath(path!, defenseSpeeds[i], .97,
+      play.kind === 'punt' && i === play.target ? PUNT_ARRIVAL - SNAP : .16));
     const groups = [[offense, markers.current], [defense, defenders.current]] as const;
-    const exchange = ballExchange(offense[QB], offense[play.target], isPass);
+    const motion = createBallPlay(offense, defense, play.kind, play.target, play.recovery);
+    const compact = matchMedia('(pointer: coarse)').matches;
+    const flashCadence = compact ? flashTimes.filter((_, i) => i % 2 === 0) : flashTimes;
     const routeLengths = routes.current[playIndex].map(path => path?.getTotalLength() ?? 0);
     const draw = () => {
-      const time = elapsed.current % PERIOD;
+      const time = Math.min(PERIOD - 1, elapsed.current - cycle * PERIOD);
       const playTime = reduced ? 0 : time / 1000;
       const playOpacity = reduced ? 1 : Math.min(1 - fraction(playTime, 9.08, 9.87),
         cycle === 0 ? 1 : fraction(playTime, 0, .32));
       const stopFlashes = reduced || hidden || !visible || !pageActive;
-      const flashIndex = stopFlashes ? -1 : flashes.findIndex(({at}) => time >= at && time < at + 115);
+      const flashIndex = stopFlashes ? -1 : flashCadence.findIndex(at => time >= at && time < at + 95);
       if (standFlash.current) {
         if (flashIndex < 0) {
           standFlash.current.style.opacity = '0';
         } else {
-          const {x, y} = flashes[(flashIndex + cycle) % flashes.length];
+          const [x, y] = flashSeats[(flashIndex * 3 + cycle * 5) % flashSeats.length];
           standFlash.current.setAttribute('transform', `translate(${x} ${y})`);
-          standFlash.current.style.opacity = String(.8 * (1 - fraction(time, flashes[flashIndex].at, flashes[flashIndex].at + 115)));
+          standFlash.current.style.opacity = String(.73 * (1 - fraction(time, flashCadence[flashIndex], flashCadence[flashIndex] + 95)));
         }
       }
+      const flight = motion.sample(playTime);
       if (ball.current) {
-        const flight = trackBall(offense, playTime, play.target, isPass, exchange);
         const [x, y] = screen(flight.position, flight.height);
         const size = spriteSize(flight.position, .31);
         ball.current.setAttribute('transform', `translate(${x} ${y}) rotate(${flight.angle}) scale(${size})`);
-        ball.current.style.opacity = String(playOpacity);
+        ball.current.style.opacity = String(flight.visible === false ? 0 : playOpacity);
       }
       groups.forEach(([tracks, pieces], group) => tracks.forEach((track, i) => {
         const piece = pieces[i];
@@ -152,9 +172,9 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
         const [x, y] = screen(position);
         const size = spriteSize(position, PLAYER_TILE_METRES);
         const moving = distance > .04 && distance < track.length - .04;
-        const windup = group === 0 && i === QB && isPass && playTime >= exchange.release - .22 && playTime < exchange.release + .11;
-        const possession = group === 0 && ((i === QB && playTime > SNAP + .23 && playTime < exchange.release) ||
-          (i === play.target && playTime >= exchange.arrival));
+        const release = motion.windupAt;
+        const windup = group === 0 && i === QB && release !== undefined && playTime >= release - .22 && playTime < release + .11;
+        const possession = flight.carrier?.[0] === group && flight.carrier[1] === i;
         const shortStride = group === 0 && i >= QB;
         const strideFrame = Math.floor(distance / (shortStride ? 2.45 : 3.85) * 6) % 6;
         const pose = windup ? 8 : moving ? strideFrame + (possession ? 9 : 0) : possession ? 7 : 6;
@@ -181,35 +201,31 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
       if (previous !== undefined) elapsed.current += Math.min(now - previous, 80);
       previous = now;
       const next = Math.floor(elapsed.current / PERIOD);
-      if (next !== cycle) { setCycle(next); return; }
-      draw();
+      if (next !== cycle) {
+        elapsed.current = (cycle + 1) * PERIOD;
+        if (queued.current?.key === nextKey) {
+          setPrepared(queued.current);
+          setCycle(next);
+          return;
+        }
+      }
+      if (!compact || now - lastPaint >= 30) {
+        draw();
+        lastPaint = now;
+      }
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [cycle, playIndex, play.target, play.kind, reduced, hidden, visible, pageActive]);
+  }, [cycle, playIndex, play, reduced, hidden, visible, pageActive, currentReady, nextKey]);
 
-  const game = games.length ? games[cycle % games.length] : null;
   const home = game ? probability(game, model) : null;
   const turfId = useId();
-  const { venue, homeLogo } = heroVenue(game);
-  const render = stadiumRenderFor(venue.name, game?.season, homeLogo);
-  const isSuperdome = homeLogo === 'NO' && venue.name === 'Caesars Superdome';
-  const artwork = isSuperdome ? superdome : render && `${import.meta.env.BASE_URL}stadiums/${render.slug}.webp`;
-  useEffect(() => {
-    if (!artwork) return;
-    let active = true;
-    const image = new Image();
-    image.src = artwork;
-    image.decode().then(() => {
-      if (active) setLoadedArtwork(artwork);
-    }).catch(() => {}); // Leave the vector stadium visible if the artwork cannot be loaded.
-    return () => { active = false; };
-  }, [artwork]);
-  const showArtwork = !!artwork && artwork === loadedArtwork;
-  const showPaintedField = !isSuperdome || !showArtwork;
+  const { venue, homeLogo, render, fullField } = currentScene;
+  const artwork = currentReady ? prepared?.artwork : undefined;
+  const showPaintedField = !fullField || !artwork;
   const showCove = render?.slug === 'raymond-james';
-  const logo = homeLogo ? `${import.meta.env.BASE_URL}logos/${homeLogo}.png` : null;
+  const logo = homeLogo ? prepared?.home : undefined;
   const endZoneColor = homeLogo ? TEAM_COLORS[homeLogo] : undefined;
   const endZoneName = homeLogo ? TEAM_NAMES[homeLogo]?.toUpperCase() : undefined;
   const weeklyPlayers = !archived && players && players.season === season && players?.week === week && game ? players.games[game.game_id] : null;
@@ -218,8 +234,8 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
     .sort((a, b) => (b.trend_pct ?? 0) - (a.trend_pct ?? 0))[0] : null;
   const maxYards = trending ? Math.max(1, trending.recent_average, trending.season_average) : 1;
 
-  return <div ref={root} className={`hero-playbook${showCove ? ' has-buccaneer-cove' : ''}`} aria-label="Weekly playbook preview" data-formation={playIndex} data-paused={reduced || hidden || !visible || !pageActive}>
-    <div className="hp-field-space" aria-hidden="true">
+  return <div ref={root} className={`hero-playbook${showCove ? ' has-buccaneer-cove' : ''}`} aria-label="Weekly playbook preview" data-formation={playIndex} data-play={play.kind} data-play-name={play.name} data-stadium={currentReady ? venue.name : undefined} data-artwork={artwork} aria-busy={!currentReady} data-paused={reduced || hidden || !visible || !pageActive}>
+    <div className="hp-field-space" aria-hidden="true" style={{visibility: currentReady ? undefined : 'hidden'}}>
       <svg className="hp-field" viewBox={showCove ? '0 0 1255 530' : '0 0 1140 530'} preserveAspectRatio="xMaxYMid meet" fill="none">
         <defs>
           <image id={`${turfId}-players`} href={playerAtlas} width={8 * CELL} height={ATLAS_ROWS * CELL}/>
@@ -239,9 +255,9 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
             <stop offset="1" stopColor="#0b1925" stopOpacity=".49"/>
           </linearGradient>
         </defs>
-        {showArtwork && <StadiumArtwork href={artwork}/>}
-        {!showArtwork && <StadiumBowl venue={venue}/>}
-        <g className={`hp-stand-flash${showArtwork ? ' is-on-artwork' : ''}`} ref={standFlash}>
+        {artwork && <StadiumArtwork href={artwork}/> }
+        {currentReady && !artwork && <StadiumBowl venue={venue}/> }
+        <g className={`hp-stand-flash${artwork ? ' is-on-artwork' : ''}`} ref={standFlash}>
           <circle r="4.4"/><circle r="1.25"/>
         </g>
         <g className="hp-playing-surface">
@@ -283,21 +299,21 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
             {logo && <image className="hp-midfield-logo" href={logo} width="114" height="114" x="-57" y="-57"
               transform={surfaceTransform(320, 200)}/>}
           </g>}
-          <path className="hp-scrimmage" d={`M${point(project(250, 30))}L${point(project(250, 370))}`}/>
-          {plays.map((formation, index) => <g key={formation.name} className={`hp-routes${index === playIndex ? ' is-active' : ''}`}>
-            {formation.paths.map((d, i) => <path key={i} ref={node => { (routes.current[index] ??= [])[i] = node; }} d={projectRoute(d)} className={i >= 6 ? 'hp-block' : 'hp-route'}/>)}
-          </g>)}
-          {[plays.map(formation => formation.paths), defensivePlays].map((formations, side) => <g key={side} visibility="hidden">
-            {formations[playIndex].map((d, i) => <path key={i} ref={node => {
+          <path className="hp-scrimmage" d={`M${point(project(play.line, 30))}L${point(project(play.line, 370))}`}/>
+          <g className="hp-routes is-active">
+            {play.paths.map((d, i) => <path key={i} ref={node => { (routes.current[playIndex] ??= [])[i] = node; }} d={projectRoute(d)} className={i >= 6 ? 'hp-block' : 'hp-route'}/>)}
+          </g>
+          {[play.paths, play.defense].map((paths, side) => <g key={side} visibility="hidden">
+            {paths.map((d, i) => <path key={i} ref={node => {
               const ref = side === 0 ? offenseRoutes : defenseRoutes;
               (ref.current[playIndex] ??= [])[i] = node;
             }} d={yardRoute(d)}/>)}
           </g>)}
-          {defensivePlays[playIndex].map((_, i) => <g key={i} ref={node => { defenders.current[i] = node; }} className="hp-defender">
-            <PlayerSprite atlas={`${turfId}-players`} uniform={`${turfId}-home-uniform`} initialDirection={4}/>
+          {play.defense.map((_, i) => <g key={i} ref={node => { defenders.current[i] = node; }} className="hp-defender">
+            <PlayerSprite atlas={`${turfId}-players`} uniform={`${turfId}-${homePossession ? 'away' : 'home'}-uniform`} initialDirection={4}/>
           </g>)}
           {play.paths.map((_, i) => <g key={i} ref={node => { markers.current[i] = node; }} className="hp-player">
-            <PlayerSprite atlas={`${turfId}-players`} uniform={`${turfId}-away-uniform`} initialDirection={0}/>
+            <PlayerSprite atlas={`${turfId}-players`} uniform={`${turfId}-${homePossession ? 'home' : 'away'}-uniform`} initialDirection={0}/>
           </g>)}
           <g className="hp-ball" ref={ball}>
             <path d="M-.5 0Q0-.55 .5 0Q0 .55-.5 0Z"/>
@@ -310,11 +326,12 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
     <div className="hp-insight hp-matchup">
       <p>{archived ? 'ARCHIVED FORECAST' : 'WEEKLY FORECAST'} · {week ?? '—'}</p>
       {game && home !== null ? <>
-        <div className="hp-teams"><span><img src={`${import.meta.env.BASE_URL}logos/${game.away_team}.png`} alt=""/>{game.away_team}</span><small>at</small><span><img src={`${import.meta.env.BASE_URL}logos/${game.home_team}.png`} alt=""/>{game.home_team}</span></div>
+        <div className="hp-teams"><span>{currentReady && prepared?.away && <img src={prepared.away} alt=""/>}{game.away_team}</span><small>at</small><span>{currentReady && prepared?.home && <img src={prepared.home} alt=""/>}{game.home_team}</span></div>
         <div className="hp-probabilities"><strong>{((1 - home) * 100).toFixed(1)}%</strong><strong>{(home * 100).toFixed(1)}%</strong></div>
         <div className="hp-probability-track" aria-hidden="true"><i style={{width:`${(1 - home) * 100}%`}}/></div>
         <small>{MODEL_LABELS[model]} · saved prediction</small>
         {venue.name && <small className="hp-venue-name">{venue.name}</small>}
+        {currentReady && !reduced && <small className="hp-play-label">Play diagram · {play.name}</small>}
       </> : <span className="hp-empty">Saved forecasts unavailable</span>}
     </div>
     <div className="hp-insight hp-trend">

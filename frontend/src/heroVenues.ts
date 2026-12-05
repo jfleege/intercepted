@@ -85,7 +85,8 @@ export function heroVenue(game: { game_id: string; season: number; home_team: st
   }
 
   const home = team === 'BUF' && game.season < 2026 ? oldHighmark : homeVenues[team];
-  const venue = home === oldHighmark ? home : scheduled ?? home;
+  const venue = home === oldHighmark && (!game.venue || venueKey(game.venue) === venueKey(homeVenues.BUF.name))
+    ? home : scheduled ?? (game.venue ? { ...generic, name: game.venue } : home);
   return {
     venue: venue === everBank && game.season === 2026 ? everBank2026 : venue ?? { ...generic, name: game.venue ?? '' },
     homeLogo: home ? team : null,

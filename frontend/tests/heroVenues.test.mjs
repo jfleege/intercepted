@@ -57,3 +57,8 @@ test('historic, neutral-site and changed venues skip current venue artwork', () 
   assert.equal(artwork('JAX', 2027), undefined);
   assert.equal(artwork('TEN', 2027), undefined);
 });
+
+test('unknown relocated venues preserve the scheduled name without borrowing home art', () => {
+  assert.equal(heroVenue(game('ARI', {venue:'Alternate Field'})).venue.name, 'Alternate Field');
+  assert.equal(artwork('ARI', 2026, {venue:'Alternate Field'}), undefined);
+});

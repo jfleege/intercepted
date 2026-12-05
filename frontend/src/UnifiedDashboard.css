@@ -233,3 +233,40 @@
   .dashboard-status-row { grid-auto-rows: 1fr; }
   .dashboard-status-row .status-card { height: 100%; }
 }
+
+.dashboard-shell .ud-slate { container-type: inline-size; }
+.dashboard-shell .ud-game-venue {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  padding-inline-start: 9px;
+  border-inline-start: 1px solid #446579;
+  color: var(--ud-muted);
+  font-size: 11px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.dashboard-shell .ud-game-venue strong { color: #cbdee8; font-weight: 600; }
+.dashboard-shell .ud-slate .ud-game-with-venue {
+  grid-template-columns: minmax(0, 1fr) 80px;
+  grid-template-areas: "matchup chance" "venue venue";
+  row-gap: 6px;
+}
+.dashboard-shell .ud-slate .ud-game-with-venue.sgp-has-badge {
+  grid-template-columns: minmax(0, 1fr) 26px 80px;
+  grid-template-areas: "matchup badge chance" "venue venue venue";
+}
+.dashboard-shell .ud-game-with-venue .ud-game-matchup { grid-area: matchup; }
+.dashboard-shell .ud-game-with-venue .ud-game-venue { grid-area: venue; }
+.dashboard-shell .ud-game-with-venue .ud-game-board { grid-area: badge; }
+.dashboard-shell .ud-game-with-venue .ud-game-probability { grid-area: chance; }
+@container (min-width: 465px) {
+  .dashboard-shell .ud-slate .ud-game-with-venue {
+    grid-template-columns: minmax(135px, 1fr) minmax(105px, .86fr) minmax(80px, 118px);
+    grid-template-areas: "matchup venue chance";
+  }
+  .dashboard-shell .ud-slate .ud-game-with-venue.sgp-has-badge {
+    grid-template-columns: minmax(135px, 1fr) minmax(105px, .86fr) 26px minmax(80px, 118px);
+    grid-template-areas: "matchup venue badge chance";
+  }
+}

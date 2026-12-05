@@ -8,8 +8,9 @@ import {useSameGame} from './sameGameBoard';
 import ProbabilityWheel from './ProbabilityWheel';
 import { useEffect, useState } from 'react';
 import { fetchSnapshot } from './snapshotCache';
-import { gameScheduleLabel } from './gameSchedule';
+import { gameScheduleLabel, venueConditions } from './gameSchedule';
 import type { ScheduleSnapshot } from './gameSchedule';
+import { useForecastInsights } from './forecastInsightsStore';
 
 const pct = (p: number) => `${(p * 100).toFixed(1)}%`;
 const logo = (team: string) => `${import.meta.env.BASE_URL}logos/${team}.png`;
@@ -29,6 +30,7 @@ export default function WeeklyMatchups({ games, focusedGame, model, archived, on
   games: Game[]; focusedGame: Game | null; model: Model; archived: boolean;
   onFocus: (id: string) => void; onAnalysis: (game: Game) => void;
 }) {
+  const { now } = useForecastInsights();
   const [schedule, setSchedule] = useState<ScheduleSnapshot | null>(null);
   const season = games[0]?.season;
   const week = games[0]?.week;
@@ -56,14 +58,27 @@ export default function WeeklyMatchups({ games, focusedGame, model, archived, on
         {games.map(game => {
           const home = probability(game, model), winner = home >= .5 ? game.home_team : game.away_team;
           const chance = Math.max(home, 1 - home), active = game.game_id === focusedGame?.game_id;
-          const scheduleLabel = gameScheduleLabel(game, scheduleGames[game.game_id]);
+          const entry = scheduleGames[game.game_id];
+          const matched = entry?.home_team === game.home_team && entry.away_team === game.away_team ? entry : undefined;
+          const scheduleLabel = gameScheduleLabel(game, matched);
+          const venue = matched?.venue;
+          const venueName = venue?.name ?? game.venue;
+          const place = [venue?.city, venue?.state ?? (venue?.country === 'USA' ? undefined : venue?.country)].filter(Boolean).join(', ');
+          const conditions = matched ? venueConditions(matched, now) : null;
+          const neutral = venue?.neutral || game.neutral_site;
+          const venueId = `venue-${game.game_id}`;
           const board = boards?.[game.game_id];
-          return <button type="button" key={game.game_id} className={`ud-game${active ? ' is-selected' : ''}${board ? ' sgp-has-badge' : ''}`} aria-pressed={active}
-            onClick={() => onFocus(game.game_id)} aria-label={`${game.away_team} at ${game.home_team}. ${archived ? '' : `${scheduleLabel}. `}${winner} pick, ${pct(chance)}. Select matchup.`} aria-describedby={board ? `sgp-${game.game_id}` : undefined}>
-            <span><span className="ud-game-teams"><img src={logo(game.away_team)} alt=""/><b>{game.away_team}</b><i>at</i><img src={logo(game.home_team)} alt=""/><b>{game.home_team}</b></span>
+          return <button type="button" key={game.game_id} className={`ud-game${active ? ' is-selected' : ''}${board ? ' sgp-has-badge' : ''}${venueName ? ' ud-game-with-venue' : ''}`} aria-pressed={active}
+            onClick={() => onFocus(game.game_id)} aria-label={`${game.away_team} at ${game.home_team}. ${archived ? '' : `${scheduleLabel}. `}${winner} pick, ${pct(chance)}. Select matchup.`} aria-describedby={[venueName && venueId, board && `sgp-${game.game_id}`].filter(Boolean).join(' ') || undefined}>
+            <span className="ud-game-matchup"><span className="ud-game-teams"><img src={logo(game.away_team)} alt=""/><b>{game.away_team}</b><i>at</i><img src={logo(game.home_team)} alt=""/><b>{game.home_team}</b></span>
               <span className="ud-game-date" title={archived ? undefined : 'Kickoff in Central Time. U.S. broadcast listings; regional availability varies.'}>{archived ? <>{new Date(`${game.game_date}T12:00:00`).toLocaleDateString('en-US', {weekday:'short',month:'short',day:'numeric'})}<Result game={game} winner={winner}/></> : scheduleLabel}</span>
             </span>
-            {board && <span id={`sgp-${game.game_id}`}><SameGameBadge board={board}/></span>}
+            {venueName && <span className="ud-game-venue" id={venueId}>
+              <strong>{venueName}</strong>
+              {(place || neutral) && <span>{[place, neutral && 'Neutral site'].filter(Boolean).join(' · ')}</span>}
+              {conditions && <span>{conditions}</span>}
+            </span>}
+            {board && <span className="ud-game-board" id={`sgp-${game.game_id}`}><SameGameBadge board={board}/></span>}
             <Chance chance={chance} active={active} winner={winner}/>
           </button>;
         })}

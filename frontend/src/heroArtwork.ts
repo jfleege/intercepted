@@ -16,11 +16,12 @@ export function createArtworkCache<T>(decode: (url: string) => Promise<T | null>
 
 export function decodeHeroImage(url: string): Promise<HTMLImageElement | null> {
   const image = new Image();
+  image.fetchPriority = 'high';
   return new Promise(resolve => {
     const timeout = window.setTimeout(() => {
       image.removeAttribute('src');
       resolve(null);
-    }, 4200);
+    }, 8500);
     image.src = url;
     image.decode().then(() => resolve(image), () => resolve(null)).finally(() => window.clearTimeout(timeout));
   });

@@ -48,3 +48,12 @@ class GameScheduleTests(unittest.TestCase):
         self.scoreboard['events'][0]['date'] = '2026-11-12T19:15'
         with self.assertRaises(ValueError):
             self.export()
+
+    def test_scheduled_neutral_venue_and_location_are_preserved(self):
+        competition = self.scoreboard['events'][0]['competitions'][0]
+        competition['neutralSite'] = True
+        competition['venue'] = {'id': '88', 'fullName': 'Wembley Stadium',
+                                'address': {'city': 'London', 'country': 'England'}}
+        venue = self.export()['games']['2026_10_WAS_NYG']['venue']
+        self.assertEqual(venue, {'id': '88', 'name': 'Wembley Stadium', 'neutral': True,
+                                 'city': 'London', 'country': 'England'})

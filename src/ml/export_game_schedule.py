@@ -1,6 +1,7 @@
-"""Publish kickoff times and U.S. broadcast listings for the active forecast slate."""
+"""Publish kickoff, venue, weather, and U.S. broadcast details for the active slate."""
 import json
 from urllib.request import urlopen
+from src.ml.kickoff_weather import add_kickoff_weather
 from src.ml.refresh_performance import ROOT, ALIASES, stamp, utcnow, write_json
 
 
@@ -34,6 +35,12 @@ def build_schedule(predictions, scoreboard, now):
         record = {'home_team': teams['home'], 'away_team': teams['away'], 'kickoff': start,
                   'networks': list(dict.fromkeys(name for name in networks if isinstance(name, str) and name.strip())),
                   'event_id': event.get('id')}
+        venue = competition.get('venue') or {}
+        if venue.get('fullName'):
+            address = venue.get('address') or {}
+            record['venue'] = {'name': venue['fullName'], 'id': venue.get('id'),
+                               'neutral': competition.get('neutralSite') is True}
+            record['venue'].update({key: address[key] for key in ('city', 'state', 'country') if address.get(key)})
         key = (teams['home'], teams['away'])
         if key in events:
             raise ValueError('Ambiguous scoreboard matchup')
@@ -54,7 +61,11 @@ def main():
     with urlopen(url, timeout=25) as response:
         scoreboard = json.load(response)
     result = build_schedule(predictions, scoreboard, utcnow())
-    write_json(ROOT / 'frontend/public/game_schedule.json', result)
+    output = ROOT / 'frontend/public/game_schedule.json'
+    previous = json.loads(output.read_text()) if output.exists() else {}
+    catalog = json.loads((ROOT / 'data/inputs/venue_weather.json').read_text())['venues']
+    add_kickoff_weather(result, catalog, previous.get('games', {}), result['exported_at'])
+    write_json(output, result)
     print(f"Exported kickoff and broadcast listings for {len(result['games'])} matchups.")
 
 

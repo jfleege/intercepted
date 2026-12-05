@@ -19,6 +19,8 @@ on:
       - .github/workflows/refresh-pages.yml
       - src/ml/export_prediction_history.py
       - src/ml/export_game_schedule.py
+      - src/ml/kickoff_weather.py
+      - data/inputs/venue_weather.json
       - src/ml/projection_features.py
       - src/ml/projection_models.py
       - src/ml/refresh_research.py
@@ -201,7 +203,7 @@ jobs:
         id: players
         if: inputs.results_only != true && github.event.schedule != '7,37 * * * *'
         run: python -m src.features.player_watch
-      - name: Export kickoff times and U.S. broadcast listings
+      - name: Export kickoff times, broadcasts and venue conditions
         continue-on-error: true
         run: python -m src.ml.export_game_schedule
       - uses: actions/cache@v4

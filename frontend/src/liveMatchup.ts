@@ -8,8 +8,9 @@ export type BoxRow = {label: string; away: string; home: string};
 type Side = 'home' | 'away';
 type Competition = PossessionCompetition & {
   situation?: PossessionCompetition['situation'] & {
-    down?: number; shortDownDistanceText?: string; possessionText?: string;
-    lastPlay?: {id?: string; text?: string; probability?: {homeWinPercentage?: number; awayWinPercentage?: number; tiePercentage?: number}};
+    down?: number; distance?: number; shortDownDistanceText?: string; possessionText?: string;
+    lastPlay?: {id?: string; text?: string; end?: {team?: {id?: string}};
+      drive?: {description?: string; start?: {text?: string}; result?: string}; probability?: {homeWinPercentage?: number; awayWinPercentage?: number; tiePercentage?: number}};
   };
 };
 type Event = {
@@ -22,6 +23,7 @@ export type LiveMatchup = {
   id: string; state: 'pre' | 'live' | 'final' | 'other'; status: string;
   awayScore: string | null; homeScore: string | null; possession: Side | null;
   spot: string | null; fieldPosition: number | null; down: string | null; latestPlay: string | null;
+  firstDown: number | null; drive: {start: number; summary: string} | null;
   probability: {home: number; away: number; tie: number} | null;
 };
 
@@ -69,6 +71,17 @@ export function parseLiveMatchup(feed: Scoreboard, game: LiveGameKey): LiveMatch
     return typeof value === 'string' && /^\d+$/.test(value) ? value : null;
   };
   const latest = situation?.lastPlay;
+  const fieldPosition = spot ? spotPosition(spot, game) : null;
+  const distance = situation?.distance;
+  const lineToGain = fieldPosition != null && typeof distance === 'number' && Number.isInteger(distance) && distance > 0
+    ? fieldPosition + (possession === 'home' ? distance : -distance) : null;
+  const firstDown = lineToGain != null && lineToGain >= 0 && lineToGain <= 100 ? lineToGain : null;
+  const driveStart = latest?.drive?.start?.text;
+  const start = driveStart ? spotPosition(driveStart, game) : null;
+  const summary = latest?.drive?.description?.trim();
+  const drive = possession && latest?.end?.team?.id &&
+    String(latest.end.team.id) === String(situation?.possession) && !latest.drive?.result &&
+    fieldPosition != null && start != null && summary ? {start, summary} : null;
   const source = latest?.probability;
   const home = source?.homeWinPercentage;
   const away = source?.awayWinPercentage;
@@ -76,7 +89,7 @@ export function parseLiveMatchup(feed: Scoreboard, game: LiveGameKey): LiveMatch
   const probability = state === 'live' && latest?.id && fraction(home) && fraction(away) && fraction(tie)
     && Math.abs(home + away + tie - 1) < .015 ? {home, away, tie} : null;
   return {id:event.id, state, status:statusText, homeScore:score('home'), awayScore:score('away'),
-    possession, spot, fieldPosition:spot ? spotPosition(spot, game) : null,
+    possession, spot, fieldPosition, firstDown, drive,
     down: possession ? situation?.shortDownDistanceText?.trim() || null : null,
     latestPlay: latest?.text?.trim() || null, probability};
 }

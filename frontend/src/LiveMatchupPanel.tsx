@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ESPN_NFL, parseLiveMatchup, parseLiveStats } from './liveMatchup';
 import type { BoxRow, LiveGameKey, LiveMatchup } from './liveMatchup';
 import { useForecastInsights } from './forecastInsightsStore';
+import { TEAM_COLORS } from './teams';
 import './LiveMatchupPanel.css';
 
 const REFRESH_MS = 30_000;
@@ -76,41 +77,62 @@ export default function LiveMatchupPanel({game}: {game: LiveGameKey & {kickoff?:
   const position = stale ? null : current.fieldPosition;
   const team = current.possession === 'home' ? home_team : away_team;
   const rows = !stale && stats?.id === current.id ? stats.rows : [];
+  const drive = !stale ? current.drive : null;
+  const firstDown = !stale ? current.firstDown : null;
+  const estimates = !stale ? current.probability : null;
+  const endzone = (abbr: string) => <span className="ic-live-endzone" style={{backgroundColor: TEAM_COLORS[abbr] ?? '#153d52'}}>
+    <img src={`${import.meta.env.BASE_URL}logos/${abbr}.png`} alt=""/>
+  </span>;
+
   return <section className="ic-live" aria-label="Game feed">
     <header className="ic-live-header">
-      <h3>{final ? 'Final score' : stale ? 'Last received score' : 'Live game'}</h3>
-      <strong>{away_team} {current.awayScore ?? '—'} <span>·</span> {home_team} {current.homeScore ?? '—'}</strong>
-      {!stale && <span>{current.status}</span>}
+      <div className="ic-live-score"><span>{away_team}</span><strong>{current.awayScore ?? '—'}</strong></div>
+      <div className="ic-live-state">
+        <h3>{final ? 'Final score' : stale ? 'Last received score' : 'Live game'}</h3>
+        {!stale && current.status && <span>{current.status}</span>}
+        {!stale && current.down && <span>{current.down}</span>}
+      </div>
+      <div className="ic-live-score"><strong>{current.homeScore ?? '—'}</strong><span>{home_team}</span></div>
     </header>
     {stale && <p role="status">Live updates delayed · last checked {new Date(snapshot.checkedAt).toLocaleTimeString([], {hour:'numeric', minute:'2-digit', timeZoneName:'short'})}</p>}
-    {underway && <div className="ic-live-grid">
-      <div>
-        <div className="ic-live-field" role="img" aria-label={position == null ? 'Ball spot unavailable' : `${team} possession at ${current.spot}`}>
-          <span className="ic-live-endzone">{home_team}</span>
-          <div className="ic-live-turf">
-            <span className="ic-live-yardline">20</span><span className="ic-live-yardline">50</span><span className="ic-live-yardline">20</span>
-            {position != null && <span className="ic-live-ball" style={{left:`${position}%`}} />}
-          </div>
-          <span className="ic-live-endzone">{away_team}</span>
+    {underway && <>
+      <p className="ic-live-play"><b>{stale ? 'Last received play' : 'Latest play'}</b> {current.latestPlay ?? 'Unavailable'}</p>
+      <div className="ic-live-field" role="img" aria-label={position == null ? 'Ball spot unavailable' : `${team} possession at ${current.spot}${firstDown != null ? ', first-down line marked' : ''}`}>
+        {endzone(home_team)}
+        <div className="ic-live-turf">
+          <span className="ic-live-yardline">20</span><span className="ic-live-yardline">50</span><span className="ic-live-yardline">20</span>
+          {drive && position != null && <span className="ic-live-drive-trail"
+            style={{left:`${Math.min(drive.start, position)}%`, width:`${Math.abs(drive.start - position)}%`}}/>}
+          {firstDown != null && <span className="ic-live-first-down" style={{left:`${firstDown}%`}}/>}
+          {position != null && <span className="ic-live-ball" style={{left:`${position}%`}}/>}
         </div>
-        <p>{stale ? 'Ball spot unavailable' : [
-          current.possession && `${team} possession`, current.down, position != null && current.spot,
-        ].filter(Boolean).join(' · ') || 'Ball spot unavailable'}</p>
-        <p className="ic-live-play"><b>{stale ? 'Last received play' : 'Latest play'}</b> {current.latestPlay ?? 'Unavailable'}</p>
+        {endzone(away_team)}
       </div>
-      <div className="ic-live-details">
+      <p className="ic-live-drive">{stale ? 'Ball spot unavailable' : [
+        current.possession && `${team} possession`, position != null && current.spot,
+        drive && drive.summary,
+      ].filter(Boolean).join(' · ') || 'Ball spot unavailable'}
+      {firstDown != null && <span className="ic-live-legend">First-down line</span>}</p>
+      <div className="ic-live-estimate">
         <p><b>Live win probability · ESPN</b></p>
-        {!stale && current.probability ? <p className="ic-live-probability">
-          {away_team} {fmt(current.probability.away)} · {home_team} {fmt(current.probability.home)}
-          {current.probability.tie > 0 && ` · Tie ${fmt(current.probability.tie)}`}
-        </p> : <p>Unavailable</p>}
-        {rows.length > 0 && <table className="ic-live-stats" aria-label="Live team stats">
+        {estimates ? <>
+          <p className="ic-live-probability"><span>{away_team} {fmt(estimates.away)}</span>
+            {estimates.tie > 0 && <span>Tie {fmt(estimates.tie)}</span>}
+            <span>{home_team} {fmt(estimates.home)}</span></p>
+          <div className="ic-live-probability-bar" aria-hidden="true">
+            <span style={{width:`${estimates.away * 100}%`}}/>
+            <span style={{width:`${estimates.home * 100}%`}}/>
+          </div>
+        </> : <p>Unavailable</p>}
+      </div>
+      {rows.length > 0 && <details className="ic-live-stat-details"><summary>Live team stats</summary>
+        <table className="ic-live-stats" aria-label="Live team stats">
           <thead><tr><th scope="col">Game stats</th><th scope="col">{away_team}</th><th scope="col">{home_team}</th></tr></thead>
           <tbody>{rows.map(row => <tr key={row.label}><th scope="row">{row.label}</th><td>{row.away}</td><td>{row.home}</td></tr>)}</tbody>
-        </table>}
-        {!rows.length && !stale && <p>Live team stats unavailable.</p>}
-      </div>
-    </div>}
+        </table>
+      </details>}
+      {!rows.length && !stale && <p>Live team stats unavailable.</p>}
+    </>}
     <p className="ic-live-source">ESPN game feed{underway && ' · checks about every 30 seconds'}</p>
   </section>;
 }

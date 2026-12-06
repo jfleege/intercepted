@@ -58,3 +58,18 @@ test('stats require matching event and both team identities', () => {
   assert.deepEqual(parseLiveStats(summary,'401873104',game),[{label:'Total yards',away:'23',home:'23'}]);
   assert.deepEqual(parseLiveStats(summary,'different',game),[]);
 });
+
+test('draws a verified drive and line to gain without carrying the previous drive through a turnover', () => {
+  const feed = fixture(), situation = feed.events[0].competitions[0].situation;
+  situation.distance = 9;
+  situation.lastPlay.end = {team:{id:'22'}};
+  situation.lastPlay.drive = {start:{text:'ARI 40'},description:'6 plays, 31 yards, 3:25'};
+  const home = parseLiveMatchup(feed,game);
+  assert.deepEqual(home.drive,{start:40,summary:'6 plays, 31 yards, 3:25'});
+  assert.equal(home.firstDown,80);
+  situation.possession = '21';
+  assert.equal(parseLiveMatchup(feed,game).drive,null);
+  assert.equal(parseLiveMatchup(feed,game).firstDown,62);
+  situation.distance = 99;
+  assert.equal(parseLiveMatchup(feed,game).firstDown,null);
+});

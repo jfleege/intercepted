@@ -14,6 +14,7 @@ import type { Model, PredictionFields } from "./predictionModels";
 import { useCallback, useEffect, useRef, useState } from "react";
 import SameGamePicks from "./SameGamePicks";
 import MatchupProjections from "./MatchupProjections";
+import LiveMatchupPanel from "./LiveMatchupPanel";
 import "./MatchupReport.css";
 import draftkingsLogo from "./assets/draftkings.png";
 
@@ -22,6 +23,7 @@ export type Matchup = PredictionFields & AvailabilityImpactFields & {
   season: number;
   week: number;
   game_date: string;
+  kickoff?: string;
   home_team: string;
   away_team: string;
   home_qb_selection?: QbSelection;
@@ -235,7 +237,7 @@ export default function MatchupModal({
             <span>AWAY</span>
           </div>
 
-          <span className="ic-probs-label">WIN PROBABILITY</span>
+          <span className="ic-probs-label">{archived ? "ARCHIVED" : "PREGAME"} WIN PROBABILITY</span>
 
           <div className={home >= away ? "ic-highlight" : ""}>
             {pct(home)}
@@ -243,7 +245,7 @@ export default function MatchupModal({
           </div>
         </div>
 
-        <div className="ic-bar" role="img" style={{background: home >= away ? '#80d5ff' : '#53768b'}} aria-label={`${game.away_team} ${pct(away)}, ${game.home_team} ${pct(home)}`}>
+        <div className="ic-bar" role="img" style={{background: home >= away ? '#80d5ff' : '#53768b'}} aria-label={`${archived ? "Archived" : "Pregame"} win probability: ${game.away_team} ${pct(away)}, ${game.home_team} ${pct(home)}`}>
           <div style={{ width: `${away * 100}%`, background: away > home ? '#80d5ff' : '#53768b' }} />
         </div>
 
@@ -253,6 +255,8 @@ export default function MatchupModal({
             {TEAM_NAMES[winner] ?? winner} · {pct(winnerProbability)}
           </strong>
         </div>
+
+        {!archived && <LiveMatchupPanel key={game.game_id} game={game}/> }
 
         <Segmented className="ic-tabs" role="tablist" aria-label="Matchup details" onKeyDown={event => {
           if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;

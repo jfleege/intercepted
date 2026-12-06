@@ -11,6 +11,9 @@ import { fetchSnapshot } from './snapshotCache';
 import { gameScheduleLabel, venueConditions } from './gameSchedule';
 import type { ScheduleSnapshot } from './gameSchedule';
 import { useForecastInsights } from './forecastInsightsStore';
+import { usePageActive } from './pageActivity';
+
+const SCHEDULE_REFRESH_MS = 5 * 60_000;
 
 const pct = (p: number) => `${(p * 100).toFixed(1)}%`;
 const logo = (team: string) => `${import.meta.env.BASE_URL}logos/${team}.png`;
@@ -31,19 +34,33 @@ export default function WeeklyMatchups({ games, focusedGame, model, archived, on
   onFocus: (id: string) => void; onAnalysis: (game: Game) => void;
 }) {
   const { now } = useForecastInsights();
+  const pageActive = usePageActive();
   const [schedule, setSchedule] = useState<ScheduleSnapshot | null>(null);
   const season = games[0]?.season;
   const week = games[0]?.week;
   const boards = useSameGame(season, week);
   useEffect(() => {
-    if (archived) return;
+    if (archived || !pageActive || !season || !week) return;
     const controller = new AbortController();
-    fetchSnapshot(`${import.meta.env.BASE_URL}game_schedule.json`, { signal: controller.signal })
-      .then(response => { if (!response.ok) throw Error('Schedule unavailable'); return response.json(); })
-      .then((result: ScheduleSnapshot) => { if (!controller.signal.aborted && result.season === season && result.week === week && result.games) setSchedule(result); })
-      .catch(() => { /* The matchup and its saved kickoff remain usable when listings are unavailable. */ });
-    return () => controller.abort();
-  }, [archived, season, week]);
+    const refresh = async () => {
+      if (document.hidden) return;
+      try {
+        const response = await fetchSnapshot(`${import.meta.env.BASE_URL}game_schedule.json`, { signal: controller.signal });
+        const result: ScheduleSnapshot = await response.json();
+        if (!controller.signal.aborted && result.season === season && result.week === week && result.games) setSchedule(result);
+      } catch {
+        // Keep the last matching schedule. Its forecast still expires at the freshness deadline or kickoff.
+      }
+    };
+    void refresh();
+    const timer = window.setInterval(refresh, SCHEDULE_REFRESH_MS);
+    document.addEventListener('visibilitychange', refresh);
+    return () => {
+      controller.abort();
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', refresh);
+    };
+  }, [archived, pageActive, season, week]);
   const scheduleGames = !archived && schedule?.season === season && schedule.week === week ? schedule.games : {};
   const focusedProbability = focusedGame ? probability(focusedGame, model) : .5;
   const focusedWinner = focusedGame && (focusedProbability >= .5 ? focusedGame.home_team : focusedGame.away_team);

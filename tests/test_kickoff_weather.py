@@ -45,7 +45,7 @@ class KickoffWeatherTests(unittest.TestCase):
         prior['kickoff_weather'] = {**kickoff_period([PERIOD], KICKOFF), 'fetched_at': NOW}
         fetch = Mock(side_effect=OSError)
         record = game()
-        later = '2026-12-05T19:00:00Z'
+        later = '2026-12-05T18:30:00Z'
         add_kickoff_weather({'games': {'g': record}}, CATALOG, {'g': prior}, later, fetch)
         fetch.assert_not_called()
         self.assertEqual(record['kickoff_weather'], prior['kickoff_weather'])
@@ -55,3 +55,14 @@ class KickoffWeatherTests(unittest.TestCase):
         self.assertNotIn('kickoff_weather', changed)
         self.assertEqual(changed['weather_status'], 'unavailable')
         self.assertEqual(prior['venue'], copy.deepcopy(game()['venue']))
+
+    def test_later_release_refreshes_aged_forecast_before_display_expiry(self):
+        prior = game()
+        prior['kickoff_weather'] = {**kickoff_period([PERIOD], KICKOFF), 'fetched_at': NOW}
+        later = '2026-12-05T20:00:00Z'
+        updated = {**prior['kickoff_weather'], 'fetched_at': later}
+        fetch = Mock(return_value=updated)
+        record = game()
+        add_kickoff_weather({'games': {'g': record}}, CATALOG, {'g': prior}, later, fetch)
+        fetch.assert_called_once_with([42.0909, -71.2643], KICKOFF, later)
+        self.assertEqual(record['kickoff_weather'], updated)

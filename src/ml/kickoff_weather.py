@@ -7,7 +7,7 @@ from urllib.request import Request, urlopen
 
 from src.ml.refresh_performance import stamp
 
-CACHE_AGE = timedelta(hours=3)
+CACHE_AGE = timedelta(hours=1)
 DISPLAY_AGE = timedelta(hours=18)
 FORECAST_WINDOW = timedelta(days=7)
 NWS = 'https://api.weather.gov'

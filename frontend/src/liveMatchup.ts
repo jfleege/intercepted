@@ -9,7 +9,7 @@ type Side = 'home' | 'away';
 type Competition = PossessionCompetition & {
   situation?: PossessionCompetition['situation'] & {
     down?: number; distance?: number; shortDownDistanceText?: string; possessionText?: string;
-    lastPlay?: {id?: string; text?: string; end?: {team?: {id?: string}};
+    lastPlay?: {id?: string; text?: string; start?: {downDistanceText?: string}; end?: {team?: {id?: string}};
       drive?: {description?: string; start?: {text?: string}; result?: string}; probability?: {homeWinPercentage?: number; awayWinPercentage?: number; tiePercentage?: number}};
   };
 };
@@ -23,6 +23,7 @@ export type LiveMatchup = {
   id: string; state: 'pre' | 'live' | 'final' | 'other'; status: string;
   awayScore: string | null; homeScore: string | null; possession: Side | null;
   spot: string | null; fieldPosition: number | null; down: string | null; latestPlay: string | null;
+  latestPlayId: string | null; latestPlaySituation: string | null;
   firstDown: number | null; drive: {start: number; summary: string} | null;
   probability: {home: number; away: number; tie: number} | null;
 };
@@ -91,11 +92,48 @@ export function parseLiveMatchup(feed: Scoreboard, game: LiveGameKey): LiveMatch
   return {id:event.id, state, status:statusText, homeScore:score('home'), awayScore:score('away'),
     possession, spot, fieldPosition, firstDown, drive,
     down: possession ? situation?.shortDownDistanceText?.trim() || null : null,
-    latestPlay: latest?.text?.trim() || null, probability};
+    latestPlay: latest?.text?.trim() || null, latestPlayId: latest?.id ?? null,
+    latestPlaySituation: latest?.start?.downDistanceText?.trim() || null, probability};
 }
 
+type SummaryPlay = {id?: string; sequenceNumber?: string; start?: {downDistanceText?: string};
+  end?: {possessionText?: string; team?: {id?: string}}; isTurnover?: boolean};
+type SummaryDrive = {team?: {id?: string; abbreviation?: string}; plays?: SummaryPlay[]};
 type Summary = { header?: {id?: string}; boxscore?: {teams?: {homeAway: string; team: {abbreviation: string};
-  statistics?: {name: string; displayValue: string}[]}[]} };
+  statistics?: {name: string; displayValue: string}[]}[]};
+  drives?: {current?: SummaryDrive; previous?: SummaryDrive[]};
+  winprobability?: {playId?: string; homeWinPercentage?: number}[] };
+
+export function parseLiveDetail(summary: Summary, current: LiveMatchup, game: LiveGameKey) {
+  const empty = {playSituation:null, spots:[] as number[], history:[] as number[]};
+  if (summary.header?.id !== current.id || !current.latestPlayId) return empty;
+  const drive = summary.drives?.current;
+  const plays = [...(summary.drives?.previous ?? []).flatMap(row => row.plays ?? []), ...(drive?.plays ?? [])];
+  const byId = new Map(plays.filter(play => play.id && /^\d+$/.test(play.sequenceNumber ?? ''))
+    .map(play => [play.id, play]));
+  const latest = byId.get(current.latestPlayId);
+  if (!latest) return empty;
+  const cutoff = Number(latest.sequenceNumber);
+  const homeBySequence = new Map<number, number>();
+  for (const point of summary.winprobability ?? []) {
+    const play = byId.get(point.playId);
+    if (play && Number(play.sequenceNumber) <= cutoff && fraction(point.homeWinPercentage)) {
+      homeBySequence.set(Number(play.sequenceNumber), point.homeWinPercentage);
+    }
+  }
+  const history = [...homeBySequence].sort(([a], [b]) => a - b).map(([, value]) => value);
+  const team = current.possession ? game[`${current.possession}_team`] : null;
+  const spots = current.drive && team && drive?.team?.abbreviation && drive.team.id && teamCode(drive.team.abbreviation) === team &&
+    drive.plays?.some(play => play.id === current.latestPlayId)
+    ? drive.plays.filter(play => /^\d+$/.test(play.sequenceNumber ?? '') && Number(play.sequenceNumber) <= cutoff
+      && !play.isTurnover && play.end?.team?.id === drive.team?.id)
+      .flatMap(play => {
+        const spot = play.end?.possessionText && spotPosition(play.end.possessionText, game);
+        return typeof spot === 'number' ? [spot] : [];
+      }).slice(-6)
+    : [];
+  return {playSituation:latest.start?.downDistanceText?.trim() || null, spots:[...new Set(spots)], history};
+}
 
 export function parseLiveStats(summary: Summary, eventId: string, game: LiveGameKey): BoxRow[] {
   if (summary.header?.id !== eventId) return [];

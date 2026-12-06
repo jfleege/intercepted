@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { parseLiveMatchup, parseLiveStats, spotPosition } from '../src/liveMatchup.ts';
+import { parseLiveDetail, parseLiveMatchup, parseLiveStats, spotPosition } from '../src/liveMatchup.ts';
 
 const game = {season:2026,week:13,game_date:'2026-12-06',home_team:'ARI',away_team:'PHI'};
 const fixture = () => ({season:{year:2026,type:2},week:{number:13},events:[{
@@ -72,4 +72,21 @@ test('draws a verified drive and line to gain without carrying the previous driv
   assert.equal(parseLiveMatchup(feed,game).firstDown,62);
   situation.distance = 99;
   assert.equal(parseLiveMatchup(feed,game).firstDown,null);
+});
+
+test('links latest-play context, drive spots and chronological history to the verified play', () => {
+  const feed = fixture(), situation = feed.events[0].competitions[0].situation;
+  situation.lastPlay.end = {team:{id:'22'}};
+  situation.lastPlay.drive = {start:{text:'ARI 40'},description:'6 plays, 31 yards, 3:25'};
+  const current = parseLiveMatchup(feed,game);
+  const summary = {header:{id:current.id},drives:{current:{team:{id:'22',abbreviation:'ARI'},plays:[
+    {id:'124',sequenceNumber:'40',end:{team:{id:'22'},possessionText:'ARI 45'}},
+    {id:'125',sequenceNumber:'52',start:{downDistanceText:'1st & 10 at ARI 45'},end:{team:{id:'22'},possessionText:'PHI 29'}},
+    {id:'126',sequenceNumber:'60',end:{team:{id:'22'},possessionText:'PHI 2'}},
+  ]}},winprobability:[{playId:'125',homeWinPercentage:.49},{playId:'124',homeWinPercentage:.43},{playId:'126',homeWinPercentage:.87}]};
+  assert.deepEqual(parseLiveDetail(summary,current,game),{
+    playSituation:'1st & 10 at ARI 45',spots:[45,71],history:[.43,.49],
+  });
+  assert.deepEqual(parseLiveDetail(summary,{...current,id:'wrong'},game).history,[]);
+  assert.deepEqual(parseLiveDetail(summary,{...current,possession:'away'},game).spots,[]);
 });

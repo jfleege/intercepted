@@ -86,19 +86,29 @@ export default function LiveMatchupPanel({game}: {game: LiveGameKey & {kickoff?:
   const drive = !stale ? current.drive : null;
   const firstDown = !stale ? current.firstDown : null;
   const estimates = !stale ? current.probability : null;
+  const logo = (abbr: string) => `${import.meta.env.BASE_URL}logos/${abbr}.png`;
+  const goalpost = (end: 'left' | 'right') => <span className={`ic-live-goalpost ic-live-goalpost-${end}`} aria-hidden="true">
+    {/* The SVG units are feet, scaled to the 160-foot field width. */}
+    <svg className="ic-live-goal-support" viewBox="-80 0 160 160">
+      <path d={end === 'left' ? 'M -6 160 V 154 Q -6 150 0 150' : 'M 6 160 V 154 Q 6 150 0 150'}/>
+    </svg>
+    <svg className="ic-live-goal-frame" viewBox="-80 0 160 160">
+      <path d="M -9.25 115 V 150 H 9.25 V 115"/>
+    </svg>
+  </span>;
   const endzone = (abbr: string) => <span className="ic-live-endzone" style={{backgroundColor: TEAM_COLORS[abbr] ?? '#153d52'}}>
-    <img src={`${import.meta.env.BASE_URL}logos/${abbr}.png`} alt=""/><span className="ic-live-upright"/>
+    <img src={logo(abbr)} alt=""/>
   </span>;
 
   return <section className="ic-live" aria-label="Game feed">
     <header className="ic-live-header">
-      <div className="ic-live-score" data-team={away_team}><span><span className="ic-live-team-name">{TEAM_NAMES[away_team] ?? away_team}</span><span className="ic-live-team-code">{away_team}</span></span><strong>{current.awayScore ?? '—'}</strong></div>
+      <div className="ic-live-score"><img className="ic-live-score-logo" src={logo(away_team)} alt="" aria-hidden="true"/><span><span className="ic-live-team-name">{TEAM_NAMES[away_team] ?? away_team}</span><span className="ic-live-team-code">{away_team}</span></span><strong>{current.awayScore ?? '—'}</strong></div>
       <div className="ic-live-state">
         <h3>{final ? 'Final score' : stale ? 'Last received score' : 'Live game'}</h3>
         {!stale && current.status && <span>{current.status}</span>}
         {!stale && current.down && <span>{current.down}</span>}
       </div>
-      <div className="ic-live-score" data-team={home_team}><strong>{current.homeScore ?? '—'}</strong><span><span className="ic-live-team-name">{TEAM_NAMES[home_team] ?? home_team}</span><span className="ic-live-team-code">{home_team}</span></span></div>
+      <div className="ic-live-score"><img className="ic-live-score-logo" src={logo(home_team)} alt="" aria-hidden="true"/><strong>{current.homeScore ?? '—'}</strong><span><span className="ic-live-team-name">{TEAM_NAMES[home_team] ?? home_team}</span><span className="ic-live-team-code">{home_team}</span></span></div>
     </header>
     {stale && <p role="status">Live updates delayed · last checked {new Date(snapshot.checkedAt).toLocaleTimeString([], {hour:'numeric', minute:'2-digit', timeZoneName:'short'})}</p>}
     {underway && <>
@@ -116,6 +126,8 @@ export default function LiveMatchupPanel({game}: {game: LiveGameKey & {kickoff?:
           {position != null && <span className="ic-live-ball" style={{left:`${position}%`}}/>}
         </div>
         {endzone(away_team)}
+        {goalpost('left')}
+        {goalpost('right')}
       </div>
       <p className="ic-live-drive">{stale ? 'Ball spot unavailable' : [
         current.possession && `${team} possession`, position != null && current.spot,

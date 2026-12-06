@@ -21,9 +21,10 @@
   min-height: 65px; padding: 5px clamp(5px,2vw,22px);
   border-radius: 6px; background: linear-gradient(100deg,#183044,#102639);
 }
-.dashboard-shell .ic-live-score::before {
-  content: attr(data-team); position: absolute; inset: auto 0 -13px; z-index: -1;
-  color: #a1dcf71c; font: italic 800 clamp(40px,8vw,80px)/1 var(--font-headline);
+.dashboard-shell .ic-live-score-logo {
+  position: absolute; inset: 0; margin: auto; z-index: -1;
+  width: min(75%, 108px); height: 94%; object-fit: contain;
+  opacity: .19; pointer-events: none;
 }
 .dashboard-shell .ic-live-score > span { color: #dbedf8; font: 700 clamp(12px,3.7vw,19px)/1 var(--font-headline); }
 .dashboard-shell .ic-live-score strong { color: #f2f8fc; font: 800 clamp(33px,7vw,62px)/.95 var(--font-headline); font-variant-numeric: tabular-nums; }
@@ -39,10 +40,11 @@
 .dashboard-shell .ic-live-play > span { font-size: 13px; }
 .dashboard-shell .ic-live-field {
   display: grid; grid-template-columns: 10% 1fr 10%;
-  height: clamp(105px, 15vw, 172px); margin: 12px 8% 0;
+  --field-depth: clamp(105px, 15vw, 172px);
+  height: var(--field-depth); margin: 12px 8% 0;
   border: 1px solid #91bdb0; border-radius: 5px;
   box-shadow: 0 5px 0 #102729;
-  transform: perspective(clamp(155px, 29vw, 365px)) rotateX(34deg); overflow: hidden;
+  transform: perspective(clamp(155px, 29vw, 365px)) rotateX(34deg); transform-style: preserve-3d;
 }
 .dashboard-shell .ic-live-endzone {
   display: grid; place-items: center; position: relative;
@@ -50,11 +52,23 @@
   border-inline: 1px solid #c3e1d4;
 }
 .dashboard-shell .ic-live-endzone img { width: min(76%, 61px); aspect-ratio: 1; object-fit: contain; }
-.dashboard-shell .ic-live-upright {
-  position: absolute; bottom: 10%; width: clamp(7px,2vw,16px); height: 15%;
-  border: 1px solid #eed890; border-top: 0;
+.dashboard-shell .ic-live-endzone:first-child { border-radius: 4px 0 0 4px; }
+.dashboard-shell .ic-live-endzone:nth-child(3) { border-radius: 0 4px 4px 0; }
+.dashboard-shell .ic-live-goalpost {
+  position: absolute; top: 50%; transform-style: preserve-3d; pointer-events: none;
+  /* Correct edge distortion from the short perspective. Ground points stay fixed. */
+  transform: matrix3d(1,0,0,0, 0,1,0,0, var(--goal-shift),0,1,0, 0,0,0,1);
 }
-.dashboard-shell .ic-live-upright::after { content: ''; position: absolute; left: 50%; top: 100%; height: 6px; border-left: 1px solid #eed890; }
+.dashboard-shell .ic-live-goalpost-left { left: 0; --goal-shift: 1.15; }
+.dashboard-shell .ic-live-goalpost-right { right: 0; --goal-shift: -1.15; }
+.dashboard-shell .ic-live-goalpost svg {
+  position: absolute; bottom: 0; left: calc(var(--field-depth) / -2);
+  width: var(--field-depth); height: var(--field-depth);
+  transform-origin: center bottom;
+  overflow: visible; fill: none; stroke: #ffe089; stroke-linecap: round; stroke-width: 1.6;
+}
+.dashboard-shell .ic-live-goal-support { transform: rotateX(-90deg); stroke-width: 2.4; }
+.dashboard-shell .ic-live-goal-frame { transform: rotateZ(90deg) rotateX(-90deg); }
 .dashboard-shell .ic-live-turf {
   position: relative;
   background: repeating-linear-gradient(to right, #b6d5ceaa 0 1px, transparent 1px 10%),
@@ -100,6 +114,8 @@
 .dashboard-shell .ic-live .ic-live-source { font-size: 10px; color: #9fb9cd; }
 .dashboard-shell .ic-live-team-code { display: none; }
 @media (max-width: 600px) {
+  .dashboard-shell .ic-live-goalpost-left { --goal-shift: .8; }
+  .dashboard-shell .ic-live-goalpost-right { --goal-shift: -.8; }
   .dashboard-shell .ic-live-team-code { display: inline; }
   .dashboard-shell .ic-live-team-name { display: none; }
   .dashboard-shell .ic-live { margin-inline: 12px; padding-inline: 9px; }

@@ -95,17 +95,9 @@
   border-color: var(--glass-soft-edge);
   box-shadow: none;
 }
-.dashboard-shell.unified-dashboard .score-ticker {
-  background: #0d1c2ad9;
-  border-color: transparent;
-  box-shadow: none;
-}
 .dashboard-shell.unified-dashboard .mx-slate > button:not([aria-pressed=true]) {
   border-color: var(--glass-soft-edge);
   box-shadow: none;
-}
-.dashboard-shell.unified-dashboard .score-ticker-game {
-  border-right-color: var(--glass-soft-edge);
 }
 .dashboard-shell.unified-dashboard .ud-game { border-bottom-color: #a4d5ec16; }
 .dashboard-shell.unified-dashboard .ud-game.is-selected {
@@ -284,7 +276,7 @@
     color 160ms ease-out, box-shadow 180ms ease-out, scale 160ms ease-out;
 }
 .dashboard-shell.unified-dashboard :where(
-  .status-card, .dash-nav-item, .ud-game, .score-ticker-game, .mx-slate > button,
+  .status-card, .dash-nav-item, .ud-game, .mx-slate > button,
   .pi-player-row, .pi-watch-strip > button, .mb-games > button, .mb-saved
 ) {
   --button-hover-scale: 1.015;

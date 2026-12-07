@@ -1,32 +1,104 @@
-.dashboard-shell .score-ticker { display:flex; align-items:stretch; min-width:0; height:116px; margin:14px 0; overflow:hidden; border:1px solid #344b58; border-radius:12px; background:linear-gradient(110deg,#142630,#0e1c25); color:#edf5fa; box-shadow:inset 0 1px 0 #ffffff08,0 6px 18px #00000014; }
-.dashboard-shell .score-ticker-label { flex:0 0 92px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:6px; border-right:1px solid #344b58; }
-.dashboard-shell .score-ticker-label strong { font:600 11px var(--font-ui); letter-spacing:1px; }
-.dashboard-shell .score-ticker-label > span { font:8px var(--font-ui); color:#819ba9; letter-spacing:.7px; }
-.dashboard-shell .score-ticker-window { display:block; flex:1; min-width:0; overflow-x:auto; scrollbar-width:none; overscroll-behavior-x:contain; }
-.dashboard-shell .score-ticker-glide { display:flex; width:max-content; height:100%; will-change:transform; }
-.dashboard-shell .score-ticker-glide:not([data-overflow]) .score-ticker-copy { display:none; }
-.dashboard-shell .score-ticker-strip { display:flex; flex:none; }
+.dashboard-shell .score-ticker {
+  display: flex;
+  min-width: 0;
+  min-height: 78px;
+  margin: 14px 0;
+  overflow: hidden;
+  border: 1px solid #2c485e;
+  border-radius: 10px;
+  background: linear-gradient(#0a1827, #102334);
+  color: #edf5fa;
+  box-shadow: inset 0 3px 7px #030d17aa, inset 0 -1px #a4d5ec1c;
+}
+.dashboard-shell .score-ticker-window {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.dashboard-shell .score-ticker-glide { display: flex; width: max-content; height: 100%; }
+.dashboard-shell .score-ticker-glide:not([data-overflow]) .score-ticker-copy { display: none; }
+.dashboard-shell .score-ticker-strip { display: flex; flex: none; }
+.dashboard-shell .score-ticker-window::-webkit-scrollbar { display: none; }
 .dashboard-shell .score-ticker-window:focus-visible,
-.dashboard-shell .score-ticker-game:focus-visible { outline:2px solid #a5e3ff; outline-offset:-4px; }
+.dashboard-shell .score-ticker-game:focus-visible { outline: 2px solid #a5e3ff; outline-offset: -3px; }
+.dashboard-shell.unified-dashboard .score-ticker-game {
+  --button-hover-scale: 1;
+  flex: 0 0 314px;
+  width: 314px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 76px;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  box-sizing: border-box;
+  border: 0;
+  border-right: 1px solid #a4d5ec26;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.dashboard-shell.unified-dashboard .score-ticker-game.is-selected {
+  background-color: #80d5ff0c;
+  box-shadow: inset 0 -2px #80d5ff;
+}
+.dashboard-shell .score-ticker-logos {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-right: 10px;
+  border-right: 1px solid #a4d5ec1f;
+}
+.dashboard-shell .score-ticker-logos img { width: 29px; height: 30px; object-fit: contain; }
+.dashboard-shell .score-ticker-teams { display: grid; gap: 2px; min-width: 0; }
+.dashboard-shell .score-ticker-team { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+.dashboard-shell .score-ticker-team b {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #dceaf5;
+  font: 700 13px/1.2 var(--font-ui);
+  text-transform: uppercase;
+}
+.dashboard-shell .score-ticker-team strong {
+  font: 800 21px/1 var(--font-headline);
+  font-variant-numeric: tabular-nums;
+}
+.dashboard-shell .score-ticker-possession { font-size: 10px; line-height: 1; }
+.dashboard-shell .score-ticker-status {
+  display: grid;
+  justify-items: end;
+  gap: 3px;
+  color: #b1c8d9;
+  font: 600 10px/1.2 var(--font-ui);
+  text-align: right;
+  text-transform: uppercase;
+}
+.dashboard-shell .score-ticker-status b { letter-spacing: .065em; }
+.dashboard-shell .score-ticker-live {
+  padding: 3px 5px;
+  border: 1px solid #3c7186;
+  border-radius: 4px;
+  background: #16394a;
+  color: #a6f2ff;
+}
+@media (max-width: 650px) {
+  .dashboard-shell.unified-dashboard .score-ticker-game {
+    flex-basis: 244px;
+    width: 244px;
+    grid-template-columns: auto minmax(0, 1fr) 58px;
+    gap: 8px;
+    padding-inline: 9px;
+  }
+  .dashboard-shell .score-ticker-logos { gap: 3px; padding-right: 6px; }
+  .dashboard-shell .score-ticker-logos img { width: 22px; height: 25px; }
+  .dashboard-shell .score-ticker-team b { font-size: 11px; }
+  .dashboard-shell .score-ticker-team strong { font-size: 19px; }
+  .dashboard-shell .score-ticker-status { font-size: 9px; }
+}
 @media (prefers-reduced-motion: reduce) {
- .dashboard-shell .score-ticker-copy { display:none; }
+  .dashboard-shell .score-ticker-copy { display: none; }
 }
-.dashboard-shell .score-ticker-window::-webkit-scrollbar { display:none; }
-.dashboard-shell .score-ticker-game { flex:0 0 174px; width:174px; display:flex; flex-direction:column; justify-content:center; gap:8px; padding:13px 18px 10px; box-sizing:border-box; border:0; border-right:1px solid #344b58; border-radius:0; background:transparent; color:inherit; text-align:left; cursor:pointer; position:relative; }
-.dashboard-shell .score-ticker-game:hover { background:#76cfff0b; }
-.dashboard-shell .score-ticker-game.is-selected { background:linear-gradient(110deg,#65caff0d,#65caff04); box-shadow:inset 0 0 0 2px #78d4ff,inset 0 0 24px #65caff0b; border-radius:7px; }
-.dashboard-shell .score-ticker-team { display:grid; grid-template-columns:27px 1fr auto; align-items:center; gap:9px; width:100%; font:500 13px var(--font-ui); letter-spacing:.5px; }
-.dashboard-shell .score-ticker-team img { width:27px; height:23px; object-fit:contain; }
-.dashboard-shell .score-ticker-team b { font-weight:600; }
-.dashboard-shell .score-ticker-team strong { font-weight:700; font-variant-numeric:tabular-nums; }
-.dashboard-shell .score-ticker-status { display:block; width:100%; margin-top:1px; color:#96b2c3; font:500 9px/1.4 var(--font-ui); text-align:center; text-transform:uppercase; white-space:nowrap; }
-.dashboard-shell .score-ticker-status.is-live { color:#70dbb1; }
-@media(max-width:650px) {
- .dashboard-shell .score-ticker { height:112px; }
- .dashboard-shell .score-ticker-label { flex-basis:64px; }
- .dashboard-shell .score-ticker-label strong { font-size:10px; }
- .dashboard-shell .score-ticker-label > span { font-size:7px; }
- .dashboard-shell .score-ticker-game { flex-basis:148px; width:148px; padding:12px 14px 9px; }
- .dashboard-shell .score-ticker-team { grid-template-columns:24px 1fr auto; gap:7px; font-size:12px; }
-}
-.dashboard-shell .score-ticker-team b{display:flex;align-items:center;gap:4px;white-space:nowrap}.dashboard-shell .score-ticker-possession{font-size:12px;line-height:1;letter-spacing:0;flex-shrink:0}

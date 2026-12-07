@@ -3,6 +3,7 @@ import { probability } from "./predictionModels";
 import type { Model, PredictionFields } from "./predictionModels";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import "./ScoreTicker.css";
+import { TEAM_NAMES } from "./teams";
 import { possessionSide } from "./livePossession";
 import type { PossessionCompetition } from "./livePossession";
 
@@ -148,14 +149,13 @@ export default function ScoreTicker({ games, season, week, model, activeGameId, 
     } else if (!failed && !updated) status = "LOADING SCORES";
     if (!started && savedFinal) status = 'FINAL · SAVED';
     const homeProb = probability(game, model);
-    return { game, status, possession: possessionSide(event?.competitions?.[0], state, event?.status?.type?.completed, failed), live: state === "in" && !failed, homeScore: score("home"), awayScore: score("away"),
+    return { game, status, kickoff: !failed && state === "pre", possession: possessionSide(event?.competitions?.[0], state, event?.status?.type?.completed, failed), live: state === "in" && !failed, homeScore: score("home"), awayScore: score("away"),
       pick: homeProb >= 0.5 ? game.home_team : game.away_team, probability: Math.max(homeProb, 1 - homeProb) };
   }), [games, feed, model, failed, updated]);
 
   if (!games.length) return null;
   return (
     <section className="score-ticker" aria-label={`Week ${week} NFL scoreboard`}>
-      <div className="score-ticker-label"><strong>WEEK {week}</strong><span>NFL SCORES</span></div>
       <span id={instructionsId} className="sr-only">Press Space to {paused ? 'resume' : 'pause'} automatic scrolling. Use Left and Right to browse scores.</span>
       <div className="score-ticker-window" ref={scroller} role="group" tabIndex={0} aria-label="Scores"
         aria-describedby={instructionsId} aria-keyshortcuts="Space" onKeyDown={event => {
@@ -169,10 +169,26 @@ export default function ScoreTicker({ games, season, week, model, activeGameId, 
               <button type="button" className={`score-ticker-game${activeGameId === item.game.game_id ? ' is-selected' : ''}`} key={item.game.game_id}
                 tabIndex={copy ? -1 : undefined} onMouseDown={copy ? event => event.preventDefault() : undefined}
                 onClick={() => onSelect(item.game.game_id)} aria-current={activeGameId === item.game.game_id ? 'true' : undefined}
-                aria-label={`${item.game.away_team} ${item.awayScore}, ${item.game.home_team} ${item.homeScore}. ${item.status}.${item.possession ? ` ${item.game[item.possession === 'home' ? 'home_team' : 'away_team']} has possession.` : ''} Pregame pick ${item.pick} ${(item.probability * 100).toFixed(1)} percent. Open matchup analysis.`}>
-                <span className="score-ticker-team"><img src={`${import.meta.env.BASE_URL}logos/${item.game.away_team}.png`} alt=""/><b>{item.game.away_team}{item.possession === "away" && <span className="score-ticker-possession" aria-hidden="true">🏈</span>}</b><strong>{item.awayScore}</strong></span>
-                <span className="score-ticker-team"><img src={`${import.meta.env.BASE_URL}logos/${item.game.home_team}.png`} alt=""/><b>{item.game.home_team}{item.possession === "home" && <span className="score-ticker-possession" aria-hidden="true">🏈</span>}</b><strong>{item.homeScore}</strong></span>
-                <span className={`score-ticker-status${item.live ? ' is-live' : ''}`}>{item.live && '● '}{item.status}</span>
+                aria-label={`${item.game.away_team} ${item.awayScore}, ${item.game.home_team} ${item.homeScore}. ${item.live ? "Live. " : item.kickoff ? "Kickoff " : ""}${item.status}.${item.possession ? ` ${item.game[item.possession === 'home' ? 'home_team' : 'away_team']} has possession.` : ''} Pregame pick ${item.pick} ${(item.probability * 100).toFixed(1)} percent. Open matchup analysis.`}>
+                <span className="score-ticker-logos" aria-hidden="true">
+                  {[item.game.away_team, item.game.home_team].map(team =>
+                    <img key={team} src={`${import.meta.env.BASE_URL}logos/${team}.png`} alt=""/>)}
+                </span>
+                <span className="score-ticker-teams">
+                  {(['away', 'home'] as const).map(side => {
+                    const team = item.game[`${side}_team`];
+                    const score = side === 'away' ? item.awayScore : item.homeScore;
+                    return <span className="score-ticker-team" key={side}>
+                      <b>{TEAM_NAMES[team] ?? team}{item.possession === side && <span className="score-ticker-possession" aria-hidden="true">🏈</span>}</b>
+                      <strong>{score || '—'}</strong>
+                    </span>;
+                  })}
+                </span>
+                <span className="score-ticker-status">
+                  {item.live && <b className="score-ticker-live">● Live</b>}
+                  {item.kickoff && <b>Kickoff</b>}
+                  <span>{item.status}</span>
+                </span>
               </button>
             ))}
           </div>)}

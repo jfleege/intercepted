@@ -14,10 +14,14 @@ import './PerformanceHub.css';
 
 type Family = 'all'|'winners'|'scoring'|'yardage'|'touchdowns';
 type Health = {status:string; reason:string; minimum:number; unit:string; samples:number; windows:{samples:number;model_error:number;baseline_error:number;relative_error:number|null;start:string;end:string}[]};
-type RecordRow={season:number;week:number;grade?:string|null;loss?:number|null;family:string;target:string;label:string;prediction:number|null;actual:number|null;error:number|null;status:string};
-type Group={family:string;target:string;version:string;versions:string[];samples:number;games:number;counts:Record<string,number>;error:number|null;baseline_error:number|null;paired_error:number|null;baseline_samples:number;bias:number|null;coverage:number|null;range_width:number|null;range_samples:number;accuracy:number|null;log_loss:number|null;rmse:number|null;health:Health;trend:{n:number;loss:number;label:string;date:string;prediction:number;actual:number}[];calibration:{bin:string;samples:number;predicted:number;observed:number;lower:number;upper:number}[]};
-type Payload={schema_version:number;updated_at:string;datasets:{verified:{rows:RecordRow[];groups:Group[]}}};
-const labels:Record<string,string>={team_points:'Team points',total:'Game total',margin:'Home margin',passing:'Passing yards',rushing:'Rushing yards',receiving:'Receiving yards',any_td:'1+ rushing/receiving TD',pass_td:'1+ passing TD'};
+type RecordRow={season:number;week:number;version:string;kickoff?:string;grade?:string|null;loss?:number|null;family:string;target:string;label:string;prediction:number|null;actual:number|null;error:number|null;status:string};
+type WinnerMetrics = {games:number; accuracy:number; brier:number; log_loss:number};
+type WinnerWindow = WinnerMetrics & {season:number; weeks:[number,number]};
+type WinnerComparison = {latest:WinnerWindow|null; prior:WinnerWindow|null; comparisons:{target:string; model:WinnerMetrics; reference:WinnerMetrics}[]};
+type HealthPoint={period:string;error:number;samples:number;games:number;partial?:boolean};
+type Group={descriptive_trend?:HealthPoint[];latest_saved?:[number,number]|null;latest_graded?:[number,number]|null;comparison?:WinnerComparison|null;family:string;target:string;version:string;versions:string[];samples:number;games:number;counts:Record<string,number>;error:number|null;baseline_error:number|null;paired_error:number|null;baseline_samples:number;bias:number|null;coverage:number|null;range_width:number|null;range_samples:number;accuracy:number|null;log_loss:number|null;rmse:number|null;health:Health;trend:{n:number;loss:number;label:string;date:string;prediction:number;actual:number}[];calibration:{bin:string;samples:number;predicted:number;observed:number;lower:number;upper:number}[]};
+type Payload={schema_version:number;updated_at:string;research_updated_at?:string;research_retained?:boolean;winner_updated_at?:string|null;datasets:{verified:{rows:RecordRow[];groups:Group[]}}};
+const labels:Record<string,string>={team_points:'Team points',total:'Game total',margin:'Home margin',passing:'Passing yards',rushing:'Rushing yards',receiving:'Receiving yards',any_td:'1+ rushing/receiving TD',pass_td:'1+ passing TD',receptions:'Receptions'};
 const name=(target:string)=>labels[target]??MODEL_LABELS[target.replace('winner:','') as Model]??target;
 const number=(v:number|null|undefined,d=2)=>typeof v==='number'&&Number.isFinite(v)?v.toFixed(d):'—';
 const percent=(v:number|null|undefined)=>typeof v==='number'?`${(v*100).toFixed(1)}%`:'—';
@@ -46,21 +50,46 @@ function Residuals({rows}:{rows:RecordRow[]}){
  const valid=rows.filter(r=>r.status==='graded'&&r.error!=null),bounds=[-80,-40,-20,0,20,40,80],bins=Array.from({length:8},(_,i)=>({label:i===0?'Below −80':i===7?'80 or more':`${bounds[i-1]} to <${bounds[i]}`,count:valid.filter(r=>(i===0||r.error!>=bounds[i-1])&&(i===7||r.error!<bounds[i])).length}));const max=Math.max(1,...bins.map(b=>b.count));
  return !valid.length?<Empty>Prediction-error distribution pending.</Empty>:<div>{bins.map(b=><div className="ph-residual-row" key={b.label}><span>{b.label}</span><div className="ph-track"><i style={{width:`${b.count/max*100}%`}}/></div><b>{b.count}</b></div>)}<p className="ph-muted">Actual − projected. Positive means underprediction. Counts sum to {valid.length}.</p></div>;
 }
+function HealthComparison({comparison}:{comparison:WinnerComparison}) {
+ const metrics=(m:WinnerMetrics)=>[percent(m.accuracy),number(m.brier,4),number(m.log_loss,4)].join(' / ');
+ return <div className="ph-health-window">
+  <p><b>Accuracy / Brier / Log loss</b></p>
+  {[comparison.latest,comparison.prior].map((w,i)=>w && <p key={w.weeks.join('-')}>
+   {i===0?'Recent':'Prior'} · {w.season} weeks {w.weeks.join('–')} · {w.games} games<br/>{metrics(w)}
+  </p>)}
+  {!comparison.latest && <p>Waiting for two consecutive saved weeks with final results in this version.</p>}
+  {comparison.comparisons.map(peer=><p key={peer.target}>
+   {name(peer.target)} comparison · {peer.model.games} common graded games<br/>
+   Updated QB+ {metrics(peer.model)}<br/>{name(peer.target)} {metrics(peer.reference)}
+  </p>)}
+ </div>;
+}
 function HealthPanel({groups}:{groups:Group[]}){
  return <section className="ph-panel ph-health">
   <header className="ph-card-header">
-   <div><h2>Model health</h2><p>Version-specific samples and paired pregame baselines</p></div>
+   <div><h2>Model health</h2><p>Latest graded weight version per forecast. Recent error is descriptive. Review uses separate paired windows.</p></div>
    <span className="ph-badge">PROVISIONAL POLICY</span>
   </header>
   <div className="ph-health-grid">
-   {groups.length ? groups.map(({target, health, version, versions, family}) => {
+   {groups.length ? groups.map(({target, health, version, versions, family, error, baseline_samples, baseline_error, paired_error, counts, comparison, latest_saved, latest_graded, descriptive_trend}) => {
     const building = health.status === 'sample_building' && !health.windows.length && health.minimum > 0;
     const precision = family === 'winners' || family === 'touchdowns' ? 4 : 1;
+    const metric = precision===4 ? 'Brier' : 'MAE';
+    const [latest, earlier] = descriptive_trend ?? [];
+    const direction = latest && earlier ? Math.sign(Number((latest.error - earlier.error).toFixed(precision))) : null;
+    const count = (point:HealthPoint) => family==='winners' || family==='scoring'
+      ? `${point.games} games` : `${point.samples} appearances`;
     return <div key={target} className="ph-health-item">
      <details>
      <summary><span>{name(target)}</span><b className={`ph-status ph-${health.status}`}>{statusNames[health.status]??health.status}</b></summary>
      <p>{health.status==='version_required'?'Health checks require a sample from a single weight version. The verified report combines versions.':health.reason}</p>
      <small>{health.samples} graded {health.unit} · {health.minimum} required per window · version {version==='all'?versions.length===1?versions[0]:'mixed':version}</small>
+     {latest_saved && <p>Saved through {latest_saved[0]} week {latest_saved[1]} · {latest_graded ? `graded through ${latest_graded[0]} week ${latest_graded[1]}` : 'no eligible final outcomes yet'}</p>}
+     {health.samples>0 && <p>{family==='winners'||family==='touchdowns'?'Brier':'MAE'} {number(error,precision)}
+      {baseline_samples>0 ? <> · paired {number(paired_error,precision)} vs {number(baseline_error,precision)} baseline ({baseline_samples} estimates)</> : <> · no saved paired baseline</>}
+     </p>}
+     {Object.entries(counts).some(([, count])=>count>0) && <small>{Object.entries(counts).filter(([,count])=>count>0).map(([state,count])=>`${count} ${state.replaceAll('_',' ')}`).join(' · ')}</small>}
+     {comparison && <HealthComparison comparison={comparison}/>}
      {health.windows.map((w,i) => {
       const scale = Math.max(w.model_error, w.baseline_error, Number.EPSILON);
       const relative = w.relative_error == null ? null : Number((w.relative_error * 100).toFixed(1));
@@ -73,6 +102,12 @@ function HealthPanel({groups}:{groups:Group[]}){
       </div>;
      })}
     </details>
+     {latest ? <p>
+      <b>{metric} {number(latest.error,precision)}</b> · {latest.period}{latest.partial ? ' (partial)' : ''} · {count(latest)}
+      {earlier ? <><br/><span className={direction===1?'ph-negative':direction===-1?'ph-positive':undefined}>
+       {direction===1?'Higher error':direction===-1?'Lower error':'Steady error'}</span> vs {number(earlier.error,precision)} · {earlier.period}{earlier.partial ? ' (partial)' : ''} · {count(earlier)}</>
+       : <><br/>One graded period for this weight version.</>}
+     </p> : <p>{health.samples>0?'Period comparison unavailable in this export.':'No eligible final outcomes for this weight version.'}</p>}
      {building && <div className="ph-health-progress">
       <span>{health.samples} of {health.minimum} graded {health.unit} for the first window</span>
       <progress max={health.minimum} value={health.samples} aria-label={`${name(target)} first window graded sample count`}/>
@@ -104,7 +139,18 @@ export default function PerformancePage(){
  const activeTarget=targets.includes(target)?target:targets[0];
  const chosen=group(activeTarget),winner=group('winner:v5_qb_plus')??group('winner:v4_qb_plus'),scoring=group('total'),receiving=group('receiving'),td=group('any_td');
  const selectedRows=(t:string)=>rows.filter(r=>r.target===t);
- const healthGroups=family==='all'?['winner:v5_qb_plus','total','margin','passing','rushing','receiving','any_td','pass_td'].map(group).filter((g):g is Group=>!!g):groups.filter(g=>g.family===family);
+ const versionedHealth = (aggregate:Group):Group => {
+  const versions = content?.groups.filter(g=>g.target===aggregate.target && g.version!=='all') ?? [];
+  const matching = selectedRows(aggregate.target);
+  const newest = matching.reduce<RecordRow|undefined>((best,row)=>{
+   if (aggregate.samples>0 && row.status!=='graded') return best;
+   return !best || (row.kickoff ?? '') > (best.kickoff ?? '') ? row : best;
+  },undefined);
+  return versions.find(g=>g.version===newest?.version) ?? versions.find(g=>g.samples>0) ?? aggregate;
+ };
+ const healthGroups=(family==='all'
+  ? ['winner:v5_qb_plus','team_points','total','margin','passing','rushing','receiving','receptions','any_td','pass_td'].map(group).filter((g):g is Group=>!!g)
+  : groups.filter(g=>g.family===family)).map(versionedHealth);
  const rangeGroups=(family==='all'?['team_points','total','receiving']:targets).map(group).filter((g):g is Group=>!!g);
  if(!payload&&!error)return <div className="ph-page"><header className="ph-heading"><div><p className="ud-eyebrow">THE MODEL REPORT CARD</p><h1>Every forecast accounted for</h1><p>Original predictions, actual outcomes, and signals worth investigating.</p></div></header><LoadingSurface label="Loading model performance"/></div>;
  const weeks = (g: Group | undefined, measure: 'accuracy' | 'loss' = 'loss') =>
@@ -126,6 +172,7 @@ export default function PerformancePage(){
   {title:family==='touchdowns'?'Log loss':'80% range coverage', value:family==='touchdowns'?number(chosen?.log_loss,4):percent(chosen?.coverage), context:family==='touchdowns'?'Probability quality':`${chosen?.range_samples??0} graded ranges`},
  ];
  return <div className="ph-page"><header className="ph-heading"><div><p className="ud-eyebrow">THE MODEL REPORT CARD</p><h1>Every forecast accounted for</h1><p>Original predictions, actual outcomes, and signals worth investigating.</p></div><span className="ph-badge">{payload?new Date(payload.updated_at).toLocaleString():'MODEL EVALUATION'}</span></header>
+ {payload && <p className="ph-muted">Winner results {payload.winner_updated_at ? new Date(payload.winner_updated_at).toLocaleString() : 'timestamp unavailable'} · Research evaluated {new Date(payload.research_updated_at ?? payload.updated_at).toLocaleString()} {payload.research_retained && ' · Last verified research retained after a grading failure.'}</p>}
  <ForecastMonitor/>
  <div className="ph-toolbar"><Segmented className="ph-family" aria-label="Forecast family">{([['all','Overview'],['winners','Winners'],['scoring','Scoring'],['yardage','Player yards'],['touchdowns','Touchdowns']] as [Family,string][]).map(([v,label])=><button type="button" key={v} aria-pressed={family===v} onClick={()=>setFamily(v)}>{label}</button>)}</Segmented></div>
  {error&&<p className="ph-notice" role="alert">{error} <button type="button" onClick={()=>{setError('');setAttempt(v=>v+1);}}>Retry</button></p>}

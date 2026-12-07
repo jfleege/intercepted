@@ -60245,11 +60245,11 @@
           },
           {
             "bin": "40\u201350%",
-            "games": 18,
-            "lower": 0.1627855436366286,
-            "observed": 0.3333333333333333,
-            "predicted": 0.4538114164855293,
-            "upper": 0.5625093065574964
+            "games": 19,
+            "lower": 0.19149272376273843,
+            "observed": 0.3684210526315789,
+            "predicted": 0.45614898722196245,
+            "upper": 0.5896084250184328
           },
           {
             "bin": "50\u201360%",
@@ -63374,21 +63374,21 @@
             "week": 13
           },
           {
-            "away_score": null,
+            "away_score": 10,
             "away_team": "HOU",
-            "brier": null,
+            "brier": 0.25177788922261163,
             "eligibility": "verified",
             "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
             "game_date": "2026-12-06",
             "game_id": "2026_13_HOU_PIT",
-            "grade": "pending",
-            "home_score": null,
+            "grade": "incorrect",
+            "home_score": 13,
             "home_team": "PIT",
             "kickoff": "2026-12-07T01:20:00+00:00",
-            "log_loss": null,
+            "log_loss": 0.696702973951358,
             "model": "v4_a",
             "model_version": "ac161c2fa5d3",
-            "outcome": null,
+            "outcome": 1,
             "pick": "HOU",
             "probability": 0.4982252604777601,
             "provenance": {
@@ -63398,7 +63398,7 @@
             "saved_at": "2026-12-01T07:05:18.048350+00:00",
             "season": 2026,
             "snapshot_id": "e06bb4168748a3d9903af794621d8fff08909d9a872a984036588279787cf7bc",
-            "status": "pending",
+            "status": "final",
             "training_cutoff": "2026 W5",
             "week": 13
           },
@@ -63607,14 +63607,14 @@
           }
         ],
         "summary": {
-          "accuracy": 0.6607142857142857,
-          "brier": 0.21845614487462134,
+          "accuracy": 0.6548672566371682,
+          "brier": 0.21875102756796638,
           "cancelled": 0,
           "correct": 74,
-          "games": 112,
-          "incorrect": 38,
-          "log_loss": 0.6254275741721947,
-          "pending": 2,
+          "games": 113,
+          "incorrect": 39,
+          "log_loss": 0.6260583299224529,
+          "pending": 1,
           "ties": 0
         },
         "trend": [
@@ -64849,6 +64849,17 @@
             "game_number": 112,
             "label": "CAR @ MIN",
             "log_loss": 0.6254275741721947
+          },
+          {
+            "accuracy": 0.6548672566371682,
+            "brier": 0.21875102756796638,
+            "correct": false,
+            "date": "2026-12-06",
+            "game_brier": 0.25177788922261163,
+            "game_id": "2026_13_HOU_PIT",
+            "game_number": 113,
+            "label": "HOU @ PIT",
+            "log_loss": 0.6260583299224529
           }
         ],
         "weekly": [
@@ -64944,14 +64955,14 @@
             "week": 12
           },
           {
-            "accuracy": 0.5,
-            "brier": 0.22482185665307697,
+            "accuracy": 0.46153846153846156,
+            "brier": 0.22689539761996425,
             "cancelled": 0,
             "correct": 6,
-            "games": 12,
-            "incorrect": 6,
-            "log_loss": 0.6389646511024766,
-            "pending": 2,
+            "games": 13,
+            "incorrect": 7,
+            "log_loss": 0.6434060605523905,
+            "pending": 1,
             "season": 2026,
             "ties": 0,
             "week": 13
@@ -64994,11 +65005,11 @@
           },
           {
             "bin": "50\u201360%",
-            "games": 18,
-            "lower": 0.3861866858065617,
-            "observed": 0.6111111111111112,
-            "predicted": 0.5538841520624165,
-            "upper": 0.7969500807306884
+            "games": 19,
+            "lower": 0.4103915749815672,
+            "observed": 0.631578947368421,
+            "predicted": 0.5526512285138219,
+            "upper": 0.8085072762372616
           },
           {
             "bin": "60\u201370%",
@@ -68115,21 +68126,21 @@
             "week": 13
           },
           {
-            "away_score": null,
+            "away_score": 10,
             "away_team": "HOU",
-            "brier": null,
+            "brier": 0.22046912195744203,
             "eligibility": "verified",
             "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
             "game_date": "2026-12-06",
             "game_id": "2026_13_HOU_PIT",
-            "grade": "pending",
-            "home_score": null,
+            "grade": "correct",
+            "home_score": 13,
             "home_team": "PIT",
             "kickoff": "2026-12-07T01:20:00+00:00",
-            "log_loss": null,
+            "log_loss": 0.6340133548131534,
             "model": "v4_qb_plus",
             "model_version": "ac161c2fa5d3",
-            "outcome": null,
+            "outcome": 1,
             "pick": "PIT",
             "probability": 0.5304586046391202,
             "provenance": {
@@ -68139,7 +68150,7 @@
             "saved_at": "2026-12-01T07:05:18.048350+00:00",
             "season": 2026,
             "snapshot_id": "e06bb4168748a3d9903af794621d8fff08909d9a872a984036588279787cf7bc",
-            "status": "pending",
+            "status": "final",
             "training_cutoff": "2026 W5",
             "week": 13
           },
@@ -68348,14 +68359,14 @@
           }
         ],
         "summary": {
-          "accuracy": 0.6696428571428571,
-          "brier": 0.21762665653830354,
+          "accuracy": 0.672566371681416,
+          "brier": 0.21765181109953485,
           "cancelled": 0,
-          "correct": 75,
-          "games": 112,
+          "correct": 76,
+          "games": 113,
           "incorrect": 37,
-          "log_loss": 0.6229965648359727,
-          "pending": 2,
+          "log_loss": 0.6230940585525849,
+          "pending": 1,
           "ties": 0
         },
         "trend": [
@@ -69590,6 +69601,17 @@
             "game_number": 112,
             "label": "CAR @ MIN",
             "log_loss": 0.6229965648359727
+          },
+          {
+            "accuracy": 0.672566371681416,
+            "brier": 0.21765181109953485,
+            "correct": true,
+            "date": "2026-12-06",
+            "game_brier": 0.22046912195744203,
+            "game_id": "2026_13_HOU_PIT",
+            "game_number": 113,
+            "label": "HOU @ PIT",
+            "log_loss": 0.6230940585525849
           }
         ],
         "weekly": [
@@ -69685,14 +69707,14 @@
             "week": 12
           },
           {
-            "accuracy": 0.5833333333333334,
-            "brier": 0.21004913844984238,
+            "accuracy": 0.6153846153846154,
+            "brier": 0.2108506756427347,
             "cancelled": 0,
-            "correct": 7,
-            "games": 12,
+            "correct": 8,
+            "games": 13,
             "incorrect": 5,
-            "log_loss": 0.603213573276324,
-            "pending": 2,
+            "log_loss": 0.6055827872406955,
+            "pending": 1,
             "season": 2026,
             "ties": 0,
             "week": 13
@@ -69719,11 +69741,11 @@
           },
           {
             "bin": "40\u201350%",
-            "games": 17,
-            "lower": 0.26164801196088106,
-            "observed": 0.47058823529411764,
-            "predicted": 0.44995654657747164,
-            "upper": 0.6903710268845051
+            "games": 18,
+            "lower": 0.2903070395897999,
+            "observed": 0.5,
+            "predicted": 0.4494187982470743,
+            "upper": 0.7096929604102
           },
           {
             "bin": "50\u201360%",
@@ -72428,21 +72450,21 @@
             "week": 13
           },
           {
-            "away_score": null,
+            "away_score": 10,
             "away_team": "HOU",
-            "brier": null,
+            "brier": 0.31328975094550027,
             "eligibility": "verified",
             "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
             "game_date": "2026-12-06",
             "game_id": "2026_13_HOU_PIT",
-            "grade": "pending",
-            "home_score": null,
+            "grade": "incorrect",
+            "home_score": 13,
             "home_team": "PIT",
             "kickoff": "2026-12-07T01:20:00+00:00",
-            "log_loss": null,
+            "log_loss": 0.8203510306456638,
             "model": "v5_boosted",
             "model_version": "ac161c2fa5d3",
-            "outcome": null,
+            "outcome": 1,
             "pick": "HOU",
             "probability": 0.4402770766303203,
             "provenance": {
@@ -72452,7 +72474,7 @@
             "saved_at": "2026-12-01T07:05:18.048350+00:00",
             "season": 2026,
             "snapshot_id": "e06bb4168748a3d9903af794621d8fff08909d9a872a984036588279787cf7bc",
-            "status": "pending",
+            "status": "final",
             "training_cutoff": "2026 W6",
             "week": 13
           },
@@ -72661,14 +72683,14 @@
           }
         ],
         "summary": {
-          "accuracy": 0.6632653061224489,
-          "brier": 0.21031517993396065,
+          "accuracy": 0.6565656565656566,
+          "brier": 0.2113553271158954,
           "cancelled": 0,
           "correct": 65,
-          "games": 98,
-          "incorrect": 33,
-          "log_loss": 0.6072487485857362,
-          "pending": 2,
+          "games": 99,
+          "incorrect": 34,
+          "log_loss": 0.6094012968893718,
+          "pending": 1,
           "ties": 0
         },
         "trend": [
@@ -73749,6 +73771,17 @@
             "game_number": 98,
             "label": "CAR @ MIN",
             "log_loss": 0.6072487485857362
+          },
+          {
+            "accuracy": 0.6565656565656566,
+            "brier": 0.2113553271158954,
+            "correct": false,
+            "date": "2026-12-06",
+            "game_brier": 0.31328975094550027,
+            "game_id": "2026_13_HOU_PIT",
+            "game_number": 99,
+            "label": "HOU @ PIT",
+            "log_loss": 0.6094012968893718
           }
         ],
         "weekly": [
@@ -73831,14 +73864,14 @@
             "week": 12
           },
           {
-            "accuracy": 0.5,
-            "brier": 0.22745290374284052,
+            "accuracy": 0.46153846153846156,
+            "brier": 0.23405573814304514,
             "cancelled": 0,
             "correct": 6,
-            "games": 12,
-            "incorrect": 6,
-            "log_loss": 0.6417003621869107,
-            "pending": 2,
+            "games": 13,
+            "incorrect": 7,
+            "log_loss": 0.6554427212991225,
+            "pending": 1,
             "season": 2026,
             "ties": 0,
             "week": 13
@@ -73881,11 +73914,11 @@
           },
           {
             "bin": "50\u201360%",
-            "games": 14,
-            "lower": 0.4535045882751561,
-            "observed": 0.7142857142857143,
-            "predicted": 0.5528767498872442,
-            "upper": 0.882788120898909
+            "games": 15,
+            "lower": 0.4804911034231324,
+            "observed": 0.7333333333333333,
+            "predicted": 0.5498223367885979,
+            "upper": 0.8910272389681718
           },
           {
             "bin": "60\u201370%",
@@ -76582,21 +76615,21 @@
             "week": 13
           },
           {
-            "away_score": null,
+            "away_score": 10,
             "away_team": "HOU",
-            "brier": null,
+            "brier": 0.24298929800687144,
             "eligibility": "verified",
             "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
             "game_date": "2026-12-06",
             "game_id": "2026_13_HOU_PIT",
-            "grade": "pending",
-            "home_score": null,
+            "grade": "correct",
+            "home_score": 13,
             "home_team": "PIT",
             "kickoff": "2026-12-07T01:20:00+00:00",
-            "log_loss": null,
+            "log_loss": 0.679124847793819,
             "model": "v5_qb_plus",
             "model_version": "ac161c2fa5d3",
-            "outcome": null,
+            "outcome": 1,
             "pick": "PIT",
             "probability": 0.5070605534075494,
             "provenance": {
@@ -76606,7 +76639,7 @@
             "saved_at": "2026-12-01T07:05:18.048350+00:00",
             "season": 2026,
             "snapshot_id": "e06bb4168748a3d9903af794621d8fff08909d9a872a984036588279787cf7bc",
-            "status": "pending",
+            "status": "final",
             "training_cutoff": "2026 W6",
             "week": 13
           },
@@ -76815,14 +76848,14 @@
           }
         ],
         "summary": {
-          "accuracy": 0.7040816326530612,
-          "brier": 0.20604490542180148,
+          "accuracy": 0.7070707070707071,
+          "brier": 0.20641808110447896,
           "cancelled": 0,
-          "correct": 69,
-          "games": 98,
+          "correct": 70,
+          "games": 99,
           "incorrect": 29,
-          "log_loss": 0.5983585047410698,
-          "pending": 2,
+          "log_loss": 0.5991743263880672,
+          "pending": 1,
           "ties": 0
         },
         "trend": [
@@ -77903,6 +77936,17 @@
             "game_number": 98,
             "label": "CAR @ MIN",
             "log_loss": 0.5983585047410698
+          },
+          {
+            "accuracy": 0.7070707070707071,
+            "brier": 0.20641808110447896,
+            "correct": true,
+            "date": "2026-12-06",
+            "game_brier": 0.24298929800687144,
+            "game_id": "2026_13_HOU_PIT",
+            "game_number": 99,
+            "label": "HOU @ PIT",
+            "log_loss": 0.5991743263880672
           }
         ],
         "weekly": [
@@ -77985,14 +78029,14 @@
             "week": 12
           },
           {
-            "accuracy": 0.5833333333333334,
-            "brier": 0.21382933062794426,
+            "accuracy": 0.6153846153846154,
+            "brier": 0.2160724050417079,
             "cancelled": 0,
-            "correct": 7,
-            "games": 12,
+            "correct": 8,
+            "games": 13,
             "incorrect": 5,
-            "log_loss": 0.6115065882532549,
-            "pending": 2,
+            "log_loss": 0.6167079928332982,
+            "pending": 1,
             "season": 2026,
             "ties": 0,
             "week": 13
@@ -78005,5 +78049,5 @@
   "schema_version": 1,
   "snapshot_count": 98,
   "source": "nflverse schedules / repository forecast archive",
-  "updated_at": "2026-12-07T03:19:15.967122+00:00"
+  "updated_at": "2026-12-07T07:57:26.242520+00:00"
 }

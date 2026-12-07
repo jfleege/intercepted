@@ -256,17 +256,20 @@
   grid-template-columns: minmax(0, 1fr) 26px 80px;
   grid-template-areas: "matchup badge chance" "venue venue venue";
 }
-.dashboard-shell .ud-game-with-venue .ud-game-matchup { grid-area: matchup; }
+.dashboard-shell .ud-game-with-venue .ud-game-matchup { grid-area: matchup; min-width: 0; }
+.dashboard-shell .ud-game-with-venue .ud-game-date { overflow-wrap: anywhere; }
 .dashboard-shell .ud-game-with-venue .ud-game-venue { grid-area: venue; }
 .dashboard-shell .ud-game-with-venue .ud-game-board { grid-area: badge; }
 .dashboard-shell .ud-game-with-venue .ud-game-probability { grid-area: chance; }
 @container (min-width: 465px) {
   .dashboard-shell .ud-slate .ud-game-with-venue {
-    grid-template-columns: minmax(135px, 1fr) minmax(105px, .86fr) minmax(80px, 118px);
+    grid-template-columns: minmax(160px, .7fr) minmax(105px, 1fr) minmax(80px, 118px);
+    column-gap: clamp(9px, 2cqi, 13px);
     grid-template-areas: "matchup venue chance";
   }
-  .dashboard-shell .ud-slate .ud-game-with-venue.sgp-has-badge {
-    grid-template-columns: minmax(135px, 1fr) minmax(105px, .86fr) 26px minmax(80px, 118px);
+  /* Reserve the badge column across the slate when any row uses it. */
+  .dashboard-shell .ud-slate:has(.ud-game-with-venue.sgp-has-badge) .ud-game-with-venue {
+    grid-template-columns: minmax(160px, .7fr) minmax(105px, 1fr) 26px minmax(80px, 118px);
     grid-template-areas: "matchup venue badge chance";
   }
 }

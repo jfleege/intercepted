@@ -1,9 +1,9 @@
-import InterfaceIcon from './InterfaceIcon';
 import { usePageActive } from "./pageActivity";
 import { probability } from "./predictionModels";
 import type { Model, PredictionFields } from "./predictionModels";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import "./ScoreTicker.css";
+import { TEAM_NAMES } from "./teams";
 import { possessionSide } from "./livePossession";
 import type { PossessionCompetition } from "./livePossession";
 
@@ -49,61 +49,49 @@ export default function ScoreTicker({ games, season, week, model, activeGameId, 
   const [paused, setPaused] = useState(false);
   const scroller = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
-  const motion = useRef({direction: 1, holdUntil: 0});
-  const move = (direction: number) => {
-    const element = scroller.current;
-    if (!element) return;
-    motion.current = {direction, holdUntil: performance.now() + 1800};
-    if (track.current) track.current.style.transform = '';
-    const width = element.querySelector('button')?.getBoundingClientRect().width ?? 174;
-    const max = element.scrollWidth - element.clientWidth;
-    element.scrollTo({left: Math.max(0, Math.min(element.scrollLeft + direction * width, max)),
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
-  };
+  const instructionsId = useId();
   useEffect(() => {
     const element = scroller.current, content = track.current;
-    if (!element || !content || paused || !pageActive) return;
+    const original = content?.firstElementChild;
+    const ticker = element?.closest('.score-ticker');
+    if (!element || !content || !original || !ticker || !pageActive) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let frame = 0, last = 0, position = element.scrollLeft, velocity = 0;
-    const hold = () => {motion.current.holdUntil = performance.now() + 1800;};
+    const hover = window.matchMedia('(hover: hover)');
+    let frame = 0, last = 0, position = element.scrollLeft, holdUntil = 0, width = 0;
+    const measure = () => {
+      width = original.getBoundingClientRect().width;
+      content.toggleAttribute('data-overflow', width > element.clientWidth);
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    observer.observe(original);
+    measure();
+    if (paused) return () => observer.disconnect();
+    const hold = () => { holdUntil = performance.now() + 1800; };
     function glide(time: number) {
       const elapsed = last ? Math.min(time - last, 64) : 0;
       last = time;
-      const interacting = element!.closest('.score-ticker')?.matches(':hover, :focus-within');
-      if (document.hidden || reduce.matches || interacting || time < motion.current.holdUntil) {
+      const interacting = ticker!.matches(':focus-within') || (hover.matches && ticker!.matches(':hover'));
+      if (document.hidden || reduce.matches || interacting || time < holdUntil || width <= element!.clientWidth) {
         position = element!.scrollLeft;
-        velocity = 0;
         content!.style.transform = '';
       } else {
-        const max = Math.max(0, content!.offsetWidth - element!.clientWidth);
-        position = Math.max(0, Math.min(position, max));
-        const direction = motion.current.direction;
-        const distance = direction > 0 ? max - position : position;
-        const target = direction * 24 * Math.min(1, Math.sqrt(Math.max(distance, 1) / 48));
-        velocity += (target - velocity) * (1 - Math.exp(-elapsed / 220));
-        position += velocity * elapsed / 1000;
-        if (position >= max || position <= 0) {
-          position = Math.max(0, Math.min(position, max));
-          motion.current.direction = position >= max ? -1 : 1;
-          motion.current.holdUntil = time + 900;
-          velocity = 0;
-        }
+        position = (position + elapsed * .024) % width;
         element!.scrollLeft = position;
-        // Native scroll positions can round to whole pixels. Keep the fractional
-        // remainder on a composited layer for a smooth, subpixel glide.
+        // Apply the fraction that the native scroll position rounds away.
         content!.style.transform = `translate3d(${element!.scrollLeft - position}px, 0, 0)`;
       }
       frame = requestAnimationFrame(glide);
     }
-    for (const event of ['wheel', 'pointerdown', 'touchmove', 'keydown']) element.addEventListener(event, hold, {passive:true});
+    for (const event of ['wheel', 'pointerdown', 'touchmove']) element.addEventListener(event, hold, {passive:true});
     frame = requestAnimationFrame(glide);
     return () => {
+      observer.disconnect();
       cancelAnimationFrame(frame);
       content.style.transform = '';
-      for (const event of ['wheel', 'pointerdown', 'touchmove', 'keydown']) element.removeEventListener(event, hold);
+      for (const event of ['wheel', 'pointerdown', 'touchmove']) element.removeEventListener(event, hold);
     };
   }, [paused, season, week, games.length, pageActive]);
-
 
   useEffect(() => {
     if (!pageActive) return;
@@ -161,32 +149,50 @@ export default function ScoreTicker({ games, season, week, model, activeGameId, 
     } else if (!failed && !updated) status = "LOADING SCORES";
     if (!started && savedFinal) status = 'FINAL · SAVED';
     const homeProb = probability(game, model);
-    return { game, status, possession: possessionSide(event?.competitions?.[0], state, event?.status?.type?.completed, failed), live: state === "in" && !failed, homeScore: score("home"), awayScore: score("away"),
+    return { game, status, kickoff: !failed && state === "pre", possession: possessionSide(event?.competitions?.[0], state, event?.status?.type?.completed, failed), live: state === "in" && !failed, homeScore: score("home"), awayScore: score("away"),
       pick: homeProb >= 0.5 ? game.home_team : game.away_team, probability: Math.max(homeProb, 1 - homeProb) };
   }), [games, feed, model, failed, updated]);
 
   if (!games.length) return null;
   return (
     <section className="score-ticker" aria-label={`Week ${week} NFL scoreboard`}>
-      <div className="score-ticker-label"><strong>WEEK {week}</strong><span>NFL SCORES</span>
-        <button type="button" className="score-ticker-arrow" onClick={() => move(-1)} aria-label="Previous score matchups"><InterfaceIcon name="chevron-left" size={14}/></button>
-      </div>
-      <div className="score-ticker-window" ref={scroller}>
+      <span id={instructionsId} className="sr-only">Press Space to {paused ? 'resume' : 'pause'} automatic scrolling. Use Left and Right to browse scores.</span>
+      <div className="score-ticker-window" ref={scroller} role="group" tabIndex={0} aria-label="Scores"
+        aria-describedby={instructionsId} aria-keyshortcuts="Space" onKeyDown={event => {
+          if (event.target !== event.currentTarget || event.key !== ' ') return;
+          event.preventDefault();
+          if (!event.repeat) setPaused(value => !value);
+        }}>
         <div className="score-ticker-glide" ref={track}>
-        {items.map(item => (
-          <button type="button" className={`score-ticker-game${activeGameId === item.game.game_id ? ' is-selected' : ''}`} key={item.game.game_id}
-            onClick={() => onSelect(item.game.game_id)} aria-current={activeGameId === item.game.game_id ? 'true' : undefined}
-            aria-label={`${item.game.away_team} ${item.awayScore}, ${item.game.home_team} ${item.homeScore}. ${item.status}.${item.possession ? ` ${item.game[item.possession === 'home' ? 'home_team' : 'away_team']} has possession.` : ''} Pregame pick ${item.pick} ${(item.probability * 100).toFixed(1)} percent. Open matchup analysis.`}>
-            <span className="score-ticker-team"><img src={`${import.meta.env.BASE_URL}logos/${item.game.away_team}.png`} alt=""/><b>{item.game.away_team}{item.possession === "away" && <span className="score-ticker-possession" aria-hidden="true">🏈</span>}</b><strong>{item.awayScore}</strong></span>
-            <span className="score-ticker-team"><img src={`${import.meta.env.BASE_URL}logos/${item.game.home_team}.png`} alt=""/><b>{item.game.home_team}{item.possession === "home" && <span className="score-ticker-possession" aria-hidden="true">🏈</span>}</b><strong>{item.homeScore}</strong></span>
-            <span className={`score-ticker-status${item.live ? ' is-live' : ''}`}>{item.live && '● '}{item.status}</span>
-          </button>
-        ))}
+          {[false, true].map(copy => <div className={`score-ticker-strip${copy ? ' score-ticker-copy' : ''}`} aria-hidden={copy || undefined} key={String(copy)}>
+            {items.map(item => (
+              <button type="button" className={`score-ticker-game${activeGameId === item.game.game_id ? ' is-selected' : ''}`} key={item.game.game_id}
+                tabIndex={copy ? -1 : undefined} onMouseDown={copy ? event => event.preventDefault() : undefined}
+                onClick={() => onSelect(item.game.game_id)} aria-current={activeGameId === item.game.game_id ? 'true' : undefined}
+                aria-label={`${item.game.away_team} ${item.awayScore}, ${item.game.home_team} ${item.homeScore}. ${item.live ? "Live. " : item.kickoff ? "Kickoff " : ""}${item.status}.${item.possession ? ` ${item.game[item.possession === 'home' ? 'home_team' : 'away_team']} has possession.` : ''} Pregame pick ${item.pick} ${(item.probability * 100).toFixed(1)} percent. Open matchup analysis.`}>
+                <span className="score-ticker-logos" aria-hidden="true">
+                  {[item.game.away_team, item.game.home_team].map(team =>
+                    <img key={team} src={`${import.meta.env.BASE_URL}logos/${team}.png`} alt=""/>)}
+                </span>
+                <span className="score-ticker-teams">
+                  {(['away', 'home'] as const).map(side => {
+                    const team = item.game[`${side}_team`];
+                    const score = side === 'away' ? item.awayScore : item.homeScore;
+                    return <span className="score-ticker-team" key={side}>
+                      <b>{TEAM_NAMES[team] ?? team}{item.possession === side && <span className="score-ticker-possession" aria-hidden="true">🏈</span>}</b>
+                      <strong>{score || '—'}</strong>
+                    </span>;
+                  })}
+                </span>
+                <span className="score-ticker-status">
+                  {item.live && <b className="score-ticker-live">● Live</b>}
+                  {item.kickoff && <b>Kickoff</b>}
+                  <span>{item.status}</span>
+                </span>
+              </button>
+            ))}
+          </div>)}
         </div>
-      </div>
-      <div className="score-ticker-controls">
-        <button type="button" className="score-ticker-arrow" onClick={() => move(1)} aria-label="Next score matchups"><InterfaceIcon name="chevron-right" size={14}/></button>
-        <button type="button" className="score-ticker-pause" onClick={() => setPaused(value => !value)} aria-label={paused ? "Resume scoreboard scrolling" : "Pause scoreboard scrolling"} aria-pressed={paused}>{paused ? "▶" : "Ⅱ"}</button>
       </div>
     </section>
   );

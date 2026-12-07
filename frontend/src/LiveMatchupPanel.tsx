@@ -1,3 +1,4 @@
+import { teamLogo } from './teamLogo';
 import { useEffect, useState } from 'react';
 import { ESPN_NFL, parseLiveMatchup, parseLiveStats, parseLiveDetail } from './liveMatchup';
 import type { BoxRow, LiveGameKey, LiveMatchup } from './liveMatchup';
@@ -86,7 +87,6 @@ export default function LiveMatchupPanel({game}: {game: LiveGameKey & {kickoff?:
   const drive = !stale ? current.drive : null;
   const firstDown = !stale ? current.firstDown : null;
   const estimates = !stale ? current.probability : null;
-  const logo = (abbr: string) => `${import.meta.env.BASE_URL}logos/${abbr}.png`;
   const goalpost = (end: 'left' | 'right') => <span className={`ic-live-goalpost ic-live-goalpost-${end}`} aria-hidden="true">
     {/* The SVG units are feet, scaled to the 160-foot field width. */}
     <svg className="ic-live-goal-support" viewBox="-80 0 160 160">
@@ -97,18 +97,18 @@ export default function LiveMatchupPanel({game}: {game: LiveGameKey & {kickoff?:
     </svg>
   </span>;
   const endzone = (abbr: string) => <span className="ic-live-endzone" style={{backgroundColor: TEAM_COLORS[abbr] ?? '#153d52'}}>
-    <img src={logo(abbr)} alt=""/>
+    <img src={teamLogo(abbr)} alt=""/>
   </span>;
 
   return <section className="ic-live" aria-label="Game feed">
     <header className="ic-live-header">
-      <div className="ic-live-score"><img className="ic-live-score-logo" src={logo(away_team)} alt="" aria-hidden="true"/><span><span className="ic-live-team-name">{TEAM_NAMES[away_team] ?? away_team}</span><span className="ic-live-team-code">{away_team}</span></span><strong>{current.awayScore ?? '—'}</strong></div>
+      <div className="ic-live-score"><img className="ic-live-score-logo" src={teamLogo(away_team)} alt="" aria-hidden="true"/><span><span className="ic-live-team-name">{TEAM_NAMES[away_team] ?? away_team}</span><span className="ic-live-team-code">{away_team}</span></span><strong>{current.awayScore ?? '—'}</strong></div>
       <div className="ic-live-state">
         <h3>{final ? 'Final score' : stale ? 'Last received score' : 'Live game'}</h3>
         {!stale && current.status && <span>{current.status}</span>}
         {!stale && current.down && <span>{current.down}</span>}
       </div>
-      <div className="ic-live-score"><img className="ic-live-score-logo" src={logo(home_team)} alt="" aria-hidden="true"/><strong>{current.homeScore ?? '—'}</strong><span><span className="ic-live-team-name">{TEAM_NAMES[home_team] ?? home_team}</span><span className="ic-live-team-code">{home_team}</span></span></div>
+      <div className="ic-live-score"><img className="ic-live-score-logo" src={teamLogo(home_team)} alt="" aria-hidden="true"/><strong>{current.homeScore ?? '—'}</strong><span><span className="ic-live-team-name">{TEAM_NAMES[home_team] ?? home_team}</span><span className="ic-live-team-code">{home_team}</span></span></div>
     </header>
     {stale && <p role="status">Live updates delayed · last checked {new Date(snapshot.checkedAt).toLocaleTimeString([], {hour:'numeric', minute:'2-digit', timeZoneName:'short'})}</p>}
     {underway && <>

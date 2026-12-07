@@ -28,7 +28,7 @@ try{
    for(const li of await ranking.locator('li').all()){
     const t=await li.locator('abbr').textContent(),team=insight.teams[t];
     assert.equal(await li.locator('.mx-rank-number').textContent(),String(team[kind+'_rank']));
-    assert.ok((await li.locator('img').getAttribute('src')).endsWith(`/logos/${t}.png`));
+    assert.ok((await li.locator('img').getAttribute('src')).endsWith(`/logos/${t === "NYG" || t === "LA" ? t + "-contrast.svg" : t + ".png"}`));
     const m=team[kind+'_movement'];assert.equal(await li.locator('.mx-movement').textContent(),m==null?'—':m>0?`▲ ${m}`:m<0?`▼ ${-m}`:'–');
    }
    await ranking.getByRole('button').click();

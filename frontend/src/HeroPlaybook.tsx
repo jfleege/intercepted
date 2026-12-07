@@ -1,3 +1,4 @@
+import { teamLogo } from './teamLogo';
 import { usePageActive } from "./pageActivity";
 import { fetchSnapshot } from "./snapshotCache";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
@@ -21,7 +22,7 @@ const PERIOD = 10000;
 const flashTimes = [830, 2430, 3810, 5570, 7410, 8950];
 const flashSeats = [[331, 121], [403, 102], [495, 88], [575, 94], [659, 86], [754, 104], [843, 121], [917, 139]];
 const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
-const logoFor = (team?: string | null) => team ? asset(`logos/${team}.png`) : undefined;
+const logoFor = (team?: string | null) => team ? teamLogo(team) : undefined;
 
 function describeScene(game: Game | null) {
   const {venue, homeLogo} = heroVenue(game);

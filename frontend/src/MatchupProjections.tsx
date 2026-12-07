@@ -1,3 +1,4 @@
+import { teamLogo } from './teamLogo';
 import {ExtendedUsage} from './ForecastInsightPanels';
 import Segmented from './Segmented';
 import TeamMark from './TeamMark';
@@ -123,7 +124,7 @@ export default function MatchupProjections({ game, mode = 'forecasts' }: {game: 
   const lineage = report.model_versions[prediction.model_version];
   return <div className="mr-report">
     {mode !== 'players' && <><div className="mr-section-title"><div><p className="ic-eyebrow">BEYOND THE WINNER</p><h3>Scoring & player projections</h3><p>Experimental models · pregame inputs through Week {report.features_through_week}</p></div><span className="mr-badge">RESEARCH v1</span></div>
-    <div className="mr-score-grid">{(['away', 'home'] as const).map(s => <section className="mr-score-card" key={s}><span><img src={`${import.meta.env.BASE_URL}logos/${scoring[s].team}.png`} alt=""/>{scoring[s].team} expected points</span><strong>{scoring[s].expected_points.toFixed(1)}</strong><small>80% range {range(scoring[s].range_80)}</small></section>)}<section className="mr-score-card"><span>Expected game total</span><strong>{scoring.total.toFixed(1)}</strong><small>80% range {range(scoring.total_range_80)}</small></section><section className="mr-score-card"><span>{game.home_team} scoring margin</span><strong>{signed(scoring.home_margin)}</strong><small>80% range {range(scoring.margin_range_80)}</small></section></div>
+    <div className="mr-score-grid">{(['away', 'home'] as const).map(s => <section className="mr-score-card" key={s}><span><img src={teamLogo(scoring[s].team)} alt=""/>{scoring[s].team} expected points</span><strong>{scoring[s].expected_points.toFixed(1)}</strong><small>80% range {range(scoring[s].range_80)}</small></section>)}<section className="mr-score-card"><span>Expected game total</span><strong>{scoring.total.toFixed(1)}</strong><small>80% range {range(scoring.total_range_80)}</small></section><section className="mr-score-card"><span>{game.home_team} scoring margin</span><strong>{signed(scoring.home_margin)}</strong><small>80% range {range(scoring.margin_range_80)}</small></section></div>
     <p className="mr-muted">Expected points are averages, not an exact score prediction. Positive home margin means {game.home_team} scores more. {report.validation.scoring.margin.mae >= report.validation.scoring.margin.baseline_mae ? "Margin error did not beat the baseline in the 2025 benchmark." : "See the validation details for benchmark errors."}</p>
     </>}
     <div className={mode === 'forecasts' ? "mr-matchup-picks-layout" : undefined}>

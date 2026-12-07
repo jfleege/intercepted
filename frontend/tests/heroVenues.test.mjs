@@ -7,7 +7,7 @@ import { stadiumRenderFor } from '../src/stadiumRenderFor.ts';
 const game = (home_team, details = {}) => ({game_id: 'fixture', season: 2026, home_team, ...details});
 
 test('all 32 home teams resolve to 30 stadiums with existing midfield logo assets', () => {
-  const logos = readdirSync(new URL('../public/logos', import.meta.url)).filter(file => !/^(OAK|SD|STL)\.png$/.test(file));
+  const logos = readdirSync(new URL('../public/logos', import.meta.url)).filter(file => file.endsWith(".png") && !/^(OAK|SD|STL)\.png$/.test(file));
   const views = logos.map(file => heroVenue(game(file.slice(0, -4))));
   assert.equal(views.length, 32);
   assert.equal(new Set(views.map(view => view.venue.name)).size, 30);
@@ -34,7 +34,7 @@ const artwork = (team, season = 2026, details = {}) => {
 
 test('every home venue besides the full Superdome render has one matching bowl asset', () => {
   const teams = readdirSync(new URL('../public/logos', import.meta.url))
-    .filter(file => !/^(OAK|SD|STL)\.png$/.test(file))
+    .filter(file => file.endsWith(".png") && !/^(OAK|SD|STL)\.png$/.test(file))
     .map(file => file.slice(0,-4));
   const files = new Set(readdirSync(new URL('../public/stadiums', import.meta.url)));
   const expected = new Set();

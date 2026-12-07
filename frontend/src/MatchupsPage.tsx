@@ -1,3 +1,4 @@
+import { teamLogo } from './teamLogo';
 import Segmented from './Segmented';
 import TeamMark from './TeamMark';
 import { teamStyle } from './teamPalette';
@@ -24,7 +25,7 @@ type Team = {season: Metrics; recent: Metrics; off_rank: number | null; def_rank
 type Insights = {season: number; week: number; features_through_week: number; comparison_through_week: number; generated_at: string; teams: Record<string, Team>};
 const format = (v: number | null | undefined, digits = 2) => typeof v === 'number' && Number.isFinite(v) ? v.toFixed(digits) : '—';
 const pct = (v: number | null | undefined) => typeof v === 'number' ? `${(v * 100).toFixed(1)}%` : '—';
-function Logo({team}: {team: string}) {return <img className="mx-logo" src={`${import.meta.env.BASE_URL}logos/${team}.png`} alt="" loading="lazy"/>;}
+function Logo({team}: {team: string}) {return <img className="mx-logo" src={teamLogo(team)} alt="" loading="lazy"/>;}
 function Legend({teams}: {teams: string[]}) {return <div className="mx-legend">{teams.map((t,i)=><span key={t}><i className={`mx-series-${i}`}/>{t}</span>)}</div>;}
 function Ranking({kind, data, teams}: {kind: 'off' | 'def'; data: Insights; teams: string[]}) {
   const [expanded, setExpanded] = useState(false);

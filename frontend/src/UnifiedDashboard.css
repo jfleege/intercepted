@@ -54,26 +54,57 @@
 .dashboard-shell .ud-result.is-correct { color:#79dbb8; }
 .dashboard-shell .ud-result.is-incorrect { color:#f4a59d; }
 .dashboard-shell .ud-focus { display:flex; flex-direction:column; padding-bottom:18px; }
-.dashboard-shell .ud-wheel { display:grid; grid-template-columns:minmax(0,1fr) 174px minmax(0,1fr); align-items:center; gap:8px; padding:0 17px; margin:14px 0 10px; }
-.dashboard-shell .ud-wheel-center { position:relative; width:174px; height:174px; }
+.dashboard-shell .ud-focus-hero { position:relative; isolation:isolate; container-type:inline-size; padding-bottom:1px; }
+.dashboard-shell .ud-focus-hero::before { content:''; position:absolute; inset:0 17px auto; border-top:1px solid #a4d5ec45; }
+.dashboard-shell .ud-wheel { position:relative; display:grid; justify-items:center; padding-top:15px; margin:0 0 3px; }
+.dashboard-shell .ud-wheel-backdrop { position:absolute; inset:1px 0 -28px; overflow:hidden; pointer-events:none; }
+.dashboard-shell .ud-wheel-mark { position:absolute; inset:0 auto 0 0; width:42%; }
+.dashboard-shell .ud-wheel-mark + .ud-wheel-mark { inset:0 0 0 auto; }
+.dashboard-shell .ud-wheel-mark b {
+  position:absolute; inset:12px auto auto -.13em;
+  font:italic 800 clamp(84px,31cqi,218px)/1 var(--font-headline);
+  opacity:.52; letter-spacing:-.035em;
+}
+.dashboard-shell .ud-wheel-mark + .ud-wheel-mark b { inset-inline:auto -.10em; }
+.dashboard-shell .ud-wheel-mark img {
+  position:absolute; inset:auto auto -15% -24%; width:min(83%,190px); aspect-ratio:1;
+  object-fit:contain; opacity:.46; filter:saturate(.83);
+}
+.dashboard-shell .ud-wheel-mark + .ud-wheel-mark img { inset-inline:auto -24%; }
+.dashboard-shell.unified-dashboard .ud-wheel-center {
+  position:relative; z-index:1; display:block; width:clamp(138px,30cqi,174px); aspect-ratio:1;
+  padding:0; border:0; border-radius:50%; background:none; color:inherit;
+  --button-hover-fill:transparent; --button-hover-scale:1; scale:1;
+}
+.dashboard-shell.unified-dashboard button.ud-wheel-center:enabled:is(:hover, :focus-visible, :active) {
+  --button-hover-fill:transparent;
+  scale:1;
+}
 .dashboard-shell .ud-wheel-svg { display:block; width:100%; height:100%; }
 .dashboard-shell .ud-wheel-logos { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:9px; pointer-events:none; }
 .dashboard-shell .ud-wheel-logos img { display:block; width:34px; height:34px; object-fit:contain; }
-.dashboard-shell .ud-wheel-logos > span { display:block; width:1px; height:32px; background:#456071; }
-.dashboard-shell .ud-wheel-side { display:flex; flex-direction:column; align-items:center; gap:3px; min-width:0; }
-.dashboard-shell .ud-wheel-side strong { font-size:14px; font-weight:600; }
-.dashboard-shell .ud-wheel-side > span { color:var(--ud-muted); font-size:19px; font-weight:600; font-variant-numeric:tabular-nums; }
-.dashboard-shell .ud-wheel-side.is-favored > span { color:var(--ud-text); }
-.dashboard-shell .ud-probability-column { position:relative; width:20px; height:64px; background:#244352; border-radius:3px; overflow:hidden; margin-bottom:5px; }
-.dashboard-shell .ud-probability-fill { position:absolute; bottom:0; left:0; width:100%; background:#6c8d9f; border-radius:2px 2px 0 0; transform-origin:bottom; animation:udBarRise 900ms both; }
-.dashboard-shell .ud-wheel-side.is-favored .ud-probability-fill {
-  background: linear-gradient(var(--wheel-highlight), var(--wheel-shade));
+.dashboard-shell .ud-wheel-logos > span { display:block; width:1px; height:32px; background:#567389; }
+.dashboard-shell .ud-wheel-estimates {
+  position:absolute; z-index:2; top:50%; left:calc(50% + clamp(69px,15cqi,87px) - 8px);
+  padding:7px 10px; border:1px solid #9bc6dc; border-radius:7px; background:#091725;
+  color:#edf7ff; font-size:12px; font-variant-numeric:tabular-nums;
+  box-shadow:0 4px 12px #030a1299; pointer-events:none;
+}
+.dashboard-shell .ud-wheel-estimates::before {
+  content:''; position:absolute; inset:calc(50% - 4px) auto auto -5px;
+  width:7px; height:7px; background:#091725; border:solid #9bc6dc; border-width:0 0 1px 1px;
+  transform:rotate(45deg);
+}
+.dashboard-shell .ud-wheel-estimates > div { display:flex; justify-content:space-between; gap:8px; }
+@container (max-width:420px) {
+  .dashboard-shell .ud-wheel-estimates { top:auto; bottom:3px; left:50%; transform:translateX(-50%); }
+  .dashboard-shell .ud-wheel-estimates::before { display:none; }
 }
 .dashboard-shell .ud-winner-arc {
   animation: udRingGrow 650ms cubic-bezier(.4,0,.2,1) both;
   filter: drop-shadow(0 0 4px color-mix(in srgb, var(--wheel-highlight) 26%, transparent));
 }
-.dashboard-shell .ud-projected-winner { text-align:center; color:var(--ud-muted); font-size:12px; margin:0 17px 17px; }
+.dashboard-shell .ud-projected-winner { position:relative; text-align:center; color:var(--ud-muted); font-size:12px; margin:0 17px 17px; }
 .dashboard-shell .ud-projected-winner strong { color:var(--ud-text); margin-left:5px; font-weight:600; }
 .dashboard-shell .ud-projected-qbs { display:flex; justify-content:space-between; gap:12px; border-top:1px solid var(--ud-border); border-bottom:1px solid var(--ud-border); padding:13px 0; margin:10px 19px 17px; color:var(--ud-muted); font-size:11px; }
 .dashboard-shell .ud-projected-qbs > div { min-width:0; }
@@ -149,14 +180,10 @@
 @container (max-width:390px) {
  .dashboard-shell .ud-model-votes { grid-template-columns:1fr; }
 }
-@keyframes udBarRise { 0% { transform:scaleY(0); } 65% { transform:scaleY(1.09); } 83% { transform:scaleY(.97); } 100% { transform:scaleY(1); } }
 @keyframes udBarAcross { 0% { transform:scaleX(0); } 65% { transform:scaleX(1.06); } 83% { transform:scaleX(.985); } 100% { transform:scaleX(1); } }
 @keyframes udRingGrow { from { stroke-dashoffset:var(--ud-arc); } to { stroke-dashoffset:0; } }
 @media(max-width:1100px) {
  .dashboard-shell .ud-matchup-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
- .dashboard-shell .ud-wheel { grid-template-columns:minmax(0,1fr) 148px minmax(0,1fr); gap:5px; padding:0 12px; }
- .dashboard-shell .ud-wheel-center { width:148px; height:148px; }
- .dashboard-shell .ud-wheel-side > span { font-size:17px; }
  .dashboard-shell .ud-game { grid-template-columns:minmax(0,1fr) 100px; padding:13px 7px; gap:9px; }
  .dashboard-shell .ud-game-teams { gap:5px; font-size:13px; }
  .dashboard-shell .ud-game-teams img { width:23px; height:23px; }
@@ -168,8 +195,6 @@
 @media(max-width:850px) {
  .dashboard-shell .ud-matchup-grid { grid-template-columns:1fr; }
  .dashboard-shell .ud-game-list { max-height:440px; }
- .dashboard-shell .ud-wheel { grid-template-columns:minmax(0,1fr) 174px minmax(0,1fr); max-width:420px; margin:14px auto 10px; }
- .dashboard-shell .ud-wheel-center { width:174px; height:174px; }
  .dashboard-shell .ud-betting-grid { grid-template-columns:1fr; grid-auto-rows:1fr; }
  .dashboard-shell .ud-focus .ud-panel-heading { padding:13px 16px; }
  .dashboard-shell .ud-panel-heading > span:not(.ud-tag) { font-size:10px; }
@@ -187,8 +212,6 @@
  .dashboard-shell .ud-forecast .forecast-sort { font-size:12px; }
  .dashboard-shell .ud-game-list { padding:5px 8px; }
  .dashboard-shell .ud-game-date { margin-left:29px; }
- .dashboard-shell .ud-wheel { grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr); }
- .dashboard-shell .ud-wheel-center { width:150px; height:150px; }
  .dashboard-shell .ud-wheel-logos img { width:28px; height:28px; }
  .dashboard-shell .ud-wheel-logos { gap:7px; }
  .dashboard-shell .ud-bottom-grid .dp-player-card { padding:17px; }
@@ -198,7 +221,7 @@
  .dashboard-shell .pulse-card-top { flex-wrap:wrap; }
 }
 @media(prefers-reduced-motion:reduce) {
- .dashboard-shell .ud-probability-fill,.dashboard-shell .ud-winner-arc,.dashboard-shell .ud-selected-fill { animation:none; }
+ .dashboard-shell .dashboard-shell .ud-winner-arc,.dashboard-shell .ud-selected-fill { animation:none; }
 }
 
 /* Keep the section header outside the carousel's clipping area. */
@@ -216,7 +239,7 @@
 .dashboard-shell .dp-touchdown-stat small { color:var(--ud-muted); font-size:10px; }
 
 /* Number interpolation drives these marks directly; avoid a second CSS animation. */
-.dashboard-shell .ud-probability-fill, .dashboard-shell .ud-winner-arc, .dashboard-shell .ud-selected-fill { animation: none; }
+.dashboard-shell .dashboard-shell .ud-winner-arc, .dashboard-shell .ud-selected-fill { animation: none; }
 
 
 .dashboard-status-row {

@@ -1,3 +1,4 @@
+import { teamLogo } from './teamLogo';
 import Segmented from './Segmented';
 import TeamMark from './TeamMark';
 import { teamStyle } from './teamPalette';
@@ -201,7 +202,7 @@ export default function MatchupModal({
     </div>
 
     <img
-      src={`${import.meta.env.BASE_URL}logos/${game.away_team}.png`}
+      src={teamLogo(game.away_team)}
       alt={`${TEAM_NAMES[game.away_team] ?? game.away_team} logo`}
       className="ic-team-logo"
     />
@@ -211,7 +212,7 @@ export default function MatchupModal({
 
   <div className="ic-team ic-team-home">
     <img
-      src={`${import.meta.env.BASE_URL}logos/${game.home_team}.png`}
+      src={teamLogo(game.home_team)}
       alt={`${TEAM_NAMES[game.home_team] ?? game.home_team} logo`}
       className="ic-team-logo"
     />

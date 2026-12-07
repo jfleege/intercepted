@@ -1,3 +1,4 @@
+import { teamLogo } from './teamLogo';
 import type { Game } from './forecastTypes';
 import './MatchupsPage.css';
 
@@ -20,9 +21,9 @@ export default function MatchupSlate({games, selected, onSelect, statuses, showA
         className={status && !status.open ? 'is-closed' : undefined}
         aria-pressed={game.game_id === selected} onClick={() => onSelect(game.game_id)}>
         <span>
-          <img className="mx-logo" src={`${import.meta.env.BASE_URL}logos/${game.away_team}.png`} alt="" loading="lazy" />
+          <img className="mx-logo" src={teamLogo(game.away_team)} alt="" loading="lazy" />
           {game.away_team}<small>@</small>
-          <img className="mx-logo" src={`${import.meta.env.BASE_URL}logos/${game.home_team}.png`} alt="" loading="lazy" />
+          <img className="mx-logo" src={teamLogo(game.home_team)} alt="" loading="lazy" />
           {game.home_team}
         </span>
         <small>{game.game_date}{status ? ` · ${status.label}` : ''}</small>

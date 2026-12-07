@@ -1,3 +1,4 @@
+import { teamLogo } from './teamLogo';
 import { useAnimatedNumber } from './useAnimatedNumber';
 import { availableModels, probability, MODEL_LABELS } from './predictionModels';
 import type { Model } from './predictionModels';
@@ -16,7 +17,6 @@ import { usePageActive } from './pageActivity';
 const SCHEDULE_REFRESH_MS = 5 * 60_000;
 
 const pct = (p: number) => `${(p * 100).toFixed(1)}%`;
-const logo = (team: string) => `${import.meta.env.BASE_URL}logos/${team}.png`;
 const qbStatus = (status?: string) => status === 'reported_expected' ? 'Expected starter' : status === 'confirmed' ? 'Confirmed starter' : status === 'injury_projected' ? 'Projected replacement' : status === 'unavailable' ? 'Unavailable · replacement unresolved' : null;
 function Chance({ chance, active, winner }: { chance: number; active: boolean; winner: string }) {
   const shown = useAnimatedNumber(chance * 100) ?? chance * 100;
@@ -87,7 +87,7 @@ export default function WeeklyMatchups({ games, focusedGame, model, archived, on
           const board = boards?.[game.game_id];
           return <button type="button" key={game.game_id} className={`ud-game${active ? ' is-selected' : ''}${board ? ' sgp-has-badge' : ''}${venueName ? ' ud-game-with-venue' : ''}`} aria-pressed={active}
             onClick={() => onFocus(game.game_id)} aria-label={`${game.away_team} at ${game.home_team}. ${archived ? '' : `${scheduleLabel}. `}${winner} pick, ${pct(chance)}. Select matchup.`} aria-describedby={[venueName && venueId, board && `sgp-${game.game_id}`].filter(Boolean).join(' ') || undefined}>
-            <span className="ud-game-matchup"><span className="ud-game-teams"><img src={logo(game.away_team)} alt=""/><b>{game.away_team}</b><i>at</i><img src={logo(game.home_team)} alt=""/><b>{game.home_team}</b></span>
+            <span className="ud-game-matchup"><span className="ud-game-teams"><img src={teamLogo(game.away_team)} alt=""/><b>{game.away_team}</b><i>at</i><img src={teamLogo(game.home_team)} alt=""/><b>{game.home_team}</b></span>
               <span className="ud-game-date" title={archived ? undefined : 'Kickoff in Central Time. U.S. broadcast listings; regional availability varies.'}>{archived ? <>{new Date(`${game.game_date}T12:00:00`).toLocaleDateString('en-US', {weekday:'short',month:'short',day:'numeric'})}<Result game={game} winner={winner}/></> : scheduleLabel}</span>
             </span>
             {venueName && <span className="ud-game-venue" id={venueId}>
@@ -103,8 +103,10 @@ export default function WeeklyMatchups({ games, focusedGame, model, archived, on
     </section>
     {focusedGame && <section className="ud-panel ud-focus" aria-label="Selected matchup analysis">
       <div className="ud-panel-heading"><div><span className="ud-eyebrow">MATCHUP FOCUS</span><h3>{focusedGame.away_team} at {focusedGame.home_team}</h3><p>Week {focusedGame.week} · {MODEL_LABELS[model]}</p></div></div>
-      <ProbabilityWheel awayTeam={focusedGame.away_team} homeTeam={focusedGame.home_team} homeProb={focusedProbability}/>
-      <p className="ud-projected-winner">Projected winner <strong>{focusedWinner ? TEAM_NAMES[focusedWinner] ?? focusedWinner : '—'}</strong></p>
+      <div className="ud-focus-hero">
+        <ProbabilityWheel awayTeam={focusedGame.away_team} homeTeam={focusedGame.home_team} homeProb={focusedProbability}/>
+        <p className="ud-projected-winner">Projected winner <strong>{focusedWinner ? TEAM_NAMES[focusedWinner] ?? focusedWinner : '—'}</strong></p>
+      </div>
       <section className="ud-matchup-agreement" aria-labelledby="ud-matchup-agreement-title">
         <header><h4 id="ud-matchup-agreement-title">Model Agreement</h4><span>{agreeing} / {savedModels.length} pick {focusedWinner}</span></header>
         <div className="ud-model-votes">
@@ -113,7 +115,7 @@ export default function WeeklyMatchups({ games, focusedGame, model, archived, on
             const pick = home >= .5 ? focusedGame.home_team : focusedGame.away_team;
             return <div className={`ud-model-vote${savedModel === model ? ' is-active' : ''}`} key={savedModel}>
               <span>{MODEL_LABELS[savedModel]}</span>
-              <strong><img src={logo(pick)} alt="" />{pick}</strong>
+              <strong><img src={teamLogo(pick)} alt="" />{pick}</strong>
               <span>{pct(Math.max(home, 1 - home))}</span>
             </div>;
           })}

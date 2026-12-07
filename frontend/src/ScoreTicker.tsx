@@ -1,3 +1,4 @@
+import { teamLogo } from './teamLogo';
 import { usePageActive } from "./pageActivity";
 import { probability } from "./predictionModels";
 import type { Model, PredictionFields } from "./predictionModels";
@@ -172,7 +173,7 @@ export default function ScoreTicker({ games, season, week, model, activeGameId, 
                 aria-label={`${item.game.away_team} ${item.awayScore}, ${item.game.home_team} ${item.homeScore}. ${item.live ? "Live. " : item.kickoff ? "Kickoff " : ""}${item.status}.${item.possession ? ` ${item.game[item.possession === 'home' ? 'home_team' : 'away_team']} has possession.` : ''} Pregame pick ${item.pick} ${(item.probability * 100).toFixed(1)} percent. Open matchup analysis.`}>
                 <span className="score-ticker-logos" aria-hidden="true">
                   {[item.game.away_team, item.game.home_team].map(team =>
-                    <img key={team} src={`${import.meta.env.BASE_URL}logos/${team}.png`} alt=""/>)}
+                    <img key={team} src={teamLogo(team)} alt=""/>)}
                 </span>
                 <span className="score-ticker-teams">
                   {(['away', 'home'] as const).map(side => {

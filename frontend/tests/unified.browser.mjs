@@ -19,7 +19,7 @@ try {
   await page.goto(origin);
   await page.locator('.ud-game').first().waitFor();
   await page.locator('.ud-model-vote').first().waitFor();
-  assert.equal(await page.locator('.ud-projected-winner + .ud-matchup-agreement').count(),1);
+  assert.equal(await page.locator('.ud-focus-hero + .ud-matchup-agreement').count(),1);
   assert.equal(await page.locator('.ud-bottom-grid .ud-model-vote').count(),0);
   await page.waitForFunction(()=>{const body=document.querySelector('.ud-market-body');return body && !body.textContent.includes('Loading sportsbook data...');});
   assert.ok(await page.locator('.ud-market-moneyline dd').count()===2 || await page.getByText('No sportsbook odds saved for this matchup.',{exact:true}).count()===1);
@@ -41,7 +41,7 @@ try {
    const home=matchup.home_players.some(p=>p.name===name);
    const opponent=home?matchup.away_team:matchup.home_team;
    assert.equal(await card.locator('.dp-player-opponent').getAttribute('aria-label'),`Week ${playerData.week}: ${home?matchup.home_team:matchup.away_team} ${home?'hosts':'at'} ${opponent}`);
-   assert.ok((await card.locator('.dp-player-opponent img').getAttribute('src')).endsWith(`/logos/${opponent}.png`));
+   assert.ok((await card.locator('.dp-player-opponent img').getAttribute('src')).endsWith(`/logos/${opponent === "NYG" || opponent === "LA" ? opponent + "-contrast.svg" : opponent + ".png"}`));
    const fits=await card.evaluate(e=>{
     const identity=e.querySelector('.dp-player-identity'),context=e.querySelector('.dp-player-context');
     const badge=context.querySelector('.dp-player-opponent'),photo=e.querySelector('.dp-headshot');
@@ -67,10 +67,9 @@ try {
    await row.click();
    await page.waitForFunction(title=>document.querySelector('.ud-focus h3')?.textContent===title,`${game.away_team} at ${game.home_team}`);
    assert.equal(await page.locator('.ud-game.is-selected').count(),1);
-   const wheelLabel=await page.locator('.ud-wheel').getAttribute('aria-label');
+   const wheelLabel=await page.locator('.ud-wheel-center').getAttribute('aria-label');
    assert.ok(wheelLabel.includes(`${(game.home_win_prob_v5_qb_plus*100).toFixed(1)}%`));
-   const fill=await page.locator('.ud-probability-fill').evaluateAll(els=>els.map(e=>getComputedStyle(e).animationName));
-   assert.deepEqual(fill,['none','none']);
+   assert.equal(await page.locator('.ud-wheel-estimates').count(),0);
   }
   await page.getByRole('button',{name:'Full matchup analysis',exact:false}).click();
   await page.getByRole('button',{name:'Close matchup'}).waitFor();
@@ -116,7 +115,7 @@ try {
   const arcNode=await page.locator('.ud-winner-arc').elementHandle();
   await page.locator('.ud-game').nth(1).click();
   assert.ok(await page.locator('.ud-winner-arc').evaluate((e,prior)=>e===prior,arcNode));
-  assert.equal(await page.locator('.ud-probability-fill').first().evaluate(e=>getComputedStyle(e).animationName),'none');
+  assert.equal(await page.locator('.ud-winner-arc').evaluate(e=>getComputedStyle(e).animationName),'none');
   assert.ok((await page.locator('.ud-winner-arc').evaluate(e=>getComputedStyle(e).transitionProperty)).includes('stroke-dasharray'));
   await page.waitForFunction(()=>{
    const arc=document.querySelector('.ud-winner-arc');

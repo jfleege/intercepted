@@ -1,3 +1,4 @@
+import { teamLogo } from './teamLogo';
 import {useForecastInsights} from './forecastInsightsStore';
 import {availabilityLabel,findContext,reportedOut,starterLabel} from './forecastInsights';
 import { fetchSnapshot } from "./snapshotCache";
@@ -135,7 +136,7 @@ function PlayerCard({ player, week, season, gameId, defense, leagueSize, rank }:
         <div className="dp-player-opponent" aria-label={`Week ${week}: ${player.team} ${player.isHome ? "hosts" : "at"} ${player.opponent}`}>
           <span>Week {week}</span>
           <strong>
-            <img src={`${import.meta.env.BASE_URL}logos/${player.opponent}.png`} alt="" loading="lazy" />
+            <img src={teamLogo(player.opponent)} alt="" loading="lazy" />
             <small>{player.isHome ? "vs" : "at"}</small> {player.opponent}
           </strong>
         </div>

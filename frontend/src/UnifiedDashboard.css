@@ -57,19 +57,21 @@
 .dashboard-shell .ud-focus-hero::before { content:''; position:absolute; inset:0 17px auto; border-top:1px solid #a4d5ec45; }
 .dashboard-shell .ud-wheel { position:relative; display:grid; justify-items:center; padding-top:15px; margin:0 0 3px; }
 .dashboard-shell .ud-wheel-backdrop { position:absolute; inset:1px 0 -28px; overflow:hidden; pointer-events:none; }
-.dashboard-shell .ud-wheel-mark { position:absolute; inset:0 auto 0 0; width:42%; }
-.dashboard-shell .ud-wheel-mark + .ud-wheel-mark { inset:0 0 0 auto; }
-.dashboard-shell .ud-wheel-mark b {
-  position:absolute; inset:12px auto auto -.13em;
+.dashboard-shell .ud-wheel-mark {
+  position:absolute; inset:0 auto 0 -.13em; width:max-content;
   font:italic 800 clamp(84px,31cqi,218px)/1 var(--font-headline);
-  opacity:.52; letter-spacing:-.035em;
 }
-.dashboard-shell .ud-wheel-mark + .ud-wheel-mark b { inset-inline:auto -.10em; }
+.dashboard-shell .ud-wheel-mark + .ud-wheel-mark { inset:0 -.10em 0 auto; }
+.dashboard-shell .ud-wheel-mark b {
+  display:block; margin-top:12px; font:inherit; opacity:.52; letter-spacing:-.035em;
+}
 .dashboard-shell .ud-wheel-mark img {
-  position:absolute; inset:auto auto -15% -24%; width:min(73%,167px); aspect-ratio:1;
+  /* Offset by half the clipped edge so the logo centers on the visible lettering. */
+  position:absolute; inset:auto auto clamp(-42px, calc(140px - 38cqi), 32px) calc(50% + .065em);
+  width:min(30.66cqi,167px); aspect-ratio:1; transform:translateX(-50%);
   object-fit:contain; opacity:.46; filter:saturate(.83);
 }
-.dashboard-shell .ud-wheel-mark + .ud-wheel-mark img { inset-inline:auto -24%; }
+.dashboard-shell .ud-wheel-mark + .ud-wheel-mark img { left:calc(50% - .05em); }
 .dashboard-shell.unified-dashboard .ud-wheel-center {
   position:relative; z-index:1; display:block; width:clamp(138px,30cqi,174px); aspect-ratio:1;
   padding:0; border:0; border-radius:50%; background:none; color:inherit;

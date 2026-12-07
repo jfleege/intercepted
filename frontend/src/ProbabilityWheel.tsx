@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
 import type { CSSProperties } from 'react';
+import { matchupWatermarkScale } from './matchupWatermark';
 import { teamLogo } from './teamLogo';
 import { teamPalette } from './teamPalette';
 import { useAnimatedNumber } from './useAnimatedNumber';
@@ -31,7 +32,7 @@ export default function ProbabilityWheel({ awayTeam, homeTeam, homeProb }: {
   return <div className="ud-wheel" style={palette}>
     <div className="ud-wheel-backdrop" aria-hidden="true">
       {estimates.map(([team]) => <div className="ud-wheel-mark" key={team}
-        style={{color:teamPalette(team).shade}}>
+        style={{color:teamPalette(team).shade, '--watermark-scale': matchupWatermarkScale(team)} as CSSProperties}>
         <b>{team}</b><img src={teamLogo(team)} alt=""/>
       </div>)}
     </div>

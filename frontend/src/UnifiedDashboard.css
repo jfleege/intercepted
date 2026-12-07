@@ -58,7 +58,10 @@
 .dashboard-shell .ud-wheel { position:relative; display:grid; justify-items:center; padding-top:15px; margin:0 0 3px; }
 .dashboard-shell .ud-wheel-backdrop { position:absolute; inset:1px 0 -28px; overflow:hidden; pointer-events:none; }
 .dashboard-shell .ud-wheel-mark {
+  position: absolute;
   inset: 0 calc(50% + clamp(69px, 15cqi, 87px) + 12px) 0 auto;
+  width: max-content;
+  font: italic 800 clamp(84px, 31cqi, 218px)/1 var(--font-headline);
 }
 
 .dashboard-shell .ud-wheel-mark + .ud-wheel-mark {

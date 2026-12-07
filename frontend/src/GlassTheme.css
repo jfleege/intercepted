@@ -8,7 +8,12 @@
   --glass-soft-edge: #a4d5ec18;
   --dashboard-action-fill: linear-gradient(135deg, #24536bed, #153b51ed);
   --dashboard-action-text: #c6f4ff;
-  --link-interaction-color: #ffe178;
+  --interactive-hover-text: #b8efff;
+  --recessed-control-fill: #081626;
+  --recessed-control-edge: #2b465c;
+  --recessed-control-shadow: inset 0 2px 5px #020914cc, inset 0 -1px #9bc9e02b;
+  --recessed-hover-fill: #173448;
+  --recessed-selected-fill: #193d54;
   --glass-inset: inset 0 2px 5px #02091455, 0 1px 0 #d9f1ff08;
   background: radial-gradient(ellipse at 72% 0, #12405b38, transparent 45%), #080f1b;
   color-scheme: dark;
@@ -21,12 +26,12 @@
   box-shadow: 1px 0 0 #ffffff03;
 }
 .dashboard-shell.unified-dashboard .dash-nav-item {
-  --link-interaction-color: #081d2d;
+  --button-hover-fill: var(--recessed-hover-fill);
   --button-hover-scale: 1;
-  border: 1px solid #2b465c;
+  border: 1px solid var(--recessed-control-edge);
   border-radius: 999px;
-  background-color: #081626;
-  box-shadow: inset 0 2px 5px #020914cc, inset 0 -1px #9bc9e01a;
+  background-color: var(--recessed-control-fill);
+  box-shadow: var(--recessed-control-shadow);
   color: #c7dbe8;
   font: 600 .9375rem/1.2 var(--font-ui);
   letter-spacing: .015em;
@@ -34,19 +39,17 @@
 .dashboard-shell.unified-dashboard .dash-nav-item[aria-current="page"] {
   color: #e3faff;
   border-color: #5d9abb;
-  background-color: #17354c;
+  background-color: var(--recessed-selected-fill);
   box-shadow: inset 0 2px 5px #06152899, inset 3px 0 #73d4f4;
 }
 .dashboard-shell.unified-dashboard .dash-nav-item:any-link:is(:hover, :focus-visible) {
-  --button-hover-fill: #a9ecff;
-  background-color: var(--button-hover-fill);
-  border-color: #cff5ff;
-  box-shadow: inset 0 2px 5px #346d8c55;
+  background-color: var(--recessed-hover-fill);
+  border-color: #69a8c6;
 }
 .dashboard-shell.unified-dashboard .dash-nav-item[aria-current="page"]:is(:hover, :focus-visible) {
-  box-shadow: inset 0 2px 5px #346d8c55, inset 3px 0 #1d5879;
+  background-color: var(--recessed-selected-fill);
 }
-.dashboard-shell.unified-dashboard .dash-nav-item:focus-visible { outline: 2px solid #1d5879; outline-offset: -4px; }
+.dashboard-shell.unified-dashboard .dash-nav-item:focus-visible { outline-offset: 2px; }
 .dashboard-shell.unified-dashboard .dash-search {
   background: #071420d9;
   border-color: var(--glass-edge);
@@ -127,13 +130,64 @@
   box-shadow: var(--glass-inset);
   border-radius: 10px;
 }
-.dashboard-shell.unified-dashboard :is(.pi-page, .mx-page, .ph-page, .mb-page) :is(input:not([type=checkbox]), select),
-.dashboard-shell.unified-dashboard .ud-forecast .forecast-sort,
-.dashboard-shell.unified-dashboard .pulse-heading select {
+.dashboard-shell.unified-dashboard :is(.pi-page, .mx-page, .ph-page, .mb-page) input:not([type=checkbox]) {
   background-color: #091827ed;
   border-color: var(--glass-edge);
   box-shadow: var(--glass-inset);
   border-radius: 8px;
+}
+/* Keep the HTML select and let the browser handle keyboard, touch and typeahead. */
+.dashboard-shell.unified-dashboard :is(select, .pi-page select.pi-period-select) {
+  appearance: auto;
+  background: var(--recessed-control-fill);
+  color: #dbeaf5;
+  border-color: var(--recessed-control-edge);
+  box-shadow: var(--recessed-control-shadow);
+  border-radius: 8px;
+}
+.dashboard-shell.unified-dashboard .forecast-sort { padding-inline-end: 14px; }
+.dashboard-shell.unified-dashboard select:enabled:is(:hover, :focus-visible, :open) {
+  color: var(--interactive-hover-text);
+  background-color: var(--recessed-hover-fill);
+  border-color: #69a8c6;
+}
+.dashboard-shell.unified-dashboard select option { background: #0e2233; color: #dbeaf5; }
+@supports (appearance: base-select) and selector(::picker(select)) {
+  .dashboard-shell.unified-dashboard :is(select, .pi-page select.pi-period-select),
+  .dashboard-shell.unified-dashboard select::picker(select) {
+    appearance: base-select;
+  }
+  .dashboard-shell.unified-dashboard select::picker-icon { color: #8bbbd2; }
+  .dashboard-shell.unified-dashboard select::picker(select) {
+    margin-block: 4px;
+    padding: 4px;
+    border: 1px solid var(--recessed-control-edge);
+    border-radius: 9px;
+    background: #0e2233;
+    box-shadow: var(--recessed-control-shadow), 0 10px 24px #02091480;
+    max-block-size: min(320px, 55dvh);
+    max-inline-size: calc(100vw - 16px);
+  }
+  .dashboard-shell.unified-dashboard select option {
+    min-block-size: 34px;
+    padding: 6px 10px;
+    border-radius: 5px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .dashboard-shell.unified-dashboard select option:checked {
+    background: var(--recessed-selected-fill);
+    color: var(--interactive-hover-text);
+  }
+  .dashboard-shell.unified-dashboard select option:enabled:is(:hover, :focus-visible) {
+    background: var(--recessed-hover-fill);
+    color: var(--interactive-hover-text);
+    outline: 1px solid #69a8c6;
+    outline-offset: -1px;
+  }
+  @media (pointer: coarse) {
+    .dashboard-shell.unified-dashboard select option { min-block-size: 44px; }
+  }
 }
 .dashboard-shell.unified-dashboard :is(.pi-page, .mx-page, .ph-page, .mb-page) button:where(:not([aria-pressed=true]):not(.active):not(.mb-primary):not(.mb-mobile-slip):not(.mb-selected):not(:disabled)) {
   background-color: #132c3eb3;
@@ -159,12 +213,13 @@
 }
 .dashboard-shell.unified-dashboard .ud-game:focus-visible { outline-offset: -3px; }
 .dashboard-shell.unified-dashboard a:any-link:not(.skip-link):is(:hover, :focus-visible),
-.dashboard-shell.unified-dashboard .site-footer-links button:is(:hover, :focus-visible),
+.dashboard-shell.unified-dashboard summary:is(:hover, :focus-visible),
+.dashboard-shell.unified-dashboard button:enabled:not(.score-ticker-arrow, .pulse-navigation button, :has(> svg:only-child)):is(:hover, :focus-visible),
 .dashboard-shell.unified-dashboard .status-card:is(:hover, :focus-visible) .status-card-action {
-  color: var(--link-interaction-color);
+  color: var(--interactive-hover-text);
 }
 .dashboard-shell.unified-dashboard .skip-link:is(:hover, :focus-visible) {
-  background-color: var(--link-interaction-color);
+  background-color: var(--interactive-hover-text);
 }
 
 .dashboard-shell.unified-dashboard .ic-overlay { background: #020914ba; }
@@ -214,7 +269,7 @@
 .dashboard-shell.unified-dashboard .status-card:enabled { --button-hover-fill: #0b1b25; }
 .dashboard-shell.unified-dashboard :is(.ud-details-button, .mb-page .mb-primary, .mb-page .mb-selected, .mb-page .mb-mobile-slip):enabled { --button-hover-fill: #0c1b26; }
 .dashboard-shell.unified-dashboard .section-load-error button:enabled {
-  --button-hover-fill: #8bdff3;
+  --button-hover-fill: #24465a;
 }
 .dashboard-shell.unified-dashboard :is(button:enabled, .dash-nav-item, .info-nav a):focus-visible {
   background-color: var(--button-hover-fill);
@@ -234,6 +289,47 @@
     scale: .97;
   }
 }
+
+/* The inset face is smaller than the hit area on both navigation pairs. */
+.dashboard-shell.unified-dashboard :is(.pulse-navigation button, .score-ticker-arrow) {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #b7d9ec;
+  --button-hover-fill: transparent;
+  --button-hover-scale: 1;
+}
+.dashboard-shell.unified-dashboard :is(.pulse-navigation button, .score-ticker-arrow)::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--recessed-control-edge);
+  border-radius: 9px;
+  background: var(--recessed-control-fill);
+  box-shadow: var(--recessed-control-shadow);
+}
+.dashboard-shell.unified-dashboard :is(.pulse-navigation button, .score-ticker-arrow) svg {
+  position: relative;
+  stroke-width: 2.4;
+}
+.dashboard-shell.unified-dashboard :is(.pulse-navigation button, .score-ticker-arrow):enabled:is(:hover, :focus-visible) {
+  color: var(--interactive-hover-text);
+  background: transparent;
+}
+.dashboard-shell.unified-dashboard :is(.pulse-navigation button, .score-ticker-arrow):enabled:is(:hover, :focus-visible)::before {
+  background: var(--recessed-hover-fill);
+  border-color: #69a8c6;
+}
+.dashboard-shell.unified-dashboard :is(.pulse-navigation button, .score-ticker-arrow):focus-visible {
+  outline-offset: -3px;
+}
+.dashboard-shell.unified-dashboard .score-ticker-controls { flex-basis: 45px; }
+.dashboard-shell.unified-dashboard .score-ticker-pause { height: 22px; }
 
 /* Short data arrival; no delayed cards, bouncing charts, or changes to the hero timeline. */
 .dashboard-shell.unified-dashboard .ud-matchup-grid { animation: panel-arrive 150ms ease-out; }

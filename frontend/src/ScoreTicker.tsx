@@ -169,7 +169,7 @@ export default function ScoreTicker({ games, season, week, model, activeGameId, 
   return (
     <section className="score-ticker" aria-label={`Week ${week} NFL scoreboard`}>
       <div className="score-ticker-label"><strong>WEEK {week}</strong><span>NFL SCORES</span>
-        <button type="button" className="score-ticker-arrow" onClick={() => move(-1)} aria-label="Previous score matchups"><InterfaceIcon name="left" size="1em"/></button>
+        <button type="button" className="score-ticker-arrow" onClick={() => move(-1)} aria-label="Previous score matchups"><InterfaceIcon name="chevron-left" size={14}/></button>
       </div>
       <div className="score-ticker-window" ref={scroller}>
         <div className="score-ticker-glide" ref={track}>
@@ -185,7 +185,7 @@ export default function ScoreTicker({ games, season, week, model, activeGameId, 
         </div>
       </div>
       <div className="score-ticker-controls">
-        <button type="button" className="score-ticker-arrow" onClick={() => move(1)} aria-label="Next score matchups"><InterfaceIcon name="right" size="1em"/></button>
+        <button type="button" className="score-ticker-arrow" onClick={() => move(1)} aria-label="Next score matchups"><InterfaceIcon name="chevron-right" size={14}/></button>
         <button type="button" className="score-ticker-pause" onClick={() => setPaused(value => !value)} aria-label={paused ? "Resume scoreboard scrolling" : "Pause scoreboard scrolling"} aria-pressed={paused}>{paused ? "▶" : "Ⅱ"}</button>
       </div>
     </section>

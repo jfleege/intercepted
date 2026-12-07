@@ -1,0 +1,3529 @@
+{
+  "generated_at": "2026-12-07T19:28:44.447891+00:00",
+  "players": [
+    {
+      "attempt_thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.820823,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.657037,
+          "threshold": 25
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.564232,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.296251,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.111999,
+          "threshold": 40
+        }
+      ],
+      "availability_evidence": {
+        "blocked": false,
+        "injury": null,
+        "observed_at": null,
+        "practice": null,
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "report_updated_at": null,
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
+      },
+      "baseline_usage": 29.666666666666668,
+      "game_id": "2026_13_DAL_SEA",
+      "kickoff": "2026-12-08T01:15:00+00:00",
+      "kind": "passing",
+      "opponent": "DAL",
+      "player_id": "00-0034869",
+      "role_adjustment": "Timestamped depth-rank model passed development gate",
+      "role_evidence": {
+        "rank": 1,
+        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
+        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
+        "status": "listed_first_unit",
+        "updated_at": "2026-12-07T07:01:05Z"
+      },
+      "role_rank": 1,
+      "team": "SEA",
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.809848,
+          "threshold": 150
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.790863,
+          "threshold": 175
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.788108,
+          "threshold": 200
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.582504,
+          "threshold": 225
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.41834,
+          "threshold": 250
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.290938,
+          "threshold": 275
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.145903,
+          "threshold": 300
+        }
+      ],
+      "usage": 27.7,
+      "usage_field": "attempts",
+      "usage_status": "role_aware_conditional"
+    },
+    {
+      "availability_evidence": {
+        "blocked": false,
+        "injury": null,
+        "observed_at": "2026-12-07T19:28:13.407142+00:00",
+        "official_report": true,
+        "practice": "Full Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
+        "report_updated_at": null,
+        "source": "https://www.nfl.com/injuries/league/2026/REG13",
+        "status": "unknown"
+      },
+      "baseline_usage": 17.0,
+      "game_id": "2026_13_DAL_SEA",
+      "kickoff": "2026-12-08T01:15:00+00:00",
+      "kind": "rushing",
+      "opponent": "DAL",
+      "player_id": "00-0039165",
+      "receiving_thresholds": [
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.302603,
+          "threshold": 10
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.19879,
+          "threshold": 15
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.121816,
+          "threshold": 20
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.100991,
+          "threshold": 25
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.07251,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.045407,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.036986,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.026078,
+          "threshold": 50
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.023692,
+          "threshold": 60
+        }
+      ],
+      "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
+      "role_evidence": {
+        "rank": 1,
+        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
+        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
+        "status": "listed_first_unit",
+        "updated_at": "2026-12-07T07:01:05Z"
+      },
+      "role_rank": 1,
+      "team": "SEA",
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.913734,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.832533,
+          "threshold": 25
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.730649,
+          "threshold": 35
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.593129,
+          "threshold": 50
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.547217,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.346918,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.264969,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.202077,
+          "threshold": 100
+        }
+      ],
+      "usage": 15.1,
+      "usage_field": "carries",
+      "usage_status": "conditional_model"
+    },
+    {
+      "availability_evidence": {
+        "blocked": false,
+        "injury": null,
+        "observed_at": null,
+        "practice": null,
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "report_updated_at": null,
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
+      },
+      "baseline_usage": 19.333333333333332,
+      "game_id": "2026_13_DAL_SEA",
+      "kickoff": "2026-12-08T01:15:00+00:00",
+      "kind": "rushing",
+      "opponent": "DAL",
+      "player_id": "00-0038797",
+      "receiving_thresholds": [
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.304622,
+          "threshold": 10
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.211156,
+          "threshold": 15
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.134527,
+          "threshold": 20
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.096377,
+          "threshold": 25
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.066191,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.047286,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.033303,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.030632,
+          "threshold": 50
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.012554,
+          "threshold": 60
+        }
+      ],
+      "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
+      "role_evidence": {
+        "rank": 2,
+        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
+        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
+        "status": "listed_reserve",
+        "updated_at": "2026-12-07T07:01:05Z"
+      },
+      "role_rank": 2,
+      "team": "SEA",
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.875308,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.812171,
+          "threshold": 25
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.812171,
+          "threshold": 35
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.439527,
+          "threshold": 50
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.345481,
+          "threshold": 60
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.345481,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.305874,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.223854,
+          "threshold": 100
+        }
+      ],
+      "usage": 17.3,
+      "usage_field": "carries",
+      "usage_status": "conditional_model"
+    },
+    {
+      "availability_evidence": {
+        "blocked": true,
+        "injury": "Knee",
+        "observed_at": "2026-12-07T19:28:13.407142+00:00",
+        "official_report": true,
+        "practice": "Did Not Participate In Practice",
+        "reason": "Official weekly practice and game designation report.",
+        "report_updated_at": null,
+        "source": "https://www.nfl.com/injuries/league/2026/REG13",
+        "status": "Out"
+      },
+      "baseline_usage": 8.666666666666666,
+      "game_id": "2026_13_DAL_SEA",
+      "kickoff": "2026-12-08T01:15:00+00:00",
+      "kind": "rushing",
+      "opponent": "DAL",
+      "player_id": "00-0041512",
+      "receiving_thresholds": [],
+      "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
+      "role_evidence": {
+        "rank": 5,
+        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
+        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
+        "status": "listed_reserve",
+        "updated_at": "2026-12-07T07:01:05Z"
+      },
+      "role_rank": 5,
+      "team": "SEA",
+      "thresholds": [],
+      "usage": 0,
+      "usage_field": "carries",
+      "usage_status": "reported_out"
+    },
+    {
+      "availability_evidence": {
+        "blocked": false,
+        "injury": null,
+        "observed_at": null,
+        "practice": null,
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "report_updated_at": null,
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
+      },
+      "baseline_usage": 3.0,
+      "game_id": "2026_13_DAL_SEA",
+      "kickoff": "2026-12-08T01:15:00+00:00",
+      "kind": "rushing",
+      "opponent": "DAL",
+      "player_id": "00-0037745",
+      "receiving_thresholds": [
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.097218,
+          "threshold": 10
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.063736,
+          "threshold": 15
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.038647,
+          "threshold": 20
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.031691,
+          "threshold": 25
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.024718,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.016474,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.012072,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.01125,
+          "threshold": 50
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.00343,
+          "threshold": 60
+        }
+      ],
+      "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
+      "role_evidence": {
+        "rank": 3,
+        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
+        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
+        "status": "listed_reserve",
+        "updated_at": "2026-12-07T07:01:05Z"
+      },
+      "role_rank": 3,
+      "team": "SEA",
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.165721,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.113983,
+          "threshold": 25
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.104864,
+          "threshold": 35
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.049602,
+          "threshold": 50
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.040683,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.02985,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.018268,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.011793,
+          "threshold": 100
+        }
+      ],
+      "usage": 3.6,
+      "usage_field": "carries",
+      "usage_status": "conditional_model"
+    },
+    {
+      "availability_evidence": {
+        "blocked": false,
+        "injury": null,
+        "observed_at": null,
+        "practice": null,
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "report_updated_at": null,
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
+      },
+      "baseline_usage": 2.0,
+      "game_id": "2026_13_DAL_SEA",
+      "kickoff": "2026-12-08T01:15:00+00:00",
+      "kind": "rushing",
+      "opponent": "DAL",
+      "player_id": "00-0039299",
+      "receiving_thresholds": [
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.300693,
+          "threshold": 10
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.20767,
+          "threshold": 15
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.134446,
+          "threshold": 20
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.106608,
+          "threshold": 25
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.082111,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.052168,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.041129,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.027105,
+          "threshold": 50
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.005157,
+          "threshold": 60
+        }
+      ],
+      "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
+      "role_evidence": {
+        "rank": 4,
+        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
+        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
+        "status": "listed_reserve",
+        "updated_at": "2026-12-07T07:01:05Z"
+      },
+      "role_rank": 4,
+      "team": "SEA",
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.128866,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.089477,
+          "threshold": 25
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.089477,
+          "threshold": 35
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.034762,
+          "threshold": 50
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.02926,
+          "threshold": 60
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.02926,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.027117,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.017214,
+          "threshold": 100
+        }
+      ],
+      "usage": 5.0,
+      "usage_field": "carries",
+      "usage_status": "conditional_model"
+    },
+    {
+      "availability_evidence": {
+        "blocked": false,
+        "injury": null,
+        "observed_at": null,
+        "practice": null,
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "report_updated_at": null,
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
+      },
+      "baseline_usage": 0.0,
+      "game_id": "2026_13_DAL_SEA",
+      "kickoff": "2026-12-08T01:15:00+00:00",
+      "kind": "rushing",
+      "opponent": "DAL",
+      "player_id": "00-0038488",
+      "receiving_thresholds": [
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.141357,
+          "threshold": 10
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.094751,
+          "threshold": 15
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.058071,
+          "threshold": 20
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.048035,
+          "threshold": 25
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.039474,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.02583,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.019592,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.015479,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.005343,
+          "threshold": 60
+        }
+      ],
+      "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
+      "role_evidence": null,
+      "role_rank": null,
+      "team": "SEA",
+      "thresholds": [
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.126138,
+          "threshold": 20
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.11105,
+          "threshold": 25
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.066925,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.033314,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.025312,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.019757,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.012117,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.007983,
+          "threshold": 100
+        }
+      ],
+      "usage": 0.5,
+      "usage_field": "carries",
+      "usage_status": "conditional_model"
+    },
+    {
+      "availability_evidence": {
+        "blocked": false,
+        "injury": null,
+        "observed_at": "2026-12-07T19:28:13.407142+00:00",
+        "official_report": true,
+        "practice": "Full Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
+        "report_updated_at": null,
+        "source": "https://www.nfl.com/injuries/league/2026/REG13",
+        "status": "unknown"
+      },
+      "baseline_usage": 9.333333333333334,
+      "game_id": "2026_13_DAL_SEA",
+      "kickoff": "2026-12-08T01:15:00+00:00",
+      "kind": "receiving",
+      "opponent": "DAL",
+      "player_id": "00-0038543",
+      "role_adjustment": "Timestamped depth-rank model passed development gate",
+      "role_evidence": {
+        "rank": 1,
+        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
+        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
+        "status": "listed_first_unit",
+        "updated_at": "2026-12-07T07:01:05Z"
+      },
+      "role_rank": 1,
+      "team": "SEA",
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.980948,
+          "threshold": 15
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.975664,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.975341,
+          "threshold": 25
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.956067,
+          "threshold": 30
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.956067,
+          "threshold": 35
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.956067,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.93884,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.907571,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.824524,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.710475,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.596317,
+          "threshold": 100
+        }
+      ],
+      "usage": 10.1,
+      "usage_field": "targets",
+      "usage_status": "role_aware_conditional"
+    },
+    {
+      "availability_evidence": {
+        "blocked": false,
+        "injury": null,
+        "observed_at": "2026-12-07T19:28:13.407142+00:00",
+        "official_report": true,
+        "practice": "Limited Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
+        "report_updated_at": null,
+        "source": "https://www.nfl.com/injuries/league/2026/REG13",
+        "status": "unknown"
+      },
+      "baseline_usage": 3.3333333333333335,
+      "game_id": "2026_13_DAL_SEA",
+      "kickoff": "2026-12-08T01:15:00+00:00",
+      "kind": "receiving",
+      "opponent": "DAL",
+      "player_id": "00-0033908",
+      "role_adjustment": "Timestamped depth-rank model passed development gate",
+      "role_evidence": {
+        "rank": 3,
+        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
+        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
+        "status": "listed_reserve",
+        "updated_at": "2026-12-07T07:01:05Z"
+      },
+      "role_rank": 3,
+      "team": "SEA",
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.652693,
+          "threshold": 15
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.56915,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.494795,
+          "threshold": 25
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.412612,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.407757,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.334915,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.261515,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.175861,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.103533,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.066024,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.04321,
+          "threshold": 100
+        }
+      ],
+      "usage": 3.1,
+      "usage_field": "targets",
+      "usage_status": "role_aware_conditional"
+    },
+    {
+      "availability_evidence": {
+        "blocked": false,
+        "injury": null,
+        "observed_at": null,
+        "practice": null,
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "report_updated_at": null,
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
+      },
+      "baseline_usage": 3.3333333333333335,
+      "game_id": "2026_13_DAL_SEA",
+      "kickoff": "2026-12-08T01:15:00+00:00",
+      "kind": "receiving",
+      "opponent": "DAL",
+      "player_id": "00-0040648",
+      "role_adjustment": "Timestamped depth-rank model passed development gate",
+      "role_evidence": {
+        "rank": 4,
+        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
+        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
+        "status": "listed_reserve",
+        "updated_at": "2026-12-07T07:01:05Z"
+      },
+      "role_rank": 4,
+      "team": "SEA",
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.466111,
+          "threshold": 15
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.374195,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.284203,
+          "threshold": 25
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.227545,
+          "threshold": 30
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.227545,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.200023,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.144781,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.09582,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.065941,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.037614,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.025502,
+          "threshold": 100
+        }
+      ],
+      "usage": 3.4,
+      "usage_field": "targets",
+      "usage_status": "role_aware_conditional"
+    },
+    {
+      "availability_evidence": {
+        "blocked": false,
+        "injury": null,
+        "observed_at": null,
+        "practice": null,
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "report_updated_at": null,
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
+      },
+      "baseline_usage": 2.0,
+      "game_id": "2026_13_DAL_SEA",
+      "kickoff": "2026-12-08T01:15:00+00:00",
+      "kind": "receiving",
+      "opponent": "DAL",
+      "player_id": "00-0037545",
+      "role_adjustment": "Timestamped depth-rank model passed development gate",
+      "role_evidence": {
+        "rank": 2,
+        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
+        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
+        "status": "listed_reserve",
+        "updated_at": "2026-12-07T07:01:05Z"
+      },
+      "role_rank": 2,
+      "team": "SEA",
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.617418,
+          "threshold": 15
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.493313,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.392417,
+          "threshold": 25
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.343453,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.215234,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.175584,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.135681,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.089568,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.052922,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.031898,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.020763,
+          "threshold": 100
+        }
+      ],
+      "usage": 4.0,
+      "usage_field": "targets",
+      "usage_status": "role_aware_conditional"
+    },
+    {
+      "availability_evidence": {
+        "blocked": false,
+        "injury": null,
+        "observed_at": null,
+        "practice": null,
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "report_updated_at": null,
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
+      },
+      "baseline_usage": 0.0,
+      "game_id": "2026_13_DAL_SEA",
+      "kickoff": "2026-12-08T01:15:00+00:00",
+      "kind": "receiving",
+      "opponent": "DAL",
+      "player_id": "00-0037156",
+      "role_adjustment": "Timestamped depth-rank model passed development gate",
+      "role_evidence": {
+        "rank": 5,
+        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
+        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
+        "status": "listed_reserve",
+        "updated_at": "2026-12-07T07:01:05Z"
+      },
+      "role_rank": 5,
+      "team": "SEA",
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.170024,
+          "threshold": 15
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.12478,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.087769,
+          "threshold": 25
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.076406,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.054767,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.044346,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.031108,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.019588,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.014065,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.008556,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.005733,
+          "threshold": 100
+        }
+      ],
+      "usage": 0.4,
+      "usage_field": "targets",
+      "usage_status": "role_aware_conditional"
+    },
+    {
+      "availability_evidence": {
+        "blocked": false,
+        "injury": null,
+        "observed_at": null,
+        "practice": null,
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "report_updated_at": null,
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
+      },
+      "baseline_usage": 4.333333333333333,
+      "game_id": "2026_13_DAL_SEA",
+      "kickoff": "2026-12-08T01:15:00+00:00",
+      "kind": "receiving",
+      "opponent": "DAL",
+      "player_id": "00-0039793",
+      "role_adjustment": "Timestamped depth-rank model passed development gate",
+      "role_evidence": {
+        "rank": 1,
+        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
+        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
+        "status": "listed_first_unit",
+        "updated_at": "2026-12-07T07:01:05Z"
+      },
+      "role_rank": 1,
+      "team": "SEA",
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.69658,
+          "threshold": 15
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.607094,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.513735,
+          "threshold": 25
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.42973,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.323488,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.252335,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.172714,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.107223,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.056104,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.031543,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.021693,
+          "threshold": 100
+        }
+      ],
+      "usage": 5.5,
+      "usage_field": "targets",
+      "usage_status": "role_aware_conditional"
+    },
+    {
+      "availability_evidence": {
+        "blocked": false,
+        "injury": null,
+        "observed_at": null,
+        "practice": null,
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "report_updated_at": null,
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
+      },
+      "baseline_usage": 1.0,
+      "game_id": "2026_13_DAL_SEA",
+      "kickoff": "2026-12-08T01:15:00+00:00",
+      "kind": "receiving",
+      "opponent": "DAL",
+      "player_id": "00-0040739",
+      "role_adjustment": "Timestamped depth-rank model passed development gate",
+      "role_evidence": {
+        "rank": 4,
+        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
+        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
+        "status": "listed_reserve",
+        "updated_at": "2026-12-07T07:01:05Z"
+      },
+      "role_rank": 4,
+      "team": "SEA",
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.220444,
+          "threshold": 15
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.163693,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.110853,
+          "threshold": 25
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.083079,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.07685,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.060406,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.037701,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.021963,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.014181,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.00735,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.005081,
+          "threshold": 100
+        }
+      ],
+      "usage": 1.0,
+      "usage_field": "targets",
+      "usage_status": "role_aware_conditional"
+    },
+    {
+      "availability_evidence": {
+        "blocked": false,
+        "injury": null,
+        "observed_at": null,
+        "practice": null,
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "report_updated_at": null,
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
+      },
+      "baseline_usage": 0.6666666666666666,
+      "game_id": "2026_13_DAL_SEA",
+      "kickoff": "2026-12-08T01:15:00+00:00",
+      "kind": "receiving",
+      "opponent": "DAL",
+      "player_id": "00-0033576",
+      "role_adjustment": "Timestamped depth-rank model passed development gate",
+      "role_evidence": {
+        "rank": 3,
+        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
+        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
+        "status": "listed_reserve",
+        "updated_at": "2026-12-07T07:01:05Z"
+      },
+      "role_rank": 3,
+      "team": "SEA",
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.331905,
+          "threshold": 15
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.252878,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.17507,
+          "threshold": 25
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.136729,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.095206,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.077693,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.05046,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.029041,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.016438,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.008893,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.006187,
+          "threshold": 100
+        }
+      ],
+      "usage": 0.7,
+      "usage_field": "targets",
+      "usage_status": "role_aware_conditional"
+    },
+    {
+      "attempt_thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.968912,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.872996,
+          "threshold": 25
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.697986,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.425153,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.200081,
+          "threshold": 40
+        }
+      ],
+      "availability_evidence": {
+        "blocked": false,
+        "injury": null,
+        "observed_at": null,
+        "practice": null,
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "report_updated_at": null,
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
+      },
+      "baseline_usage": 37.333333333333336,
+      "game_id": "2026_13_DAL_SEA",
+      "kickoff": "2026-12-08T01:15:00+00:00",
+      "kind": "passing",
+      "opponent": "SEA",
+      "player_id": "00-0033077",
+      "role_adjustment": "Timestamped depth-rank model passed development gate",
+      "role_evidence": {
+        "rank": 1,
+        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
+        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
+        "status": "listed_first_unit",
+        "updated_at": "2026-12-07T07:01:05Z"
+      },
+      "role_rank": 1,
+      "team": "DAL",
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.905439,
+          "threshold": 150
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.745304,
+          "threshold": 175
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.524847,
+          "threshold": 200
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.524847,
+          "threshold": 225
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.439591,
+          "threshold": 250
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.290483,
+          "threshold": 275
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.18862,
+          "threshold": 300
+        }
+      ],
+      "usage": 33.2,
+      "usage_field": "attempts",
+      "usage_status": "role_aware_conditional"
+    },
+    {
+      "availability_evidence": {
+        "blocked": false,
+        "injury": null,
+        "observed_at": null,
+        "practice": null,
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "report_updated_at": null,
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
+      },
+      "baseline_usage": 21.0,
+      "game_id": "2026_13_DAL_SEA",
+      "kickoff": "2026-12-08T01:15:00+00:00",
+      "kind": "rushing",
+      "opponent": "SEA",
+      "player_id": "00-0036997",
+      "receiving_thresholds": [
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.52245,
+          "threshold": 10
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.386465,
+          "threshold": 15
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.254823,
+          "threshold": 20
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.209318,
+          "threshold": 25
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.14322,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.108978,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.054151,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.033833,
+          "threshold": 50
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.027336,
+          "threshold": 60
+        }
+      ],
+      "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
+      "role_evidence": {
+        "rank": 1,
+        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
+        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
+        "status": "listed_first_unit",
+        "updated_at": "2026-12-07T07:01:05Z"
+      },
+      "role_rank": 1,
+      "team": "DAL",
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.963117,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.947487,
+          "threshold": 25
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.871667,
+          "threshold": 35
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.781271,
+          "threshold": 50
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.659344,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.381823,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.261785,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.198724,
+          "threshold": 100
+        }
+      ],
+      "usage": 13.7,
+      "usage_field": "carries",
+      "usage_status": "conditional_model"
+    },
+    {
+      "availability_evidence": {
+        "blocked": false,
+        "injury": null,
+        "observed_at": null,
+        "practice": null,
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "report_updated_at": null,
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
+      },
+      "baseline_usage": 9.666666666666666,
+      "game_id": "2026_13_DAL_SEA",
+      "kickoff": "2026-12-08T01:15:00+00:00",
+      "kind": "rushing",
+      "opponent": "SEA",
+      "player_id": "00-0037120",
+      "receiving_thresholds": [
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.139254,
+          "threshold": 10
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.097098,
+          "threshold": 15
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.056485,
+          "threshold": 20
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.04273,
+          "threshold": 25
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.028095,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.020651,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.009377,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.007089,
+          "threshold": 50
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.005948,
+          "threshold": 60
+        }
+      ],
+      "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
+      "role_evidence": {
+        "rank": 2,
+        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
+        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
+        "status": "listed_reserve",
+        "updated_at": "2026-12-07T07:01:05Z"
+      },
+      "role_rank": 2,
+      "team": "DAL",
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.500506,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.408474,
+          "threshold": 25
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.191214,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.191214,
+          "threshold": 50
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.118517,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.034018,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.017606,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.012222,
+          "threshold": 100
+        }
+      ],
+      "usage": 6.9,
+      "usage_field": "carries",
+      "usage_status": "conditional_model"
+    },
+    {
+      "availability_evidence": {
+        "blocked": false,
+        "injury": null,
+        "observed_at": null,
+        "practice": null,
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "report_updated_at": null,
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
+      },
+      "baseline_usage": 3.3333333333333335,
+      "game_id": "2026_13_DAL_SEA",
+      "kickoff": "2026-12-08T01:15:00+00:00",
+      "kind": "rushing",
+      "opponent": "SEA",
+      "player_id": "00-0037410",
+      "receiving_thresholds": [
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.085781,
+          "threshold": 10
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.058895,
+          "threshold": 15
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.034407,
+          "threshold": 20
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.02667,
+          "threshold": 25
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.01753,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.012852,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.006744,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.005492,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.001994,
+          "threshold": 60
+        }
+      ],
+      "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
+      "role_evidence": null,
+      "role_rank": null,
+      "team": "DAL",
+      "thresholds": [
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.247552,
+          "threshold": 20
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.185,
+          "threshold": 25
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.10223,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.046097,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.029075,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.019307,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.01309,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.008952,
+          "threshold": 100
+        }
+      ],
+      "usage": 3.5,
+      "usage_field": "carries",
+      "usage_status": "conditional_model"
+    },
+    {
+      "availability_evidence": {
+        "blocked": false,
+        "injury": null,
+        "observed_at": null,
+        "practice": null,
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "report_updated_at": null,
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
+      },
+      "baseline_usage": 2.3333333333333335,
+      "game_id": "2026_13_DAL_SEA",
+      "kickoff": "2026-12-08T01:15:00+00:00",
+      "kind": "rushing",
+      "opponent": "SEA",
+      "player_id": "00-0038389",
+      "receiving_thresholds": [
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.123927,
+          "threshold": 10
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.08277,
+          "threshold": 15
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.052538,
+          "threshold": 20
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.037541,
+          "threshold": 25
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.025067,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.018113,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.009072,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.007755,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.003042,
+          "threshold": 60
+        }
+      ],
+      "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
+      "role_evidence": null,
+      "role_rank": null,
+      "team": "DAL",
+      "thresholds": [
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.134057,
+          "threshold": 20
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.099593,
+          "threshold": 25
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.055521,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.024472,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.015307,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.011552,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.007258,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.005158,
+          "threshold": 100
+        }
+      ],
+      "usage": 2.3,
+      "usage_field": "carries",
+      "usage_status": "conditional_model"
+    },
+    {
+      "availability_evidence": {
+        "blocked": false,
+        "injury": null,
+        "observed_at": null,
+        "practice": null,
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "report_updated_at": null,
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
+      },
+      "baseline_usage": 0.3333333333333333,
+      "game_id": "2026_13_DAL_SEA",
+      "kickoff": "2026-12-08T01:15:00+00:00",
+      "kind": "rushing",
+      "opponent": "SEA",
+      "player_id": "00-0038738",
+      "receiving_thresholds": [
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.14761,
+          "threshold": 10
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.102733,
+          "threshold": 15
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.059462,
+          "threshold": 20
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.046417,
+          "threshold": 25
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.033866,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.025131,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.011262,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.008043,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.002029,
+          "threshold": 60
+        }
+      ],
+      "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
+      "role_evidence": null,
+      "role_rank": null,
+      "team": "DAL",
+      "thresholds": [
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.177234,
+          "threshold": 20
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.122416,
+          "threshold": 25
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.067344,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.029575,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.018222,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.009878,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.00479,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.003075,
+          "threshold": 100
+        }
+      ],
+      "usage": 1.1,
+      "usage_field": "carries",
+      "usage_status": "conditional_model"
+    },
+    {
+      "availability_evidence": {
+        "blocked": false,
+        "injury": null,
+        "observed_at": null,
+        "practice": null,
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "report_updated_at": null,
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
+      },
+      "baseline_usage": 11.666666666666666,
+      "game_id": "2026_13_DAL_SEA",
+      "kickoff": "2026-12-08T01:15:00+00:00",
+      "kind": "receiving",
+      "opponent": "SEA",
+      "player_id": "00-0036358",
+      "role_adjustment": "Timestamped depth-rank model passed development gate",
+      "role_evidence": {
+        "rank": 1,
+        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
+        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
+        "status": "listed_first_unit",
+        "updated_at": "2026-12-07T07:01:05Z"
+      },
+      "role_rank": 1,
+      "team": "DAL",
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.9765,
+          "threshold": 15
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.966945,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.965377,
+          "threshold": 25
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.931732,
+          "threshold": 30
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.931732,
+          "threshold": 35
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.931732,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.91233,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.868353,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.708887,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.590211,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.449129,
+          "threshold": 100
+        }
+      ],
+      "usage": 10.4,
+      "usage_field": "targets",
+      "usage_status": "role_aware_conditional"
+    },
+    {
+      "availability_evidence": {
+        "blocked": false,
+        "injury": null,
+        "observed_at": null,
+        "practice": null,
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "report_updated_at": null,
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
+      },
+      "baseline_usage": 12.333333333333334,
+      "game_id": "2026_13_DAL_SEA",
+      "kickoff": "2026-12-08T01:15:00+00:00",
+      "kind": "receiving",
+      "opponent": "SEA",
+      "player_id": "00-0037247",
+      "role_adjustment": "Timestamped depth-rank model passed development gate",
+      "role_evidence": {
+        "rank": 2,
+        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
+        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
+        "status": "listed_reserve",
+        "updated_at": "2026-12-07T07:01:05Z"
+      },
+      "role_rank": 2,
+      "team": "DAL",
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.931888,
+          "threshold": 15
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.915706,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.909196,
+          "threshold": 25
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.831628,
+          "threshold": 30
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.831628,
+          "threshold": 35
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.831628,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.789773,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.694334,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.486678,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.361967,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.249756,
+          "threshold": 100
+        }
+      ],
+      "usage": 10.7,
+      "usage_field": "targets",
+      "usage_status": "role_aware_conditional"
+    },
+    {
+      "availability_evidence": {
+        "blocked": false,
+        "injury": null,
+        "observed_at": null,
+        "practice": null,
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "report_updated_at": null,
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
+      },
+      "baseline_usage": 3.6666666666666665,
+      "game_id": "2026_13_DAL_SEA",
+      "kickoff": "2026-12-08T01:15:00+00:00",
+      "kind": "receiving",
+      "opponent": "SEA",
+      "player_id": "00-0039410",
+      "role_adjustment": "Timestamped depth-rank model passed development gate",
+      "role_evidence": {
+        "rank": 3,
+        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
+        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
+        "status": "listed_reserve",
+        "updated_at": "2026-12-07T07:01:05Z"
+      },
+      "role_rank": 3,
+      "team": "DAL",
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.707618,
+          "threshold": 15
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.626776,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.553364,
+          "threshold": 25
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.478029,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.476844,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.405214,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.296509,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.22333,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.121373,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.080686,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.054245,
+          "threshold": 100
+        }
+      ],
+      "usage": 4.3,
+      "usage_field": "targets",
+      "usage_status": "role_aware_conditional"
+    },
+    {
+      "availability_evidence": {
+        "blocked": true,
+        "injury": "Toe",
+        "observed_at": "2026-12-07T19:28:13.407142+00:00",
+        "official_report": true,
+        "practice": "Did Not Participate In Practice",
+        "reason": "Official weekly practice and game designation report.",
+        "report_updated_at": null,
+        "source": "https://www.nfl.com/injuries/league/2026/REG13",
+        "status": "Out"
+      },
+      "baseline_usage": 2.3333333333333335,
+      "game_id": "2026_13_DAL_SEA",
+      "kickoff": "2026-12-08T01:15:00+00:00",
+      "kind": "receiving",
+      "opponent": "SEA",
+      "player_id": "00-0037801",
+      "role_adjustment": "Timestamped depth-rank model passed development gate",
+      "role_evidence": {
+        "rank": 4,
+        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
+        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
+        "status": "listed_reserve",
+        "updated_at": "2026-12-07T07:01:05Z"
+      },
+      "role_rank": 4,
+      "team": "DAL",
+      "thresholds": [],
+      "usage": 0,
+      "usage_field": "targets",
+      "usage_status": "reported_out"
+    },
+    {
+      "availability_evidence": {
+        "blocked": true,
+        "injury": "Ankle",
+        "observed_at": "2026-12-07T19:28:13.407142+00:00",
+        "official_report": true,
+        "practice": "Did Not Participate In Practice",
+        "reason": "Official weekly practice and game designation report.",
+        "report_updated_at": null,
+        "source": "https://www.nfl.com/injuries/league/2026/REG13",
+        "status": "Out"
+      },
+      "baseline_usage": 1.3333333333333333,
+      "game_id": "2026_13_DAL_SEA",
+      "kickoff": "2026-12-08T01:15:00+00:00",
+      "kind": "receiving",
+      "opponent": "SEA",
+      "player_id": "00-0039062",
+      "role_adjustment": "Timestamped depth-rank model passed development gate",
+      "role_evidence": {
+        "rank": 5,
+        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
+        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
+        "status": "listed_reserve",
+        "updated_at": "2026-12-07T07:01:05Z"
+      },
+      "role_rank": 5,
+      "team": "DAL",
+      "thresholds": [],
+      "usage": 0,
+      "usage_field": "targets",
+      "usage_status": "reported_out"
+    },
+    {
+      "availability_evidence": {
+        "blocked": false,
+        "injury": null,
+        "observed_at": null,
+        "practice": null,
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "report_updated_at": null,
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
+      },
+      "baseline_usage": 1.0,
+      "game_id": "2026_13_DAL_SEA",
+      "kickoff": "2026-12-08T01:15:00+00:00",
+      "kind": "receiving",
+      "opponent": "SEA",
+      "player_id": "00-0037282",
+      "role_adjustment": "Timestamped depth-rank model passed development gate",
+      "role_evidence": {
+        "rank": 4,
+        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
+        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
+        "status": "listed_reserve",
+        "updated_at": "2026-12-07T07:01:05Z"
+      },
+      "role_rank": 4,
+      "team": "DAL",
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.232494,
+          "threshold": 15
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.176695,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.118243,
+          "threshold": 25
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.086891,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.084003,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.067225,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.037271,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.022637,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.011988,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.006466,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.004465,
+          "threshold": 100
+        }
+      ],
+      "usage": 1.5,
+      "usage_field": "targets",
+      "usage_status": "role_aware_conditional"
+    },
+    {
+      "availability_evidence": {
+        "blocked": false,
+        "injury": null,
+        "observed_at": null,
+        "practice": null,
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "report_updated_at": null,
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
+      },
+      "baseline_usage": 2.0,
+      "game_id": "2026_13_DAL_SEA",
+      "kickoff": "2026-12-08T01:15:00+00:00",
+      "kind": "receiving",
+      "opponent": "SEA",
+      "player_id": "00-0039530",
+      "role_adjustment": "Timestamped depth-rank model passed development gate",
+      "role_evidence": {
+        "rank": 2,
+        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
+        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
+        "status": "listed_reserve",
+        "updated_at": "2026-12-07T07:01:05Z"
+      },
+      "role_rank": 2,
+      "team": "DAL",
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.468329,
+          "threshold": 15
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.376474,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.284113,
+          "threshold": 25
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.229204,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.152844,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.117365,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.068618,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.042917,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.02033,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.013057,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.009117,
+          "threshold": 100
+        }
+      ],
+      "usage": 2.4,
+      "usage_field": "targets",
+      "usage_status": "role_aware_conditional"
+    },
+    {
+      "availability_evidence": {
+        "blocked": true,
+        "injury": "Knee, Ankle",
+        "observed_at": "2026-12-07T19:28:13.407142+00:00",
+        "official_report": true,
+        "practice": "Did Not Participate In Practice",
+        "reason": "Official weekly practice and game designation report.",
+        "report_updated_at": null,
+        "source": "https://www.nfl.com/injuries/league/2026/REG13",
+        "status": "Out"
+      },
+      "baseline_usage": 2.0,
+      "game_id": "2026_13_DAL_SEA",
+      "kickoff": "2026-12-08T01:15:00+00:00",
+      "kind": "receiving",
+      "opponent": "SEA",
+      "player_id": "00-0038041",
+      "role_adjustment": "Timestamped depth-rank model passed development gate",
+      "role_evidence": {
+        "rank": 1,
+        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
+        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
+        "status": "listed_first_unit",
+        "updated_at": "2026-12-07T07:01:05Z"
+      },
+      "role_rank": 1,
+      "team": "DAL",
+      "thresholds": [],
+      "usage": 0,
+      "usage_field": "targets",
+      "usage_status": "reported_out"
+    },
+    {
+      "availability_evidence": {
+        "blocked": false,
+        "injury": null,
+        "observed_at": null,
+        "practice": null,
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "report_updated_at": null,
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
+      },
+      "baseline_usage": 1.3333333333333333,
+      "game_id": "2026_13_DAL_SEA",
+      "kickoff": "2026-12-08T01:15:00+00:00",
+      "kind": "receiving",
+      "opponent": "SEA",
+      "player_id": "00-0038547",
+      "role_adjustment": "Timestamped depth-rank model passed development gate",
+      "role_evidence": {
+        "rank": 3,
+        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
+        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
+        "status": "listed_reserve",
+        "updated_at": "2026-12-07T07:01:05Z"
+      },
+      "role_rank": 3,
+      "team": "DAL",
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.271485,
+          "threshold": 15
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.195198,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.129988,
+          "threshold": 25
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.093364,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.07317,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.057285,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.032572,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.019253,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.010252,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.006162,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.004165,
+          "threshold": 100
+        }
+      ],
+      "usage": 1.4,
+      "usage_field": "targets",
+      "usage_status": "role_aware_conditional"
+    }
+  ],
+  "policy": "Experimental conditional-on-appearing estimates. Base models fit through 2023, calibrate 2024, evaluate 2025. Timestamped role candidates fit 2025 through W12, calibrate W13\u201318, evaluate completed current-season appearances. Development gates, not independent prospective validation. No heuristic injury penalties or inferred participation probabilities. Original forecasts unchanged. Thresholds use the observed yardage or passing-attempt count >= target; unsupported targets unavailable.",
+  "schema_version": 1,
+  "season": 2026,
+  "validation": [
+    {
+      "baseline_mae": 8.939978563772776,
+      "kind": "passing",
+      "mae": 7.871885434756477,
+      "promoted": true,
+      "samples": 622,
+      "target": "usage"
+    },
+    {
+      "baseline_mae": 8.881130507065668,
+      "calibration": "2025 W13\u201318",
+      "evaluation": "2026 completed weeks; development gate, not prospective validation",
+      "fit": "2025 through W12",
+      "kind": "passing",
+      "mae": 7.9244706908585245,
+      "promoted": true,
+      "regular_usage_mae": 8.007764921754738,
+      "role_blind_mae": 8.402082696924811,
+      "samples": 401,
+      "target": "role_usage"
+    },
+    {
+      "baseline_brier": 0.20500222991962624,
+      "brier": 0.15186247807588396,
+      "kind": "passing",
+      "promoted": true,
+      "samples": 622,
+      "target": 150
+    },
+    {
+      "baseline_brier": 0.2038293601278032,
+      "brier": 0.14461121555390286,
+      "kind": "passing",
+      "promoted": true,
+      "regular_brier": 0.15501351178068912,
+      "role_blind_brier": 0.16931268404220626,
+      "samples": 401,
+      "target": "role_threshold_150"
+    },
+    {
+      "baseline_brier": 0.23589233224346132,
+      "brier": 0.1932255941665315,
+      "kind": "passing",
+      "promoted": true,
+      "samples": 622,
+      "target": 175
+    },
+    {
+      "baseline_brier": 0.23663960179091273,
+      "brier": 0.17325463056666565,
+      "kind": "passing",
+      "promoted": true,
+      "regular_brier": 0.18841512835110213,
+      "role_blind_brier": 0.19281124213638492,
+      "samples": 401,
+      "target": "role_threshold_175"
+    },
+    {
+      "baseline_brier": 0.2497961418479442,
+      "brier": 0.21556142038524956,
+      "kind": "passing",
+      "promoted": true,
+      "samples": 622,
+      "target": 200
+    },
+    {
+      "baseline_brier": 0.2565973670644426,
+      "brier": 0.2082244856517343,
+      "kind": "passing",
+      "promoted": true,
+      "regular_brier": 0.21409603048867223,
+      "role_blind_brier": 0.21887131088350253,
+      "samples": 401,
+      "target": "role_threshold_200"
+    },
+    {
+      "baseline_brier": 0.24218255458167878,
+      "brier": 0.2196312463006178,
+      "kind": "passing",
+      "promoted": true,
+      "samples": 622,
+      "target": 225
+    },
+    {
+      "baseline_brier": 0.24910736712313858,
+      "brier": 0.22208461307661773,
+      "kind": "passing",
+      "promoted": false,
+      "regular_brier": 0.21990343861105055,
+      "role_blind_brier": 0.22788523344973224,
+      "samples": 401,
+      "target": "role_threshold_225"
+    },
+    {
+      "baseline_brier": 0.21410938320162404,
+      "brier": 0.19643983655423092,
+      "kind": "passing",
+      "promoted": true,
+      "samples": 622,
+      "target": 250
+    },
+    {
+      "baseline_brier": 0.2267150887491927,
+      "brier": 0.21306998766669297,
+      "kind": "passing",
+      "promoted": false,
+      "regular_brier": 0.19756858677389133,
+      "role_blind_brier": 0.2147232262332739,
+      "samples": 401,
+      "target": "role_threshold_250"
+    },
+    {
+      "baseline_brier": 0.15992434744087392,
+      "brier": 0.15280584213046136,
+      "kind": "passing",
+      "promoted": true,
+      "samples": 622,
+      "target": 275
+    },
+    {
+      "baseline_brier": 0.1871906954470815,
+      "brier": 0.17832483130384028,
+      "kind": "passing",
+      "promoted": false,
+      "regular_brier": 0.16510615882575877,
+      "role_blind_brier": 0.17895255647250372,
+      "samples": 401,
+      "target": "role_threshold_275"
+    },
+    {
+      "baseline_brier": 0.09775725348688459,
+      "brier": 0.09438128292268144,
+      "kind": "passing",
+      "promoted": true,
+      "samples": 622,
+      "target": 300
+    },
+    {
+      "baseline_brier": 0.13054010740537667,
+      "brier": 0.12543978733563063,
+      "kind": "passing",
+      "promoted": false,
+      "regular_brier": 0.12114827777064839,
+      "role_blind_brier": 0.12530695542360817,
+      "samples": 401,
+      "target": "role_threshold_300"
+    },
+    {
+      "baseline_brier": 0.16474435066889961,
+      "brier": 0.11534260545822303,
+      "kind": "passing_attempts",
+      "promoted": true,
+      "samples": 622,
+      "target": 20
+    },
+    {
+      "baseline_brier": 0.15041691283519149,
+      "brier": 0.08471096934909679,
+      "kind": "passing_attempts",
+      "promoted": true,
+      "regular_brier": 0.1040583969548217,
+      "role_blind_brier": 0.10572792422413373,
+      "samples": 401,
+      "target": "role_threshold_20"
+    },
+    {
+      "baseline_brier": 0.22426507248240388,
+      "brier": 0.17802634385136162,
+      "kind": "passing_attempts",
+      "promoted": true,
+      "samples": 622,
+      "target": 25
+    },
+    {
+      "baseline_brier": 0.21719441352790408,
+      "brier": 0.14866510175432285,
+      "kind": "passing_attempts",
+      "promoted": true,
+      "regular_brier": 0.15531177453199896,
+      "role_blind_brier": 0.1665468101808826,
+      "samples": 401,
+      "target": "role_threshold_25"
+    },
+    {
+      "baseline_brier": 0.24993674793075027,
+      "brier": 0.2257056930864609,
+      "kind": "passing_attempts",
+      "promoted": true,
+      "samples": 622,
+      "target": 30
+    },
+    {
+      "baseline_brier": 0.25620369982437785,
+      "brier": 0.2366583319057694,
+      "kind": "passing_attempts",
+      "promoted": false,
+      "regular_brier": 0.22745891882641878,
+      "role_blind_brier": 0.241677480775307,
+      "samples": 401,
+      "target": "role_threshold_30"
+    },
+    {
+      "baseline_brier": 0.20219517192670783,
+      "brier": 0.18743864854856276,
+      "kind": "passing_attempts",
+      "promoted": true,
+      "samples": 622,
+      "target": 35
+    },
+    {
+      "baseline_brier": 0.20354605127470268,
+      "brier": 0.19397878114915995,
+      "kind": "passing_attempts",
+      "promoted": false,
+      "regular_brier": 0.1886780549709604,
+      "role_blind_brier": 0.19547102437261468,
+      "samples": 401,
+      "target": "role_threshold_35"
+    },
+    {
+      "baseline_brier": 0.12309775582262444,
+      "brier": 0.1202274399285574,
+      "kind": "passing_attempts",
+      "promoted": true,
+      "samples": 622,
+      "target": 40
+    },
+    {
+      "baseline_brier": 0.1321141185669055,
+      "brier": 0.12902414842362048,
+      "kind": "passing_attempts",
+      "promoted": false,
+      "regular_brier": 0.12477513779395143,
+      "role_blind_brier": 0.12956824284208518,
+      "samples": 401,
+      "target": "role_threshold_40"
+    },
+    {
+      "baseline_mae": 3.439476061427281,
+      "kind": "rushing",
+      "mae": 3.307046005914346,
+      "promoted": true,
+      "samples": 1476,
+      "target": "usage"
+    },
+    {
+      "baseline_mae": 3.743645606390704,
+      "calibration": "2025 W13\u201318",
+      "evaluation": "2026 completed weeks; development gate, not prospective validation",
+      "fit": "2025 through W12",
+      "kind": "rushing",
+      "mae": 3.6191734364760477,
+      "promoted": false,
+      "regular_usage_mae": 3.549283075288263,
+      "role_blind_mae": 3.720964535909046,
+      "samples": 918,
+      "target": "role_usage"
+    },
+    {
+      "baseline_brier": 0.24917214112097114,
+      "brier": 0.13938553616702204,
+      "kind": "rushing",
+      "promoted": true,
+      "samples": 1476,
+      "target": 20
+    },
+    {
+      "baseline_brier": 0.2485823620898012,
+      "brier": 0.14995971724812326,
+      "kind": "rushing",
+      "promoted": true,
+      "regular_brier": 0.15145474992264873,
+      "role_blind_brier": 0.15385414760863458,
+      "samples": 918,
+      "target": "role_threshold_20"
+    },
+    {
+      "baseline_brier": 0.24931657225599016,
+      "brier": 0.1438662382872419,
+      "kind": "rushing",
+      "promoted": true,
+      "samples": 1476,
+      "target": 25
+    },
+    {
+      "baseline_brier": 0.2500663208805658,
+      "brier": 0.15858326519867205,
+      "kind": "rushing",
+      "promoted": true,
+      "regular_brier": 0.16322930756985232,
+      "role_blind_brier": 0.1635941539101598,
+      "samples": 918,
+      "target": "role_threshold_25"
+    },
+    {
+      "baseline_brier": 0.23479635668872667,
+      "brier": 0.1466973146823051,
+      "kind": "rushing",
+      "promoted": true,
+      "samples": 1476,
+      "target": 35
+    },
+    {
+      "baseline_brier": 0.2411328484030331,
+      "brier": 0.15501736011315323,
+      "kind": "rushing",
+      "promoted": false,
+      "regular_brier": 0.1513452426965487,
+      "role_blind_brier": 0.16059358264237714,
+      "samples": 918,
+      "target": "role_threshold_35"
+    },
+    {
+      "baseline_brier": 0.20002978969072113,
+      "brier": 0.13981210755344942,
+      "kind": "rushing",
+      "promoted": true,
+      "samples": 1476,
+      "target": 50
+    },
+    {
+      "baseline_brier": 0.20427389705882354,
+      "brier": 0.13696157803622938,
+      "kind": "rushing",
+      "promoted": true,
+      "regular_brier": 0.14002935553637263,
+      "role_blind_brier": 0.1394753035612876,
+      "samples": 918,
+      "target": "role_threshold_50"
+    },
+    {
+      "baseline_brier": 0.169802616405288,
+      "brier": 0.12683889617065916,
+      "kind": "rushing",
+      "promoted": true,
+      "samples": 1476,
+      "target": 60
+    },
+    {
+      "baseline_brier": 0.17211475247651145,
+      "brier": 0.12296925202337905,
+      "kind": "rushing",
+      "promoted": true,
+      "regular_brier": 0.1238060370307681,
+      "role_blind_brier": 0.12514254707455238,
+      "samples": 918,
+      "target": "role_threshold_60"
+    },
+    {
+      "baseline_brier": 0.11788431373734377,
+      "brier": 0.10065128045441213,
+      "kind": "rushing",
+      "promoted": true,
+      "samples": 1476,
+      "target": 75
+    },
+    {
+      "baseline_brier": 0.1277434155831929,
+      "brier": 0.10439122412371078,
+      "kind": "rushing",
+      "promoted": false,
+      "regular_brier": 0.10101456613882115,
+      "role_blind_brier": 0.10496578058308505,
+      "samples": 918,
+      "target": "role_threshold_75"
+    },
+    {
+      "baseline_brier": 0.07693034188600185,
+      "brier": 0.07196705952373929,
+      "kind": "rushing",
+      "promoted": true,
+      "samples": 1476,
+      "target": 90
+    },
+    {
+      "baseline_brier": 0.08673483821561394,
+      "brier": 0.07603517825536604,
+      "kind": "rushing",
+      "promoted": false,
+      "regular_brier": 0.07155944439163431,
+      "role_blind_brier": 0.0754899670080813,
+      "samples": 918,
+      "target": "role_threshold_90"
+    },
+    {
+      "baseline_brier": 0.05982664566877521,
+      "brier": 0.057202874273952334,
+      "kind": "rushing",
+      "promoted": true,
+      "samples": 1476,
+      "target": 100
+    },
+    {
+      "baseline_brier": 0.0686459011501736,
+      "brier": 0.06214410116246563,
+      "kind": "rushing",
+      "promoted": false,
+      "regular_brier": 0.059168882638907606,
+      "role_blind_brier": 0.061992595932205456,
+      "samples": 918,
+      "target": "role_threshold_100"
+    },
+    {
+      "baseline_mae": 1.804533630620587,
+      "kind": "receiving",
+      "mae": 1.7359557751088026,
+      "promoted": true,
+      "samples": 3588,
+      "target": "usage"
+    },
+    {
+      "baseline_mae": 1.8521494009866102,
+      "calibration": "2025 W13\u201318",
+      "evaluation": "2026 completed weeks; development gate, not prospective validation",
+      "fit": "2025 through W12",
+      "kind": "receiving",
+      "mae": 1.7529223909514111,
+      "promoted": true,
+      "regular_usage_mae": 1.773683493652682,
+      "role_blind_mae": 1.7913363336739587,
+      "samples": 2365,
+      "target": "role_usage"
+    },
+    {
+      "baseline_brier": 0.24658253688638576,
+      "brier": 0.1754821371708062,
+      "kind": "receiving",
+      "promoted": true,
+      "samples": 3588,
+      "target": 15
+    },
+    {
+      "baseline_brier": 0.24814291512448705,
+      "brier": 0.17174816660858835,
+      "kind": "receiving",
+      "promoted": true,
+      "regular_brier": 0.17312990704466338,
+      "role_blind_brier": 0.17648614542024327,
+      "samples": 2365,
+      "target": "role_threshold_15"
+    },
+    {
+      "baseline_brier": 0.24995869762457507,
+      "brier": 0.17675788434633113,
+      "kind": "receiving",
+      "promoted": true,
+      "samples": 3588,
+      "target": 20
+    },
+    {
+      "baseline_brier": 0.2494308705875348,
+      "brier": 0.17450837364809438,
+      "kind": "receiving",
+      "promoted": true,
+      "regular_brier": 0.17663102807210332,
+      "role_blind_brier": 0.17866785710395214,
+      "samples": 2365,
+      "target": "role_threshold_20"
+    },
+    {
+      "baseline_brier": 0.2446763991730528,
+      "brier": 0.16945882721860583,
+      "kind": "receiving",
+      "promoted": true,
+      "samples": 3588,
+      "target": 25
+    },
+    {
+      "baseline_brier": 0.24380465601522602,
+      "brier": 0.16696879566765016,
+      "kind": "receiving",
+      "promoted": true,
+      "regular_brier": 0.16896310192192027,
+      "role_blind_brier": 0.17019561782810955,
+      "samples": 2365,
+      "target": "role_threshold_25"
+    },
+    {
+      "baseline_brier": 0.2337081823871982,
+      "brier": 0.1672570472974286,
+      "kind": "receiving",
+      "promoted": true,
+      "samples": 3588,
+      "target": 30
+    },
+    {
+      "baseline_brier": 0.2359151229503844,
+      "brier": 0.16629863535751951,
+      "kind": "receiving",
+      "promoted": true,
+      "regular_brier": 0.16646713265946636,
+      "role_blind_brier": 0.16944919096661115,
+      "samples": 2365,
+      "target": "role_threshold_30"
+    },
+    {
+      "baseline_brier": 0.21853414924468284,
+      "brier": 0.15885555920104277,
+      "kind": "receiving",
+      "promoted": true,
+      "samples": 3588,
+      "target": 35
+    },
+    {
+      "baseline_brier": 0.22285144991437886,
+      "brier": 0.16115470470163729,
+      "kind": "receiving",
+      "promoted": false,
+      "regular_brier": 0.15916638018373086,
+      "role_blind_brier": 0.16435728719040413,
+      "samples": 2365,
+      "target": "role_threshold_35"
+    },
+    {
+      "baseline_brier": 0.20112293157187572,
+      "brier": 0.1484479254722839,
+      "kind": "receiving",
+      "promoted": true,
+      "samples": 3588,
+      "target": 40
+    },
+    {
+      "baseline_brier": 0.20719811224584095,
+      "brier": 0.15401566807536424,
+      "kind": "receiving",
+      "promoted": false,
+      "regular_brier": 0.15044339338622745,
+      "role_blind_brier": 0.15707106657476116,
+      "samples": 2365,
+      "target": "role_threshold_40"
+    },
+    {
+      "baseline_brier": 0.16265234798950273,
+      "brier": 0.12580214829592698,
+      "kind": "receiving",
+      "promoted": true,
+      "samples": 3588,
+      "target": 50
+    },
+    {
+      "baseline_brier": 0.17460903425413782,
+      "brier": 0.13362383352504026,
+      "kind": "receiving",
+      "promoted": false,
+      "regular_brier": 0.13034557584306958,
+      "role_blind_brier": 0.13554054389135406,
+      "samples": 2365,
+      "target": "role_threshold_50"
+    },
+    {
+      "baseline_brier": 0.1291842325385742,
+      "brier": 0.10449801426483987,
+      "kind": "receiving",
+      "promoted": true,
+      "samples": 3588,
+      "target": 60
+    },
+    {
+      "baseline_brier": 0.13776419770113735,
+      "brier": 0.10888180106957393,
+      "kind": "receiving",
+      "promoted": false,
+      "regular_brier": 0.10793597826934974,
+      "role_blind_brier": 0.11036112797326747,
+      "samples": 2365,
+      "target": "role_threshold_60"
+    },
+    {
+      "baseline_brier": 0.08739124626901189,
+      "brier": 0.07324038832196142,
+      "kind": "receiving",
+      "promoted": true,
+      "samples": 3588,
+      "target": 75
+    },
+    {
+      "baseline_brier": 0.09023682607700861,
+      "brier": 0.0749181862564009,
+      "kind": "receiving",
+      "promoted": false,
+      "regular_brier": 0.07408958301425715,
+      "role_blind_brier": 0.07596709296660809,
+      "samples": 2365,
+      "target": "role_threshold_75"
+    },
+    {
+      "baseline_brier": 0.05740201058092247,
+      "brier": 0.05016089768663384,
+      "kind": "receiving",
+      "promoted": true,
+      "samples": 3588,
+      "target": 90
+    },
+    {
+      "baseline_brier": 0.05906434430698738,
+      "brier": 0.049986106745677224,
+      "kind": "receiving",
+      "promoted": false,
+      "regular_brier": 0.04933280496197463,
+      "role_blind_brier": 0.05043329897636482,
+      "samples": 2365,
+      "target": "role_threshold_90"
+    },
+    {
+      "baseline_brier": 0.03884607426654325,
+      "brier": 0.03500280073976826,
+      "kind": "receiving",
+      "promoted": true,
+      "samples": 3588,
+      "target": 100
+    },
+    {
+      "baseline_brier": 0.04209021178068448,
+      "brier": 0.03569267599833701,
+      "kind": "receiving",
+      "promoted": false,
+      "regular_brier": 0.035356266697885,
+      "role_blind_brier": 0.035928810670093,
+      "samples": 2365,
+      "target": "role_threshold_100"
+    },
+    {
+      "baseline_brier": 0.23250037952398236,
+      "brier": 0.17912884466101955,
+      "kind": "rb_receiving",
+      "promoted": true,
+      "samples": 1476,
+      "target": 10
+    },
+    {
+      "baseline_brier": 0.2388317631740196,
+      "brier": 0.19954078146779486,
+      "kind": "rb_receiving",
+      "promoted": false,
+      "regular_brier": 0.19853062990128423,
+      "role_blind_brier": 0.20056799000321998,
+      "samples": 918,
+      "target": "role_threshold_10"
+    },
+    {
+      "baseline_brier": 0.19682722232166988,
+      "brier": 0.16194757598985315,
+      "kind": "rb_receiving",
+      "promoted": true,
+      "samples": 1476,
+      "target": 15
+    },
+    {
+      "baseline_brier": 0.21455173866421567,
+      "brier": 0.1765874610811228,
+      "kind": "rb_receiving",
+      "promoted": false,
+      "regular_brier": 0.17487260329619883,
+      "role_blind_brier": 0.17873502807754235,
+      "samples": 918,
+      "target": "role_threshold_15"
+    },
+    {
+      "baseline_brier": 0.16220172154344772,
+      "brier": 0.13204078352014834,
+      "kind": "rb_receiving",
+      "promoted": true,
+      "samples": 1476,
+      "target": 20
+    },
+    {
+      "baseline_brier": 0.17634481957795053,
+      "brier": 0.1532711249275745,
+      "kind": "rb_receiving",
+      "promoted": false,
+      "regular_brier": 0.14876897296432884,
+      "role_blind_brier": 0.15491694596832267,
+      "samples": 918,
+      "target": "role_threshold_20"
+    },
+    {
+      "baseline_brier": 0.13107321244896497,
+      "brier": 0.10853438929766657,
+      "kind": "rb_receiving",
+      "promoted": true,
+      "samples": 1476,
+      "target": 25
+    },
+    {
+      "baseline_brier": 0.13922119140625,
+      "brier": 0.12364687330154657,
+      "kind": "rb_receiving",
+      "promoted": false,
+      "regular_brier": 0.1228383698361844,
+      "role_blind_brier": 0.1251977371601674,
+      "samples": 918,
+      "target": "role_threshold_25"
+    },
+    {
+      "baseline_brier": 0.10930518481880895,
+      "brier": 0.09188506831818409,
+      "kind": "rb_receiving",
+      "promoted": true,
+      "samples": 1476,
+      "target": 30
+    },
+    {
+      "baseline_brier": 0.11638608944961448,
+      "brier": 0.1046584604443964,
+      "kind": "rb_receiving",
+      "promoted": false,
+      "regular_brier": 0.10278844190405159,
+      "role_blind_brier": 0.10586659794840048,
+      "samples": 918,
+      "target": "role_threshold_30"
+    },
+    {
+      "baseline_brier": 0.08166127041940163,
+      "brier": 0.07092365995079954,
+      "kind": "rb_receiving",
+      "promoted": true,
+      "samples": 1476,
+      "target": 35
+    },
+    {
+      "baseline_brier": 0.090579853598069,
+      "brier": 0.0835365106871232,
+      "kind": "rb_receiving",
+      "promoted": false,
+      "regular_brier": 0.08106275594639444,
+      "role_blind_brier": 0.08447809052539168,
+      "samples": 918,
+      "target": "role_threshold_35"
+    },
+    {
+      "baseline_brier": 0.06495650957939966,
+      "brier": 0.05652420892581861,
+      "kind": "rb_receiving",
+      "promoted": true,
+      "samples": 1476,
+      "target": 40
+    },
+    {
+      "baseline_brier": 0.07547199024873621,
+      "brier": 0.07150169073578273,
+      "kind": "rb_receiving",
+      "promoted": false,
+      "regular_brier": 0.06753558670085769,
+      "role_blind_brier": 0.07205210176580883,
+      "samples": 918,
+      "target": "role_threshold_40"
+    },
+    {
+      "baseline_brier": 0.04210043372360146,
+      "brier": 0.03719297041158051,
+      "kind": "rb_receiving",
+      "promoted": true,
+      "samples": 1476,
+      "target": 50
+    },
+    {
+      "baseline_brier": 0.046758539536420035,
+      "brier": 0.04495973021914131,
+      "kind": "rb_receiving",
+      "promoted": false,
+      "regular_brier": 0.04322507124299312,
+      "role_blind_brier": 0.04515795215673233,
+      "samples": 918,
+      "target": "role_threshold_50"
+    },
+    {
+      "baseline_brier": 0.025809772812152503,
+      "brier": 0.02371675136896665,
+      "kind": "rb_receiving",
+      "promoted": true,
+      "samples": 1476,
+      "target": 60
+    },
+    {
+      "baseline_brier": 0.03166490442612592,
+      "brier": 0.030303619943732558,
+      "kind": "rb_receiving",
+      "promoted": true,
+      "regular_brier": 0.030443898469633662,
+      "role_blind_brier": 0.030522079669157643,
+      "samples": 918,
+      "target": "role_threshold_60"
+    }
+  ],
+  "version": "player-extensions:82e873db9f8027ca",
+  "week": 13
+}

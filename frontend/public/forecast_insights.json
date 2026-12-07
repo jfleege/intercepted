@@ -12456,7 +12456,7 @@
       "week": 13
     }
   ],
-  "exported_at": "2026-12-07T07:57:32.675656+00:00",
+  "exported_at": "2026-12-07T17:05:44.254704+00:00",
   "monitoring": {
     "alerts": [
       {
@@ -12499,16 +12499,6 @@
         "id": "swing:0d4c60f506234e82bce0d2d8",
         "message": "Unusual saved projection change. Review inputs and model version before relying on it.",
         "severity": "watch"
-      },
-      {
-        "id": "pipeline:research_results",
-        "message": "research_results input refresh failed; older data may have been retained.",
-        "severity": "review"
-      },
-      {
-        "id": "results_age",
-        "message": "Model performance export is more than 30 hours old or has an invalid/future timestamp.",
-        "severity": "watch"
       }
     ],
     "automatic_retraining": false,
@@ -12520,10 +12510,28 @@
       {
         "family": "touchdowns",
         "minimum": 500,
+        "samples": 3,
+        "status": "sample_building",
+        "target": "any_td",
+        "version": "13682c38443d15ba",
+        "windows": []
+      },
+      {
+        "family": "touchdowns",
+        "minimum": 500,
         "samples": 282,
         "status": "sample_building",
         "target": "any_td",
         "version": "1b2023548dbd5cee",
+        "windows": []
+      },
+      {
+        "family": "touchdowns",
+        "minimum": 500,
+        "samples": 330,
+        "status": "sample_building",
+        "target": "any_td",
+        "version": "2183374f442ea971",
         "windows": []
       },
       {
@@ -12547,6 +12555,15 @@
       {
         "family": "touchdowns",
         "minimum": 500,
+        "samples": 273,
+        "status": "sample_building",
+        "target": "any_td",
+        "version": "ab22fd798e1a5f9a",
+        "windows": []
+      },
+      {
+        "family": "touchdowns",
+        "minimum": 500,
         "samples": 3,
         "status": "sample_building",
         "target": "any_td",
@@ -12556,7 +12573,7 @@
       {
         "family": "touchdowns",
         "minimum": 500,
-        "samples": 20,
+        "samples": 274,
         "status": "sample_building",
         "target": "any_td",
         "version": "b867b3a7ba9f7a79",
@@ -12574,10 +12591,28 @@
       {
         "family": "touchdowns",
         "minimum": 500,
+        "samples": 3,
+        "status": "sample_building",
+        "target": "pass_td",
+        "version": "13682c38443d15ba",
+        "windows": []
+      },
+      {
+        "family": "touchdowns",
+        "minimum": 500,
         "samples": 22,
         "status": "sample_building",
         "target": "pass_td",
         "version": "1b2023548dbd5cee",
+        "windows": []
+      },
+      {
+        "family": "touchdowns",
+        "minimum": 500,
+        "samples": 26,
+        "status": "sample_building",
+        "target": "pass_td",
+        "version": "2183374f442ea971",
         "windows": []
       },
       {
@@ -12601,6 +12636,15 @@
       {
         "family": "touchdowns",
         "minimum": 500,
+        "samples": 22,
+        "status": "sample_building",
+        "target": "pass_td",
+        "version": "ab22fd798e1a5f9a",
+        "windows": []
+      },
+      {
+        "family": "touchdowns",
+        "minimum": 500,
         "samples": 1,
         "status": "sample_building",
         "target": "pass_td",
@@ -12610,7 +12654,7 @@
       {
         "family": "touchdowns",
         "minimum": 500,
-        "samples": 2,
+        "samples": 23,
         "status": "sample_building",
         "target": "pass_td",
         "version": "b867b3a7ba9f7a79",
@@ -12628,7 +12672,7 @@
       {
         "family": "winners",
         "minimum": 100,
-        "samples": 58,
+        "samples": 99,
         "status": "sample_building",
         "target": "winner:v4_a",
         "version": "ac161c2fa5d3",
@@ -12646,7 +12690,7 @@
       {
         "family": "winners",
         "minimum": 100,
-        "samples": 58,
+        "samples": 99,
         "status": "sample_building",
         "target": "winner:v4_qb_plus",
         "version": "ac161c2fa5d3",
@@ -12664,7 +12708,7 @@
       {
         "family": "winners",
         "minimum": 100,
-        "samples": 58,
+        "samples": 99,
         "status": "sample_building",
         "target": "winner:v5_boosted",
         "version": "ac161c2fa5d3",
@@ -12673,14 +12717,14 @@
       {
         "family": "winners",
         "minimum": 100,
-        "samples": 58,
+        "samples": 99,
         "status": "sample_building",
         "target": "winner:v5_qb_plus",
         "version": "ac161c2fa5d3",
         "windows": []
       }
     ],
-    "checked_at": "2026-12-07T07:57:32.675656+00:00",
+    "checked_at": "2026-12-07T17:05:44.254704+00:00",
     "policy": {
       "automatic_retraining": false,
       "calibration_gap": 0.1,
@@ -12720,7 +12764,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NE",
       "usage": {
@@ -12753,7 +12797,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NE",
       "usage": {
@@ -12819,7 +12863,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "BUF",
       "usage": {
@@ -12852,7 +12896,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "BUF",
       "usage": {
@@ -12885,7 +12929,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "BUF",
       "usage": {
@@ -12918,7 +12962,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "BUF",
       "usage": {
@@ -12951,7 +12995,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "BUF",
       "usage": {
@@ -12984,7 +13028,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NE",
       "usage": {
@@ -13017,7 +13061,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "BUF",
       "usage": {
@@ -13083,7 +13127,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NE",
       "usage": {
@@ -13116,7 +13160,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "BUF",
       "usage": {
@@ -13149,7 +13193,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "BUF",
       "usage": {
@@ -13182,7 +13226,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "BUF",
       "usage": {
@@ -13215,7 +13259,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NE",
       "usage": {
@@ -13248,7 +13292,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NE",
       "usage": {
@@ -13281,7 +13325,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NE",
       "usage": {
@@ -13314,7 +13358,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NE",
       "usage": {
@@ -13347,7 +13391,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "BUF",
       "usage": {
@@ -13380,7 +13424,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "BUF",
       "usage": {
@@ -13446,7 +13490,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NE",
       "usage": {
@@ -13479,7 +13523,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "BUF",
       "usage": {
@@ -13512,7 +13556,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "BUF",
       "usage": {
@@ -13545,7 +13589,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NE",
       "usage": {
@@ -13578,7 +13622,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "BUF",
       "usage": {
@@ -13611,7 +13655,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "BUF",
       "usage": {
@@ -13644,7 +13688,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NE",
       "usage": {
@@ -13677,7 +13721,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NE",
       "usage": {
@@ -13710,7 +13754,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NE",
       "usage": {
@@ -13743,7 +13787,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NE",
       "usage": {
@@ -13776,7 +13820,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NE",
       "usage": {
@@ -13842,7 +13886,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NE",
       "usage": {
@@ -13875,7 +13919,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "BUF",
       "usage": {
@@ -13908,7 +13952,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "MIN",
       "usage": {
@@ -13941,7 +13985,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CAR",
       "usage": {
@@ -13974,7 +14018,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "MIN",
       "usage": {
@@ -14007,7 +14051,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "MIN",
       "usage": {
@@ -14073,7 +14117,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "MIN",
       "usage": {
@@ -14106,7 +14150,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "MIN",
       "usage": {
@@ -14139,7 +14183,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "MIN",
       "usage": {
@@ -14238,7 +14282,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "MIN",
       "usage": {
@@ -14271,7 +14315,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "MIN",
       "usage": {
@@ -14304,7 +14348,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CAR",
       "usage": {
@@ -14337,7 +14381,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CAR",
       "usage": {
@@ -14370,7 +14414,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CAR",
       "usage": {
@@ -14403,7 +14447,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "MIN",
       "usage": {
@@ -14436,7 +14480,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CAR",
       "usage": {
@@ -14469,7 +14513,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CAR",
       "usage": {
@@ -14502,7 +14546,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CAR",
       "usage": {
@@ -14535,7 +14579,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "MIN",
       "usage": {
@@ -14568,7 +14612,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CAR",
       "usage": {
@@ -14601,7 +14645,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CAR",
       "usage": {
@@ -14634,7 +14678,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CAR",
       "usage": {
@@ -14667,7 +14711,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CAR",
       "usage": {
@@ -14700,7 +14744,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "MIN",
       "usage": {
@@ -14733,7 +14777,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CAR",
       "usage": {
@@ -14766,7 +14810,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "MIN",
       "usage": {
@@ -14799,7 +14843,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CAR",
       "usage": {
@@ -14832,7 +14876,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "MIN",
       "usage": {
@@ -14931,7 +14975,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CAR",
       "usage": {
@@ -14964,7 +15008,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "MIN",
       "usage": {
@@ -14997,7 +15041,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "MIN",
       "usage": {
@@ -15030,7 +15074,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "MIN",
       "usage": {
@@ -15063,7 +15107,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CAR",
       "usage": {
@@ -15129,7 +15173,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "MIN",
       "usage": {
@@ -15162,7 +15206,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CIN",
       "usage": {
@@ -15195,7 +15239,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CLE",
       "usage": {
@@ -15228,7 +15272,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CIN",
       "usage": {
@@ -15261,7 +15305,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CIN",
       "usage": {
@@ -15294,7 +15338,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CIN",
       "usage": {
@@ -15327,7 +15371,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CLE",
       "usage": {
@@ -15360,7 +15404,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CIN",
       "usage": {
@@ -15393,7 +15437,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CIN",
       "usage": {
@@ -15426,7 +15470,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CLE",
       "usage": {
@@ -15459,7 +15503,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CIN",
       "usage": {
@@ -15492,7 +15536,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CLE",
       "usage": {
@@ -15525,7 +15569,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CIN",
       "usage": {
@@ -15558,7 +15602,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CIN",
       "usage": {
@@ -15591,7 +15635,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CLE",
       "usage": {
@@ -15657,7 +15701,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CIN",
       "usage": {
@@ -15690,7 +15734,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CIN",
       "usage": {
@@ -15723,7 +15767,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CLE",
       "usage": {
@@ -15756,7 +15800,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CLE",
       "usage": {
@@ -15789,7 +15833,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CIN",
       "usage": {
@@ -15822,7 +15866,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CLE",
       "usage": {
@@ -15888,7 +15932,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CLE",
       "usage": {
@@ -15921,7 +15965,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CLE",
       "usage": {
@@ -15954,7 +15998,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CLE",
       "usage": {
@@ -15987,7 +16031,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CLE",
       "usage": {
@@ -16020,7 +16064,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CIN",
       "usage": {
@@ -16053,7 +16097,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CLE",
       "usage": {
@@ -16086,7 +16130,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CIN",
       "usage": {
@@ -16119,7 +16163,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CIN",
       "usage": {
@@ -16152,7 +16196,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CLE",
       "usage": {
@@ -16185,7 +16229,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CLE",
       "usage": {
@@ -16218,7 +16262,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "listed_first_unit",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "DAL",
       "usage": {
@@ -16259,7 +16303,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "listed_reserve",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "SEA",
       "usage": {
@@ -16282,7 +16326,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-07T03:19:28.023110+00:00",
+        "observed_at": "2026-12-07T17:05:42.637047+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -16301,7 +16345,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "listed_reserve",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "SEA",
       "usage": {
@@ -16342,7 +16386,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "listed_first_unit",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "SEA",
       "usage": {
@@ -16383,7 +16427,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "listed_reserve",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "SEA",
       "usage": {
@@ -16424,7 +16468,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "listed_first_unit",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "DAL",
       "usage": {
@@ -16465,7 +16509,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "listed_first_unit",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "DAL",
       "usage": {
@@ -16506,7 +16550,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "listed_reserve",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "DAL",
       "usage": {
@@ -16547,7 +16591,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "listed_reserve",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "SEA",
       "usage": {
@@ -16588,7 +16632,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "listed_reserve",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "DAL",
       "usage": {
@@ -16629,7 +16673,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "listed_reserve",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "DAL",
       "usage": {
@@ -16695,7 +16739,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "listed_reserve",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "SEA",
       "usage": {
@@ -16736,7 +16780,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "listed_reserve",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "SEA",
       "usage": {
@@ -16759,7 +16803,7 @@
       "availability": {
         "blocked": true,
         "injury": "Toe",
-        "observed_at": "2026-12-07T03:19:28.023110+00:00",
+        "observed_at": "2026-12-07T17:05:42.637047+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -16778,7 +16822,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "listed_reserve",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "DAL",
       "usage": {
@@ -16801,7 +16845,7 @@
       "availability": {
         "blocked": true,
         "injury": "Knee, Ankle",
-        "observed_at": "2026-12-07T03:19:28.023110+00:00",
+        "observed_at": "2026-12-07T17:05:42.637047+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -16820,7 +16864,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "listed_first_unit",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "DAL",
       "usage": {
@@ -16917,7 +16961,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-07T03:19:28.023110+00:00",
+        "observed_at": "2026-12-07T17:05:42.637047+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -16936,7 +16980,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "listed_first_unit",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "SEA",
       "usage": {
@@ -16977,7 +17021,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "listed_reserve",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "DAL",
       "usage": {
@@ -17059,7 +17103,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "listed_reserve",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "SEA",
       "usage": {
@@ -17082,7 +17126,7 @@
       "availability": {
         "blocked": true,
         "injury": "Ankle",
-        "observed_at": "2026-12-07T03:19:28.023110+00:00",
+        "observed_at": "2026-12-07T17:05:42.637047+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -17101,7 +17145,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "listed_reserve",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "DAL",
       "usage": {
@@ -17124,7 +17168,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-07T03:19:28.023110+00:00",
+        "observed_at": "2026-12-07T17:05:42.637047+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -17143,7 +17187,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "listed_first_unit",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "SEA",
       "usage": {
@@ -17184,7 +17228,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "listed_reserve",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "SEA",
       "usage": {
@@ -17225,7 +17269,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "listed_reserve",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "DAL",
       "usage": {
@@ -17266,7 +17310,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "listed_reserve",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "DAL",
       "usage": {
@@ -17307,7 +17351,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "listed_first_unit",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "SEA",
       "usage": {
@@ -17381,7 +17425,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "listed_reserve",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "SEA",
       "usage": {
@@ -17422,7 +17466,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "listed_reserve",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "SEA",
       "usage": {
@@ -17437,7 +17481,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-07T03:19:28.023110+00:00",
+        "observed_at": "2026-12-07T17:05:42.637047+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -17456,7 +17500,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "listed_reserve",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "DAL",
       "usage": {
@@ -17512,7 +17556,7 @@
       "availability": {
         "blocked": true,
         "injury": "Knee",
-        "observed_at": "2026-12-07T03:19:28.023110+00:00",
+        "observed_at": "2026-12-07T17:05:42.637047+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -17531,7 +17575,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "listed_reserve",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "SEA",
       "usage": {
@@ -17572,7 +17616,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "DET",
       "usage": {
@@ -17605,7 +17649,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "ATL",
       "usage": {
@@ -17638,7 +17682,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "DET",
       "usage": {
@@ -17704,7 +17748,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "DET",
       "usage": {
@@ -17737,7 +17781,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "DET",
       "usage": {
@@ -17770,7 +17814,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "ATL",
       "usage": {
@@ -17803,7 +17847,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "DET",
       "usage": {
@@ -17869,7 +17913,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "ATL",
       "usage": {
@@ -17902,7 +17946,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "ATL",
       "usage": {
@@ -17935,7 +17979,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "DET",
       "usage": {
@@ -17968,7 +18012,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "ATL",
       "usage": {
@@ -18001,7 +18045,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "DET",
       "usage": {
@@ -18034,7 +18078,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "ATL",
       "usage": {
@@ -18067,7 +18111,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "ATL",
       "usage": {
@@ -18100,7 +18144,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "DET",
       "usage": {
@@ -18133,7 +18177,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "ATL",
       "usage": {
@@ -18166,7 +18210,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "DET",
       "usage": {
@@ -18199,7 +18243,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "ATL",
       "usage": {
@@ -18232,7 +18276,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "ATL",
       "usage": {
@@ -18265,7 +18309,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "ATL",
       "usage": {
@@ -18298,7 +18342,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "DET",
       "usage": {
@@ -18331,7 +18375,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "DET",
       "usage": {
@@ -18364,7 +18408,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "DET",
       "usage": {
@@ -18397,7 +18441,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "DET",
       "usage": {
@@ -18463,7 +18507,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "ATL",
       "usage": {
@@ -18529,7 +18573,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "ATL",
       "usage": {
@@ -18562,7 +18606,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "DET",
       "usage": {
@@ -18595,7 +18639,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "ATL",
       "usage": {
@@ -18628,7 +18672,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "ATL",
       "usage": {
@@ -18661,7 +18705,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "ATL",
       "usage": {
@@ -18694,7 +18738,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "GB",
       "usage": {
@@ -18727,7 +18771,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "GB",
       "usage": {
@@ -18760,7 +18804,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NO",
       "usage": {
@@ -18793,7 +18837,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NO",
       "usage": {
@@ -18826,7 +18870,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "GB",
       "usage": {
@@ -18859,7 +18903,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NO",
       "usage": {
@@ -18892,7 +18936,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "GB",
       "usage": {
@@ -18925,7 +18969,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NO",
       "usage": {
@@ -18958,7 +19002,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "GB",
       "usage": {
@@ -19024,7 +19068,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NO",
       "usage": {
@@ -19090,7 +19134,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "GB",
       "usage": {
@@ -19156,7 +19200,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "GB",
       "usage": {
@@ -19222,7 +19266,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "GB",
       "usage": {
@@ -19288,7 +19332,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "GB",
       "usage": {
@@ -19321,7 +19365,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "GB",
       "usage": {
@@ -19354,7 +19398,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NO",
       "usage": {
@@ -19387,7 +19431,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NO",
       "usage": {
@@ -19420,7 +19464,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NO",
       "usage": {
@@ -19486,7 +19530,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "GB",
       "usage": {
@@ -19519,7 +19563,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "GB",
       "usage": {
@@ -19552,7 +19596,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "GB",
       "usage": {
@@ -19618,7 +19662,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "GB",
       "usage": {
@@ -19651,7 +19695,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "GB",
       "usage": {
@@ -19684,7 +19728,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NO",
       "usage": {
@@ -19717,7 +19761,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "GB",
       "usage": {
@@ -19750,7 +19794,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NO",
       "usage": {
@@ -19783,7 +19827,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NO",
       "usage": {
@@ -19816,7 +19860,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NO",
       "usage": {
@@ -19849,7 +19893,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NO",
       "usage": {
@@ -19882,7 +19926,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NO",
       "usage": {
@@ -19948,7 +19992,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "PIT",
       "usage": {
@@ -20014,7 +20058,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "HOU",
       "usage": {
@@ -20047,7 +20091,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "PIT",
       "usage": {
@@ -20080,7 +20124,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "HOU",
       "usage": {
@@ -20113,7 +20157,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "PIT",
       "usage": {
@@ -20146,7 +20190,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "PIT",
       "usage": {
@@ -20179,7 +20223,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "HOU",
       "usage": {
@@ -20212,7 +20256,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "PIT",
       "usage": {
@@ -20245,7 +20289,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "PIT",
       "usage": {
@@ -20278,7 +20322,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "HOU",
       "usage": {
@@ -20311,7 +20355,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "HOU",
       "usage": {
@@ -20377,7 +20421,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "PIT",
       "usage": {
@@ -20410,7 +20454,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "PIT",
       "usage": {
@@ -20443,7 +20487,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "HOU",
       "usage": {
@@ -20476,7 +20520,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "PIT",
       "usage": {
@@ -20542,7 +20586,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "PIT",
       "usage": {
@@ -20575,7 +20619,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "HOU",
       "usage": {
@@ -20608,7 +20652,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "PIT",
       "usage": {
@@ -20641,7 +20685,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "HOU",
       "usage": {
@@ -20674,7 +20718,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "HOU",
       "usage": {
@@ -20707,7 +20751,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "HOU",
       "usage": {
@@ -20740,7 +20784,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "HOU",
       "usage": {
@@ -20773,7 +20817,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "HOU",
       "usage": {
@@ -20806,7 +20850,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "HOU",
       "usage": {
@@ -20872,7 +20916,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "HOU",
       "usage": {
@@ -20905,7 +20949,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "PIT",
       "usage": {
@@ -20938,7 +20982,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "HOU",
       "usage": {
@@ -20971,7 +21015,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "HOU",
       "usage": {
@@ -21004,7 +21048,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "HOU",
       "usage": {
@@ -21037,7 +21081,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "PIT",
       "usage": {
@@ -21070,7 +21114,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "PIT",
       "usage": {
@@ -21136,7 +21180,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "HOU",
       "usage": {
@@ -21169,7 +21213,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "PIT",
       "usage": {
@@ -21202,7 +21246,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "PIT",
       "usage": {
@@ -21235,7 +21279,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CHI",
       "usage": {
@@ -21268,7 +21312,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "JAX",
       "usage": {
@@ -21301,7 +21345,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CHI",
       "usage": {
@@ -21367,7 +21411,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "JAX",
       "usage": {
@@ -21400,7 +21444,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CHI",
       "usage": {
@@ -21433,7 +21477,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CHI",
       "usage": {
@@ -21466,7 +21510,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CHI",
       "usage": {
@@ -21499,7 +21543,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CHI",
       "usage": {
@@ -21532,7 +21576,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "JAX",
       "usage": {
@@ -21598,7 +21642,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "JAX",
       "usage": {
@@ -21664,7 +21708,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CHI",
       "usage": {
@@ -21697,7 +21741,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CHI",
       "usage": {
@@ -21730,7 +21774,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "JAX",
       "usage": {
@@ -21763,7 +21807,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "JAX",
       "usage": {
@@ -21796,7 +21840,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "JAX",
       "usage": {
@@ -21829,7 +21873,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CHI",
       "usage": {
@@ -21862,7 +21906,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "JAX",
       "usage": {
@@ -21895,7 +21939,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CHI",
       "usage": {
@@ -21928,7 +21972,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CHI",
       "usage": {
@@ -21961,7 +22005,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CHI",
       "usage": {
@@ -21994,7 +22038,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "JAX",
       "usage": {
@@ -22027,7 +22071,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CHI",
       "usage": {
@@ -22060,7 +22104,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "JAX",
       "usage": {
@@ -22093,7 +22137,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CHI",
       "usage": {
@@ -22126,7 +22170,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "JAX",
       "usage": {
@@ -22159,7 +22203,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CHI",
       "usage": {
@@ -22192,7 +22236,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CHI",
       "usage": {
@@ -22225,7 +22269,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "JAX",
       "usage": {
@@ -22258,7 +22302,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "JAX",
       "usage": {
@@ -22291,7 +22335,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "JAX",
       "usage": {
@@ -22324,7 +22368,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "JAX",
       "usage": {
@@ -22357,7 +22401,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "CHI",
       "usage": {
@@ -22390,7 +22434,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "LA",
       "usage": {
@@ -22423,7 +22467,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "KC",
       "usage": {
@@ -22456,7 +22500,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "LA",
       "usage": {
@@ -22489,7 +22533,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "LA",
       "usage": {
@@ -22522,7 +22566,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "KC",
       "usage": {
@@ -22621,7 +22665,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "LA",
       "usage": {
@@ -22654,7 +22698,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "KC",
       "usage": {
@@ -22687,7 +22731,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "LA",
       "usage": {
@@ -22720,7 +22764,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "KC",
       "usage": {
@@ -22753,7 +22797,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "LA",
       "usage": {
@@ -22786,7 +22830,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "LA",
       "usage": {
@@ -22819,7 +22863,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "KC",
       "usage": {
@@ -22852,7 +22896,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "KC",
       "usage": {
@@ -22885,7 +22929,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "LA",
       "usage": {
@@ -22951,7 +22995,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "KC",
       "usage": {
@@ -22984,7 +23028,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "KC",
       "usage": {
@@ -23017,7 +23061,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "LA",
       "usage": {
@@ -23050,7 +23094,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "LA",
       "usage": {
@@ -23083,7 +23127,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "LA",
       "usage": {
@@ -23116,7 +23160,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "LA",
       "usage": {
@@ -23149,7 +23193,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "LA",
       "usage": {
@@ -23182,7 +23226,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "KC",
       "usage": {
@@ -23215,7 +23259,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "KC",
       "usage": {
@@ -23248,7 +23292,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "KC",
       "usage": {
@@ -23281,7 +23325,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "KC",
       "usage": {
@@ -23347,7 +23391,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "LA",
       "usage": {
@@ -23380,7 +23424,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "LA",
       "usage": {
@@ -23413,7 +23457,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "KC",
       "usage": {
@@ -23446,7 +23490,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "LA",
       "usage": {
@@ -23479,7 +23523,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "KC",
       "usage": {
@@ -23512,7 +23556,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "KC",
       "usage": {
@@ -23578,7 +23622,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "KC",
       "usage": {
@@ -23611,7 +23655,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "LA",
       "usage": {
@@ -23644,7 +23688,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "LA",
       "usage": {
@@ -23677,7 +23721,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "LAC",
       "usage": {
@@ -23710,7 +23754,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "TB",
       "usage": {
@@ -23776,7 +23820,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "TB",
       "usage": {
@@ -23842,7 +23886,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "LAC",
       "usage": {
@@ -23875,7 +23919,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "TB",
       "usage": {
@@ -23908,7 +23952,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "TB",
       "usage": {
@@ -23941,7 +23985,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "LAC",
       "usage": {
@@ -23974,7 +24018,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "TB",
       "usage": {
@@ -24007,7 +24051,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "LAC",
       "usage": {
@@ -24040,7 +24084,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "LAC",
       "usage": {
@@ -24073,7 +24117,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "LAC",
       "usage": {
@@ -24139,7 +24183,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "TB",
       "usage": {
@@ -24172,7 +24216,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "TB",
       "usage": {
@@ -24205,7 +24249,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "TB",
       "usage": {
@@ -24238,7 +24282,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "LAC",
       "usage": {
@@ -24304,7 +24348,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "TB",
       "usage": {
@@ -24337,7 +24381,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "TB",
       "usage": {
@@ -24370,7 +24414,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "LAC",
       "usage": {
@@ -24403,7 +24447,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "TB",
       "usage": {
@@ -24436,7 +24480,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "LAC",
       "usage": {
@@ -24469,7 +24513,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "LAC",
       "usage": {
@@ -24502,7 +24546,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "TB",
       "usage": {
@@ -24535,7 +24579,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "LAC",
       "usage": {
@@ -24601,7 +24645,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "TB",
       "usage": {
@@ -24634,7 +24678,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "LAC",
       "usage": {
@@ -24667,7 +24711,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "LAC",
       "usage": {
@@ -24700,7 +24744,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "LAC",
       "usage": {
@@ -24733,7 +24777,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "TB",
       "usage": {
@@ -24766,7 +24810,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "TB",
       "usage": {
@@ -24799,7 +24843,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "TB",
       "usage": {
@@ -24832,7 +24876,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "LAC",
       "usage": {
@@ -24865,7 +24909,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "DEN",
       "usage": {
@@ -24898,7 +24942,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "DEN",
       "usage": {
@@ -24931,7 +24975,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "DEN",
       "usage": {
@@ -24997,7 +25041,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "MIA",
       "usage": {
@@ -25030,7 +25074,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "DEN",
       "usage": {
@@ -25063,7 +25107,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "DEN",
       "usage": {
@@ -25096,7 +25140,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "DEN",
       "usage": {
@@ -25129,7 +25173,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "MIA",
       "usage": {
@@ -25162,7 +25206,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "MIA",
       "usage": {
@@ -25195,7 +25239,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "MIA",
       "usage": {
@@ -25228,7 +25272,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "MIA",
       "usage": {
@@ -25261,7 +25305,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "DEN",
       "usage": {
@@ -25360,7 +25404,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "DEN",
       "usage": {
@@ -25393,7 +25437,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "MIA",
       "usage": {
@@ -25459,7 +25503,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "DEN",
       "usage": {
@@ -25492,7 +25536,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "DEN",
       "usage": {
@@ -25525,7 +25569,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "MIA",
       "usage": {
@@ -25558,7 +25602,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "MIA",
       "usage": {
@@ -25591,7 +25635,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "MIA",
       "usage": {
@@ -25624,7 +25668,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "DEN",
       "usage": {
@@ -25657,7 +25701,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "MIA",
       "usage": {
@@ -25690,7 +25734,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "DEN",
       "usage": {
@@ -25723,7 +25767,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "MIA",
       "usage": {
@@ -25822,7 +25866,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "DEN",
       "usage": {
@@ -25855,7 +25899,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "MIA",
       "usage": {
@@ -25888,7 +25932,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "MIA",
       "usage": {
@@ -25921,7 +25965,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "MIA",
       "usage": {
@@ -25954,7 +25998,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "MIA",
       "usage": {
@@ -25987,7 +26031,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "MIA",
       "usage": {
@@ -26020,7 +26064,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "ARI",
       "usage": {
@@ -26086,7 +26130,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "PHI",
       "usage": {
@@ -26119,7 +26163,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "PHI",
       "usage": {
@@ -26152,7 +26196,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "ARI",
       "usage": {
@@ -26218,7 +26262,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "PHI",
       "usage": {
@@ -26251,7 +26295,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "PHI",
       "usage": {
@@ -26284,7 +26328,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "ARI",
       "usage": {
@@ -26383,7 +26427,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "PHI",
       "usage": {
@@ -26482,7 +26526,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "ARI",
       "usage": {
@@ -26515,7 +26559,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "PHI",
       "usage": {
@@ -26548,7 +26592,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "PHI",
       "usage": {
@@ -26581,7 +26625,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "ARI",
       "usage": {
@@ -26614,7 +26658,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "PHI",
       "usage": {
@@ -26647,7 +26691,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "PHI",
       "usage": {
@@ -26680,7 +26724,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "ARI",
       "usage": {
@@ -26746,7 +26790,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "ARI",
       "usage": {
@@ -26779,7 +26823,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "ARI",
       "usage": {
@@ -26812,7 +26856,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "ARI",
       "usage": {
@@ -26845,7 +26889,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "PHI",
       "usage": {
@@ -26878,7 +26922,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "ARI",
       "usage": {
@@ -26911,7 +26955,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "PHI",
       "usage": {
@@ -26977,7 +27021,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "PHI",
       "usage": {
@@ -27010,7 +27054,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "ARI",
       "usage": {
@@ -27043,7 +27087,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "ARI",
       "usage": {
@@ -27076,7 +27120,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "ARI",
       "usage": {
@@ -27142,7 +27186,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "PHI",
       "usage": {
@@ -27175,7 +27219,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "ARI",
       "usage": {
@@ -27208,7 +27252,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "PHI",
       "usage": {
@@ -27241,7 +27285,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "PHI",
       "usage": {
@@ -27307,7 +27351,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "PHI",
       "usage": {
@@ -27340,7 +27384,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "ARI",
       "usage": {
@@ -27373,7 +27417,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "ARI",
       "usage": {
@@ -27406,7 +27450,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "ARI",
       "usage": {
@@ -27439,7 +27483,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "PHI",
       "usage": {
@@ -27472,7 +27516,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "ARI",
       "usage": {
@@ -27505,7 +27549,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "SF",
       "usage": {
@@ -27604,7 +27648,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "SF",
       "usage": {
@@ -27637,7 +27681,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NYG",
       "usage": {
@@ -27670,7 +27714,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NYG",
       "usage": {
@@ -27703,7 +27747,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "SF",
       "usage": {
@@ -27736,7 +27780,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "SF",
       "usage": {
@@ -27769,7 +27813,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "SF",
       "usage": {
@@ -27835,7 +27879,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NYG",
       "usage": {
@@ -27901,7 +27945,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NYG",
       "usage": {
@@ -27934,7 +27978,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "SF",
       "usage": {
@@ -27967,7 +28011,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NYG",
       "usage": {
@@ -28000,7 +28044,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "SF",
       "usage": {
@@ -28066,7 +28110,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "SF",
       "usage": {
@@ -28099,7 +28143,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "SF",
       "usage": {
@@ -28132,7 +28176,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NYG",
       "usage": {
@@ -28165,7 +28209,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NYG",
       "usage": {
@@ -28231,7 +28275,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "SF",
       "usage": {
@@ -28264,7 +28308,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NYG",
       "usage": {
@@ -28297,7 +28341,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NYG",
       "usage": {
@@ -28330,7 +28374,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "SF",
       "usage": {
@@ -28363,7 +28407,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NYG",
       "usage": {
@@ -28396,7 +28440,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NYG",
       "usage": {
@@ -28429,7 +28473,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NYG",
       "usage": {
@@ -28462,7 +28506,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "SF",
       "usage": {
@@ -28495,7 +28539,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "SF",
       "usage": {
@@ -28528,7 +28572,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NYG",
       "usage": {
@@ -28594,7 +28638,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NYG",
       "usage": {
@@ -28627,7 +28671,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NYG",
       "usage": {
@@ -28660,7 +28704,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "NYG",
       "usage": {
@@ -28693,7 +28737,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "SF",
       "usage": {
@@ -28759,7 +28803,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "WAS",
       "usage": {
@@ -28792,7 +28836,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "WAS",
       "usage": {
@@ -28825,7 +28869,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "WAS",
       "usage": {
@@ -28858,7 +28902,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "WAS",
       "usage": {
@@ -28891,7 +28935,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "TEN",
       "usage": {
@@ -28924,7 +28968,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "TEN",
       "usage": {
@@ -28990,7 +29034,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "WAS",
       "usage": {
@@ -29023,7 +29067,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "WAS",
       "usage": {
@@ -29056,7 +29100,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "WAS",
       "usage": {
@@ -29089,7 +29133,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "WAS",
       "usage": {
@@ -29122,7 +29166,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "TEN",
       "usage": {
@@ -29188,7 +29232,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "WAS",
       "usage": {
@@ -29221,7 +29265,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "TEN",
       "usage": {
@@ -29254,7 +29298,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "WAS",
       "usage": {
@@ -29287,7 +29331,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "WAS",
       "usage": {
@@ -29320,7 +29364,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "TEN",
       "usage": {
@@ -29353,7 +29397,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "TEN",
       "usage": {
@@ -29386,7 +29430,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "TEN",
       "usage": {
@@ -29419,7 +29463,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "WAS",
       "usage": {
@@ -29452,7 +29496,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "TEN",
       "usage": {
@@ -29485,7 +29529,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "WAS",
       "usage": {
@@ -29518,7 +29562,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "WAS",
       "usage": {
@@ -29551,7 +29595,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "WAS",
       "usage": {
@@ -29584,7 +29628,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "WAS",
       "usage": {
@@ -29617,7 +29661,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "TEN",
       "usage": {
@@ -29683,7 +29727,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "WAS",
       "usage": {
@@ -29716,7 +29760,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "TEN",
       "usage": {
@@ -29749,7 +29793,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "TEN",
       "usage": {
@@ -29782,7 +29826,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "TEN",
       "usage": {
@@ -29815,7 +29859,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "TEN",
       "usage": {
@@ -29848,7 +29892,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "TEN",
       "usage": {
@@ -29881,7 +29925,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "WAS",
       "usage": {
@@ -29914,7 +29958,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "WAS",
       "usage": {
@@ -29980,7 +30024,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "WAS",
       "usage": {
@@ -30013,7 +30057,7 @@
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
         "status": "unknown",
-        "updated_at": "2026-12-06T07:01:03Z"
+        "updated_at": "2026-12-07T07:01:05Z"
       },
       "team": "TEN",
       "usage": {
@@ -30030,25 +30074,25 @@
   "season": 2026,
   "sources": {
     "depth_charts": {
-      "latest_report_at": "2026-12-06T07:01:03Z",
-      "observed_at": "2026-12-07T03:19:28.261072+00:00",
-      "rows": 2420,
+      "latest_report_at": "2026-12-07T07:01:05Z",
+      "observed_at": "2026-12-07T17:05:42.818391+00:00",
+      "rows": 2434,
       "status": "available"
     },
     "espn_injuries": {
-      "observed_at": "2026-12-07T03:19:29.181856+00:00",
-      "rows": 53,
+      "observed_at": "2026-12-07T17:05:44.233413+00:00",
+      "rows": 41,
       "source": "https://www.espn.com/nfl/injuries",
       "status": "available"
     },
     "injuries": {
       "latest_report_at": null,
-      "observed_at": "2026-12-07T03:19:28.261072+00:00",
+      "observed_at": "2026-12-07T17:05:42.818391+00:00",
       "rows": 4182,
       "status": "available"
     },
     "nfl_weekly_injuries": {
-      "observed_at": "2026-12-07T03:19:28.023110+00:00",
+      "observed_at": "2026-12-07T17:05:42.637047+00:00",
       "rows": 348,
       "source": "https://www.nfl.com/injuries/league/2026/REG13",
       "status": "available"

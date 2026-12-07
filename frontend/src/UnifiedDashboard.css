@@ -61,7 +61,7 @@
   position:absolute; inset:0 auto 0 -.13em; width:max-content;
   font:italic 800 clamp(84px,31cqi,218px)/1 var(--font-headline);
 }
-.dashboard-shell .ud-wheel-mark + .ud-wheel-mark { inset:0 -.10em 0 auto; }
+.dashboard-shell .ud-wheel-mark + .ud-wheel-mark { inset:0 calc(-.10em + clamp(3px, 6cqi - 12px, 24px)) 0 auto; }
 .dashboard-shell .ud-wheel-mark b {
   display:block; margin-top:12px; font:inherit; opacity:.52; letter-spacing:-.035em;
 }

@@ -1,4 +1,5 @@
 """Grade original pregame research snapshots; monitor errors without retraining."""
+import argparse
 import json
 import math
 import subprocess
@@ -52,7 +53,7 @@ def eligible(payload, game, observed):
         return False, 'Incomplete model or timestamp evidence'
 
 
-def extract(payload, identity, observed, schedules):
+def extract(payload, identity, observed, schedules, preserved_snapshots=()):
     records=[]
     for game_id, game in payload.get('games', {}).items():
         valid, reason = eligible(payload, game, observed)
@@ -61,8 +62,13 @@ def extract(payload, identity, observed, schedules):
             raise ValueError(f'Missing schedule for research snapshot {game_id}')
         if (source['season'], source['week']) != (payload['season'], payload['week']):
             raise ValueError('Research slate does not match schedule')
-        if not kickoff(source) or stamp(kickoff(source)) != stamp(game['kickoff']):
-            valid,reason=False,'Saved and current schedule kickoff differ'
+        current_kickoff = kickoff(source)
+        if not current_kickoff or stamp(current_kickoff) != stamp(game['kickoff']):
+            # An already verified snapshot remains pregame if both the archived
+            # and revised kickoff follow the saved observation for the same game.
+            if not (valid and (game_id, identity) in preserved_snapshots and current_kickoff
+                    and stamp(observed['observed_at']) < stamp(current_kickoff)):
+                valid,reason=False,'Saved and current schedule kickoff differ'
         home,away=team_name(source['home_team']),team_name(source['away_team'])
         score=game.get('scoring',{})
         if score.get('home',{}).get('team') != home or score.get('away',{}).get('team') != away:
@@ -104,12 +110,28 @@ def extract(payload, identity, observed, schedules):
     return records
 
 
-def choose(records):
+def record_identity(record):
+    return (record['game_id'], record['family'], record['target'], record['subject'])
+
+
+def choose(records, prior=None):
     frozen={}
+    originals = {record_identity(r): r for r in (prior or {}).values() if r['eligibility']=='verified'}
     for r in sorted(records,key=lambda r:(stamp(r['saved_at']),r['snapshot_id'])):
-        key=(r['game_id'],r['family'],r['target'],r['subject'])
+        key=record_identity(r)
+        original = originals.get(key)
+        if original:
+            if r['eligibility']!='verified' or r['snapshot_id']!=original['snapshot_id']:
+                continue
+            # Regrade the exact archived projection; reject inconsistencies in the saved evidence.
+            immutable = ('version', 'kickoff', 'saved_at', 'generated_at', 'prediction', 'baseline', 'range')
+            if any(r.get(field)!=original.get(field) for field in immutable):
+                raise ValueError(f'Previously verified research evidence changed for {key}; retaining prior export')
         if key not in frozen or (frozen[key]['eligibility']!='verified' and r['eligibility']=='verified'):
             frozen[key]=r
+    missing = originals.keys() - frozen.keys()
+    if missing:
+        raise ValueError(f'Previously verified research snapshot unavailable for {min(missing)}; retaining prior export')
     return list(frozen.values())
 
 
@@ -194,17 +216,44 @@ def health(rows, family, mixed=False):
     return {**base,'status':status,'reason':reason}
 
 
+def descriptive_trend(graded, rows):
+    """Compare distinct periods of one weight version independently of the review gate."""
+    weeks = defaultdict(list)
+    for row in graded:
+        if 'season' in row and 'week' in row:
+            weeks[(row['season'], row['week'])].append(row)
+    unit = 'week'
+    periods = weeks
+    if len(weeks) <= 1:
+        unit = 'date'
+        periods = defaultdict(list)
+        for row in graded:
+            periods[row['date']].append(row)
+    pending = {r['date'] if unit == 'date' else (r['season'], r['week']) for r in rows if r['status']=='pending'}
+    points = []
+    for key, batch in sorted(periods.items(), reverse=True)[:2]:
+        label = f'{key[0]} week {key[1]}' if unit == 'week' else key
+        points.append(dict(period=label, error=mean(r['loss'] for r in batch),
+                           samples=len(batch), games=len({r['game_id'] for r in batch}), partial=key in pending))
+    return points
+
+
 def summarize(rows, family, version):
     graded=sorted([r for r in rows if r['status']=='graded'],key=lambda r:(r.get('kickoff') or r['date'],r['game_id'],r['subject']))
     paired=[r for r in graded if r.get('baseline_loss') is not None]
     ranges=[r for r in graded if r.get('inside_range') is not None]
     versions=sorted({r['version'] for r in rows})
     avg=lambda rs,k:mean(r[k] for r in rs) if rs else None
+    def latest_week(source):
+        periods = [(r['season'], r['week']) for r in source if 'season' in r and 'week' in r]
+        return list(max(periods)) if periods else None
     trend=[];loss=0
     for i,r in enumerate(graded):
         loss+=r['loss'];trend.append({'n':i+1,'label':r['label'],'date':r['date'],'loss':loss/(i+1),'prediction':r['prediction'],'actual':r['actual']})
     return {'family':family,'target':rows[0]['target'],'version':version,'versions':versions,'samples':len(graded),'games':len({r['game_id'] for r in graded}),
-            'counts':{state:sum(r['status']==state for r in rows) for state in ['pending','missing_stats','unavailable','cancelled']},
+            'descriptive_trend':descriptive_trend(graded, rows) if version!='all' else [],
+            'latest_saved':latest_week(rows), 'latest_graded':latest_week(graded),
+            'counts':{state:sum(r['status']==state for r in rows) for state in ['pending','missing_stats','unavailable','cancelled','tie']},
             'error':avg(graded,'loss'),'baseline_error':avg(paired,'baseline_loss'),'paired_error':avg(paired,'loss'),'baseline_samples':len(paired),
             'rmse':math.sqrt(mean(r['error']**2 for r in graded)) if graded else None,
             'log_loss':mean(-(r['actual']*math.log(min(1-1e-15,max(1e-15,r['prediction'])))+(1-r['actual'])*math.log(1-min(1-1e-15,max(1e-15,r['prediction'])))) for r in graded) if graded and family in ('winners','touchdowns') else None,
@@ -229,8 +278,49 @@ def winner_records(payload):
     return records
 
 
+def winner_comparison(records, target, version):
+    """Use completed weeks for time comparisons and common finals for head-to-heads."""
+    eligible = [r for r in records if r['eligibility'] == 'verified']
+    own = {r['game_id']:r for r in eligible if r['target']==target and r['version']==version}
+    if not own:
+        return None
+    season = max(r['season'] for r in own.values())
+    by_week = defaultdict(list)
+    for r in own.values():
+        if r['season'] == season:
+            by_week[r['week']].append(r)
+    completed = sorted(w for w, rs in by_week.items()
+                       if all(r['status'] in ('graded', 'tie', 'cancelled') for r in rs)
+                       and any(r['status'] == 'graded' for r in rs))
+    latest, prior = completed[-2:], completed[-4:-2]
+    def metrics(rows):
+        if not rows:
+            return None
+        summary = summarize(rows, 'winners', version)
+        return dict(games=summary['games'], accuracy=summary['accuracy'],
+                    brier=summary['error'], log_loss=summary['log_loss'])
+    def window(weeks):
+        if len(weeks) != 2 or weeks[1] != weeks[0]+1:
+            return None
+        rows = [r for w in weeks for r in by_week[w] if r['status']=='graded']
+        return dict(season=season, weeks=weeks, **metrics(rows))
+    comparisons = []
+    for opponent in ('winner:v4_a', 'winner:v4_qb_plus', 'winner:v5_boosted'):
+        if opponent == target:
+            continue
+        paired = {r['game_id']:r for r in eligible if r['target']==opponent and r['status']=='graded'
+                  and r['game_id'] in own and own[r['game_id']]['status']=='graded'
+                  and own[r['game_id']]['actual']==r['actual']}
+        if paired:
+            comparisons.append(dict(target=opponent, model=metrics([own[k] for k in paired]),
+                                    reference=metrics(list(paired.values()))))
+    return dict(latest=window(latest), prior=window(prior) if latest and prior and latest[0]==prior[-1]+1 else None,
+                comparisons=comparisons)
+
+
 def build_export(records, winners, now):
-    records=records+winner_records(winners)
+    winner_rows = winner_records(winners)
+    records = records + winner_rows
     datasets={}
     for name in ['verified','retrospective']:
         selected=[r for r in records if r['eligibility']==name]
@@ -239,11 +329,16 @@ def build_export(records, winners, now):
             buckets[(r['family'],r['target'],'all')].append(r)
             buckets[(r['family'],r['target'],r['version'])].append(r)
         summaries=[summarize(rs,family,version) for (family,target,version),rs in buckets.items()]
-        if name!='verified':
+        if name=='verified':
+            for group in summaries:
+                if group['target']=='winner:v5_qb_plus' and group['version']!='all':
+                    group['comparison']=winner_comparison(winner_rows, group['target'], group['version'])
+        else:
             for group in summaries:group['health']={**group['health'],'status':'disabled','reason':'Health alerts are disabled for unverified forecasts.'}
         datasets[name]={'rows':sorted(selected,key=lambda r:(r['date'],r['game_id'],r['target'],r['subject'])),
                         'groups':summaries}
-    return {'schema_version':1,'updated_at':now,'policy':POLICY,'datasets':datasets,
+    return {'schema_version':1,'updated_at':now,'research_updated_at':now, 'research_retained':False,
+            'winner_updated_at':winners.get('updated_at'), 'policy':POLICY,'datasets':datasets,
             'notes':'Original estimates frozen per game and target; revisions regrade outcomes. Player estimates are conditional on appearing. Missing player-stat rows are ungraded, not zero or confirmed inactive. Health windows never pool weight versions.'}
 
 
@@ -260,9 +355,30 @@ def build_player_trends(records):
     return dict(schema_version=1, weeks=weeks)
 
 
+def refresh_winner_section(report, winners, now):
+    fresh = build_export([], winners, now)
+    return {**report, 'updated_at': now,
+            'research_updated_at': report.get('research_updated_at', report['updated_at']), 'research_retained': True,
+            'winner_updated_at': fresh['winner_updated_at'],
+            'datasets': {name: {**dataset, **{
+                key: [row for row in dataset[key] if row['family']!='winners'] + fresh['datasets'][name][key]
+                for key in ('rows', 'groups')
+            }} for name, dataset in report['datasets'].items()}}
+
+
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--winners-only', action='store_true', help='Refresh the independent winner section while retaining the last verified research export.')
+    args=parser.parse_args()
+    winners=json.loads((ROOT/'frontend/public/performance.json').read_text())
+    report_path=ROOT/'frontend/public/research_performance.json'
+    now=utcnow()
+    if args.winners_only:
+        report=json.loads(report_path.read_text())
+        write_json(report_path,refresh_winner_section(report,winners,now))
+        return
     import nflreadpy as nfl
-    now=utcnow();path=ROOT/'data/tracking/research_evidence.json'
+    path=ROOT/'data/tracking/research_evidence.json'
     observed=json.loads(path.read_text()) if path.exists() else {}
     sources=[]
     for p in sorted((ROOT/'data/tracking/research').glob('*.json')):
@@ -272,20 +388,20 @@ def main():
     schedule=nfl.load_schedules(years).to_dicts() if years else []
     by_id={r['game_id']:r for r in schedule}
     stats=nfl.load_player_stats(seasons=years,summary_level='week').to_dicts() if years else []
-    extracted=[r for p,identity,observation in sources for r in extract(p,identity,observation,by_id)]
-    records=grade(choose(extracted),by_id,stats,now)
-    winners=json.loads((ROOT/'frontend/public/performance.json').read_text())
+    revisions_path=ROOT/'data/tracking/research_results.json'
+    history=json.loads(revisions_path.read_text()) if revisions_path.exists() else {'records':{},'revisions':[]}
+    preserved = {(r['game_id'], r['snapshot_id']) for r in history['records'].values() if r['eligibility']=='verified'}
+    extracted = [r for p, identity, observation in sources for r in extract(p, identity, observation, by_id, preserved)]
+    records=grade(choose(extracted, history['records']),by_id,stats,now)
     result=build_export(records,winners,now)
     benchmark=ROOT/'docs/research-validation.json'
     result['benchmark']=json.loads(benchmark.read_text()) if benchmark.exists() else None
-    # Preserve source observations as evidence; a missing row after it was graded cannot erase a result silently.
-    revisions_path=ROOT/'data/tracking/research_results.json'
-    history=json.loads(revisions_path.read_text()) if revisions_path.exists() else {'records':{},'revisions':[]}
-    current_keys={digest([r['game_id'],r['family'],r['target'],r['subject']]) for r in records}
+    # A missing source row cannot erase a previously verified or graded forecast.
+    current_keys={digest(record_identity(r)) for r in records}
     if any(key not in current_keys and (r['status']=='graded' or r['eligibility']=='verified') for key,r in history['records'].items()):
         raise ValueError('Previously saved research record disappeared; retaining prior export')
     for r in records:
-        key=digest([r['game_id'],r['family'],r['target'],r['subject']]);previous=history['records'].get(key)
+        key=digest(record_identity(r));previous=history['records'].get(key)
         if previous and previous['eligibility']=='verified' and previous['snapshot_id']!=r['snapshot_id']:
             raise ValueError('First verified research snapshot changed; retaining prior export')
         if previous and previous['status']=='graded' and r['status']!='graded':
@@ -293,7 +409,7 @@ def main():
         if previous!=r:
             history['revisions'].append({'observed_at':now,'previous':previous,'result':r});history['records'][key]=r
     write_json(path,observed);write_json(revisions_path,history)
-    write_json(ROOT/'frontend/public/research_performance.json',result)
+    write_json(report_path,result)
     write_json(ROOT/'frontend/public/player_forecast_trends.json',build_player_trends(records))
     print('Research evaluation:',{name:sum(r['status']=='graded' for r in v['rows']) for name,v in result['datasets'].items()})
 

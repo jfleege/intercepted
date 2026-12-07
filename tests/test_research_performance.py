@@ -2,7 +2,7 @@ import copy
 import unittest
 from pathlib import Path
 from unittest.mock import patch
-from src.ml.research_performance import eligible, extract, choose, grade, summarize, health, reliability, evidence, build_export, build_player_trends
+from src.ml.research_performance import eligible, extract, choose, grade, summarize, health, reliability, evidence, build_export, build_player_trends, refresh_winner_section
 NOW='2026-10-25T22:00:00+00:00'
 START='2026-10-25T17:00:00+00:00'
 
@@ -35,6 +35,40 @@ class ResearchEvidenceTests(unittest.TestCase):
         record=next(r for r in choose(a+b) if r['target']=='total');self.assertEqual(record['prediction'],39);self.assertIsNone(record['baseline'])
         late=[{**r,'eligibility':'retrospective','saved_at':'2026-10-21T10:00:00+00:00'} for r in a]
         self.assertTrue(all(r['eligibility']=='verified' for r in choose(late+b)))
+
+    def test_kickoff_correction_preserves_verified_archive_only_if_still_pregame(self):
+        payload, observed, schedule = fixture()
+        schedule['g']['gametime'] = '16:25'
+        self.assertTrue(all(r['eligibility']=='retrospective' for r in extract(payload,'original',observed,schedule)))
+        kept = extract(payload, 'original', observed, schedule, {('g', 'original')})
+        self.assertTrue(all(r['eligibility']=='verified' and r['kickoff']==START for r in kept))
+        schedule['g'].update(gameday='2026-10-22', gametime='06:00')
+        self.assertTrue(all(r['eligibility']=='retrospective' for r in
+                            extract(payload,'original',observed,schedule,{('g','original')})))
+
+    def test_persisted_original_survives_archive_reordering_and_new_finals(self):
+        payload, observed, schedule = fixture()
+        first = extract(payload, 'original', observed, schedule)
+        saved = grade(first, schedule, [], '2026-10-25T12:00:00+00:00')
+        earlier = copy.deepcopy(payload)
+        earlier['games']['g']['scoring']['total'] = 55
+        competing = extract(earlier, 'competing', {'observed_at':'2026-10-22T10:30:00+00:00'}, schedule)
+        prior = {str(i): row for i, row in enumerate(saved)}
+        stats = [dict(season=2026, week=7, team='CHI', player_id='p', passing_yards=220,
+                      passing_tds=1, rushing_tds=0, receiving_tds=0)]
+        recovered = grade(choose(competing + first, prior), schedule, stats, NOW)
+        graded = {r['target']:r for r in recovered if r['status']=='graded'}
+        self.assertTrue({'total','passing','pass_td'}.issubset(graded))
+        self.assertEqual((graded['total']['prediction'], graded['total']['actual']), (39, 35))
+        total = graded['total']
+        trend = summarize([total, {**total, 'game_id':'prior', 'week':6, 'loss':2}], 'scoring', 'v')['descriptive_trend']
+        self.assertEqual([(p['period'],p['error'],p['games']) for p in trend],
+                         [('2026 week 7',4,1),('2026 week 6',2,1)])
+        self.assertTrue(all(r['snapshot_id']=='original' for r in recovered))
+        with self.assertRaisesRegex(ValueError,'snapshot unavailable'):
+            choose(competing, prior)
+        with self.assertRaisesRegex(ValueError,'evidence changed'):
+            choose([{**r, 'prediction':999} for r in first], prior)
 
 class ResearchGradingTests(unittest.TestCase):
     def records(self):
@@ -97,5 +131,40 @@ class ResearchHealthTests(unittest.TestCase):
         output=build_export(late,{'datasets':{}},NOW)
         self.assertTrue(all(g['health']['status']=='disabled' for g in output['datasets']['retrospective']['groups']))
         self.assertEqual(output['datasets']['verified']['rows'],[])
+
+class WinnerHealthTests(unittest.TestCase):
+    def row(self, game, week, grade='correct', version='v'):
+        outcome = 1 if grade == 'correct' else 0 if grade == 'incorrect' else None
+        return dict(game_id=game, season=2026, week=week, game_date=f'2026-11-{week:02}',
+                    home_team='CHI', away_team='NE', model_version=version, probability=.75,
+                    outcome=outcome, grade=grade, brier=(outcome-.75)**2 if outcome is not None else None)
+
+    def test_fallback_updates_winner_counts_without_touching_research(self):
+        baseline = build_export([], {'datasets': {}}, 'prior')
+        baseline['datasets']['verified']['groups'].append({'family': 'scoring', 'samples': 10})
+        winners = {'updated_at': 'results', 'datasets': {'verified': {'v5_qb_plus': {'rows': [
+            self.row('finished', 1), self.row('pending', 2, 'pending'), self.row('tied', 2, 'tie')
+        ]}}}}
+        report = refresh_winner_section(baseline, winners, NOW)
+        self.assertEqual((report['research_updated_at'], report['winner_updated_at']), ('prior', 'results'))
+        first, winner, _ = report['datasets']['verified']['groups']
+        self.assertEqual(first, baseline['datasets']['verified']['groups'][0])
+        self.assertEqual((winner['games'], winner['counts']['pending'], winner['counts']['tie']), (1, 1, 1))
+        self.assertEqual(winner['health']['status'], 'sample_building')
+
+    def test_recent_winner_windows_exclude_partial_weeks_and_pair_common_finals(self):
+        own = [self.row(str(w), w) for w in range(1, 6)] + [self.row('late', 5, 'pending')]
+        base = [self.row('2', 2), self.row('3', 3, 'incorrect'), self.row('other', 4)]
+        winners = {'datasets': {'verified': {
+            'v5_qb_plus': {'rows': own}, 'v4_a': {'rows': base}
+        }}}
+        groups = build_export([], winners, NOW)['datasets']['verified']['groups']
+        comparison = next(g['comparison'] for g in groups if g['target']=='winner:v5_qb_plus' and g['version']=='v')
+        self.assertEqual(comparison['latest']['weeks'], [3, 4])
+        self.assertEqual(comparison['prior']['weeks'], [1, 2])
+        self.assertEqual(comparison['latest']['games'], 2)
+        paired = comparison['comparisons'][0]
+        self.assertEqual((paired['model']['games'], paired['reference']['games']), (1, 1))
+
 
 if __name__=='__main__':unittest.main()

@@ -38,3 +38,19 @@ html {
 #root {
   min-height: 100vh;
 }
+
+/* Prominent card values share the Arena Board score face at their local sizes. */
+.dashboard-shell.unified-dashboard :is(
+  .score-ticker-team strong, .ic-live-score strong,
+  .pulse-value, .ph-kpi-main strong, .review-metric strong,
+  .ud-bottom-grid .dp-player-stat strong, .dp-touchdown-stat strong, .pi-hero-stats b,
+  .mx-scoreboard strong, .mr-score-card > strong, .mr-yardage strong, .ic-odds-tile strong,
+  .mb-metrics b,
+  .ud-bet-totals dd, .pb-stats dd
+) {
+  font-family: var(--font-headline);
+  font-style: italic;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: normal;
+}

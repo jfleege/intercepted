@@ -11,13 +11,11 @@ const candidate=rankWatchPlayers(watch,report,'blend').players.find(p=>source.pl
 assert.ok(candidate);const context=source.players.find(c=>c.player_id===candidate.player_id);
 // The production slate may already be final when CI runs; this fixture tests pregame exclusions.
 const fixture=structuredClone(source),now=Date.parse(context.kickoff)-3600000,at=new Date(now).toISOString();
-fixture.exported_at=at;fixture.monitoring.checked_at=at;
+fixture.exported_at=at;
 const player=fixture.players.find(c=>c.player_id===candidate.player_id);
 player.availability={...player.availability,status:'Out',blocked:true,observed_at:at};
 player.starter={...player.starter,status:'listed_first_unit',rank:1,updated_at:at};
 fixture.changes=[{id:'fixture-yards',season:slate.season,week:slate.week,game_id:context.game_id,matchup:`${context.team} @ ${context.opponent}`,field:`${candidate.player_id}:expected_yards`,label:`${candidate.name} · expected yards`,player_id:candidate.player_id,unit:'yards',before:100,after:130,delta:30,previous_observed_at:new Date(now-3600000).toISOString(),observed_at:at,source_at:at,reasons:['Browser fixture only; no production forecast is changed.']}];
-fixture.monitoring.alerts=[{id:'fixture-monitor',severity:'review',message:'Fixture calibration review signal.'}];
-fixture.monitoring.calibration=[{target:'winner:v5_qb_plus',version:'fixture-test-only',family:'winners',samples:200,minimum:100,status:'review',windows:[0,1].map(i=>({samples:100,predicted:.65,observed:.5,gap:.15,ece:.15,start:`2026-0${8-i}-01`,end:`2026-0${8-i}-20`}))}];
 const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||undefined}),errors=[],audits=[];
 await mkdir('qa/insights',{recursive:true});
 try {
@@ -59,14 +57,14 @@ try {
   assert.ok(await offer.getByRole('button',{name:'Reported out · selection unavailable',exact:true}).isDisabled());
   const input=offer.locator('.mb-target input');if(await input.count()){await input.fill('55.5');assert.ok(await offer.getByRole('button',{name:'Reported out · selection unavailable',exact:true}).isDisabled());}
   await offer.screenshot({path:`qa/insights/${width}-out-market-fixture.png`});
-  await page.locator('.dash-nav a[href="#performance"]').click();await page.locator('.fi-monitor').waitFor();
-  const monitoring=page.locator('.fi-monitor');await monitoring.getByText('Probability calibration drift',{exact:true}).click();
-  assert.ok((await monitoring.textContent()).includes('Automatic retraining is off'));
-  assert.equal(await monitoring.locator('.fi-cal-window b').first().textContent(),'15.0 pp');
-  await monitoring.screenshot({path:`qa/insights/${width}-monitor-fixture.png`});
+  await page.locator('.dash-nav a[href="#performance"]').click();
+  await page.getByRole('heading',{name:'Model health',exact:true}).waitFor();
+  assert.equal(await page.getByRole('heading',{name:'Inputs, movement & calibration',exact:true}).count(),0);
+  await page.getByRole('button',{name:'Winners',exact:true}).click();
+  await page.getByRole('heading',{name:'Probability calibration',exact:true}).waitFor();
   const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa']).analyze();audits.push({width,violations:result.violations});assert.deepEqual(result.violations.map(v=>v.id),[]);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-  await browserContext.close();console.log(`PASS insights ${width}px fixture: source-bound context, out exclusion/disabled edited offers, usage, changes/filter/deltas, calibration windows, no overflow and zero accessibility violations.`);
+  await browserContext.close();console.log(`PASS insights ${width}px fixture: source-bound context, out exclusion/disabled edited offers, usage, changes/filter/deltas, retained winner calibration, no overflow and zero accessibility violations.`);
  }
  const page=await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:'reduce'});
  await page.route('**/forecast_insights.json',r=>r.fulfill({status:503,body:'unavailable'}));

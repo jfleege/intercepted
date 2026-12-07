@@ -1,5 +1,4 @@
 import Segmented from './Segmented';
-import {ForecastMonitor} from './ForecastInsightPanels';
 import { usePageActive } from "./pageActivity";
 import LoadingSurface from "./LoadingSurface";
 import { fetchSnapshot } from "./snapshotCache";
@@ -173,7 +172,6 @@ export default function PerformancePage(){
  ];
  return <div className="ph-page"><header className="ph-heading"><div><p className="ud-eyebrow">THE MODEL REPORT CARD</p><h1>Every forecast accounted for</h1><p>Original predictions, actual outcomes, and signals worth investigating.</p></div><span className="ph-badge">{payload?new Date(payload.updated_at).toLocaleString():'MODEL EVALUATION'}</span></header>
  {payload && <p className="ph-muted">Winner results {payload.winner_updated_at ? new Date(payload.winner_updated_at).toLocaleString() : 'timestamp unavailable'} · Research evaluated {new Date(payload.research_updated_at ?? payload.updated_at).toLocaleString()} {payload.research_retained && ' · Last verified research retained after a grading failure.'}</p>}
- <ForecastMonitor/>
  <div className="ph-toolbar"><Segmented className="ph-family" aria-label="Forecast family">{([['all','Overview'],['winners','Winners'],['scoring','Scoring'],['yardage','Player yards'],['touchdowns','Touchdowns']] as [Family,string][]).map(([v,label])=><button type="button" key={v} aria-pressed={family===v} onClick={()=>setFamily(v)}>{label}</button>)}</Segmented></div>
  {error&&<p className="ph-notice" role="alert">{error} <button type="button" onClick={()=>{setError('');setAttempt(v=>v+1);}}>Retry</button></p>}
  <div className="ph-kpi-heading">

@@ -139,6 +139,8 @@
 /* Keep the HTML select and let the browser handle keyboard, touch and typeahead. */
 .dashboard-shell.unified-dashboard :is(select, .pi-page select.pi-period-select) {
   appearance: auto;
+  text-align: center;
+  text-align-last: center;
   background: var(--recessed-control-fill);
   color: #dbeaf5;
   border-color: var(--recessed-control-edge);
@@ -157,7 +159,18 @@
   .dashboard-shell.unified-dashboard select::picker(select) {
     appearance: base-select;
   }
-  .dashboard-shell.unified-dashboard select::picker-icon { color: #8bbbd2; }
+  .dashboard-shell.unified-dashboard :is(select, .pi-page select.pi-period-select) {
+    display: inline-grid;
+    grid-template-columns: 1em minmax(0, 1fr) 1em;
+    align-items: center;
+  }
+  /* Balance the end-side picker icon with an empty start-side track. */
+  .dashboard-shell.unified-dashboard select::before { content: ''; }
+  .dashboard-shell.unified-dashboard select::picker-icon {
+    justify-self: center;
+    color: #8bbbd2;
+    margin: 0;
+  }
   .dashboard-shell.unified-dashboard select::picker(select) {
     margin-block: 4px;
     padding: 4px;
@@ -169,12 +182,22 @@
     max-inline-size: calc(100vw - 16px);
   }
   .dashboard-shell.unified-dashboard select option {
+    display: grid;
+    grid-template-columns: 1em minmax(0, 1fr) 1em;
+    align-items: center;
+    text-align: center;
     min-block-size: 34px;
     padding: 6px 10px;
     border-radius: 5px;
     white-space: normal;
     overflow-wrap: anywhere;
   }
+  .dashboard-shell.unified-dashboard select option::checkmark {
+    display: block;
+    grid-column: 1;
+    content: '';
+  }
+  .dashboard-shell.unified-dashboard select option:checked::checkmark { content: '✓'; }
   .dashboard-shell.unified-dashboard select option:checked {
     background: var(--recessed-selected-fill);
     color: var(--interactive-hover-text);
@@ -214,7 +237,7 @@
 .dashboard-shell.unified-dashboard .ud-game:focus-visible { outline-offset: -3px; }
 .dashboard-shell.unified-dashboard a:any-link:not(.skip-link):is(:hover, :focus-visible),
 .dashboard-shell.unified-dashboard summary:is(:hover, :focus-visible),
-.dashboard-shell.unified-dashboard button:enabled:not(.score-ticker-arrow, .pulse-navigation button, :has(> svg:only-child)):is(:hover, :focus-visible),
+.dashboard-shell.unified-dashboard button:enabled:not(.pulse-navigation button, :has(> svg:only-child)):is(:hover, :focus-visible),
 .dashboard-shell.unified-dashboard .status-card:is(:hover, :focus-visible) .status-card-action {
   color: var(--interactive-hover-text);
 }
@@ -290,8 +313,8 @@
   }
 }
 
-/* The inset face is smaller than the hit area on both navigation pairs. */
-.dashboard-shell.unified-dashboard :is(.pulse-navigation button, .score-ticker-arrow) {
+/* The inset face is smaller than the hit area on the pulse navigation. */
+.dashboard-shell.unified-dashboard .pulse-navigation button {
   position: relative;
   display: grid;
   place-items: center;
@@ -304,7 +327,7 @@
   --button-hover-fill: transparent;
   --button-hover-scale: 1;
 }
-.dashboard-shell.unified-dashboard :is(.pulse-navigation button, .score-ticker-arrow)::before {
+.dashboard-shell.unified-dashboard .pulse-navigation button::before {
   content: '';
   position: absolute;
   inset: 4px;
@@ -313,23 +336,21 @@
   background: var(--recessed-control-fill);
   box-shadow: var(--recessed-control-shadow);
 }
-.dashboard-shell.unified-dashboard :is(.pulse-navigation button, .score-ticker-arrow) svg {
+.dashboard-shell.unified-dashboard .pulse-navigation button svg {
   position: relative;
   stroke-width: 2.4;
 }
-.dashboard-shell.unified-dashboard :is(.pulse-navigation button, .score-ticker-arrow):enabled:is(:hover, :focus-visible) {
+.dashboard-shell.unified-dashboard .pulse-navigation button:enabled:is(:hover, :focus-visible) {
   color: var(--interactive-hover-text);
   background: transparent;
 }
-.dashboard-shell.unified-dashboard :is(.pulse-navigation button, .score-ticker-arrow):enabled:is(:hover, :focus-visible)::before {
+.dashboard-shell.unified-dashboard .pulse-navigation button:enabled:is(:hover, :focus-visible)::before {
   background: var(--recessed-hover-fill);
   border-color: #69a8c6;
 }
-.dashboard-shell.unified-dashboard :is(.pulse-navigation button, .score-ticker-arrow):focus-visible {
+.dashboard-shell.unified-dashboard .pulse-navigation button:focus-visible {
   outline-offset: -3px;
 }
-.dashboard-shell.unified-dashboard .score-ticker-controls { flex-basis: 45px; }
-.dashboard-shell.unified-dashboard .score-ticker-pause { height: 22px; }
 
 /* Short data arrival; no delayed cards, bouncing charts, or changes to the hero timeline. */
 .dashboard-shell.unified-dashboard .ud-matchup-grid { animation: panel-arrive 150ms ease-out; }

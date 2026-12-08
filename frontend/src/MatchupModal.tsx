@@ -1,4 +1,5 @@
 import { teamLogo } from './teamLogo';
+import { matchupWatermarkScale } from './matchupWatermark';
 import Segmented from './Segmented';
 import TeamMark from './TeamMark';
 import { teamStyle } from './teamPalette';
@@ -190,6 +191,17 @@ export default function MatchupModal({
 
         
 <div className="ic-teams">
+  <div className="ic-summary-art" aria-hidden="true">
+    {[game.away_team, game.home_team].map(team => (
+      <div className="ic-summary-mark" key={team} style={{
+        ...teamStyle(team),
+        '--summary-mark-scale': matchupWatermarkScale(team),
+      } as CSSProperties}>
+        <b>{team}</b>
+        <img src={teamLogo(team)} alt="" />
+      </div>
+    ))}
+  </div>
   <div className="ic-team ic-team-away">
     <div className="ic-team-info">
       <div className="ic-abbr">{game.away_team}</div>
@@ -201,22 +213,11 @@ export default function MatchupModal({
       </div>
     </div>
 
-    <img
-      src={teamLogo(game.away_team)}
-      alt={`${TEAM_NAMES[game.away_team] ?? game.away_team} logo`}
-      className="ic-team-logo"
-    />
   </div>
 
   <span className="ic-at">@</span>
 
   <div className="ic-team ic-team-home">
-    <img
-      src={teamLogo(game.home_team)}
-      alt={`${TEAM_NAMES[game.home_team] ?? game.home_team} logo`}
-      className="ic-team-logo"
-    />
-
     <div className="ic-team-info">
       <div className="ic-abbr">{game.home_team}</div>
       <div className="ic-team-name">

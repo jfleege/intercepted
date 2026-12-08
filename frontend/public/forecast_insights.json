@@ -12456,7 +12456,7 @@
       "week": 13
     }
   ],
-  "exported_at": "2026-12-08T03:00:46.283004+00:00",
+  "exported_at": "2026-12-08T05:43:20.570282+00:00",
   "monitoring": {
     "alerts": [
       {
@@ -12531,7 +12531,7 @@
       {
         "family": "touchdowns",
         "minimum": 500,
-        "samples": 273,
+        "samples": 291,
         "status": "sample_building",
         "target": "any_td",
         "version": "ab22fd798e1a5f9a",
@@ -12612,7 +12612,7 @@
       {
         "family": "touchdowns",
         "minimum": 500,
-        "samples": 22,
+        "samples": 24,
         "status": "sample_building",
         "target": "pass_td",
         "version": "ab22fd798e1a5f9a",
@@ -12648,11 +12648,21 @@
       {
         "family": "winners",
         "minimum": 100,
-        "samples": 99,
+        "samples": 100,
         "status": "sample_building",
         "target": "winner:v4_a",
         "version": "ac161c2fa5d3",
-        "windows": []
+        "windows": [
+          {
+            "ece": 0.06964654560906292,
+            "end": "2026-12-07",
+            "gap": -0.01170196484651198,
+            "observed": 0.54,
+            "predicted": 0.528298035153488,
+            "samples": 100,
+            "start": "2026-10-22"
+          }
+        ]
       },
       {
         "family": "winners",
@@ -12666,11 +12676,21 @@
       {
         "family": "winners",
         "minimum": 100,
-        "samples": 99,
+        "samples": 100,
         "status": "sample_building",
         "target": "winner:v4_qb_plus",
         "version": "ac161c2fa5d3",
-        "windows": []
+        "windows": [
+          {
+            "ece": 0.11994140972464448,
+            "end": "2026-12-07",
+            "gap": -0.007926374162263383,
+            "observed": 0.54,
+            "predicted": 0.5320736258377367,
+            "samples": 100,
+            "start": "2026-10-22"
+          }
+        ]
       },
       {
         "family": "winners",
@@ -12684,23 +12704,43 @@
       {
         "family": "winners",
         "minimum": 100,
-        "samples": 99,
+        "samples": 100,
         "status": "sample_building",
         "target": "winner:v5_boosted",
         "version": "ac161c2fa5d3",
-        "windows": []
+        "windows": [
+          {
+            "ece": 0.10344529710970352,
+            "end": "2026-12-07",
+            "gap": -0.00880683006069205,
+            "observed": 0.54,
+            "predicted": 0.531193169939308,
+            "samples": 100,
+            "start": "2026-10-22"
+          }
+        ]
       },
       {
         "family": "winners",
         "minimum": 100,
-        "samples": 99,
+        "samples": 100,
         "status": "sample_building",
         "target": "winner:v5_qb_plus",
         "version": "ac161c2fa5d3",
-        "windows": []
+        "windows": [
+          {
+            "ece": 0.12553663964221481,
+            "end": "2026-12-07",
+            "gap": -0.005204767502670182,
+            "observed": 0.54,
+            "predicted": 0.5347952324973299,
+            "samples": 100,
+            "start": "2026-10-22"
+          }
+        ]
       }
     ],
-    "checked_at": "2026-12-08T03:00:46.283004+00:00",
+    "checked_at": "2026-12-08T05:43:20.570282+00:00",
     "policy": {
       "automatic_retraining": false,
       "calibration_gap": 0.1,
@@ -29819,24 +29859,24 @@
   "sources": {
     "depth_charts": {
       "latest_report_at": "2026-12-07T07:01:05Z",
-      "observed_at": "2026-12-08T03:00:45.203001+00:00",
+      "observed_at": "2026-12-08T05:43:19.570592+00:00",
       "rows": 2434,
       "status": "available"
     },
     "espn_injuries": {
-      "observed_at": "2026-12-08T03:00:46.275400+00:00",
+      "observed_at": "2026-12-08T05:43:20.554053+00:00",
       "rows": 48,
       "source": "https://www.espn.com/nfl/injuries",
       "status": "available"
     },
     "injuries": {
       "latest_report_at": null,
-      "observed_at": "2026-12-08T03:00:45.203001+00:00",
+      "observed_at": "2026-12-08T05:43:19.570592+00:00",
       "rows": 4182,
       "status": "available"
     },
     "nfl_weekly_injuries": {
-      "observed_at": "2026-12-08T03:00:45.041038+00:00",
+      "observed_at": "2026-12-08T05:43:19.265946+00:00",
       "rows": 348,
       "source": "https://www.nfl.com/injuries/league/2026/REG13",
       "status": "available"

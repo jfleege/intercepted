@@ -27,13 +27,16 @@
 .dashboard-shell .ic-summary-mark b { opacity:.33; }
 .dashboard-shell .ic-summary-mark img {
   position:absolute;
-  left:50%;
-  top:37%;
-  width:.50em;
+  left:calc(50% - clamp(8px, 1.8vw, 24px));
+  top:62%;
+  width:.75em;
   aspect-ratio:1;
   object-fit:contain;
-  transform:translateX(-50%) scale(var(--summary-mark-scale));
+  transform:translate(-50%, -50%) scale(var(--summary-mark-scale));
   opacity:.59;
+}
+.dashboard-shell .ic-summary-mark + .ic-summary-mark img {
+  left:calc(50% + clamp(8px, 1.8vw, 24px));
 }
 .dashboard-shell .ic-summary-art::after {
   content:'';
@@ -50,7 +53,6 @@
 .dashboard-shell .ic-team-name { font-size:14px; margin-top:4px; }
 .dashboard-shell .ic-qb { font-size:12px; color:#a5bdcc; margin-top:6px; }
 .dashboard-shell .ic-team { min-width:0; gap:14px; }
-.dashboard-shell .ic-team-logo { width:60px; height:60px; flex-basis:60px; }
 .dashboard-shell .ic-at { color:#7493a6; font-size:19px; }
 .dashboard-shell .ic-probs { margin:0; padding:8px 24px 10px; }
 .dashboard-shell .ic-probs > div { font-size:26px; color:#a5bdcc; }
@@ -138,7 +140,6 @@
  .dashboard-shell .ic-teams { padding:12px 15px 6px; gap:10px; }
  .dashboard-shell .ic-abbr { font-size:28px; }
  .dashboard-shell .ic-team { gap:8px; }
- .dashboard-shell .ic-team-logo { width:38px; height:38px; flex-basis:38px; }
  .dashboard-shell .ic-team-name { font-size:11px; }
  .dashboard-shell .ic-qb { font-size:10px; }
  .dashboard-shell .ic-probs { padding:8px 15px; }

@@ -213,22 +213,11 @@ export default function MatchupModal({
       </div>
     </div>
 
-    <img
-      src={teamLogo(game.away_team)}
-      alt={`${TEAM_NAMES[game.away_team] ?? game.away_team} logo`}
-      className="ic-team-logo"
-    />
   </div>
 
   <span className="ic-at">@</span>
 
   <div className="ic-team ic-team-home">
-    <img
-      src={teamLogo(game.home_team)}
-      alt={`${TEAM_NAMES[game.home_team] ?? game.home_team} logo`}
-      className="ic-team-logo"
-    />
-
     <div className="ic-team-info">
       <div className="ic-abbr">{game.home_team}</div>
       <div className="ic-team-name">

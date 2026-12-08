@@ -35,6 +35,11 @@
   transform:translate(-50%, -50%) scale(var(--summary-mark-scale));
   opacity:.59;
 }
+.dashboard-shell .ic-summary-mark:first-child img {
+  left:calc(50% - clamp(17px, 2.4vw, 32px));
+  top:54%;
+  width:.90em;
+}
 .dashboard-shell .ic-summary-mark + .ic-summary-mark img {
   left:calc(50% + clamp(22px, 3vw, 40px));
 }

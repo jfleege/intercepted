@@ -45,6 +45,7 @@
 }
 @media (min-width:1100px) and (pointer:fine) {
   .dashboard-shell .ic-summary-mark { position:static; }
+  .dashboard-shell .ic-summary-art .ic-summary-mark img { transform:translate(-50%, -50%) scale(calc(1.36 * var(--summary-mark-scale))); }
   .dashboard-shell .ic-summary-mark:first-child img {
     left:9%;
     top:calc(50% + .04em);

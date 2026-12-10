@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { regularParlayEstimate, sameGameBookQuote } from '../src/sameGameBookQuote.ts';
+import { bestPricedBundle, regularParlayEstimate, sameGameBookQuote } from '../src/sameGameBookQuote.ts';
 
 test('reception thresholds bind only to the chosen book and exact saved line', () => {
   const id = '2026_14_NO_CAR', kickoff = '2026-12-13T18:00:00Z';
@@ -29,4 +29,14 @@ test('regular parlay returns include stake and require every valid leg', () => {
   assert.equal(estimate.profit.toFixed(2),'23.00');
   assert.equal(regularParlayEstimate([legs[0],null],10),null);
   assert.equal(regularParlayEstimate(legs,0),null);
+});
+
+test('selects the strongest fully priced model bundle, not the biggest payout', () => {
+  const a={lower:.8,upper:.9}, b={lower:.6,upper:.7}, c={lower:.9,upper:.95};
+  const now=Date.parse('2026-12-10T18:00:00Z');
+  const price=(odds,updated='2026-12-10T17:00:00Z')=>({odds,updated});
+  const result=bestPricedBundle([b,a,c], option => option===c ? [price(500),null] : option===b ? [price(500),price(300)] : [price(-150),price(-200)],10,now);
+  assert.equal(result.option,a);
+  assert.equal(result.estimate.returned,25);
+  assert.equal(bestPricedBundle([a],()=>[price(100,'2026-12-08T17:00:00Z'),price(100)],10,now),null);
 });

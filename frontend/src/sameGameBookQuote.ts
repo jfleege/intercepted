@@ -27,3 +27,15 @@ export function regularParlayEstimate(quotes: readonly (Price | null)[], stake: 
   const returned = stake * multiplier;
   return Number.isFinite(returned) ? { returned, profit: returned - stake } : null;
 }
+
+type RankedBundle = { lower: number; upper: number };
+export function bestPricedBundle<T extends RankedBundle>(options: readonly T[], quotesFor: (option: T) => (Price | null)[], stake: number, now: number) {
+  const ranked = [...options].sort((a,b) => b.lower - a.lower || b.upper - a.upper);
+  for (const option of ranked) {
+    const quotes = quotesFor(option);
+    if (quotes.some(quote => !quote || now - Date.parse(quote.updated) > 24 * 3600000)) continue;
+    const estimate = regularParlayEstimate(quotes, stake);
+    if (estimate) return { option, quotes, estimate };
+  }
+  return null;
+}

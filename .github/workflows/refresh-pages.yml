@@ -85,7 +85,7 @@ on:
         type: boolean
         default: false
       refresh_props:
-        description: Legacy prop cache only (unused by Markets; budgets still enforced)
+        description: Refresh saved player prop quotes (credit caps apply)
         type: boolean
         default: false
       refresh_odds:
@@ -151,6 +151,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # A manually queued prop run may start after a preceding run updates main.
+          ref: ${{ inputs.refresh_props == true && inputs.results_only != true && github.ref || github.sha }}
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
@@ -285,7 +287,10 @@ jobs:
           else
             python -m src.ml.export_odds
           fi
-      - name: Legacy player prop cache (explicit manual request only)
+      - name: Check main before spending player prop credits
+        if: inputs.results_only != true && github.event.schedule != '7,37 * * * *' && inputs.refresh_props == true
+        run: bash scripts/check_prop_checkout.sh
+      - name: Refresh saved player props (explicit manual request only)
         id: props
         if: inputs.results_only != true && github.event.schedule != '7,37 * * * *' && inputs.refresh_props == true
         env:
@@ -298,8 +303,20 @@ jobs:
           else
             python -m src.ml.refresh_props
           fi
+      - name: Save the prop quotes and ledger as a recovery artifact
+        if: ${{ !cancelled() && (steps.props.outcome == 'success' || steps.props.outcome == 'failure') }}
+        uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: player-props-recovery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            frontend/public/player_props.json
+            frontend/public/odds_usage.json
+            data/tracking/prop_refresh_state.json
+          if-no-files-found: error
+          retention-days: 7
       - name: Persist quota reservations and cached prop prices before building
-        if: always() && steps.props.outcome != 'skipped'
+        if: ${{ !cancelled() && (steps.props.outcome == 'success' || steps.props.outcome == 'failure') }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -24,3 +24,8 @@
   font-size: .75rem;
   font-variant-numeric: tabular-nums;
 }
+
+.parlay-leg-main, .parlay-leg-quote { display:grid; align-content:center; gap:2px; min-width:0; }
+.parlay-legs > .parlay-leg-with-quote { grid-template-columns:minmax(0,1fr) minmax(0,6rem); gap:8px; }
+.parlay-leg-quote { text-align:end; }
+.parlay-leg-quote strong { font-variant-numeric:tabular-nums; }

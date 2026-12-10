@@ -8,7 +8,7 @@ from urllib.parse import urlencode
 from urllib.request import urlopen
 from zoneinfo import ZoneInfo
 from src.ml.refresh_markets import archive_odds
-from src.ml.odds_client import TEAMS, record_usage, comparison_books
+from src.ml.odds_client import TEAMS, record_usage, game_comparison_books
 
 
 # configuration
@@ -43,7 +43,7 @@ params = urlencode({
     "regions": "us",
     "markets": "h2h,spreads,totals",
     "oddsFormat": "american",
-    "bookmakers": ",".join(comparison_books()),
+    "bookmakers": ",".join(game_comparison_books()),
 })
 
 try:
@@ -197,7 +197,7 @@ for game in predictions:
 
     quotes = {
         book["key"]: normalize_book(book, event, home_name, away_name)
-        for book in event["bookmakers"] if book.get("key") in comparison_books()
+        for book in event["bookmakers"] if book.get("key") in game_comparison_books()
     }
     output[game["game_id"]] = {**normalize_book(bookmaker, event, home_name, away_name), "by_book": quotes}
 

@@ -16,8 +16,13 @@ class OddsError(RuntimeError):
 
 
 def comparison_books():
-    books = ('draftkings', 'fanduel', 'betmgm')
+    books = game_comparison_books()
     return (*books, 'williamhill_us') if os.getenv('ODDS_INCLUDE_CAESARS') == '1' else books
+
+
+def game_comparison_books():
+    # The public game snapshot uses this fixed four-book comparison.
+    return ("draftkings", "fanduel", "betmgm", "betrivers")
 
 
 def nonnegative(value):

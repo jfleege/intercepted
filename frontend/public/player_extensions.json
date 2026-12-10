@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T22:47:19.153669+00:00",
+  "generated_at": "2026-12-10T04:14:11.769450+00:00",
   "players": [
     {
       "attempt_thresholds": [
@@ -32,7 +32,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-09T18:51:14.157620+00:00",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -101,7 +101,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-09T18:51:14.157620+00:00",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -582,7 +582,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": "Knee",
-        "observed_at": "2026-12-09T18:51:14.377057+00:00",
+        "observed_at": "2026-12-10T04:13:43.138906+00:00",
         "practice": "Limited Participation in Practice",
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": null,
@@ -872,9 +872,9 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-09T18:51:14.157620+00:00",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
         "official_report": true,
-        "practice": "Limited Participation in Practice",
+        "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
         "source": "https://www.nfl.com/injuries/league/2026/REG14",
@@ -2266,7 +2266,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-09T18:51:14.157620+00:00",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -2441,15 +2441,15 @@
     },
     {
       "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": "2026-12-09T18:51:14.157620+00:00",
+        "blocked": true,
+        "injury": "Groin",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
         "source": "https://www.nfl.com/injuries/league/2026/REG14",
-        "status": "unknown"
+        "status": "Out"
       },
       "baseline_usage": 2.6666666666666665,
       "game_id": "2026_14_MIN_NE",
@@ -2467,66 +2467,10 @@
       },
       "role_rank": 4,
       "team": "MIN",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.39412,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.330545,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.250779,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.225942,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.182932,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.146377,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.096377,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.063966,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.036154,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.020208,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.013259,
-          "threshold": 100
-        }
-      ],
-      "usage": 2.4,
+      "thresholds": [],
+      "usage": 0,
       "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
+      "usage_status": "reported_out"
     },
     {
       "availability_evidence": {
@@ -3685,11 +3629,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Did Not Participate In Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
         "status": "unknown"
       },
       "baseline_usage": 4.0,
@@ -5297,13 +5242,14 @@
     {
       "availability_evidence": {
         "blocked": false,
-        "injury": "Shoulder",
-        "observed_at": "2026-12-09T18:51:15.597495+00:00",
-        "practice": null,
-        "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-09T17:35Z",
-        "source": "https://www.espn.com/nfl/injuries",
-        "status": "Questionable"
+        "injury": null,
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Did Not Participate In Practice",
+        "reason": "Official weekly practice and game designation report.",
+        "report_updated_at": null,
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
+        "status": "unknown"
       },
       "baseline_usage": 5.333333333333333,
       "game_id": "2026_14_TB_BAL",
@@ -5644,11 +5590,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Full Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
         "status": "unknown"
       },
       "baseline_usage": 1.3333333333333333,
@@ -5732,11 +5679,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Full Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
         "status": "unknown"
       },
       "baseline_usage": 5.0,
@@ -5996,11 +5944,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Full Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
         "status": "unknown"
       },
       "baseline_usage": 0.0,
@@ -6111,11 +6060,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Full Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
         "status": "unknown"
       },
       "baseline_usage": 32.333333333333336,
@@ -6179,11 +6129,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Did Not Participate In Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
         "status": "unknown"
       },
       "baseline_usage": 21.0,
@@ -7351,11 +7302,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Did Not Participate In Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
         "status": "unknown"
       },
       "baseline_usage": 3.0,
@@ -7439,11 +7391,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Full Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
         "status": "unknown"
       },
       "baseline_usage": 2.6666666666666665,
@@ -7527,11 +7480,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Full Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
         "status": "unknown"
       },
       "baseline_usage": 0.0,
@@ -7949,13 +7903,14 @@
     {
       "availability_evidence": {
         "blocked": false,
-        "injury": "Knee",
-        "observed_at": "2026-12-09T18:51:15.597495+00:00",
-        "practice": null,
-        "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-07T21:07Z",
-        "source": "https://www.espn.com/nfl/injuries",
-        "status": "Questionable"
+        "injury": null,
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Did Not Participate In Practice",
+        "reason": "Official weekly practice and game designation report.",
+        "report_updated_at": null,
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
+        "status": "unknown"
       },
       "baseline_usage": 3.6666666666666665,
       "game_id": "2026_14_NO_CAR",
@@ -8184,11 +8139,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Did Not Participate In Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
         "status": "unknown"
       },
       "baseline_usage": 0.6666666666666666,
@@ -8737,13 +8693,14 @@
     {
       "availability_evidence": {
         "blocked": false,
-        "injury": "Knee",
-        "observed_at": "2026-12-09T18:51:15.597495+00:00",
-        "practice": null,
-        "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-07T20:37Z",
-        "source": "https://www.espn.com/nfl/injuries",
-        "status": "Doubtful"
+        "injury": null,
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Did Not Participate In Practice",
+        "reason": "Official weekly practice and game designation report.",
+        "report_updated_at": null,
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
+        "status": "unknown"
       },
       "baseline_usage": 0.0,
       "game_id": "2026_14_NO_CAR",
@@ -9184,13 +9141,14 @@
     {
       "availability_evidence": {
         "blocked": false,
-        "injury": "Concussion",
-        "observed_at": "2026-12-09T18:51:15.597495+00:00",
-        "practice": null,
-        "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-09T17:17Z",
-        "source": "https://www.espn.com/nfl/injuries",
-        "status": "Questionable"
+        "injury": null,
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Did Not Participate In Practice",
+        "reason": "Official weekly practice and game designation report.",
+        "report_updated_at": null,
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
+        "status": "unknown"
       },
       "baseline_usage": 11.333333333333334,
       "game_id": "2026_14_ATL_CLE",
@@ -9659,11 +9617,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Limited Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
         "status": "unknown"
       },
       "baseline_usage": 6.333333333333333,
@@ -9747,11 +9706,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Limited Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
         "status": "unknown"
       },
       "baseline_usage": 4.666666666666667,
@@ -9834,13 +9794,14 @@
     {
       "availability_evidence": {
         "blocked": false,
-        "injury": "Quadriceps",
-        "observed_at": "2026-12-09T18:51:15.597495+00:00",
-        "practice": null,
-        "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-09T17:36Z",
-        "source": "https://www.espn.com/nfl/injuries",
-        "status": "Questionable"
+        "injury": null,
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Limited Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
+        "report_updated_at": null,
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
+        "status": "unknown"
       },
       "baseline_usage": 3.3333333333333335,
       "game_id": "2026_14_ATL_CLE",
@@ -10010,13 +9971,14 @@
     {
       "availability_evidence": {
         "blocked": false,
-        "injury": "Quadriceps",
-        "observed_at": "2026-12-09T18:51:15.597495+00:00",
-        "practice": null,
-        "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-08T12:17Z",
-        "source": "https://www.espn.com/nfl/injuries",
-        "status": "Questionable"
+        "injury": null,
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Limited Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
+        "report_updated_at": null,
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
+        "status": "unknown"
       },
       "baseline_usage": 1.3333333333333333,
       "game_id": "2026_14_ATL_CLE",
@@ -10186,13 +10148,14 @@
     {
       "availability_evidence": {
         "blocked": false,
-        "injury": "Groin",
-        "observed_at": "2026-12-09T18:51:15.597495+00:00",
-        "practice": null,
-        "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-09T17:29Z",
-        "source": "https://www.espn.com/nfl/injuries",
-        "status": "Questionable"
+        "injury": null,
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Did Not Participate In Practice",
+        "reason": "Official weekly practice and game designation report.",
+        "report_updated_at": null,
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
+        "status": "unknown"
       },
       "baseline_usage": 8.333333333333334,
       "game_id": "2026_14_ATL_CLE",
@@ -10993,13 +10956,14 @@
     {
       "availability_evidence": {
         "blocked": false,
-        "injury": "Hamstring",
-        "observed_at": "2026-12-09T18:51:15.597495+00:00",
-        "practice": null,
-        "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-08T12:17Z",
-        "source": "https://www.espn.com/nfl/injuries",
-        "status": "Questionable"
+        "injury": null,
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Limited Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
+        "report_updated_at": null,
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
+        "status": "unknown"
       },
       "baseline_usage": 4.333333333333333,
       "game_id": "2026_14_ATL_CLE",
@@ -11170,11 +11134,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Limited Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
         "status": "unknown"
       },
       "baseline_usage": 2.3333333333333335,
@@ -11346,11 +11311,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Did Not Participate In Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
         "status": "unknown"
       },
       "baseline_usage": 1.3333333333333333,
@@ -11434,11 +11400,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Limited Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
         "status": "unknown"
       },
       "baseline_usage": 5.333333333333333,
@@ -11880,13 +11847,14 @@
     {
       "availability_evidence": {
         "blocked": false,
-        "injury": "Ankle",
-        "observed_at": "2026-12-09T18:51:15.597495+00:00",
-        "practice": null,
-        "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-09T17:42Z",
-        "source": "https://www.espn.com/nfl/injuries",
-        "status": "Questionable"
+        "injury": null,
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Did Not Participate In Practice",
+        "reason": "Official weekly practice and game designation report.",
+        "report_updated_at": null,
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
+        "status": "unknown"
       },
       "baseline_usage": 20.333333333333332,
       "game_id": "2026_14_TEN_DET",
@@ -13836,11 +13804,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Full Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
         "status": "unknown"
       },
       "baseline_usage": 7.666666666666667,
@@ -14892,13 +14861,14 @@
     {
       "availability_evidence": {
         "blocked": false,
-        "injury": "Ankle",
-        "observed_at": "2026-12-09T18:51:15.597495+00:00",
-        "practice": null,
-        "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-09T16:34Z",
-        "source": "https://www.espn.com/nfl/injuries",
-        "status": "Questionable"
+        "injury": null,
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Did Not Participate In Practice",
+        "reason": "Official weekly practice and game designation report.",
+        "report_updated_at": null,
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
+        "status": "unknown"
       },
       "baseline_usage": 11.333333333333334,
       "game_id": "2026_14_CHI_MIA",
@@ -15920,13 +15890,14 @@
     {
       "availability_evidence": {
         "blocked": false,
-        "injury": "Quadriceps",
-        "observed_at": "2026-12-09T18:51:15.597495+00:00",
-        "practice": null,
-        "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-08T12:17Z",
-        "source": "https://www.espn.com/nfl/injuries",
-        "status": "Questionable"
+        "injury": null,
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Did Not Participate In Practice",
+        "reason": "Official weekly practice and game designation report.",
+        "report_updated_at": null,
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
+        "status": "unknown"
       },
       "baseline_usage": 1.3333333333333333,
       "game_id": "2026_14_CHI_MIA",
@@ -16361,7 +16332,7 @@
       "availability_evidence": {
         "blocked": true,
         "injury": "Calf",
-        "observed_at": "2026-12-09T18:51:15.597495+00:00",
+        "observed_at": "2026-12-10T04:13:44.377233+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-08T22:37Z",
@@ -16544,11 +16515,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Limited Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
         "status": "unknown"
       },
       "baseline_usage": 11.333333333333334,
@@ -17584,11 +17556,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Did Not Participate In Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
         "status": "unknown"
       },
       "baseline_usage": 3.3333333333333335,
@@ -18510,13 +18483,14 @@
     {
       "availability_evidence": {
         "blocked": false,
-        "injury": "Ankle",
-        "observed_at": "2026-12-09T18:51:15.597495+00:00",
-        "practice": null,
-        "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-08T17:32Z",
-        "source": "https://www.espn.com/nfl/injuries",
-        "status": "Questionable"
+        "injury": null,
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Full Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
+        "report_updated_at": null,
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
+        "status": "unknown"
       },
       "baseline_usage": 7.666666666666667,
       "game_id": "2026_14_DEN_NYJ",
@@ -21063,11 +21037,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Full Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
         "status": "unknown"
       },
       "baseline_usage": 26.666666666666668,
@@ -21131,11 +21106,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Full Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
         "status": "unknown"
       },
       "baseline_usage": 11.666666666666666,
@@ -21363,14 +21339,16 @@
     },
     {
       "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
+        "blocked": true,
+        "injury": "Abdomen",
+        "observed_at": "2026-12-10T04:13:44.377233+00:00",
+        "practice": "Full Participation in Practice",
+        "practice_observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "practice_source": "https://www.nfl.com/injuries/league/2026/REG14",
+        "reason": "Current-week source row; observation time is not the report update time.",
+        "report_updated_at": "2026-12-09T22:01Z",
+        "source": "https://www.espn.com/nfl/injuries",
+        "status": "Injured Reserve"
       },
       "baseline_usage": 9.0,
       "game_id": "2026_14_IND_PHI",
@@ -21485,11 +21463,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Full Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
         "status": "unknown"
       },
       "baseline_usage": 6.666666666666667,
@@ -22061,11 +22040,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Limited Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
         "status": "unknown"
       },
       "baseline_usage": 11.333333333333334,
@@ -22413,11 +22393,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Did Not Participate In Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
         "status": "unknown"
       },
       "baseline_usage": 3.0,
@@ -22583,11 +22564,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Full Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
         "status": "unknown"
       },
       "baseline_usage": 0.3333333333333333,
@@ -22670,13 +22652,14 @@
     {
       "availability_evidence": {
         "blocked": false,
-        "injury": "Shoulder",
-        "observed_at": "2026-12-09T18:51:15.597495+00:00",
-        "practice": null,
-        "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-08T12:17Z",
-        "source": "https://www.espn.com/nfl/injuries",
-        "status": "Questionable"
+        "injury": null,
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Did Not Participate In Practice",
+        "reason": "Official weekly practice and game designation report.",
+        "report_updated_at": null,
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
+        "status": "unknown"
       },
       "baseline_usage": 3.0,
       "game_id": "2026_14_IND_PHI",
@@ -23407,13 +23390,14 @@
     {
       "availability_evidence": {
         "blocked": false,
-        "injury": "Hamstring",
-        "observed_at": "2026-12-09T18:51:15.597495+00:00",
-        "practice": null,
-        "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-09T16:49Z",
-        "source": "https://www.espn.com/nfl/injuries",
-        "status": "Questionable"
+        "injury": null,
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Limited Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
+        "report_updated_at": null,
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
+        "status": "unknown"
       },
       "baseline_usage": 7.0,
       "game_id": "2026_14_IND_PHI",
@@ -23734,14 +23718,14 @@
     },
     {
       "availability_evidence": {
-        "blocked": true,
-        "injury": "Heel",
-        "observed_at": "2026-12-09T18:51:15.597495+00:00",
+        "blocked": false,
+        "injury": null,
+        "observed_at": null,
         "practice": null,
-        "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-07T19:55Z",
-        "source": "https://www.espn.com/nfl/injuries",
-        "status": "Injured Reserve"
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "report_updated_at": null,
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
       },
       "baseline_usage": 4.666666666666667,
       "game_id": "2026_14_IND_PHI",
@@ -24345,13 +24329,14 @@
     {
       "availability_evidence": {
         "blocked": false,
-        "injury": "Hamstring",
-        "observed_at": "2026-12-09T18:51:15.597495+00:00",
-        "practice": null,
-        "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-08T12:17Z",
-        "source": "https://www.espn.com/nfl/injuries",
-        "status": "Questionable"
+        "injury": null,
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Did Not Participate In Practice",
+        "reason": "Official weekly practice and game designation report.",
+        "report_updated_at": null,
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
+        "status": "unknown"
       },
       "baseline_usage": 3.3333333333333335,
       "game_id": "2026_14_IND_PHI",
@@ -24610,11 +24595,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Full Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
         "status": "unknown"
       },
       "baseline_usage": 1.0,
@@ -24913,11 +24899,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Full Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
         "status": "unknown"
       },
       "baseline_usage": 5.0,
@@ -25385,14 +25372,15 @@
     },
     {
       "availability_evidence": {
-        "blocked": true,
-        "injury": "Knee - Meniscus",
-        "observed_at": "2026-12-09T18:51:15.597495+00:00",
-        "practice": null,
-        "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-09T18:08Z",
-        "source": "https://www.espn.com/nfl/injuries",
-        "status": "Out"
+        "blocked": false,
+        "injury": null,
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Did Not Participate In Practice",
+        "reason": "Official weekly practice and game designation report.",
+        "report_updated_at": null,
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
+        "status": "unknown"
       },
       "baseline_usage": 5.666666666666667,
       "game_id": "2026_14_HOU_WAS",
@@ -25410,10 +25398,66 @@
       },
       "role_rank": 2,
       "team": "WAS",
-      "thresholds": [],
-      "usage": 0,
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.768518,
+          "threshold": 15
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.721429,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.670427,
+          "threshold": 25
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.61378,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.527193,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.451849,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.322653,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.240376,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.133475,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.076283,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.048076,
+          "threshold": 100
+        }
+      ],
+      "usage": 6.9,
       "usage_field": "targets",
-      "usage_status": "reported_out"
+      "usage_status": "role_aware_conditional"
     },
     {
       "availability_evidence": {
@@ -25507,11 +25551,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Did Not Participate In Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
         "status": "unknown"
       },
       "baseline_usage": 6.0,
@@ -25595,11 +25640,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Full Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
         "status": "unknown"
       },
       "baseline_usage": 2.6666666666666665,
@@ -25946,13 +25992,14 @@
     {
       "availability_evidence": {
         "blocked": false,
-        "injury": "Neck",
-        "observed_at": "2026-12-09T18:51:15.597495+00:00",
-        "practice": null,
-        "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-08T12:17Z",
-        "source": "https://www.espn.com/nfl/injuries",
-        "status": "Questionable"
+        "injury": null,
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Did Not Participate In Practice",
+        "reason": "Official weekly practice and game designation report.",
+        "report_updated_at": null,
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
+        "status": "unknown"
       },
       "baseline_usage": 0.0,
       "game_id": "2026_14_HOU_WAS",
@@ -26482,7 +26529,7 @@
       "availability_evidence": {
         "blocked": true,
         "injury": "Foot",
-        "observed_at": "2026-12-09T18:51:15.597495+00:00",
+        "observed_at": "2026-12-10T04:13:44.377233+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-09T16:55Z",
@@ -27277,13 +27324,14 @@
     {
       "availability_evidence": {
         "blocked": false,
-        "injury": "Hip",
-        "observed_at": "2026-12-09T18:51:15.597495+00:00",
-        "practice": null,
-        "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-08T12:17Z",
-        "source": "https://www.espn.com/nfl/injuries",
-        "status": "Questionable"
+        "injury": null,
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Did Not Participate In Practice",
+        "reason": "Official weekly practice and game designation report.",
+        "report_updated_at": null,
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
+        "status": "unknown"
       },
       "baseline_usage": 2.6666666666666665,
       "game_id": "2026_14_HOU_WAS",
@@ -27541,13 +27589,13 @@
     {
       "availability_evidence": {
         "blocked": false,
-        "injury": null,
-        "observed_at": null,
+        "injury": "Shoulder",
+        "observed_at": "2026-12-10T04:13:44.377233+00:00",
         "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
+        "reason": "Current-week source row; observation time is not the report update time.",
+        "report_updated_at": "2026-12-09T22:58Z",
+        "source": "https://www.espn.com/nfl/injuries",
+        "status": "Questionable"
       },
       "baseline_usage": 5.0,
       "game_id": "2026_14_HOU_WAS",
@@ -27718,10 +27766,10 @@
       "availability_evidence": {
         "blocked": false,
         "injury": "Concussion",
-        "observed_at": "2026-12-09T18:51:15.597495+00:00",
+        "observed_at": "2026-12-10T04:13:44.377233+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-08T12:17Z",
+        "report_updated_at": "2026-12-10T01:00Z",
         "source": "https://www.espn.com/nfl/injuries",
         "status": "Questionable"
       },
@@ -29223,10 +29271,10 @@
       "availability_evidence": {
         "blocked": false,
         "injury": "Ankle",
-        "observed_at": "2026-12-09T18:51:15.597495+00:00",
+        "observed_at": "2026-12-10T04:13:44.377233+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-08T12:17Z",
+        "report_updated_at": "2026-12-09T21:25Z",
         "source": "https://www.espn.com/nfl/injuries",
         "status": "Questionable"
       },
@@ -29790,10 +29838,10 @@
       "availability_evidence": {
         "blocked": false,
         "injury": "Knee - MCL",
-        "observed_at": "2026-12-09T18:51:15.597495+00:00",
+        "observed_at": "2026-12-10T04:13:44.377233+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-08T12:17Z",
+        "report_updated_at": "2026-12-09T20:44Z",
         "source": "https://www.espn.com/nfl/injuries",
         "status": "Doubtful"
       },
@@ -30117,13 +30165,13 @@
     {
       "availability_evidence": {
         "blocked": false,
-        "injury": null,
-        "observed_at": null,
+        "injury": "Back",
+        "observed_at": "2026-12-10T04:13:44.377233+00:00",
         "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
+        "reason": "Current-week source row; observation time is not the report update time.",
+        "report_updated_at": "2026-12-09T20:48Z",
+        "source": "https://www.espn.com/nfl/injuries",
+        "status": "Questionable"
       },
       "baseline_usage": 4.333333333333333,
       "game_id": "2026_14_LAC_LV",
@@ -30381,13 +30429,13 @@
     {
       "availability_evidence": {
         "blocked": false,
-        "injury": null,
-        "observed_at": null,
+        "injury": "Groin",
+        "observed_at": "2026-12-10T04:13:44.377233+00:00",
         "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
+        "reason": "Current-week source row; observation time is not the report update time.",
+        "report_updated_at": "2026-12-10T01:25Z",
+        "source": "https://www.espn.com/nfl/injuries",
+        "status": "Questionable"
       },
       "baseline_usage": 1.6666666666666667,
       "game_id": "2026_14_LAC_LV",
@@ -30552,10 +30600,10 @@
       "availability_evidence": {
         "blocked": false,
         "injury": "Concussion",
-        "observed_at": "2026-12-09T18:51:15.597495+00:00",
+        "observed_at": "2026-12-10T04:13:44.377233+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-08T12:17Z",
+        "report_updated_at": "2026-12-10T01:21Z",
         "source": "https://www.espn.com/nfl/injuries",
         "status": "Questionable"
       },
@@ -30639,13 +30687,13 @@
     {
       "availability_evidence": {
         "blocked": false,
-        "injury": null,
-        "observed_at": null,
+        "injury": "Shoulder",
+        "observed_at": "2026-12-10T04:13:44.377233+00:00",
         "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
+        "reason": "Current-week source row; observation time is not the report update time.",
+        "report_updated_at": "2026-12-09T20:42Z",
+        "source": "https://www.espn.com/nfl/injuries",
+        "status": "Questionable"
       },
       "baseline_usage": 3.6666666666666665,
       "game_id": "2026_14_LAC_LV",
@@ -31013,11 +31061,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Limited Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
         "status": "unknown"
       },
       "baseline_usage": 35.0,
@@ -31528,13 +31577,14 @@
     {
       "availability_evidence": {
         "blocked": false,
-        "injury": "Hamstring",
-        "observed_at": "2026-12-09T18:51:15.597495+00:00",
-        "practice": null,
-        "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-09T18:14Z",
-        "source": "https://www.espn.com/nfl/injuries",
-        "status": "Questionable"
+        "injury": null,
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Limited Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
+        "report_updated_at": null,
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
+        "status": "unknown"
       },
       "baseline_usage": 5.0,
       "game_id": "2026_14_KC_CIN",
@@ -32436,11 +32486,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Full Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
         "status": "unknown"
       },
       "baseline_usage": 37.0,
@@ -33388,11 +33439,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Full Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
         "status": "unknown"
       },
       "baseline_usage": 6.0,
@@ -34388,13 +34440,13 @@
     {
       "availability_evidence": {
         "blocked": false,
-        "injury": null,
-        "observed_at": null,
+        "injury": "Shoulder",
+        "observed_at": "2026-12-10T04:13:44.377233+00:00",
         "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
+        "reason": "Current-week source row; observation time is not the report update time.",
+        "report_updated_at": "2026-12-10T01:47Z",
+        "source": "https://www.espn.com/nfl/injuries",
+        "status": "Questionable"
       },
       "baseline_usage": 17.333333333333332,
       "game_id": "2026_14_NYG_SEA",
@@ -34509,7 +34561,7 @@
       "availability_evidence": {
         "blocked": true,
         "injury": "Knee - ACL",
-        "observed_at": "2026-12-09T18:51:15.597495+00:00",
+        "observed_at": "2026-12-10T04:13:44.377233+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-09T18:22Z",
@@ -35869,13 +35921,14 @@
     {
       "availability_evidence": {
         "blocked": false,
-        "injury": "Calf",
-        "observed_at": "2026-12-09T18:51:15.597495+00:00",
-        "practice": null,
-        "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-09T18:44Z",
-        "source": "https://www.espn.com/nfl/injuries",
-        "status": "Questionable"
+        "injury": null,
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Did Not Participate In Practice",
+        "reason": "Official weekly practice and game designation report.",
+        "report_updated_at": null,
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
+        "status": "unknown"
       },
       "baseline_usage": 15.0,
       "game_id": "2026_14_NYG_SEA",
@@ -36224,10 +36277,12 @@
       "availability_evidence": {
         "blocked": true,
         "injury": "Hamstring",
-        "observed_at": "2026-12-09T18:51:15.597495+00:00",
-        "practice": null,
+        "observed_at": "2026-12-10T04:13:44.377233+00:00",
+        "practice": "Limited Participation in Practice",
+        "practice_observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "practice_source": "https://www.nfl.com/injuries/league/2026/REG14",
         "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-07T21:04Z",
+        "report_updated_at": "2026-12-09T21:30Z",
         "source": "https://www.espn.com/nfl/injuries",
         "status": "Injured Reserve"
       },
@@ -36660,11 +36715,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Limited Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
         "status": "unknown"
       },
       "baseline_usage": 8.0,
@@ -37346,11 +37402,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Full Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
         "status": "unknown"
       },
       "baseline_usage": 5.333333333333333,
@@ -38153,11 +38210,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Did Not Participate In Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
         "status": "unknown"
       },
       "baseline_usage": 7.0,
@@ -38328,13 +38386,14 @@
     {
       "availability_evidence": {
         "blocked": false,
-        "injury": "Shoulder",
-        "observed_at": "2026-12-09T18:51:15.597495+00:00",
-        "practice": null,
-        "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-07T23:13Z",
-        "source": "https://www.espn.com/nfl/injuries",
-        "status": "Questionable"
+        "injury": null,
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Did Not Participate In Practice",
+        "reason": "Official weekly practice and game designation report.",
+        "report_updated_at": null,
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
+        "status": "unknown"
       },
       "baseline_usage": 5.0,
       "game_id": "2026_14_LA_SF",
@@ -39136,11 +39195,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Full Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
         "status": "unknown"
       },
       "baseline_usage": 23.666666666666668,
@@ -39324,11 +39384,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Did Not Participate In Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
         "status": "unknown"
       },
       "baseline_usage": 9.333333333333334,
@@ -39828,11 +39889,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Did Not Participate In Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
         "status": "unknown"
       },
       "baseline_usage": 2.6666666666666665,
@@ -40621,11 +40683,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Limited Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
         "status": "unknown"
       },
       "baseline_usage": 14.333333333333334,
@@ -41214,13 +41277,14 @@
     {
       "availability_evidence": {
         "blocked": false,
-        "injury": "Ankle",
-        "observed_at": "2026-12-09T18:51:15.597495+00:00",
-        "practice": null,
-        "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-09T17:52Z",
-        "source": "https://www.espn.com/nfl/injuries",
-        "status": "Questionable"
+        "injury": null,
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Limited Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
+        "report_updated_at": null,
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
+        "status": "unknown"
       },
       "baseline_usage": 7.666666666666667,
       "game_id": "2026_14_BUF_GB",
@@ -41303,11 +41367,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Limited Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
         "status": "unknown"
       },
       "baseline_usage": 5.333333333333333,
@@ -41743,11 +41808,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2026-12-10T04:13:42.991296+00:00",
+        "official_report": true,
+        "practice": "Did Not Participate In Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG14",
         "status": "unknown"
       },
       "baseline_usage": 0.3333333333333333,
@@ -43601,7 +43667,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": "Ankle",
-        "observed_at": "2026-12-09T18:51:15.597495+00:00",
+        "observed_at": "2026-12-10T04:13:44.377233+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-08T12:17Z",
@@ -44081,7 +44147,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": "Shoulder",
-        "observed_at": "2026-12-09T18:51:15.597495+00:00",
+        "observed_at": "2026-12-10T04:13:44.377233+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-08T12:17Z",
@@ -44515,7 +44581,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": "Concussion",
-        "observed_at": "2026-12-09T18:51:15.597495+00:00",
+        "observed_at": "2026-12-10T04:13:44.377233+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-08T12:17Z",
@@ -45081,13 +45147,13 @@
     {
       "availability_evidence": {
         "blocked": false,
-        "injury": "Concussion",
-        "observed_at": "2026-12-09T18:51:15.597495+00:00",
+        "injury": null,
+        "observed_at": null,
         "practice": null,
-        "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-07T20:42Z",
-        "source": "https://www.espn.com/nfl/injuries",
-        "status": "Questionable"
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "report_updated_at": null,
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
       },
       "baseline_usage": 6.0,
       "game_id": "2026_14_PIT_JAX",

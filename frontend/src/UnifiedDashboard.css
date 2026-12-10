@@ -302,3 +302,15 @@
     grid-template-areas: "matchup venue badge chance";
   }
 }
+
+/* The compact comparison shares the source snapshot; it never polls in the browser. */
+.dashboard-shell .ud-book-lines { width:100%; border-collapse:collapse; margin-top:12px; table-layout:fixed; font-size:12px; }
+.dashboard-shell .ud-book-lines caption { text-align:left; color:var(--ud-text); padding:0 0 8px; font-weight:600; }
+.dashboard-shell .ud-book-lines caption span, .dashboard-shell .ud-book-lines thead { color:var(--ud-muted); font-weight:400; }
+.dashboard-shell .ud-book-lines :is(th,td) { border-top:1px solid rgb(148 188 224 / 15%); padding:5px 0; text-align:right; }
+.dashboard-shell .ud-book-lines th:first-child { width:42%; text-align:left; }
+.dashboard-shell .ud-book-lines td { font-variant-numeric:tabular-nums; }
+.dashboard-shell .ud-book-lines .ud-best-book-price { color:var(--ud-blue); font-weight:700; }
+.dashboard-shell .ud-best-book-label { font-size:9px; }
+.dashboard-shell .ud-book-logo { display:block; height:18px; max-width:min(86px, 100%); object-fit:contain; object-position:left center; }
+.dashboard-shell .ud-book-mark { display:flex; align-items:center; gap:5px; overflow-wrap:anywhere; }

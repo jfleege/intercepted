@@ -1,6 +1,6 @@
 import type { Odds, Offer, PropQuotes } from './projectionMarkets.ts';
 
-export const BOOKS = {draftkings:'DraftKings', fanduel:'FanDuel', betmgm:'BetMGM', williamhill_us:'Caesars'} as const;
+export const BOOKS = {draftkings:'DraftKings', fanduel:'FanDuel', betmgm:'BetMGM', betrivers:'BetRivers', williamhill_us:'Caesars'} as const;
 export type Book = keyof typeof BOOKS;
 export type QuoteFeeds = {props:PropQuotes|null; games:Odds|null};
 export type Leg = Pick<Offer,'game_id'|'team'|'name'|'target'|'direction'|'line'> & {kickoff:string|null};
@@ -11,6 +11,7 @@ const propMarkets: Record<string,string[]> = {
   passing:['player_pass_yds','player_pass_yds_alternate'],
   rushing:['player_rush_yds','player_rush_yds_alternate'],
   receiving:['player_reception_yds','player_reception_yds_alternate'],
+  receptions:['player_receptions','player_receptions_alternate'],
   attempts:['player_pass_attempts','player_pass_attempts_alternate'],
   scoring_td:['player_anytime_td'],
   passing_td:['player_pass_tds','player_pass_tds_alternate'],

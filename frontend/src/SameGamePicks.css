@@ -102,3 +102,8 @@
 @media (max-width: 460px) {
   .dashboard-shell .ud-game.sgp-has-badge { grid-template-columns: minmax(0,1fr) 26px 80px; gap: 6px; }
 }
+
+.sgp-controls input { box-sizing:border-box; width:72px; min-height:38px; border:0; border-radius:8px; padding:0 8px; background:#0c192a; color:#edf6ff; font:inherit; text-align:center; }
+.sgp-controls input:focus-visible { outline:2px solid #8bdcff; outline-offset:-2px; }
+.sgp-estimate { display:flex; align-items:baseline; flex-wrap:wrap; gap:3px 8px; margin-top:8px; padding-top:8px; border-top:1px solid rgb(148 188 224 / 18%); }
+.sgp-estimate strong { color:#9ddbfa; font-variant-numeric:tabular-nums; }

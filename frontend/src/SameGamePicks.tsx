@@ -1,4 +1,9 @@
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
+import {fetchSnapshot} from './snapshotCache';
+import {american} from './sportsbookQuotes';
+import type {QuoteFeeds} from './sportsbookQuotes';
+import {SNAPSHOT_BOOKS} from './dashboardMoneylines';
+import {regularParlayEstimate, sameGameBookQuote} from './sameGameBookQuote';
 import {useForecastInsights} from './forecastInsightsStore';
 import {sameGameBoardStale, useSameGame} from './sameGameBoard';
 import type {Board} from './sameGameBoard';
@@ -14,6 +19,7 @@ const marketLabels = {
   rushing_tds:'Rushing touchdown', receiving_tds:'Receiving touchdown', passing_tds:'Passing touchdowns',
   attempts:'Passing attempts', passing_yards:'Passing yards', rushing_yards:'Rushing yards', receiving_yards:'Receiving yards',
 };
+const dollars = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD'});
 const pct = (p:number) => `${(p * 100).toFixed(1)}%`;
 
 export function SameGameBadge({board}: {board?:Board}) {
@@ -36,6 +42,21 @@ export default function SameGamePicks({season, week, gameId, compact = false}: {
   const {now} = useForecastInsights();
   const [count,setCount] = useState(2);
   const [market,setMarket] = useState('');
+  const [stake,setStake] = useState('1');
+  const [book,setBook] = useState<keyof typeof SNAPSHOT_BOOKS>('draftkings');
+  const [feeds,setFeeds] = useState<QuoteFeeds>({games:null,props:null});
+  const [quotesLoading,setQuotesLoading] = useState(true);
+  useEffect(() => {
+    if (compact) return;
+    const controller = new AbortController();
+    const read = async (file: string) => (await fetchSnapshot(`${import.meta.env.BASE_URL}${file}`, {signal:controller.signal})).json();
+    Promise.allSettled([read('odds.json'),read('player_props.json')]).then(([games,props]) => {
+      if (controller.signal.aborted) return;
+      setFeeds({games: games.status === 'fulfilled' ? games.value : null, props: props.status === 'fulfilled' ? props.value : null});
+      setQuotesLoading(false);
+    });
+    return () => controller.abort();
+  },[compact]);
   const counts = Object.keys(board?.options ?? {}).map(Number).sort((a,b) => a-b);
   const activeCount = counts.includes(count) ? count : counts[0];
   const marketOptions = board?.market_options?.[activeCount];
@@ -43,16 +64,43 @@ export default function SameGamePicks({season, week, gameId, compact = false}: {
   const options = focused ? [focused] : board?.options[activeCount] ?? [];
   const hasTeamWin = options.some(option => option.legs.some(leg => leg.stat === 'team_win'));
   const receiverLines = board?.receiver_lines ?? [];
-  const renderOption = (option: (typeof options)[number], index: number) =>
+  const propSavedAt = Date.parse(feeds.props?.games[gameId]?.observed_at ?? '');
+  const propStamp = Number.isFinite(propSavedAt) && propSavedAt <= now
+    ? new Date(propSavedAt).toLocaleString('en-US', {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}) : null;
+  const bookQuote = (quote: ReturnType<typeof sameGameBookQuote>) => {
+    if (compact) return undefined;
+    if (quotesLoading) return {price:'Loading…'};
+    if (!quote) return {price:'No saved quote'};
+    const stale = now - Date.parse(quote.updated) > 24 * 3600000;
+    return {
+      price:american(quote.odds),
+      detail:stale ? 'Older than 24h' : undefined,
+      title:`Saved ${new Date(quote.saved).toLocaleString()} · Quote updated ${new Date(quote.updated).toLocaleString()}`,
+    };
+  };
+  const stakeValue = /^\d+(?:\.\d{1,2})?$/.test(stake) || /^\.\d{1,2}$/.test(stake) ? Number(stake) : 0;
+  const renderOption = (option: (typeof options)[number], index: number) => {
+    const quotes = option.legs.map(leg => !compact && board
+      ? sameGameBookQuote(leg, gameId, board.kickoff, book, feeds, now) : null);
+    const estimate = regularParlayEstimate(quotes, stakeValue);
+    return (
     <article key={option.legs.map(leg => `${leg.player_id}/${leg.stat}/${leg.threshold}`).join(':')}>
       <header>
         <h4>{focused ? `Best with ${marketLabels[market as keyof typeof marketLabels].toLowerCase()}` : index === 0 ? 'Top bundle' : `Option ${index + 1}`}</h4>
         <strong>{pct(option.lower)}–{pct(option.upper)}</strong>
       </header>
       <small>All-hit model bounds</small>
-      <ParlayLegs legs={option.legs.map(leg => ({id:leg.player_id,context:leg.stat === 'team_win' ? undefined : leg.team,name:leg.name,market:leg.label,probability:leg.probability,actual:leg.actual}))}/>
+      <ParlayLegs legs={option.legs.map((leg, i) => ({id:`${leg.player_id}/${leg.stat}/${leg.threshold}`,context:leg.stat === 'team_win' ? undefined : leg.team,name:leg.name,market:leg.label,probability:leg.probability,actual:leg.actual,quote:bookQuote(quotes[i])}))}/>
+      {!compact && <div className="sgp-estimate" aria-live="polite">
+        {estimate ? <>
+          <small>Regular-parlay estimate if all legs hit</small>
+          <strong>{dollars.format(estimate.returned)} return</strong>
+          <small>{dollars.format(estimate.profit)} profit</small>
+        </> : <small>{quotesLoading ? 'Loading saved odds…' : stakeValue <= 0 ? 'Enter a positive stake in dollars and cents.' : 'Estimate needs a saved price for every leg from this book.'}</small>}
+      </div>}
       <small className="sgp-result">{statusLabels[option.result]}</small>
-    </article>;
+    </article>);
+  };
   return <section className={`sgp-panel${compact ? ' sgp-compact' : ''}`} aria-label="Same-game picks">
     <header><h3>Same-game picks</h3><SameGameBadge board={board}/></header>
     {!board ? <p className="sgp-muted">No saved same-game board for this matchup.</p> : <>
@@ -67,7 +115,12 @@ export default function SameGamePicks({season, week, gameId, compact = false}: {
             <option value="">All markets</option>
             {Object.entries(marketLabels).filter(([stat]) => marketOptions[stat]).map(([stat, label]) => <option key={stat} value={stat}>{label}</option>)}
           </select></label>}
+          {!compact && <label><span>Sportsbook</span><select aria-label="Sportsbook" value={book} onChange={event => setBook(event.target.value as keyof typeof SNAPSHOT_BOOKS)}>
+            {Object.entries(SNAPSHOT_BOOKS).map(([key, name]) => <option key={key} value={key}>{name}</option>)}
+          </select></label>}
+          {!compact && <label><span>Stake ($)</span><input aria-label="Stake in dollars" inputMode="decimal" value={stake} maxLength={12} onChange={event => setStake(event.target.value)} /></label>}
         </div>
+        {!compact && <p className="sgp-muted">{propStamp ? `Props saved ${propStamp}. ` : ''}Estimate multiplies saved single-leg prices, without any same-game adjustments. Actual SGP odds, boosts and bonuses vary by sportsbook.</p>}
         <div className="sgp-options">{(compact ? options.slice(0,1) : options).map(renderOption)}</div>
         {compact && options.length > 1 && <details className="sgp-details">
           <summary>More bundles</summary>

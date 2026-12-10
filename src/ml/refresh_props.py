@@ -11,7 +11,8 @@ from src.ml.refresh_performance import ROOT, stamp, utcnow, write_json
 
 MARKETS = ('player_pass_yds', 'player_rush_yds', 'player_reception_yds', 'player_anytime_td',
            'player_pass_yds_alternate', 'player_rush_yds_alternate',
-           'player_reception_yds_alternate', 'player_pass_attempts_alternate', 'player_pass_tds_alternate')
+           'player_reception_yds_alternate', 'player_pass_attempts_alternate', 'player_pass_tds_alternate',
+           'player_receptions_alternate')
 QUOTE_COST = len(MARKETS)
 MAX_WEEKLY = 64
 MAX_MONTHLY = 320  # App cap by Central calendar month, not a claim about billing reset dates.

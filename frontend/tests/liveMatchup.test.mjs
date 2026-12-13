@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { parseLiveDetail, parseLiveMatchup, parseLiveStats, spotPosition } from '../src/liveMatchup.ts';
+import { classifyLivePlay, parseLiveDetail, parseLiveMatchup, parseLiveStats, spotPosition } from '../src/liveMatchup.ts';
 
 const game = {season:2026,week:13,game_date:'2026-12-06',home_team:'ARI',away_team:'PHI'};
 const fixture = () => ({season:{year:2026,type:2},week:{number:13},events:[{
@@ -85,8 +85,33 @@ test('links latest-play context, drive spots and chronological history to the ve
     {id:'126',sequenceNumber:'60',end:{team:{id:'22'},possessionText:'PHI 2'}},
   ]}},winprobability:[{playId:'125',homeWinPercentage:.49},{playId:'124',homeWinPercentage:.43},{playId:'126',homeWinPercentage:.87}]};
   assert.deepEqual(parseLiveDetail(summary,current,game),{
-    playSituation:'1st & 10 at ARI 45',spots:[45,71],history:[.43,.49],
+    playSituation:'1st & 10 at ARI 45',spots:[45,71],history:[.43,.49],callout:null,
   });
   assert.deepEqual(parseLiveDetail(summary,{...current,id:'wrong'},game).history,[]);
   assert.deepEqual(parseLiveDetail(summary,{...current,possession:'away'},game).spots,[]);
+});
+
+test('callouts come from the verified latest play, not from stale or future summary plays', () => {
+  const current = parseLiveMatchup(fixture(), game);
+  const td = id => ({id, sequenceNumber:id, scoringPlay:true, type:{text:'Interception Return Touchdown', abbreviation:'TD'}, isTurnover:true});
+  const summary = {header:{id:current.id}, drives:{current:{plays:[td('126'), {id:'125', sequenceNumber:'125'}]}}};
+  assert.equal(parseLiveDetail(summary, current, game).callout, null);
+  summary.drives.current.plays.push(td('125'));
+  assert.equal(parseLiveDetail(summary, current, game).callout, 'touchdown');
+  assert.equal(parseLiveDetail(summary, {...current,id:'999'}, game).callout, null);
+});
+
+test('classifies scores, giveaways and earned first downs without celebrating punts or nullified plays', () => {
+  const spot = (down, distance, team) => ({down, distance, team:{id:team}});
+  const pass = {type:{text:'Pass Reception'},start:spot(1,10,'21'),end:spot(1,10,'21'),statYardage:13};
+  assert.equal(classifyLivePlay(pass),'first-down');
+  assert.equal(classifyLivePlay({...pass,statYardage:0}),null);
+  assert.equal(classifyLivePlay({...pass,text:'Penalty enforced - No Play.'}),null);
+  assert.equal(classifyLivePlay({...pass,scoringPlay:true,type:{text:'Field Goal Good',abbreviation:'FG'}}),null);
+  assert.equal(classifyLivePlay({...pass,scoringPlay:true,type:{text:'Rushing Touchdown',abbreviation:'TD'}}),'touchdown');
+  assert.equal(classifyLivePlay({...pass,type:{text:'Punt'},start:spot(4,10,'21'),end:spot(1,10,'22')}),null);
+  assert.equal(classifyLivePlay({...pass,type:{text:'Rush'},start:spot(4,10,'21'),end:spot(1,10,'22')}),'turnover');
+  assert.equal(classifyLivePlay({...pass,isTurnover:true}),'turnover');
+  assert.equal(classifyLivePlay({...pass,isTurnover:true,text:'Replay ruling was overturned.'}),null);
+  assert.equal(classifyLivePlay({...pass,type:{text:'Penalty'},statYardage:5,text:'Defensive holding; automatic first down - No Play.'}),'first-down');
 });

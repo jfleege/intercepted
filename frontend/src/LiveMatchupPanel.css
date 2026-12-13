@@ -38,6 +38,7 @@
 }
 .dashboard-shell .ic-live-play b { color: #a5e8ff; font-size: 11px; }
 .dashboard-shell .ic-live-play > span { font-size: 13px; }
+.dashboard-shell .ic-live-field-wrap { position: relative; }
 .dashboard-shell .ic-live-field {
   display: grid; grid-template-columns: 10% 1fr 10%;
   --field-depth: clamp(105px, 15vw, 172px);
@@ -45,6 +46,25 @@
   border: 1px solid #91bdb0; border-radius: 5px;
   box-shadow: 0 5px 0 #102729;
   transform: perspective(clamp(155px, 29vw, 365px)) rotateX(34deg); transform-style: preserve-3d;
+}
+.dashboard-shell .ic-live-field-callout-region {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  z-index: 2; pointer-events: none;
+}
+.dashboard-shell .ic-live-field-callout {
+  --play-accent: #ffe089;
+  padding: .32em .86em .4em; border: 1px solid var(--play-accent); border-radius: 5px;
+  color: var(--play-accent); background: #071723f5; box-shadow: 0 6px 24px #0008;
+  font: 800 clamp(19px,4.8vw,33px)/1 var(--font-headline);
+  letter-spacing: .06em; text-transform: uppercase;
+  animation: ic-live-field-callout 3.2s ease-out both;
+}
+.dashboard-shell .ic-live-field-callout[data-kind="touchdown"] { --play-accent: #9af3ca; }
+.dashboard-shell .ic-live-field-callout[data-kind="turnover"] { --play-accent: #ffbda8; }
+@keyframes ic-live-field-callout {
+  0% { opacity: 0; transform: translateY(7px) scale(.92); }
+  9%, 84% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-4px); }
 }
 .dashboard-shell .ic-live-endzone {
   display: grid; place-items: center; position: relative;
@@ -124,4 +144,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .dashboard-shell .ic-live-ball { transition: none; }
+  .dashboard-shell .ic-live-field-callout { animation: none; }
 }

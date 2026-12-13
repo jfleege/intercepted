@@ -2,13 +2,17 @@ import { teamLogo } from './teamLogo';
 import { useEffect, useId, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { ESPN_NFL, parseLiveMatchup, parseLiveStats, parseLiveDetail } from './liveMatchup';
-import type { BoxRow, LiveGameKey, LiveMatchup } from './liveMatchup';
+import type { BoxRow, LiveGameKey, LiveMatchup, LivePlayCallout } from './liveMatchup';
 import { useForecastInsights } from './forecastInsightsStore';
 import { TEAM_COLORS, TEAM_NAMES } from './teams';
 import { teamPalette } from './teamPalette';
 import './LiveMatchupPanel.css';
 
 const REFRESH_MS = 30_000;
+const CALLOUT_MS = 3200;
+const CALLOUT_LABEL: Record<LivePlayCallout, string> = {
+  'first-down': 'First down', touchdown: 'Touchdown', turnover: 'Turnover',
+};
 const easternDate = new Intl.DateTimeFormat('en-CA', {timeZone:'America/New_York', year:'numeric', month:'2-digit', day:'2-digit'});
 const fmt = (p: number) => `${(p * 100).toFixed(1)}%`;
 type Snapshot = { game: LiveMatchup; checkedAt: number };
@@ -24,6 +28,7 @@ export default function LiveMatchupPanel({game}: {game: LiveGameKey & {kickoff?:
   const { now } = useForecastInsights();
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
   const [stats, setStats] = useState<{id: string; playId: string | null; rows: BoxRow[]; detail: ReturnType<typeof parseLiveDetail>}>();
+  const [callout, setCallout] = useState<{id: string; playId: string; kind: LivePlayCallout}>();
   const [failed, setFailed] = useState(false);
   const {season, week, game_date, away_team, home_team, kickoff} = game;
 
@@ -32,6 +37,10 @@ export default function LiveMatchupPanel({game}: {game: LiveGameKey & {kickoff?:
     const {signal} = controller;
     const identity = {season, week, game_date, away_team, home_team};
     let pending = false;
+    let activeGame: string | undefined;
+    let watchPlay: string | null = null;
+    let hideCallout: number | undefined;
+    const seenPlays = new Set<string>();
 
     async function refresh() {
       if (document.hidden || pending || signal.aborted) return;
@@ -40,13 +49,31 @@ export default function LiveMatchupPanel({game}: {game: LiveGameKey & {kickoff?:
         const board = await json(`${ESPN_NFL}/scoreboard?dates=${season}&seasontype=2&week=${week}`, signal);
         const matched = parseLiveMatchup(board, identity);
         if (signal.aborted) return;
+        const playId = matched.latestPlayId;
+        if (matched.id !== activeGame) {
+          // Opening a matchup establishes a baseline, not a new event.
+          activeGame = matched.id;
+          seenPlays.clear();
+          if (playId) seenPlays.add(playId);
+          watchPlay = null;
+        } else if (playId && !seenPlays.has(playId)) {
+          seenPlays.add(playId);
+          watchPlay = playId;
+        }
         setSnapshot({game:matched, checkedAt:Date.now()});
         setFailed(false);
         if (matched.state === 'live') {
           try {
             const summary = await json(`${ESPN_NFL}/summary?event=${matched.id}`, signal);
-            if (!signal.aborted) setStats({id:matched.id, playId:matched.latestPlayId, rows:parseLiveStats(summary, matched.id, identity),
-              detail:parseLiveDetail(summary, matched, identity)});
+            if (signal.aborted) return;
+            const liveDetail = parseLiveDetail(summary, matched, identity);
+            setStats({id:matched.id, playId, rows:parseLiveStats(summary, matched.id, identity), detail:liveDetail});
+            if (playId && playId === watchPlay && liveDetail.callout) {
+              watchPlay = null;
+              window.clearTimeout(hideCallout);
+              setCallout({id:matched.id, playId, kind:liveDetail.callout});
+              hideCallout = window.setTimeout(() => setCallout(undefined), CALLOUT_MS);
+            }
           } catch {
             if (!signal.aborted) setStats(undefined);
           }
@@ -64,6 +91,7 @@ export default function LiveMatchupPanel({game}: {game: LiveGameKey & {kickoff?:
     return () => {
       controller.abort();
       window.clearInterval(timer);
+      window.clearTimeout(hideCallout);
       document.removeEventListener('visibilitychange', refresh);
     };
   }, [season, week, game_date, away_team, home_team]);
@@ -83,6 +111,7 @@ export default function LiveMatchupPanel({game}: {game: LiveGameKey & {kickoff?:
   const team = current.possession === 'home' ? home_team : away_team;
   const rows = !stale && stats?.id === current.id ? stats.rows : [];
   const detail = !stale && stats?.id === current.id && stats.playId === current.latestPlayId ? stats.detail : undefined;
+  const fieldCallout = !stale && callout?.id === current.id && callout.playId === current.latestPlayId ? callout : null;
   const priorSituation = !stale ? current.latestPlaySituation || detail?.playSituation : null;
   const history = detail?.history ?? [];
   const graph = history.length > 1 ? history.map((value, index) =>
@@ -123,21 +152,28 @@ export default function LiveMatchupPanel({game}: {game: LiveGameKey & {kickoff?:
     {stale && <p role="status">Live updates delayed · last checked {new Date(snapshot.checkedAt).toLocaleTimeString([], {hour:'numeric', minute:'2-digit', timeZoneName:'short'})}</p>}
     {underway && <>
       <p className="ic-live-play"><b>{stale ? 'Last received play' : 'Latest play'}{priorSituation && ` · ${priorSituation}`}</b><span>{current.latestPlay ?? 'Unavailable'}</span></p>
-      <div className="ic-live-field" role="img" aria-label={position == null ? 'Ball spot unavailable' : `${team} possession at ${current.spot}${firstDown != null ? ', first-down line marked' : ''}`}>
-        {endzone(home_team)}
-        <div className="ic-live-turf">
-          {[10,20,30,40,50,40,30,20,10].map((yard, i) => <span className="ic-live-yardline" key={i} style={{left:`${(i + 1) * 10}%`}}>{yard}</span>)}
-          <span className="ic-live-hashes ic-live-hashes-top"/><span className="ic-live-hashes ic-live-hashes-bottom"/>
-          <span className="ic-live-midfield"/>
-          {drive && position != null && <span className="ic-live-drive-trail"
-            style={{left:`${Math.min(drive.start, position)}%`, width:`${Math.abs(drive.start - position)}%`}}/>}
-          {detail?.spots.map(spot => <span className="ic-live-play-spot" key={spot} style={{left:`${spot}%`}}/>)}
-          {firstDown != null && <span className="ic-live-first-down" style={{left:`${firstDown}%`}}/>}
-          {position != null && <span className="ic-live-ball" style={{left:`${position}%`}}/>}
+      <div className="ic-live-field-wrap">
+        <div className="ic-live-field" role="img" aria-label={position == null ? 'Ball spot unavailable' : `${team} possession at ${current.spot}${firstDown != null ? ', first-down line marked' : ''}`}>
+          {endzone(home_team)}
+          <div className="ic-live-turf">
+            {[10,20,30,40,50,40,30,20,10].map((yard, i) => <span className="ic-live-yardline" key={i} style={{left:`${(i + 1) * 10}%`}}>{yard}</span>)}
+            <span className="ic-live-hashes ic-live-hashes-top"/><span className="ic-live-hashes ic-live-hashes-bottom"/>
+            <span className="ic-live-midfield"/>
+            {drive && position != null && <span className="ic-live-drive-trail"
+              style={{left:`${Math.min(drive.start, position)}%`, width:`${Math.abs(drive.start - position)}%`}}/>}
+            {detail?.spots.map(spot => <span className="ic-live-play-spot" key={spot} style={{left:`${spot}%`}}/>)}
+            {firstDown != null && <span className="ic-live-first-down" style={{left:`${firstDown}%`}}/>}
+            {position != null && <span className="ic-live-ball" style={{left:`${position}%`}}/>}
+          </div>
+          {endzone(away_team)}
+          {goalpost('left')}
+          {goalpost('right')}
         </div>
-        {endzone(away_team)}
-        {goalpost('left')}
-        {goalpost('right')}
+        <div className="ic-live-field-callout-region" role="status" aria-atomic="true">
+          {fieldCallout && <span key={fieldCallout.playId} className="ic-live-field-callout" data-kind={fieldCallout.kind}>
+            {CALLOUT_LABEL[fieldCallout.kind]}
+          </span>}
+        </div>
       </div>
       <p className="ic-live-drive">{stale ? 'Ball spot unavailable' : [
         current.possession && `${team} possession`, position != null && current.spot,

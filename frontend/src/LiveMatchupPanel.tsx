@@ -1,9 +1,11 @@
 import { teamLogo } from './teamLogo';
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
+import type { CSSProperties } from 'react';
 import { ESPN_NFL, parseLiveMatchup, parseLiveStats, parseLiveDetail } from './liveMatchup';
 import type { BoxRow, LiveGameKey, LiveMatchup } from './liveMatchup';
 import { useForecastInsights } from './forecastInsightsStore';
 import { TEAM_COLORS, TEAM_NAMES } from './teams';
+import { teamPalette } from './teamPalette';
 import './LiveMatchupPanel.css';
 
 const REFRESH_MS = 30_000;
@@ -18,6 +20,7 @@ async function json(url: string, signal: AbortSignal) {
 }
 
 export default function LiveMatchupPanel({game}: {game: LiveGameKey & {kickoff?: string}}) {
+  const chartGradient = useId();
   const { now } = useForecastInsights();
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
   const [stats, setStats] = useState<{id: string; playId: string | null; rows: BoxRow[]; detail: ReturnType<typeof parseLiveDetail>}>();
@@ -87,6 +90,13 @@ export default function LiveMatchupPanel({game}: {game: LiveGameKey & {kickoff?:
   const drive = !stale ? current.drive : null;
   const firstDown = !stale ? current.firstDown : null;
   const estimates = !stale ? current.probability : null;
+  const awayPalette = teamPalette(away_team);
+  const homePalette = teamPalette(home_team);
+  const sameColor = awayPalette.highlight === homePalette.highlight;
+  const probabilityColors = {
+    '--live-away-color': awayPalette.highlight,
+    '--live-home-color': sameColor ? homePalette.shade : homePalette.highlight,
+  } as CSSProperties;
   const goalpost = (end: 'left' | 'right') => <span className={`ic-live-goalpost ic-live-goalpost-${end}`} aria-hidden="true">
     {/* The SVG units are feet, scaled to the 160-foot field width. */}
     <svg className="ic-live-goal-support" viewBox="-80 0 160 160">
@@ -136,23 +146,34 @@ export default function LiveMatchupPanel({game}: {game: LiveGameKey & {kickoff?:
       </p>
       {position != null && <div className="ic-live-keys"><span className="ic-live-ball-key">Ball spot</span>
         {firstDown != null && <span className="ic-live-legend">First down</span>}</div>}
-      <div className="ic-live-estimate">
+      <div className="ic-live-estimate" style={probabilityColors}>
         <p><b>Live win probability · ESPN</b></p>
         {estimates ? <>
-          <p className="ic-live-probability"><span>{away_team} {fmt(estimates.away)}</span>
+          <p className="ic-live-probability"><span data-side="away">{away_team} {fmt(estimates.away)}</span>
             {estimates.tie > 0 && <span>Tie {fmt(estimates.tie)}</span>}
-            <span>{home_team} {fmt(estimates.home)}</span></p>
+            <span data-side="home">{home_team} {fmt(estimates.home)}</span></p>
           {graph && <div className="ic-live-history">
             <span aria-hidden="true">50%</span>
-            <svg viewBox="0 0 600 72" preserveAspectRatio="none" role="img" aria-label={`ESPN ${home_team} win probability by play, ${history.length} reported points`}>
+            <svg viewBox="0 0 600 72" preserveAspectRatio="none" role="img"
+              aria-label={`ESPN ${home_team} win probability by play, ${history.length} reported points. Above 50 percent favors ${home_team}; below favors ${away_team}.`}>
+              <defs>
+                <linearGradient id={chartGradient} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="72">
+                  <stop offset="0%" stopColor="var(--live-home-color)"/>
+                  <stop offset="50%" stopColor="var(--live-home-color)"/>
+                  <stop offset="50%" stopColor="var(--live-away-color)"/>
+                  <stop offset="100%" stopColor="var(--live-away-color)"/>
+                </linearGradient>
+              </defs>
+              <rect width="600" height="36" fill="var(--live-home-color)" opacity=".15"/>
+              <rect y="36" width="600" height="36" fill="var(--live-away-color)" opacity=".15"/>
               <line x1="0" x2="600" y1="36" y2="36"/>
-              <polyline points={graph}/>
+              <polyline points={graph} stroke={`url(#${chartGradient})`}/>
             </svg>
-            <small>{home_team} win probability by play</small>
+            <small>{home_team} win probability by play · Above 50% favors {home_team}; below favors {away_team}</small>
           </div>}
           <div className="ic-live-probability-bar" aria-hidden="true">
-            <span style={{width:`${estimates.away * 100}%`}}/>
-            <span style={{width:`${estimates.home * 100}%`}}/>
+            <span data-side="away" style={{width:`${estimates.away * 100}%`}}/>
+            <span data-side="home" style={{width:`${estimates.home * 100}%`}}/>
           </div>
         </> : <p>Unavailable</p>}
       </div>

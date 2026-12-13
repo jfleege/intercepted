@@ -272,7 +272,7 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
         </defs>
         {artwork && <StadiumArtwork href={artwork}/> }
         {currentReady && !artwork && <StadiumBowl venue={venue}/> }
-        {currentReady && game && <HeroScoreboards key={cycle} venue={venue.name} season={game.season}
+        {currentReady && game && <HeroScoreboards key={cycle} venue={venue.name} renderSlug={artwork ? render?.slug : undefined} season={game.season}
           screenRef={videoBoards} away={game.away_team} home={game.home_team} accent={endZoneColor}
           result={boardCopy?.title}
           ribbonResult={boardCopy?.ribbon}/>}

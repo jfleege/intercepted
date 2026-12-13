@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import profiles from '../src/stadiumRenderProfiles.json' with { type: 'json' };
-import { boardPhase, playBoardCue, scoreboardRim, venueScoreboards } from '../src/heroScoreboards.ts';
+import { boardPhase, playBoardCue, renderedScoreboards, scoreboardRim, venueScoreboards } from '../src/heroScoreboards.ts';
 
 test('every rendered home venue has a board and shared stadiums use venue identity', () => {
   for (const {venue} of Object.values(profiles)) {
@@ -28,4 +28,19 @@ test('display waits for the actual simulated ball arrival or recovery', () => {
   }
   assert.equal(boardPhase(8, 1.55, playBoardCue('run', 3)), 'play');
   assert.equal(playBoardCue('fumble', 3), undefined);
+});
+
+test('rendered cabinets have finite projected text anchors at each home ground', () => {
+  for (const slug of Object.keys(profiles)) {
+    const boards = renderedScoreboards(slug);
+    assert.ok(boards.length, slug);
+    for (const board of boards) {
+      assert.ok(board.width > 0 && board.height > 0, slug);
+      assert.ok(Number.isFinite(board.x) && Number.isFinite(board.y), slug);
+      assert.match(board.transform, /^matrix\([-.\d e+]+\)$/);
+    }
+  }
+  assert.equal(renderedScoreboards('metlife').filter(b => b.role === 'main').length, 4);
+  assert.equal(renderedScoreboards('allegiant').filter(b => b.role === 'main').length, 3);
+  assert.equal(renderedScoreboards('raymond-james').filter(b => b.role === 'tower').length, 4);
 });

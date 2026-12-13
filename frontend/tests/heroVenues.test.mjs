@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 import test from 'node:test';
 import { heroVenue } from '../src/heroVenues.ts';
+import neutralProfiles from '../src/neutralStadiumProfiles.json' with { type: 'json' };
 import { stadiumRenderFor } from '../src/stadiumRenderFor.ts';
 
 const game = (home_team, details = {}) => ({game_id: 'fixture', season: 2026, home_team, ...details});
@@ -44,6 +45,14 @@ test('every home venue besides the full Superdome render has one matching bowl a
     expected.add(`${render.slug}.webp`);
   }
   assert.equal(expected.size, 29);
+  for (const [slug, {venue}] of Object.entries(neutralProfiles)) {
+    assert.equal(stadiumRenderFor(venue, 2026, null)?.slug, slug);
+    assert.equal(stadiumRenderFor(venue, 2025, null), undefined);
+    assert.equal(stadiumRenderFor(venue, 2027, null), undefined);
+    expected.add(slug + '.webp');
+  }
+  expected.add("highmark-1973.webp");
+  expected.add("everbank-pre-renovation.webp");
   assert.deepEqual(expected, files);
   assert.equal(artwork('LA'), artwork('LAC'));
   assert.equal(artwork('NYG'), artwork('NYJ'));
@@ -52,7 +61,9 @@ test('every home venue besides the full Superdome render has one matching bowl a
 });
 
 test('historic, neutral-site and changed venues skip current venue artwork', () => {
-  assert.equal(artwork('BUF', 2025), undefined);
+  assert.equal(artwork('BUF', 2025)?.slug, 'highmark-1973');
+  assert.equal(artwork('JAX', 2025)?.slug, 'everbank-pre-renovation');
+  assert.equal(artwork('BUF', 2013), undefined);
   assert.equal(artwork('LAC', 2026, {venue:'SoFi Stadium', neutral_site:true}), undefined);
   assert.equal(artwork('JAX', 2027), undefined);
   assert.equal(artwork('TEN', 2027), undefined);

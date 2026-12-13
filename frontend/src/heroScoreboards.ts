@@ -1,7 +1,9 @@
+import mounts from './stadiumBoardMounts.json' with { type: 'json' };
 import { project } from './heroPerspective.ts';
 
 export type Board = {
   x: number; y: number; width: number; height: number;
+  transform?: string;
   tilt?: number; role?: 'main' | 'ribbon' | 'tower';
 };
 
@@ -75,6 +77,25 @@ export function venueScoreboards(venue: string, season?: number) {
   if (venue === 'Nissan Stadium' && season !== undefined && season > 2026) return [];
   return Object.hasOwn(layouts, venue) ? layouts[venue] : [];
 }
+
+type Mount = { x: number; y: number; z: number; w: number; h: number; angle: number; role?: string };
+
+function projectMount(mount: Mount): Board {
+  const angle = mount.angle * Math.PI / 180;
+  const face = (u: number, v: number) => project(
+    320 + mount.x + Math.cos(angle) * u, 200 - mount.y - Math.sin(angle) * u, mount.z - v);
+  const [x, y] = face(0, 0);
+  const left = face(-mount.w / 2, 0), right = face(mount.w / 2, 0);
+  const top = face(0, -mount.h / 2), bottom = face(0, mount.h / 2);
+  const matrix = [(right[0]-left[0])/mount.w, (right[1]-left[1])/mount.w,
+    (bottom[0]-top[0])/mount.h, (bottom[1]-top[1])/mount.h, x, y];
+  return { x, y, width: mount.w, height: mount.h, transform: `matrix(${matrix.join(' ')})`,
+    role: mount.role === 'ribbon' || mount.role === 'tower' ? mount.role : 'main' };
+}
+
+// Blender renders the housing and glass. Only text is drawn into its projected face.
+const mountedBoards = new Map(Object.entries(mounts).map(([slug, faces]) => [slug, faces.map(projectMount)]));
+export const renderedScoreboards = (slug: string) => mountedBoards.get(slug) ?? [];
 
 export const scoreboardRim = (venue: string) =>
   venue === 'SoFi Stadium' ? 'oval' :

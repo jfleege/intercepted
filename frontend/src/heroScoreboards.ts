@@ -71,7 +71,6 @@ const layouts: Readonly<Record<string, readonly Board[]>> = {
   // For overhead displays, keep the artwork cutaway: show only the exposed display face/rim.
   'AT&T Stadium': [{ x: 574, y: 70, width: 298, height: 46 }],
   'SoFi Stadium': [{ x: 574, y: 72, width: 372, height: 32 }],
-  'Mercedes-Benz Stadium': [{ x: 574, y: 69, width: 420, height: 24 }],
   'Bernabéu Stadium': [{ x: 574, y: 69, width: 404, height: 24 }],
   'Wembley Stadium': withFascia(ends(114, 114, 24)),
 };

@@ -272,21 +272,8 @@ def mercedes_benz(m):
             m.panel(cut, 20)
             for a, b in zip(cut, cut[1:] + cut[:1]):
                 beam(m, a, b, 2)
-    # LED cabinets face the field from the inner rim of the roof opening.
-    # Scale the source's continuous strip (1,075 × 58 ft) to the cutaway ellipse.
-    a, b = 164, 84
-    circumference = math.pi * (3 * (a + b) - math.sqrt((3 * a + b) * (a + 3 * b)))
-    height = circumference * 58 / 1075
-    elliptical(m, a + 4, b + 4, 111, height, 4, 3)
-    elliptical(m, a, b, 112, height - 2, 1, 9)
-    for i in range(13):
-        theta = math.pi * i / 12
-        beam(
-            m,
-            (a * math.cos(theta), b * math.sin(theta), 111 + height),
-            (298 * math.cos(theta), 237 * math.sin(theta), 120),
-            2.4,
-        )
+    # Omit the suspended Halo from the shallow hero cutaway. The full display
+    # dominated the shot and hid the far seating. Preserve the roof petals.
     glazed_end(m, -1, 209, 37, 49, True)
 
 
@@ -401,15 +388,9 @@ def hard_rock(m):
 
 
 def us_bank(m):
+    # The glazed west end is the visible architectural cue. Leave out the
+    # isolated roof strip that looked like a floating panel in the hero crop.
     glazed_end(m, -1, 238, 22, 57, True)
-    roof(
-        m,
-        range(-350, 351, 25),
-        lambda x: (x, 317, 108 + x * 0.035),
-        lambda x: (x, 351, 125 + x * 0.035),
-        21,
-    )
-
 
 def gillette(m):
     for i in range(12):

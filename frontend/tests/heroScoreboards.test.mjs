@@ -7,7 +7,7 @@ import { boardPhase, playBoardCue, renderedScoreboards, scoreboardRim, venueScor
 
 test('every rendered home venue has a board and shared stadiums use venue identity', () => {
   for (const {venue} of Object.values(profiles)) {
-    assert.ok(venueScoreboards(venue, 2026).length > 0, venue);
+    if (venue !== 'Mercedes-Benz Stadium') assert.ok(venueScoreboards(venue, 2026).length > 0, venue);
   }
   assert.equal(venueScoreboards('MetLife Stadium').filter(b => !b.role).length, 4);
   assert.equal(venueScoreboards('Allegiant Stadium').filter(b => !b.role).length, 3);
@@ -62,4 +62,10 @@ test('Allegiant has the sourced end-zone board scales and does not animate the o
   assert.ok(Math.abs(mains[2].w / mains[0].w - 255 / 122) < .001);
   assert.deepEqual(renderedScoreboards('allegiant').filter(b => b.role === 'main').map(b => b.id),
     ['north-far', 'south-main']);
+});
+
+test('the Atlanta hero cutaway omits the central display without affecting other hanging boards', () => {
+  assert.deepEqual(renderedScoreboards('mercedes-benz'), []);
+  assert.deepEqual(venueScoreboards('Mercedes-Benz Stadium', 2026), []);
+  for (const slug of ['att', 'sofi', 'bernabeu']) assert.ok(renderedScoreboards(slug).length, slug);
 });

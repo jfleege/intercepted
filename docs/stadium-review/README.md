@@ -32,7 +32,7 @@ python3 scripts/preview_stadium_art.py http://localhost:4173/intercepted/ /tmp/s
 
 - Allegiant uses the [installation vendor's layout](https://insights.samsung.com/2024/02/09/allegiant-stadium-takes-fan-experiences-to-the-next-level-with-samsung-display-technology/): a matching 122 × 49 ft pair on either side of the north lanai and torch, a single 255 × 49 ft board in the south end, and far-side fascia at the 200 and 300 levels. The second north board is modeled but off-camera. The position in the cutaway is illustrative, not a survey.
 - Paycor uses the [county facility assessment's two matching 130 × 36 ft end boards](https://cms2.revize.com/revize/hamiltoncountyoh/Documents/Government/Departments/Stadia%20and%20Parking/Paycor%20Stadium/2022-04-25%20Gensler%20Facility%20Assessment%20Report.pdf#page=121), not the replacement announced for 2027. U.S. Bank follows [Daktronics' distinct east and west main boards and wing displays](https://investor.daktronics.com/news-releases/news-release-details/photo-release-msfa-and-vikings-preparing-sail-daktronics-led).
-- Trim the roof together with visible braces where the skin fills too much of the hero view. Keep the structural rim and the actual suspended screens, including SoFi's Infinity Screen and Atlanta's Halo. The turf, camera, and play paths are unchanged.
+- Trim the roof together with visible braces where the skin fills too much of the hero view. Keep the structural rim and the actual suspended screens, including SoFi's Infinity Screen. In the Atlanta hero only, omit the Halo because it hides much of the far bowl. The full-Halo version is preserved in the prior Blender review. U.S. Bank omits the narrow roof strip from the hero while retaining the west glazing and all end-zone displays. The turf, camera, and play paths are unchanged.
 - The [sightline export](../../scripts/stadium_sightlines.py) samples the rendered geometry from the hero camera. Each SVG label stays inside the exact projected polygon of a visible screen area and uses the same fades as the baked artwork. If the interior is obscured, use a smaller verified area or omit the label. This checks alignment throughout the catalog, not real-world mounting measurements for every venue.
 
 ## Coverage
@@ -89,3 +89,5 @@ Blender reopened all 40 saved scenes. The geometry audit checked distinct vertex
 ### Follow-up verification
 
 11 updated Blender/WebP pairs: Allegiant, Paycor, Mercedes-Benz, SoFi, State Farm, U.S. Bank, Hard Rock, Stade de France, Wembley, Tottenham and Maracanã. The 40-scene geometry and scoreboard sightline audit, 44 browser configurations, 117 frontend tests and production build passed. The older catalog previews above show the initial render pass.
+
+The final open-cutaway follow-up removes the Halo from Atlanta's web hero and the isolated roof strip from U.S. Bank. It leaves SoFi, Dallas, and the other artwork unchanged.

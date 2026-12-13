@@ -1,9 +1,12 @@
 import mounts from './stadiumBoardMounts.json' with { type: 'json' };
+import sightlines from './stadiumBoardSightlines.json' with { type: 'json' };
 import { project } from './heroPerspective.ts';
 
 export type Board = {
   x: number; y: number; width: number; height: number;
   transform?: string;
+  face?: string;
+  id?: string;
   tilt?: number; role?: 'main' | 'ribbon' | 'tower';
 };
 
@@ -78,23 +81,33 @@ export function venueScoreboards(venue: string, season?: number) {
   return Object.hasOwn(layouts, venue) ? layouts[venue] : [];
 }
 
-type Mount = { x: number; y: number; z: number; w: number; h: number; angle: number; role?: string };
+type Mount = { x: number; y: number; z: number; w: number; h: number; angle: number; role?: string; id?: string };
 
-function projectMount(mount: Mount): Board {
+function projectMount(mount: Mount, [, offsetU, offsetV, widthFrac, heightFrac]: readonly number[]): Board {
   const angle = mount.angle * Math.PI / 180;
-  const face = (u: number, v: number) => project(
-    320 + mount.x + Math.cos(angle) * u, 200 - mount.y - Math.sin(angle) * u, mount.z - v);
+  const axisX = Math.cos(angle), axisY = Math.sin(angle);
+  // Keep text in reading order even when the model's local axis faces the other way.
+  const projection = (u: number, v: number) => project(
+    320 + mount.x + axisX * u, 200 - mount.y - axisY * u, mount.z - v);
+  const direction = projection(1, 0)[0] >= projection(-1, 0)[0] ? 1 : -1;
+  const face = (u: number, v: number) => projection(u * direction + offsetU * mount.w, v + offsetV * mount.h);
   const [x, y] = face(0, 0);
-  const left = face(-mount.w / 2, 0), right = face(mount.w / 2, 0);
-  const top = face(0, -mount.h / 2), bottom = face(0, mount.h / 2);
-  const matrix = [(right[0]-left[0])/mount.w, (right[1]-left[1])/mount.w,
-    (bottom[0]-top[0])/mount.h, (bottom[1]-top[1])/mount.h, x, y];
-  return { x, y, width: mount.w, height: mount.h, transform: `matrix(${matrix.join(' ')})`,
+  const [lx, ly] = face(-.5, 0), [rx, ry] = face(.5, 0);
+  const [tx, ty] = face(0, -.5), [bx, by] = face(0, .5);
+  const matrix = [rx-lx, ry-ly, bx-tx, by-ty, x, y];
+  const width = mount.w * widthFrac, height = mount.h * heightFrac;
+  const w = width / 2, h = height / 2;
+  const outline = [[-w,-h],[w,-h],[w,h],[-w,h]] as const;
+  return { x, y, width, height, id: mount.id,
+    transform: `matrix(${matrix.join(' ')})`,
+    face: outline.map(([u,v]) => face(u,v).join(',')).join(' '),
     role: mount.role === 'ribbon' || mount.role === 'tower' ? mount.role : 'main' };
 }
 
-// Blender renders the housing and glass. Only text is drawn into its projected face.
-const mountedBoards = new Map(Object.entries(mounts).map(([slug, faces]) => [slug, faces.map(projectMount)]));
+// Blender renders the cabinet. Never draw animated copy on an occluded or back-facing LED.
+const visible: Readonly<Record<string, readonly (readonly number[])[]>> = sightlines;
+const mountedBoards = new Map(Object.entries(mounts).map(([slug, faces]) =>
+  [slug, (visible[slug] ?? []).flatMap(window => faces[window[0]] ? [projectMount(faces[window[0]], window)] : [])]));
 export const renderedScoreboards = (slug: string) => mountedBoards.get(slug) ?? [];
 
 export const scoreboardRim = (venue: string) =>

@@ -12,9 +12,13 @@ from mathutils import Vector
 from mathutils.kdtree import KDTree
 from mathutils.bvhtree import BVHTree
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from stadium_sightlines import visible_mounts
+
 ROOT = Path(__file__).resolve().parents[1]
 specs = json.loads((ROOT / "scripts/stadium-scenes.json").read_text())
 mounts = json.loads((ROOT / "frontend/src/stadiumBoardMounts.json").read_text())
+sightlines = json.loads((ROOT / "frontend/src/stadiumBoardSightlines.json").read_text())
 output = Path(sys.argv[sys.argv.index("--") + 1])
 seen_seating, seen_architecture = set(), set()
 errors = []
@@ -31,10 +35,15 @@ for slug, spec in specs.items():
     scene = bpy.context.scene
     seating = scene.objects["Seating sections and concourses"].data
     landmark = next(
-        o.data
+        o
         for o in scene.objects
         if o.type == "MESH" and spec["architecture"].startswith(o.name)
     )
+    if visible_mounts(scene, mounts.get(slug, []), landmark) != sightlines.get(slug):
+        errors.append(
+            f"{slug}: scoreboard sightline manifest is stale; regenerate it from the final .blend files"
+        )
+    landmark = landmark.data
     for mesh, seen in ((seating, seen_seating), (landmark, seen_architecture)):
         digest = fingerprint(mesh)
         if digest in seen or not mesh.polygons:
@@ -42,13 +51,20 @@ for slug, spec in specs.items():
         seen.add(digest)
     cabinets = scene.objects.get("Screen cabinets and mounts")
     flat_faces = [face for face in mounts.get(slug, []) if face.get("role") != "curve"]
-    for face in (board for board in mounts.get(slug, []) if board.get("role") == "curve"):
-        leds = [poly.vertices[:] for poly in landmark.polygons
-                if landmark.materials[poly.material_index].name == "Glazing and LED panels"]
+    for face in (
+        board for board in mounts.get(slug, []) if board.get("role") == "curve"
+    ):
+        leds = [
+            poly.vertices[:]
+            for poly in landmark.polygons
+            if landmark.materials[poly.material_index].name == "Glazing and LED panels"
+        ]
         surface = BVHTree.FromPolygons([v.co for v in landmark.vertices], leds)
         center = Vector(tuple(face[k] for k in ("x", "y", "z")))
-        if surface.find_nearest(center)[3] > .02:
-            errors.append(f"{slug}: animated text anchor misses the modeled LED surface")
+        if surface.find_nearest(center)[3] > 0.02:
+            errors.append(
+                f"{slug}: animated text anchor misses the modeled LED surface"
+            )
     if flat_faces:
         tree = KDTree(len(cabinets.data.vertices))
         for vertex in cabinets.data.vertices:
@@ -60,7 +76,9 @@ for slug, spec in specs.items():
         across = Vector((math.cos(angle), math.sin(angle), 0)) * face["w"] / 2
         up = Vector((0, 0, face["h"] / 2))
         if any(
-            tree.find(center + dx * across + dz * up)[2] > 0.01 for dx in (-1, 1) for dz in (-1, 1)
+            tree.find(center + dx * across + dz * up)[2] > 0.01
+            for dx in (-1, 1)
+            for dz in (-1, 1)
         ):
             errors.append(f"{slug}: screen corners differ from frontend mount")
     print(
@@ -68,4 +86,6 @@ for slug, spec in specs.items():
     )
 if errors:
     raise ValueError("\n".join(errors))
-print(f"Verified {len(specs)} distinct seating meshes and {len(specs)} distinct landmark meshes.")
+print(
+    f"Verified {len(specs)} distinct seating meshes and {len(specs)} distinct landmark meshes."
+)

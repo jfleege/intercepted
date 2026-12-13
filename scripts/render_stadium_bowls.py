@@ -191,13 +191,24 @@ def mount_boards(mesh, slug):
         axis = Vector((math.cos(angle),math.sin(angle),0))
         normal = Vector((-axis.y,axis.x,0))
         center = Vector((board["x"],board["y"],board["z"]))
+        if slug == "allegiant" and board.get("role") != "ribbon":
+            # Cabinet depth and steel go behind the field-facing glass at both ends.
+            if normal.dot(Vector((center.x, center.y, 0))) < 0:
+                normal.negate()
         width, height = board["w"], board["h"]
         base = center - up * height / 2
-        mesh.block(base + normal * 2.3 - up, axis, width+2.4,4.6,height+2,2)
+        mesh.block(base + normal * 2.45 - up, axis, width+2.4,4.6,height+2,2)
         face = [center + axis * (s*width/2) + up * (v*height/2)
                 for s,v in ((-1,-1),(1,-1),(1,1),(-1,1))]
         mesh.panel(face, 9)
-        if board.get("role") != "ribbon" and slug != "att":
+        if slug == "allegiant" and board.get("role") != "ribbon":
+            # Seat the cabinet on an end-deck support, not legs protruding onto the apron.
+            brace = base + normal * 7
+            beam(mesh, brace - axis * width * .45, brace + axis * width * .45, 3.2)
+            for side in (-.33, .33):
+                top = brace + axis * width * side
+                beam(mesh, top, top + normal * 17 - up * 19, 3.4)
+        elif board.get("role") != "ribbon" and slug != "att":
             for sign in (-1,1):
                 foot = base + axis*(sign*width*.33) + normal*4
                 beam(mesh,foot,(foot.x,foot.y,7),2.6)

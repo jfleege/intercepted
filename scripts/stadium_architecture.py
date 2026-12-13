@@ -19,7 +19,10 @@ def beam(m, a, b, width=2, material=3):
         side = Vector((1, 0, 0))
     side.normalize()
     cross = direction.cross(side)
-    ring = [(side * u + cross * v) * width / 2 for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    ring = [
+        (side * u + cross * v) * width / 2
+        for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))
+    ]
     for i in range(4):
         j = (i + 1) % 4
         m.panel([a + ring[i], a + ring[j], b + ring[j], b + ring[i]], material)
@@ -39,6 +42,19 @@ def roof(m, xs, front, back, white=20):
             m.block((p[0], p[1] - 1, p[2] - 2), X, 4, 1, 0.9, 8)
 
 
+def roof_slice(points, far_edge):
+    """Slice roof skin and its trim at the far side of the hero section."""
+    result = []
+    for a, b in zip(points, points[1:] + points[:1]):
+        inside_a, inside_b = a[1] >= far_edge, b[1] >= far_edge
+        if inside_a:
+            result.append(a)
+        if inside_a != inside_b:
+            t = (far_edge - a[1]) / (b[1] - a[1])
+            result.append(tuple(x + (y - x) * t for x, y in zip(a, b)))
+    return result
+
+
 def arcroof(m, length, y, depth, z, curve, material=20):
     xs = [length * (i / 12 - 1) for i in range(25)]
 
@@ -46,7 +62,13 @@ def arcroof(m, length, y, depth, z, curve, material=20):
         arch = 1 - (x / length) ** 2
         return (x, y - depth * arch, z + curve * arch)
 
-    roof(m, xs, front, lambda x: (x, y + 14, z + 10 + curve * (1 - (x / length) ** 2)), material)
+    roof(
+        m,
+        xs,
+        front,
+        lambda x: (x, y + 14, z + 10 + curve * (1 - (x / length) ** 2)),
+        material,
+    )
 
 
 def gallery(m, x, y, z, length, floors, brick=False):
@@ -66,15 +88,17 @@ def gallery(m, x, y, z, length, floors, brick=False):
     m.block((x, y, z + floors * 8), X, length + 3, 16, 2.1, 3)
 
 
-def glazed_end(m, sign, length, z, height, peaked=False):
-    x = sign * 412
+def glazed_end(m, sign, length, z, height, peaked=False, edge=412):
+    x = sign * edge
     for i in range(18):
         y = length * (i / 18 - 0.5) + 30
         h = height + (1 - abs(i - 9) / 9) * 18 if peaked else height
         m.block((x, y, z), Y, length / 18 - 0.7, 3, h, 9)
         beam(m, (x - sign * 2, y, z), (x - sign * 2, y, z + h), 1.8)
         if i % 3 == 0:
-            beam(m, (x - sign * 3, y, z), (x - sign * 3, y + length / 18 * 2, z + h), 1.4)
+            beam(
+                m, (x - sign * 3, y, z), (x - sign * 3, y + length / 18 * 2, z + h), 1.4
+            )
         m.block((x, y, z + h), Y, length / 18 + 1, 4, 2, 3)
 
 
@@ -87,10 +111,22 @@ def elliptical(m, a, b, z, thick, depth, material=3, start=0, end=math.tau):
 
         m.panel([pt(p, 0, 0), pt(q, 0, 0), pt(q, 0, thick), pt(p, 0, thick)], material)
         m.panel(
-            [pt(p, 0, thick), pt(q, 0, thick), pt(q, depth, thick), pt(p, depth, thick)], material
+            [
+                pt(p, 0, thick),
+                pt(q, 0, thick),
+                pt(q, depth, thick),
+                pt(p, depth, thick),
+            ],
+            material,
         )
         m.panel(
-            [pt(p, depth, 0), pt(q, depth, 0), pt(q, depth, thick), pt(p, depth, thick)], material
+            [
+                pt(p, depth, 0),
+                pt(q, depth, 0),
+                pt(q, depth, thick),
+                pt(p, depth, thick),
+            ],
+            material,
         )
 
 
@@ -110,16 +146,18 @@ def metlife(m):
 
 
 def allegiant(m):
-    glazed_end(m, -1, 238, 29, 65)
-    arcroof(m, 435, 371, 96, 99, 9, 21)
+    # Keep the north glazing and torch between the two north boards. Retain a
+    # thin ETFE roof section and cut the cable net back with the ceiling skin.
+    glazed_end(m, -1, 140, 35, 92, edge=428)
+    arcroof(m, 435, 371, 34, 99, 9, 21)
     for x in range(-375, 376, 30):
-        beam(m, (x, 360, 112), (x * 0.78, 246, 106), 0.95, 1)
+        beam(m, (x, 374, 112), (x * 0.94, 337, 106), 0.95, 1)
     for i in range(16):
         t = math.tau * i / 16
         beam(
             m,
-            (-363 + 5 * math.cos(t), 70 + 5 * math.sin(t), 12),
-            (-363 + 11 * math.cos(t + 0.35), 70 + 11 * math.sin(t + 0.35), 79),
+            (-382 + 5 * math.cos(t), 29 + 5 * math.sin(t), 21),
+            (-382 + 11 * math.cos(t + 0.35), 29 + 11 * math.sin(t + 0.35), 95),
             2.8,
             16,
         )
@@ -127,8 +165,8 @@ def allegiant(m):
         t = math.tau * i / 7
         beam(
             m,
-            (-363 + 7 * math.cos(t), 70 + 7 * math.sin(t), 77),
-            (-362 + i % 3, 71, 88 + i % 4),
+            (-382 + 7 * math.cos(t), 29 + 7 * math.sin(t), 94),
+            (-381 + i % 3, 30, 103 + i % 4),
             2.7,
             22,
         )
@@ -184,7 +222,7 @@ def raymond_james(m):
 
 
 def sofi(m):
-    arcroof(m, 458, 365, 106, 91, 30, 21)
+    arcroof(m, 458, 365, 43, 91, 30, 21)
     # Suspended hollow oval, raised into the roof section to uncover the routes.
     top = 148
     for i in range(96):
@@ -198,7 +236,15 @@ def sofi(m):
             )
 
         for inset in (0, 4.5):
-            m.panel([rim(t, inset, 0), rim(q, inset, 0), rim(q, inset, 1), rim(t, inset, 1)], 9)
+            m.panel(
+                [
+                    rim(t, inset, 0),
+                    rim(q, inset, 0),
+                    rim(q, inset, 1),
+                    rim(t, inset, 1),
+                ],
+                9,
+            )
             beam(m, rim(t, inset, 1), rim(q, inset, 1), 1.2, 3)
         m.panel([rim(t, 0, 0), rim(q, 0, 0), rim(q, 4.5, 0), rim(t, 4.5, 0)], 3)
         if i % 8 == 0:
@@ -207,8 +253,8 @@ def sofi(m):
 
 def state_farm(m):
     for x in (-275, 275):
-        beam(m, (x, -60, 121), (x, 380, 95), 5)
-    arcroof(m, 383, 359, 65, 83, 29, 20)
+        beam(m, (x, 311, 105), (x, 380, 95), 5)
+    arcroof(m, 383, 359, 30, 83, 29, 20)
 
 
 def mercedes_benz(m):
@@ -221,19 +267,26 @@ def mercedes_benz(m):
             for d, h in ((0, 0), (0.78, 0), (0.91, 10))
         ]
         pts.append((298 * math.cos(t + 0.6), 237 * math.sin(t + 0.6), 120))
-        m.panel(pts, 20)
-        beam(m, pts[0], pts[-1], 3)
+        cut = roof_slice(pts, 246)
+        if len(cut) >= 3:
+            m.panel(cut, 20)
+            for a, b in zip(cut, cut[1:] + cut[:1]):
+                beam(m, a, b, 2)
     # LED cabinets face the field from the inner rim of the roof opening.
     # Scale the source's continuous strip (1,075 × 58 ft) to the cutaway ellipse.
     a, b = 164, 84
-    circumference = math.pi * (3*(a+b) - math.sqrt((3*a+b)*(a+3*b)))
+    circumference = math.pi * (3 * (a + b) - math.sqrt((3 * a + b) * (a + 3 * b)))
     height = circumference * 58 / 1075
-    elliptical(m, a+4, b+4, 111, height, 4, 3)
-    elliptical(m, a, b, 112, height-2, 1, 9)
+    elliptical(m, a + 4, b + 4, 111, height, 4, 3)
+    elliptical(m, a, b, 112, height - 2, 1, 9)
     for i in range(13):
-        theta = math.pi*i/12
-        beam(m, (a*math.cos(theta), b*math.sin(theta), 111+height),
-             (298*math.cos(theta), 237*math.sin(theta), 120), 2.4)
+        theta = math.pi * i / 12
+        beam(
+            m,
+            (a * math.cos(theta), b * math.sin(theta), 111 + height),
+            (298 * math.cos(theta), 237 * math.sin(theta), 120),
+            2.4,
+        )
     glazed_end(m, -1, 209, 37, 49, True)
 
 
@@ -340,11 +393,11 @@ def arrowhead(m):
 
 
 def hard_rock(m):
-    roof(m, range(-408, 409, 34), lambda x: (x, 263, 98), lambda x: (x, 365, 102), 20)
+    roof(m, range(-408, 409, 34), lambda x: (x, 313, 98), lambda x: (x, 365, 102), 20)
     for x in (-383, 383):
         beam(m, (x, 329, 28), (x, 329, 146), 5, 20)
         for dx in (-65, 65):
-            beam(m, (x, 329, 144), (x + dx, 266, 98), 1.6)
+            beam(m, (x, 329, 144), (x + dx, 314, 98), 1.6)
 
 
 def us_bank(m):
@@ -352,7 +405,7 @@ def us_bank(m):
     roof(
         m,
         range(-350, 351, 25),
-        lambda x: (x, 252, 100 + x * 0.035),
+        lambda x: (x, 317, 108 + x * 0.035),
         lambda x: (x, 351, 125 + x * 0.035),
         21,
     )

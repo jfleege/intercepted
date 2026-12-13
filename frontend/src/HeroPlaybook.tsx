@@ -24,6 +24,8 @@ import './heroScoreboards.css';
 import { createArtworkCache, decodeHeroImage } from './heroArtwork';
 
 const PERIOD = 10000;
+// These assets live in public/, so Vite does not content-hash their URLs.
+const stadiumArtRevision = 'sightlines-1';
 const flashTimes = [830, 2430, 3810, 5570, 7410, 8950];
 const flashSeats = [[331, 121], [403, 102], [495, 88], [575, 94], [659, 86], [754, 104], [843, 121], [917, 139]];
 const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
@@ -33,7 +35,7 @@ function describeScene(game: Game | null) {
   const {venue, homeLogo} = heroVenue(game);
   const render = stadiumRenderFor(venue.name, game?.season, homeLogo);
   const fullField = homeLogo === 'NO' && venue.name === 'Caesars Superdome';
-  const artwork = fullField ? superdome : render && asset(`stadiums/${render.slug}.webp`);
+  const artwork = fullField ? superdome : render && asset(`stadiums/${render.slug}.webp?v=${stadiumArtRevision}`);
   const away = logoFor(game?.away_team);
   const home = logoFor(game?.home_team);
   return {venue, homeLogo, render, fullField, artwork, away, home,
@@ -249,6 +251,10 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
     .sort((a, b) => (b.trend_pct ?? 0) - (a.trend_pct ?? 0))[0] : null;
   const maxYards = trending ? Math.max(1, trending.recent_average, trending.season_average) : 1;
 
+  const scoreboard = currentReady && game && <HeroScoreboards key={cycle} venue={venue.name}
+    renderSlug={artwork ? (fullField ? 'caesars-superdome-original' : render?.slug) : undefined}
+    season={game.season} screenRef={videoBoards} away={game.away_team} home={game.home_team}
+    accent={endZoneColor} result={boardCopy?.title} ribbonResult={boardCopy?.ribbon}/>;
   return <div ref={root} className={`hero-playbook${showCove ? ' has-buccaneer-cove' : ''}`} aria-label="Weekly playbook preview" data-formation={playIndex} data-play={play.kind} data-play-name={play.name} data-stadium={currentReady ? venue.name : undefined} data-artwork={artwork} aria-busy={!currentReady} data-paused={reduced || hidden || !visible || !pageActive}>
     <div className="hp-field-space" aria-hidden="true" style={{visibility: currentReady ? undefined : 'hidden'}}>
       <svg className="hp-field" viewBox={showCove ? '0 0 1255 530' : '0 0 1140 530'} preserveAspectRatio="xMaxYMid meet" fill="none">
@@ -270,12 +276,8 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
             <stop offset="1" stopColor="#0b1925" stopOpacity=".49"/>
           </linearGradient>
         </defs>
-        {artwork && <StadiumArtwork href={artwork}/> }
-        {currentReady && !artwork && <StadiumBowl venue={venue}/> }
-        {currentReady && game && <HeroScoreboards key={cycle} venue={venue.name} renderSlug={artwork ? render?.slug : undefined} season={game.season}
-          screenRef={videoBoards} away={game.away_team} home={game.home_team} accent={endZoneColor}
-          result={boardCopy?.title}
-          ribbonResult={boardCopy?.ribbon}/>}
+        {artwork ? <StadiumArtwork href={artwork}>{scoreboard}</StadiumArtwork> :
+          currentReady && <><StadiumBowl venue={venue}/>{scoreboard}</>}
         <g className={`hp-stand-flash${artwork ? ' is-on-artwork' : ''}`} ref={standFlash}>
           <circle r="4.4"/><circle r="1.25"/>
         </g>

@@ -17,19 +17,19 @@ def mcg(m):
 
 
 def maracana(m):
-    elliptical(m, 505, 382, 102, 2, 67, 20, 0, math.pi)
+    elliptical(m, 505, 382, 102, 2, 30, 20, 0, math.pi)
     for i in range(46):
         t = i * math.pi / 45
         beam(
             m,
             (500 * math.cos(t), 377 * math.sin(t), 112),
-            (438 * math.cos(t), 315 * math.sin(t), 102),
+            (475 * math.cos(t), 352 * math.sin(t), 102),
             1.2,
         )
 
 
 def tottenham(m):
-    arcroof(m, 375, 351, 60, 96, 9, 3)
+    arcroof(m, 375, 351, 29, 96, 9, 3)
     for y in (-65, 65):
         for dy in (-29, 29):
             beam(m, (421, y, 17), (420, y + dy, 74), 5, 20)
@@ -37,7 +37,7 @@ def tottenham(m):
 
 
 def wembley(m):
-    arcroof(m, 376, 358, 71, 86, 11, 20)
+    arcroof(m, 376, 358, 30, 86, 11, 20)
     for i in range(48):
 
         def point(j, dy=0):
@@ -57,12 +57,12 @@ def wembley(m):
 
 
 def france(m):
-    elliptical(m, 505, 381, 96, 4, 75, 20, 0, math.pi)
+    elliptical(m, 505, 381, 96, 4, 29, 20, 0, math.pi)
     for i in range(10):
         t = math.pi * i / 9
         x, y = 496 * math.cos(t), 377 * math.sin(t)
         beam(m, (x * 1.03, y * 1.03, 26), (x, y, 128), 3.6, 1)
-        beam(m, (x, y, 126), (x * 0.87, y * 0.83, 99), 1.4)
+        beam(m, (x, y, 126), (x * 0.94, y * 0.92, 99), 1.4)
 
 
 def bernabeu(m):
@@ -80,7 +80,11 @@ def allianz(m):
         t = math.pi * (i + 0.5) / 34
 
         def point(dx, dy, h):
-            return ((497 + dy) * math.cos(t + dx), (358 + dy) * math.sin(t + dx), 96 + h)
+            return (
+                (497 + dy) * math.cos(t + dx),
+                (358 + dy) * math.sin(t + dx),
+                96 + h,
+            )
 
         for depth in (0, -22):
             corners = [

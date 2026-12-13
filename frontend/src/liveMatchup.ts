@@ -96,8 +96,42 @@ export function parseLiveMatchup(feed: Scoreboard, game: LiveGameKey): LiveMatch
     latestPlaySituation: latest?.start?.downDistanceText?.trim() || null, probability};
 }
 
-type SummaryPlay = {id?: string; sequenceNumber?: string; start?: {downDistanceText?: string};
-  end?: {possessionText?: string; team?: {id?: string}}; isTurnover?: boolean};
+type PlaySpot = {down?: number; distance?: number; yardsToEndzone?: number;
+  downDistanceText?: string; possessionText?: string; team?: {id?: string}};
+type SummaryPlay = {id?: string; sequenceNumber?: string; start?: PlaySpot; end?: PlaySpot;
+  type?: {text?: string; abbreviation?: string}; text?: string; scoringPlay?: boolean;
+  isTurnover?: boolean; statYardage?: number};
+export type LivePlayCallout = 'first-down' | 'touchdown' | 'turnover';
+
+export function classifyLivePlay(play: SummaryPlay): LivePlayCallout | null {
+  const type = play.type?.text ?? '';
+  const text = play.text ?? '';
+  const before = play.start, after = play.end;
+  const samePossession = !!before?.team?.id && before.team.id === after?.team?.id;
+  const change = !!before?.team?.id && !!after?.team?.id && before.team.id !== after.team.id;
+  const noPlay = /\bno play\b|\boverturned\b/i.test(text);
+  // A pick-six gets one message, not back-to-back touchdown and turnover badges.
+  if (!noPlay && play.scoringPlay === true
+      && (play.type?.abbreviation === 'TD' || /\btouchdown$/i.test(type))) return 'touchdown';
+  if (!noPlay && play.isTurnover === true) return 'turnover';
+  const special = /punt|kick|field goal|extra point|two.point|conversion|safety|timeout|end of|coin toss/i.test(type);
+  if (!noPlay && !special && !play.scoringPlay && before?.down === 4 && change && after?.down === 1)
+    return 'turnover';
+  if (special || play.scoringPlay || !samePossession || after?.down !== 1
+      || ![1, 2, 3, 4].includes(before?.down ?? 0)) return null;
+  const yardsToGain = before?.distance;
+  if (!noPlay && typeof yardsToGain === 'number' && yardsToGain > 0
+      && typeof play.statYardage === 'number' && play.statYardage >= yardsToGain) return 'first-down';
+  // ESPN can call a penalty “No Play” even when enforcement awards a first down.
+  if (/penalty/i.test(type) && !/\boverturned\b/i.test(text)
+      && (/\bautomatic first down\b/i.test(text)
+        || (typeof before?.yardsToEndzone === 'number' && typeof after.yardsToEndzone === 'number'
+          && before.yardsToEndzone > after.yardsToEndzone && ((before.down ?? 0) > 1
+            || (typeof yardsToGain === 'number' && before.yardsToEndzone - after.yardsToEndzone >= yardsToGain)))))
+    return 'first-down';
+  return null;
+}
+
 type SummaryDrive = {team?: {id?: string; abbreviation?: string}; plays?: SummaryPlay[]};
 type Summary = { header?: {id?: string}; boxscore?: {teams?: {homeAway: string; team: {abbreviation: string};
   statistics?: {name: string; displayValue: string}[]}[]};
@@ -105,7 +139,7 @@ type Summary = { header?: {id?: string}; boxscore?: {teams?: {homeAway: string; 
   winprobability?: {playId?: string; homeWinPercentage?: number}[] };
 
 export function parseLiveDetail(summary: Summary, current: LiveMatchup, game: LiveGameKey) {
-  const empty = {playSituation:null, spots:[] as number[], history:[] as number[]};
+  const empty = {playSituation:null, spots:[] as number[], history:[] as number[], callout:null as LivePlayCallout | null};
   if (summary.header?.id !== current.id || !current.latestPlayId) return empty;
   const drive = summary.drives?.current;
   const plays = [...(summary.drives?.previous ?? []).flatMap(row => row.plays ?? []), ...(drive?.plays ?? [])];
@@ -132,7 +166,7 @@ export function parseLiveDetail(summary: Summary, current: LiveMatchup, game: Li
         return typeof spot === 'number' ? [spot] : [];
       }).slice(-6)
     : [];
-  return {playSituation:latest.start?.downDistanceText?.trim() || null, spots:[...new Set(spots)], history};
+  return {playSituation:latest.start?.downDistanceText?.trim() || null, spots:[...new Set(spots)], history, callout:classifyLivePlay(latest)};
 }
 
 export function parseLiveStats(summary: Summary, eventId: string, game: LiveGameKey): BoxRow[] {

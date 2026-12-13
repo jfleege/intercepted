@@ -1,6 +1,7 @@
 import { project } from './heroPerspective.ts';
 import type { PlayKind } from './heroPlays';
 import { TEAM_COLORS } from './teams.ts';
+import { playBoardCue } from './heroScoreboards.ts';
 
 const X_PER_YARD = 584 / 120;
 const Y_PER_YARD = 350 / (160 / 3);
@@ -87,6 +88,7 @@ export function createBallPlay(offense: Track[], defense: Track[], kind: PlayKin
   const recoveredAt = looseAt + .64;
   return {
     windupAt: isPass ? release : undefined,
+    boardCue: playBoardCue(kind, arrival, recovery === undefined ? undefined : recoveredAt),
     sample(time: number): BallState {
       if (time < SNAP) return {position: {x: center.x - .20, y: center.y}, height: .13, angle: 0};
       if (time < snapped) return flight(center, qb.positionAt(snapped), fraction(time, SNAP, snapped), .13, 1.23, 0);

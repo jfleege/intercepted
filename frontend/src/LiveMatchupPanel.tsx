@@ -168,10 +168,12 @@ export default function LiveMatchupPanel({game}: {game: LiveGameKey & {kickoff?:
           {endzone(away_team)}
           {goalpost('left')}
           {goalpost('right')}
+          {fieldCallout && <span key={fieldCallout.playId} aria-hidden="true" className="ic-live-field-sweep" data-kind={fieldCallout.kind}/>}
         </div>
         <div className="ic-live-field-callout-region" role="status" aria-atomic="true">
           {fieldCallout && <span key={fieldCallout.playId} className="ic-live-field-callout" data-kind={fieldCallout.kind}>
-            {CALLOUT_LABEL[fieldCallout.kind]}
+            <span aria-hidden="true" className="ic-live-callout-kicker">Live play</span>
+            <strong>{CALLOUT_LABEL[fieldCallout.kind]}</strong>
           </span>}
         </div>
       </div>

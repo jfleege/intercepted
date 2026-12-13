@@ -1,6 +1,6 @@
 # Hero videoboards
 
-The hero uses a decorative play diagram, not live game footage or a live scoreboard. Its LED overlays are keyed by venue, not team (shared venues therefore use one layout). Current home renderings have a layout; unverified neutral sites and the upcoming Nissan Stadium do not inherit a guessed layout. Screen coordinates and sizes are illustrative projections into the existing 25-degree cutaway, not surveyed dimensions. Some faces attach to existing painted housings; overhead displays show a face along the rim rather than covering the field.
+The hero uses a decorative play diagram, not live game footage or a live scoreboard. Its LED overlays are keyed by venue, not team (shared venues therefore use one layout). Current home renderings have a layout; unverified neutral sites and the upcoming Nissan Stadium do not inherit a guessed layout. Screen coordinates and sizes are illustrative projections into the existing 25-degree cutaway, not surveyed dimensions. The [Blender artwork catalog](stadium-review/README.md) projects play-synced text onto its modeled screen faces. The original Superdome and vector fallbacks use the illustrative SVG layouts.
 
 The main screens show the matchup in the pre-snap state, IN PLAY on the snap, and a one-shot result when the ball arrives or a fumble is recovered. Sideline or fascia LEDs are deliberately limited to selected venues with a documented installation. No new feed, video files, app timer, or odds calls. Reduced motion freezes the display before the snap.
 

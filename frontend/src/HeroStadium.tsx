@@ -1,4 +1,5 @@
 import { memo, useId } from 'react';
+import type { ReactNode } from 'react';
 import ship from './assets/buccaneer-cove-ship.webp';
 import { Lighthouse, StadiumBackdrop } from './HeroArchitecture';
 import type { Venue } from './heroVenues';
@@ -148,7 +149,7 @@ export const StadiumBowl = memo(function StadiumBowl({ venue }: { venue: Venue }
   </g>;
 });
 
-export function StadiumArtwork({href}: {href: string}) {
+export function StadiumArtwork({href, children}: {href: string; children?: ReactNode}) {
   const id = useId();
   // The Blender viewport includes 180 units of overscan on both sides of the playbook.
   return <g className="hp-stadium-artwork">
@@ -173,8 +174,10 @@ export function StadiumArtwork({href}: {href: string}) {
       </mask>
     </defs>
     <g mask={`url(#${id}-horizontal-mask)`}>
-      <image href={href} x="-180" width="1500" height="530" preserveAspectRatio="none"
-        mask={`url(#${id}-vertical-mask)`}/>
+      <g mask={`url(#${id}-vertical-mask)`}>
+        <image href={href} x="-180" width="1500" height="530" preserveAspectRatio="none"/>
+        {children}
+      </g>
     </g>
   </g>;
 }

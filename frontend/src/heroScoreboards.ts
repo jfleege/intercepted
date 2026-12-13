@@ -1,7 +1,12 @@
+import mounts from './stadiumBoardMounts.json' with { type: 'json' };
+import sightlines from './stadiumBoardSightlines.json' with { type: 'json' };
 import { project } from './heroPerspective.ts';
 
 export type Board = {
   x: number; y: number; width: number; height: number;
+  transform?: string;
+  face?: string;
+  id?: string;
   tilt?: number; role?: 'main' | 'ribbon' | 'tower';
 };
 
@@ -66,7 +71,6 @@ const layouts: Readonly<Record<string, readonly Board[]>> = {
   // For overhead displays, keep the artwork cutaway: show only the exposed display face/rim.
   'AT&T Stadium': [{ x: 574, y: 70, width: 298, height: 46 }],
   'SoFi Stadium': [{ x: 574, y: 72, width: 372, height: 32 }],
-  'Mercedes-Benz Stadium': [{ x: 574, y: 69, width: 420, height: 24 }],
   'Bernabéu Stadium': [{ x: 574, y: 69, width: 404, height: 24 }],
   'Wembley Stadium': withFascia(ends(114, 114, 24)),
 };
@@ -75,6 +79,35 @@ export function venueScoreboards(venue: string, season?: number) {
   if (venue === 'Nissan Stadium' && season !== undefined && season > 2026) return [];
   return Object.hasOwn(layouts, venue) ? layouts[venue] : [];
 }
+
+type Mount = { x: number; y: number; z: number; w: number; h: number; angle: number; role?: string; id?: string };
+
+function projectMount(mount: Mount, [, offsetU, offsetV, widthFrac, heightFrac]: readonly number[]): Board {
+  const angle = mount.angle * Math.PI / 180;
+  const axisX = Math.cos(angle), axisY = Math.sin(angle);
+  // Keep text in reading order even when the model's local axis faces the other way.
+  const projection = (u: number, v: number) => project(
+    320 + mount.x + axisX * u, 200 - mount.y - axisY * u, mount.z - v);
+  const direction = projection(1, 0)[0] >= projection(-1, 0)[0] ? 1 : -1;
+  const face = (u: number, v: number) => projection(u * direction + offsetU * mount.w, v + offsetV * mount.h);
+  const [x, y] = face(0, 0);
+  const [lx, ly] = face(-.5, 0), [rx, ry] = face(.5, 0);
+  const [tx, ty] = face(0, -.5), [bx, by] = face(0, .5);
+  const matrix = [rx-lx, ry-ly, bx-tx, by-ty, x, y];
+  const width = mount.w * widthFrac, height = mount.h * heightFrac;
+  const w = width / 2, h = height / 2;
+  const outline = [[-w,-h],[w,-h],[w,h],[-w,h]] as const;
+  return { x, y, width, height, id: mount.id,
+    transform: `matrix(${matrix.join(' ')})`,
+    face: outline.map(([u,v]) => face(u,v).join(',')).join(' '),
+    role: mount.role === 'ribbon' || mount.role === 'tower' ? mount.role : 'main' };
+}
+
+// Blender renders the cabinet. Never draw animated copy on an occluded or back-facing LED.
+const visible: Readonly<Record<string, readonly (readonly number[])[]>> = sightlines;
+const mountedBoards = new Map(Object.entries(mounts).map(([slug, faces]) =>
+  [slug, (visible[slug] ?? []).flatMap(window => faces[window[0]] ? [projectMount(faces[window[0]], window)] : [])]));
+export const renderedScoreboards = (slug: string) => mountedBoards.get(slug) ?? [];
 
 export const scoreboardRim = (venue: string) =>
   venue === 'SoFi Stadium' ? 'oval' :

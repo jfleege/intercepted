@@ -90,4 +90,4 @@ Blender reopened all 40 saved scenes. The geometry audit checked distinct vertex
 
 11 updated Blender/WebP pairs: Allegiant, Paycor, Mercedes-Benz, SoFi, State Farm, U.S. Bank, Hard Rock, Stade de France, Wembley, Tottenham and Maracanã. The 40-scene geometry and scoreboard sightline audit, 44 browser configurations, 117 frontend tests and production build passed. The older catalog previews above show the initial render pass.
 
-The final open-cutaway follow-up removes the Halo from Atlanta's web hero and the isolated roof strip from U.S. Bank. It leaves SoFi, Dallas, and the other artwork unchanged.
+The final open-cutaway follow-up removes the Halo and the remaining roof strip from Atlanta's web hero and the isolated roof strip from U.S. Bank. It leaves SoFi, Dallas, and the other artwork unchanged.

@@ -42,19 +42,6 @@ def roof(m, xs, front, back, white=20):
             m.block((p[0], p[1] - 1, p[2] - 2), X, 4, 1, 0.9, 8)
 
 
-def roof_slice(points, far_edge):
-    """Slice roof skin and its trim at the far side of the hero section."""
-    result = []
-    for a, b in zip(points, points[1:] + points[:1]):
-        inside_a, inside_b = a[1] >= far_edge, b[1] >= far_edge
-        if inside_a:
-            result.append(a)
-        if inside_a != inside_b:
-            t = (far_edge - a[1]) / (b[1] - a[1])
-            result.append(tuple(x + (y - x) * t for x, y in zip(a, b)))
-    return result
-
-
 def arcroof(m, length, y, depth, z, curve, material=20):
     xs = [length * (i / 12 - 1) for i in range(25)]
 
@@ -258,24 +245,9 @@ def state_farm(m):
 
 
 def mercedes_benz(m):
-    for i in range(8):
-        t = math.tau * i / 8
-        if math.sin(t) < -0.1:
-            continue
-        pts = [
-            (455 * math.cos(t + d), 338 * math.sin(t + d), 111 + h)
-            for d, h in ((0, 0), (0.78, 0), (0.91, 10))
-        ]
-        pts.append((298 * math.cos(t + 0.6), 237 * math.sin(t + 0.6), 120))
-        cut = roof_slice(pts, 246)
-        if len(cut) >= 3:
-            m.panel(cut, 20)
-            for a, b in zip(cut, cut[1:] + cut[:1]):
-                beam(m, a, b, 2)
-    # Omit the suspended Halo from the shallow hero cutaway. The full display
-    # dominated the shot and hid the far seating. Preserve the roof petals.
+    # In this interior cutaway the pinwheel roof and Halo are omitted: the
+    # camera catches even a clipped petal as an isolated strip over the seats.
     glazed_end(m, -1, 209, 37, 49, True)
-
 
 def mt_bank(m):
     for side in (-1, 1):

@@ -60245,11 +60245,11 @@
           },
           {
             "bin": "40\u201350%",
-            "games": 22,
-            "lower": 0.23255559668820378,
-            "observed": 0.4090909090909091,
-            "predicted": 0.4567374122566003,
-            "upper": 0.6126552261710619
+            "games": 23,
+            "lower": 0.22157377982382145,
+            "observed": 0.391304347826087,
+            "predicted": 0.4579915133675778,
+            "upper": 0.5921482039625402
           },
           {
             "bin": "50\u201360%",
@@ -63722,21 +63722,21 @@
             "week": 14
           },
           {
-            "away_score": null,
+            "away_score": 24,
             "away_team": "DEN",
-            "brier": null,
+            "brier": 0.235789624093689,
             "eligibility": "verified",
             "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
             "game_date": "2026-12-13",
             "game_id": "2026_14_DEN_NYJ",
-            "grade": "pending",
-            "home_score": null,
+            "grade": "correct",
+            "home_score": 22,
             "home_team": "NYJ",
             "kickoff": "2026-12-13T18:00:00+00:00",
-            "log_loss": null,
+            "log_loss": 0.6647186047625508,
             "model": "v4_a",
             "model_version": "ac161c2fa5d3",
-            "outcome": null,
+            "outcome": 0,
             "pick": "DEN",
             "probability": 0.485581737809083,
             "provenance": {
@@ -63746,7 +63746,7 @@
             "saved_at": "2026-12-08T21:53:47.171502+00:00",
             "season": 2026,
             "snapshot_id": "a03013b47c0e41d374aefc51eb880d651b3c48ef9fdfeacb6aed58cac3ad2e3f",
-            "status": "pending",
+            "status": "final",
             "training_cutoff": "2026 W5",
             "week": 14
           },
@@ -64042,14 +64042,14 @@
           }
         ],
         "summary": {
-          "accuracy": 0.6504065040650406,
-          "brier": 0.21949627618149956,
+          "accuracy": 0.6532258064516129,
+          "brier": 0.21962767414853332,
           "cancelled": 0,
-          "correct": 80,
-          "games": 123,
+          "correct": 81,
+          "games": 124,
           "incorrect": 43,
-          "log_loss": 0.6274507294200535,
-          "pending": 6,
+          "log_loss": 0.627751276801848,
+          "pending": 5,
           "ties": 0
         },
         "trend": [
@@ -65341,70 +65341,81 @@
             "log_loss": 0.6260671566252276
           },
           {
-            "accuracy": 0.652542372881356,
-            "brier": 0.2193694002135424,
+            "accuracy": 0.6610169491525424,
+            "brier": 0.21889884518622887,
+            "correct": true,
+            "date": "2026-12-13",
+            "game_brier": 0.235789624093689,
+            "game_id": "2026_14_DEN_NYJ",
+            "game_number": 118,
+            "label": "DEN @ NYJ",
+            "log_loss": 0.6263947112704591
+          },
+          {
+            "accuracy": 0.6554621848739496,
+            "brier": 0.21950738528816546,
             "correct": false,
             "date": "2026-12-13",
             "game_brier": 0.2913151173166843,
             "game_id": "2026_14_HOU_WAS",
-            "game_number": 118,
+            "game_number": 119,
             "label": "HOU @ WAS",
-            "log_loss": 0.6273373957932576
+            "log_loss": 0.6276515235997222
           },
           {
-            "accuracy": 0.6554621848739496,
-            "brier": 0.21958579181375223,
+            "accuracy": 0.6583333333333333,
+            "brier": 0.2197208237494184,
             "correct": true,
             "date": "2026-12-13",
             "game_brier": 0.2451200006385136,
             "game_id": "2026_14_IND_PHI",
-            "game_number": 119,
+            "game_number": 120,
             "label": "IND @ PHI",
-            "log_loss": 0.627808399775024
+            "log_loss": 0.6281159848165868
           },
           {
-            "accuracy": 0.65,
-            "brier": 0.2205012324803797,
+            "accuracy": 0.6528925619834711,
+            "brier": 0.22062758282429135,
             "correct": false,
             "date": "2026-12-13",
             "game_brier": 0.32943867180904723,
             "game_id": "2026_14_KC_CIN",
-            "game_number": 120,
+            "game_number": 121,
             "label": "KC @ CIN",
-            "log_loss": 0.6296869931534594
+            "log_loss": 0.6299765106047743
           },
           {
-            "accuracy": 0.6528925619834711,
-            "brier": 0.21988407529998868,
+            "accuracy": 0.6557377049180327,
+            "brier": 0.22001444865075673,
             "correct": true,
             "date": "2026-12-13",
             "game_brier": 0.14582521365306902,
             "game_id": "2026_14_NO_CAR",
-            "game_number": 121,
+            "game_number": 122,
             "label": "NO @ CAR",
-            "log_loss": 0.6284586509147072
+            "log_loss": 0.628755863651165
           },
           {
-            "accuracy": 0.6475409836065574,
-            "brier": 0.22087861413400586,
+            "accuracy": 0.6504065040650406,
+            "brier": 0.2209998418572553,
             "correct": false,
             "date": "2026-12-13",
             "game_brier": 0.3412178130500816,
             "game_id": "2026_14_TB_BAL",
-            "game_number": 122,
+            "game_number": 123,
             "label": "TB @ BAL",
-            "log_loss": 0.6304991788587747
+            "log_loss": 0.6307773855734395
           },
           {
-            "accuracy": 0.6504065040650406,
-            "brier": 0.21949627618149956,
+            "accuracy": 0.6532258064516129,
+            "brier": 0.21962767414853332,
             "correct": true,
             "date": "2026-12-13",
             "game_brier": 0.050851045975729876,
             "game_id": "2026_14_TEN_DET",
-            "game_number": 123,
+            "game_number": 124,
             "label": "TEN @ DET",
-            "log_loss": 0.6274507294200535
+            "log_loss": 0.627751276801848
           }
         ],
         "weekly": [
@@ -65513,14 +65524,14 @@
             "week": 13
           },
           {
-            "accuracy": 0.5555555555555556,
-            "brier": 0.22858626806117632,
+            "accuracy": 0.6,
+            "brier": 0.22930660366442762,
             "cancelled": 0,
-            "correct": 5,
-            "games": 9,
+            "correct": 6,
+            "games": 10,
             "incorrect": 4,
-            "log_loss": 0.6438849234928364,
-            "pending": 6,
+            "log_loss": 0.645968291619808,
+            "pending": 5,
             "season": 2026,
             "ties": 0,
             "week": 14
@@ -65563,11 +65574,11 @@
           },
           {
             "bin": "50\u201360%",
-            "games": 24,
-            "lower": 0.3883433764938864,
-            "observed": 0.5833333333333334,
-            "predicted": 0.550544598676446,
-            "upper": 0.7553265275346177
+            "games": 25,
+            "lower": 0.37067017019564436,
+            "observed": 0.56,
+            "predicted": 0.5499371750941929,
+            "upper": 0.7333462505299744
           },
           {
             "bin": "60\u201370%",
@@ -69032,21 +69043,21 @@
             "week": 14
           },
           {
-            "away_score": null,
+            "away_score": 24,
             "away_team": "DEN",
-            "brier": null,
+            "brier": 0.2866092686460741,
             "eligibility": "verified",
             "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
             "game_date": "2026-12-13",
             "game_id": "2026_14_DEN_NYJ",
-            "grade": "pending",
-            "home_score": null,
+            "grade": "incorrect",
+            "home_score": 22,
             "home_team": "NYJ",
             "kickoff": "2026-12-13T18:00:00+00:00",
-            "log_loss": null,
+            "log_loss": 0.7664902342125299,
             "model": "v4_qb_plus",
             "model_version": "ac161c2fa5d3",
-            "outcome": null,
+            "outcome": 0,
             "pick": "NYJ",
             "probability": 0.5353590091201176,
             "provenance": {
@@ -69056,7 +69067,7 @@
             "saved_at": "2026-12-08T21:53:47.171502+00:00",
             "season": 2026,
             "snapshot_id": "a03013b47c0e41d374aefc51eb880d651b3c48ef9fdfeacb6aed58cac3ad2e3f",
-            "status": "pending",
+            "status": "final",
             "training_cutoff": "2026 W5",
             "week": 14
           },
@@ -69352,14 +69363,14 @@
           }
         ],
         "summary": {
-          "accuracy": 0.6585365853658537,
-          "brier": 0.21790827321461761,
+          "accuracy": 0.6532258064516129,
+          "brier": 0.21846231350035517,
           "cancelled": 0,
           "correct": 81,
-          "games": 123,
-          "incorrect": 42,
-          "log_loss": 0.6233280771785611,
-          "pending": 6,
+          "games": 124,
+          "incorrect": 43,
+          "log_loss": 0.6244826107030286,
+          "pending": 5,
           "ties": 0
         },
         "trend": [
@@ -70652,69 +70663,80 @@
           },
           {
             "accuracy": 0.6694915254237288,
-            "brier": 0.21761960906925587,
+            "brier": 0.2173822470308444,
+            "correct": false,
+            "date": "2026-12-13",
+            "game_brier": 0.2866092686460741,
+            "game_id": "2026_14_DEN_NYJ",
+            "game_number": 118,
+            "label": "DEN @ NYJ",
+            "log_loss": 0.6224072912375581
+          },
+          {
+            "accuracy": 0.6638655462184874,
+            "brier": 0.21819935410771651,
             "correct": false,
             "date": "2026-12-13",
             "game_brier": 0.31461798917862477,
             "game_id": "2026_14_HOU_WAS",
-            "game_number": 118,
+            "game_number": 119,
             "label": "HOU @ WAS",
-            "log_loss": 0.6228865836278019
+            "log_loss": 0.6240933369940601
           },
           {
-            "accuracy": 0.6638655462184874,
-            "brier": 0.21792174665733857,
+            "accuracy": 0.6583333333333333,
+            "brier": 0.21849414267391137,
             "correct": false,
             "date": "2026-12-13",
             "game_brier": 0.25357398205109555,
             "game_id": "2026_14_IND_PHI",
-            "game_number": 119,
+            "game_number": 120,
             "label": "IND @ PHI",
-            "log_loss": 0.6235370767549272
+            "log_loss": 0.624728353067074
           },
           {
-            "accuracy": 0.6583333333333333,
-            "brier": 0.21918485720380657,
+            "accuracy": 0.6528925619834711,
+            "brier": 0.21974208374465173,
             "correct": false,
             "date": "2026-12-13",
             "game_brier": 0.3694950122334992,
             "game_id": "2026_14_KC_CIN",
-            "game_number": 120,
+            "game_number": 121,
             "label": "KC @ CIN",
-            "log_loss": 0.6261420923293335
+            "log_loss": 0.6273019943283682
           },
           {
-            "accuracy": 0.6611570247933884,
-            "brier": 0.2182697989481975,
+            "accuracy": 0.6557377049180327,
+            "brier": 0.21882995853588502,
             "correct": true,
             "date": "2026-12-13",
             "game_brier": 0.10846280827511179,
             "game_id": "2026_14_NO_CAR",
-            "game_number": 121,
+            "game_number": 122,
             "label": "NO @ CAR",
-            "log_loss": 0.6242689212152623
+            "log_loss": 0.6254346696824531
           },
           {
-            "accuracy": 0.6557377049180327,
-            "brier": 0.2192789700346276,
+            "accuracy": 0.6504065040650406,
+            "brier": 0.21982637083634662,
             "correct": false,
             "date": "2026-12-13",
             "game_brier": 0.34138867149266455,
             "game_id": "2026_14_TB_BAL",
-            "game_number": 122,
+            "game_number": 123,
             "label": "TB @ BAL",
-            "log_loss": 0.6263466739368434
+            "log_loss": 0.6274860524756701
           },
           {
-            "accuracy": 0.6585365853658537,
-            "brier": 0.21790827321461761,
+            "accuracy": 0.6532258064516129,
+            "brier": 0.21846231350035517,
             "correct": true,
             "date": "2026-12-13",
             "game_brier": 0.05068326117340202,
             "game_id": "2026_14_TEN_DET",
-            "game_number": 123,
+            "game_number": 124,
             "label": "TEN @ DET",
-            "log_loss": 0.6233280771785611
+            "log_loss": 0.6244826107030286
           }
         ],
         "weekly": [
@@ -70823,14 +70845,14 @@
             "week": 13
           },
           {
-            "accuracy": 0.4444444444444444,
-            "brier": 0.22112855709969692,
+            "accuracy": 0.4,
+            "brier": 0.22767662825433463,
             "cancelled": 0,
             "correct": 4,
-            "games": 9,
-            "incorrect": 5,
-            "log_loss": 0.6256509731771422,
-            "pending": 6,
+            "games": 10,
+            "incorrect": 6,
+            "log_loss": 0.639734899280681,
+            "pending": 5,
             "season": 2026,
             "ties": 0,
             "week": 14
@@ -70857,11 +70879,11 @@
           },
           {
             "bin": "40\u201350%",
-            "games": 22,
-            "lower": 0.34659473289041554,
-            "observed": 0.5454545454545454,
-            "predicted": 0.4462721366474119,
-            "upper": 0.7307998556799515
+            "games": 23,
+            "lower": 0.3296242986421849,
+            "observed": 0.5217391304347826,
+            "predicted": 0.4480523390669013,
+            "upper": 0.7076313046005427
           },
           {
             "bin": "50\u201360%",
@@ -73914,21 +73936,21 @@
             "week": 14
           },
           {
-            "away_score": null,
+            "away_score": 24,
             "away_team": "DEN",
-            "brier": null,
+            "brier": 0.23738020269488036,
             "eligibility": "verified",
             "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
             "game_date": "2026-12-13",
             "game_id": "2026_14_DEN_NYJ",
-            "grade": "pending",
-            "home_score": null,
+            "grade": "correct",
+            "home_score": 22,
             "home_team": "NYJ",
             "kickoff": "2026-12-13T18:00:00+00:00",
-            "log_loss": null,
+            "log_loss": 0.6679021201982527,
             "model": "v5_boosted",
             "model_version": "ac161c2fa5d3",
-            "outcome": null,
+            "outcome": 0,
             "pick": "DEN",
             "probability": 0.4872167922956683,
             "provenance": {
@@ -73938,7 +73960,7 @@
             "saved_at": "2026-12-08T21:53:47.171502+00:00",
             "season": 2026,
             "snapshot_id": "a03013b47c0e41d374aefc51eb880d651b3c48ef9fdfeacb6aed58cac3ad2e3f",
-            "status": "pending",
+            "status": "final",
             "training_cutoff": "2026 W6",
             "week": 14
           },
@@ -74234,14 +74256,14 @@
           }
         ],
         "summary": {
-          "accuracy": 0.6422018348623854,
-          "brier": 0.2128381435158407,
+          "accuracy": 0.6454545454545455,
+          "brier": 0.21306125314474106,
           "cancelled": 0,
-          "correct": 70,
-          "games": 109,
+          "correct": 71,
+          "games": 110,
           "incorrect": 39,
-          "log_loss": 0.6121857522127697,
-          "pending": 6,
+          "log_loss": 0.6126922646490013,
+          "pending": 5,
           "ties": 0
         },
         "trend": [
@@ -75379,70 +75401,81 @@
             "log_loss": 0.6085539413104478
           },
           {
-            "accuracy": 0.6538461538461539,
-            "brier": 0.21239672654078887,
+            "accuracy": 0.6634615384615384,
+            "brier": 0.21123223478969658,
+            "correct": true,
+            "date": "2026-12-13",
+            "game_brier": 0.23738020269488036,
+            "game_id": "2026_14_DEN_NYJ",
+            "game_number": 104,
+            "label": "DEN @ NYJ",
+            "log_loss": 0.6091245968766767
+          },
+          {
+            "accuracy": 0.6571428571428571,
+            "brier": 0.21263466440892306,
             "correct": false,
             "date": "2026-12-13",
             "game_brier": 0.35848734480847755,
             "game_id": "2026_14_HOU_WAS",
-            "game_number": 104,
+            "game_number": 105,
             "label": "HOU @ WAS",
-            "log_loss": 0.6114826631740152
+            "log_loss": 0.6120199913361508
           },
           {
-            "accuracy": 0.6476190476190476,
-            "brier": 0.21292171771942925,
+            "accuracy": 0.6509433962264151,
+            "brier": 0.21315245814372594,
             "correct": false,
             "date": "2026-12-13",
             "game_brier": 0.26752080029802855,
             "game_id": "2026_14_IND_PHI",
-            "game_number": 105,
+            "game_number": 106,
             "label": "IND @ PHI",
-            "log_loss": 0.6125942832350433
+            "log_loss": 0.613116055281866
           },
           {
-            "accuracy": 0.6415094339622641,
-            "brier": 0.2141785513320013,
+            "accuracy": 0.6448598130841121,
+            "brier": 0.2143953891952058,
             "correct": false,
             "date": "2026-12-13",
             "game_brier": 0.3461460806520702,
             "game_id": "2026_14_KC_CIN",
-            "game_number": 106,
+            "game_number": 107,
             "label": "KC @ CIN",
-            "log_loss": 0.6151883173564453
+            "log_loss": 0.615680969719453
           },
           {
-            "accuracy": 0.6448598130841121,
-            "brier": 0.213462059781154,
+            "accuracy": 0.6481481481481481,
+            "brier": 0.21368352406739224,
             "correct": true,
             "date": "2026-12-13",
             "game_brier": 0.13751395539133898,
             "game_id": "2026_14_NO_CAR",
-            "game_number": 107,
+            "game_number": 108,
             "label": "NO @ CAR",
-            "log_loss": 0.6137692843717545
+            "log_loss": 0.6142705143331111
           },
           {
-            "accuracy": 0.6388888888888888,
-            "brier": 0.21443843891851572,
+            "accuracy": 0.6422018348623854,
+            "brier": 0.2146489138155466,
             "correct": false,
             "date": "2026-12-13",
             "game_brier": 0.3189110066162189,
             "game_id": "2026_14_TB_BAL",
-            "game_number": 108,
+            "game_number": 109,
             "label": "TB @ BAL",
-            "log_loss": 0.6157878142626281
+            "log_loss": 0.61626592716112
           },
           {
-            "accuracy": 0.6422018348623854,
-            "brier": 0.2128381435158407,
+            "accuracy": 0.6454545454545455,
+            "brier": 0.21306125314474106,
             "correct": true,
             "date": "2026-12-13",
             "game_brier": 0.040006240026938214,
             "game_id": "2026_14_TEN_DET",
-            "game_number": 109,
+            "game_number": 110,
             "label": "TEN @ DET",
-            "log_loss": 0.6121857522127697
+            "log_loss": 0.6126922646490013
           }
         ],
         "weekly": [
@@ -75538,14 +75571,14 @@
             "week": 13
           },
           {
-            "accuracy": 0.5555555555555556,
-            "brier": 0.21700567782651387,
+            "accuracy": 0.6,
+            "brier": 0.21904313031335051,
             "cancelled": 0,
-            "correct": 5,
-            "games": 9,
+            "correct": 6,
+            "games": 10,
             "incorrect": 4,
-            "log_loss": 0.6176885689378155,
-            "pending": 6,
+            "log_loss": 0.6227099240638593,
+            "pending": 5,
             "season": 2026,
             "ties": 0,
             "week": 14
@@ -75588,11 +75621,11 @@
           },
           {
             "bin": "50\u201360%",
-            "games": 19,
-            "lower": 0.4601001017506463,
-            "observed": 0.6842105263157895,
-            "predicted": 0.5487677599582265,
-            "upper": 0.846358289955714
+            "games": 20,
+            "lower": 0.43285051021946463,
+            "observed": 0.65,
+            "predicted": 0.5480083044595724,
+            "upper": 0.8188104521320554
           },
           {
             "bin": "60\u201370%",
@@ -78637,21 +78670,21 @@
             "week": 14
           },
           {
-            "away_score": null,
+            "away_score": 24,
             "away_team": "DEN",
-            "brier": null,
+            "brier": 0.2847061757199712,
             "eligibility": "verified",
             "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
             "game_date": "2026-12-13",
             "game_id": "2026_14_DEN_NYJ",
-            "grade": "pending",
-            "home_score": null,
+            "grade": "incorrect",
+            "home_score": 22,
             "home_team": "NYJ",
             "kickoff": "2026-12-13T18:00:00+00:00",
-            "log_loss": null,
+            "log_loss": 0.7626658688039001,
             "model": "v5_qb_plus",
             "model_version": "ac161c2fa5d3",
-            "outcome": null,
+            "outcome": 0,
             "pick": "NYJ",
             "probability": 0.5335786499851463,
             "provenance": {
@@ -78661,7 +78694,7 @@
             "saved_at": "2026-12-08T21:53:47.171502+00:00",
             "season": 2026,
             "snapshot_id": "a03013b47c0e41d374aefc51eb880d651b3c48ef9fdfeacb6aed58cac3ad2e3f",
-            "status": "pending",
+            "status": "final",
             "training_cutoff": "2026 W6",
             "week": 14
           },
@@ -78957,14 +78990,14 @@
           }
         ],
         "summary": {
-          "accuracy": 0.6880733944954128,
-          "brier": 0.2078453878630849,
+          "accuracy": 0.6818181818181818,
+          "brier": 0.2085441222981475,
           "cancelled": 0,
           "correct": 75,
-          "games": 109,
-          "incorrect": 34,
-          "log_loss": 0.6018299874855204,
-          "pending": 6,
+          "games": 110,
+          "incorrect": 35,
+          "log_loss": 0.6032921318611421,
+          "pending": 5,
           "ties": 0
         },
         "trend": [
@@ -80103,69 +80136,80 @@
           },
           {
             "accuracy": 0.7019230769230769,
-            "brier": 0.20690737307375973,
+            "brier": 0.20658951249189836,
+            "correct": false,
+            "date": "2026-12-13",
+            "game_brier": 0.2847061757199712,
+            "game_id": "2026_14_DEN_NYJ",
+            "game_number": 104,
+            "label": "DEN @ NYJ",
+            "log_loss": 0.5994173773021214
+          },
+          {
+            "accuracy": 0.6952380952380952,
+            "brier": 0.20764831405134268,
             "correct": false,
             "date": "2026-12-13",
             "game_brier": 0.31776367623355284,
             "game_id": "2026_14_HOU_WAS",
-            "game_number": 104,
+            "game_number": 105,
             "label": "HOU @ WAS",
-            "log_loss": 0.600059410956552
+            "log_loss": 0.6016080438884316
           },
           {
-            "accuracy": 0.6952380952380952,
-            "brier": 0.20738819649266999,
+            "accuracy": 0.6886792452830188,
+            "brier": 0.20811761139104076,
             "correct": false,
             "date": "2026-12-13",
             "game_brier": 0.25739383205933786,
             "game_id": "2026_14_IND_PHI",
-            "game_number": 105,
+            "game_number": 106,
             "label": "IND @ PHI",
-            "log_loss": 0.6010868061944257
+            "log_loss": 0.6026111369737603
           },
           {
-            "accuracy": 0.6886792452830188,
-            "brier": 0.208663356435344,
+            "accuracy": 0.6822429906542056,
+            "brier": 0.20937403698940593,
             "correct": false,
             "date": "2026-12-13",
             "game_brier": 0.3425551504161151,
             "game_id": "2026_14_KC_CIN",
-            "game_number": 106,
+            "game_number": 107,
             "label": "KC @ CIN",
-            "log_loss": 0.603719541772111
+            "log_loss": 0.6052050214639969
           },
           {
-            "accuracy": 0.6915887850467289,
-            "brier": 0.20779335409794486,
+            "accuracy": 0.6851851851851852,
+            "brier": 0.20850550985370436,
             "correct": true,
             "date": "2026-12-13",
             "game_brier": 0.11557310633363349,
             "game_id": "2026_14_NO_CAR",
-            "game_number": 107,
+            "game_number": 108,
             "label": "NO @ CAR",
-            "log_loss": 0.601960064921648
+            "log_loss": 0.6034480816242613
           },
           {
-            "accuracy": 0.6851851851851852,
-            "brier": 0.20934306602720032,
+            "accuracy": 0.6788990825688074,
+            "brier": 0.21003447070328074,
             "correct": false,
             "date": "2026-12-13",
             "game_brier": 0.3751622424575342,
             "game_id": "2026_14_TB_BAL",
-            "game_number": 108,
+            "game_number": 109,
             "label": "TB @ BAL",
-            "log_loss": 0.6051646203781451
+            "log_loss": 0.6066095859600328
           },
           {
-            "accuracy": 0.6880733944954128,
-            "brier": 0.2078453878630849,
+            "accuracy": 0.6818181818181818,
+            "brier": 0.2085441222981475,
             "correct": true,
             "date": "2026-12-13",
             "game_brier": 0.04609614613862148,
             "game_id": "2026_14_TEN_DET",
-            "game_number": 109,
+            "game_number": 110,
             "label": "TEN @ DET",
-            "log_loss": 0.6018299874855204
+            "log_loss": 0.6032921318611421
           }
         ],
         "weekly": [
@@ -80261,14 +80305,14 @@
             "week": 13
           },
           {
-            "accuracy": 0.4444444444444444,
-            "brier": 0.22228385635343054,
+            "accuracy": 0.4,
+            "brier": 0.22852608829008464,
             "cancelled": 0,
             "correct": 4,
-            "games": 9,
-            "incorrect": 5,
-            "log_loss": 0.6277488881011475,
-            "pending": 6,
+            "games": 10,
+            "incorrect": 6,
+            "log_loss": 0.6412405861714228,
+            "pending": 5,
             "season": 2026,
             "ties": 0,
             "week": 14
@@ -80281,5 +80325,5 @@
   "schema_version": 1,
   "snapshot_count": 104,
   "source": "nflverse schedules / repository forecast archive",
-  "updated_at": "2026-12-13T21:29:11.310316+00:00"
+  "updated_at": "2026-12-13T23:10:43.314026+00:00"
 }

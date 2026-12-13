@@ -16,6 +16,11 @@ import turfTexture from './assets/stadium-turf.webp';
 import superdome from './assets/caesars-superdome.webp';
 import { stadiumRenderFor } from './stadiumRenderFor';
 import { plays } from './heroPlays';
+import { HeroScoreboards } from './HeroScoreboardLayer';
+import { HeroSideline } from './HeroSideline';
+import { createHeroInteractions } from './heroInteraction';
+import { boardPhase, playBoardCue } from './heroScoreboards';
+import './heroScoreboards.css';
 import { createArtworkCache, decodeHeroImage } from './heroArtwork';
 
 const PERIOD = 10000;
@@ -67,6 +72,7 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
   const defenders = useRef<(SVGGElement | null)[]>([]);
   const ball = useRef<SVGGElement>(null);
   const standFlash = useRef<SVGGElement>(null);
+  const videoBoards = useRef<SVGGElement>(null);
   const elapsed = useRef(0);
   const [cycle, setCycle] = useState(0);
   const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -78,6 +84,7 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
   const [players, setPlayers] = useState<PlayerExport | null>(null);
   const playIndex = cycle % plays.length;
   const play = plays[playIndex];
+  const boardCopy = playBoardCue(play.kind, 0, play.recovery === undefined ? undefined : 0);
   const homePossession = cycle % 3 === 1;
 
   const game = games.length ? games[cycle % games.length] : null;
@@ -136,6 +143,7 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
     const offense = measured[0].map((path, i) => trackingPath(path!, offenseSpeeds[i], i === QB ? .48 : 1.18));
     const defense = measured[1].map((path, i) => trackingPath(path!, defenseSpeeds[i], .97,
       play.kind === 'punt' && i === play.target ? PUNT_ARRIVAL - SNAP : .16));
+    const interact = createHeroInteractions(play, [offense.map(t => t.positionAt(0)), defense.map(t => t.positionAt(0))]);
     const groups = [[offense, markers.current], [defense, defenders.current]] as const;
     const motion = createBallPlay(offense, defense, play.kind, play.target, play.recovery);
     const compact = matchMedia('(pointer: coarse)').matches;
@@ -157,7 +165,13 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
           standFlash.current.style.opacity = String(.73 * (1 - fraction(time, flashCadence[flashIndex], flashCadence[flashIndex] + 95)));
         }
       }
+      const board = videoBoards.current;
+      if (board) {
+        const phase = boardPhase(playTime, SNAP, motion.boardCue);
+        if (board.dataset.phase !== phase) board.dataset.phase = phase;
+      }
       const flight = motion.sample(playTime);
+      const positions = interact(playTime, [offense.map(t => t.positionAt(playTime)), defense.map(t => t.positionAt(playTime))]);
       if (ball.current) {
         const [x, y] = screen(flight.position, flight.height);
         const size = spriteSize(flight.position, .31);
@@ -169,7 +183,7 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
         const sprite = piece?.querySelector('svg');
         if (!piece || !sprite) return;
         const distance = track.distanceAt(playTime);
-        const position = track.positionAt(playTime);
+        const position = positions[group][i];
         const [x, y] = screen(position);
         const size = spriteSize(position, PLAYER_TILE_METRES);
         const moving = distance > .04 && distance < track.length - .04;
@@ -258,9 +272,15 @@ export default function HeroPlaybook({ games, model, archived, season, week }: {
         </defs>
         {artwork && <StadiumArtwork href={artwork}/> }
         {currentReady && !artwork && <StadiumBowl venue={venue}/> }
+        {currentReady && game && <HeroScoreboards key={cycle} venue={venue.name} season={game.season}
+          screenRef={videoBoards} away={game.away_team} home={game.home_team} accent={endZoneColor}
+          result={boardCopy?.title}
+          ribbonResult={boardCopy?.ribbon}/>}
         <g className={`hp-stand-flash${artwork ? ' is-on-artwork' : ''}`} ref={standFlash}>
           <circle r="4.4"/><circle r="1.25"/>
         </g>
+        {currentReady && <HeroSideline atlas={`${turfId}-players`} homeUniform={`${turfId}-home-uniform`}
+          awayUniform={`${turfId}-away-uniform`} homeTeam={game?.home_team} awayTeam={game?.away_team} hasArtwork={Boolean(artwork)}/>}
         <g className="hp-playing-surface">
           {showPaintedField && <g className={`hp-vector-field${render?.surface === 'turf' ? ' hp-synthetic-turf' : ''}`}>
             <polygon className="hp-field-wall" points={pitch(23, 19, 617, 381)}/>

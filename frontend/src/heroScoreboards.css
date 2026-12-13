@@ -1,0 +1,22 @@
+.hp-scoreboards { pointer-events:none; }
+.hp-screen-cabinet { fill:#101923; stroke:#516271; stroke-width:.65; }
+.hp-screen-glass { stroke:#344e60; stroke-width:.45; }
+.hp-screen-color { fill:var(--hp-screen-accent); opacity:.18; transition:opacity 360ms ease; }
+.hp-video-screen--ribbon .hp-screen-cabinet { opacity:.82; }
+.hp-video-screen--ribbon .hp-screen-color { opacity:.30; }
+.hp-screen-ribbon-lines { stroke:var(--hp-screen-accent); stroke-width:1.3; opacity:.66; }
+.hp-scoreboards text {
+  fill:#f0f7fb; text-anchor:middle; dominant-baseline:central; font-family:var(--font-headline),sans-serif;
+  font-weight:750; letter-spacing:.35px; transition:opacity 260ms ease, transform 260ms ease;
+}
+.hp-scoreboards .hp-screen-kicker { fill:#c1d8e6; letter-spacing:1px; }
+.hp-screen-in-play,.hp-screen-result { opacity:0; transform:translateY(2px); }
+.hp-scoreboards[data-phase="play"] .hp-video-screen:not(.hp-video-screen--ribbon) .hp-screen-default,
+.hp-scoreboards[data-phase="result"] .hp-screen-default { opacity:0; }
+.hp-scoreboards[data-phase="play"] .hp-screen-in-play,
+.hp-scoreboards[data-phase="result"] .hp-screen-result { opacity:1; transform:translateY(0); }
+.hp-scoreboards[data-phase="result"] .hp-screen-color { opacity:.52; }
+.hero-playbook[data-paused="true"] .hp-scoreboards :is(text,.hp-screen-color) { transition:none; }
+@media(prefers-reduced-motion:reduce) {
+  .hp-scoreboards :is(text,.hp-screen-color) { transition:none; }
+}

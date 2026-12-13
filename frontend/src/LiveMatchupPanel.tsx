@@ -172,7 +172,6 @@ export default function LiveMatchupPanel({game}: {game: LiveGameKey & {kickoff?:
         </div>
         <div className="ic-live-field-callout-region" role="status" aria-atomic="true">
           {fieldCallout && <span key={fieldCallout.playId} className="ic-live-field-callout" data-kind={fieldCallout.kind}>
-            <span aria-hidden="true" className="ic-live-callout-kicker">Live play</span>
             <strong>{CALLOUT_LABEL[fieldCallout.kind]}</strong>
           </span>}
         </div>

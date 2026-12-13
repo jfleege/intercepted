@@ -84,16 +84,6 @@
   animation: ic-live-field-touchdown-ring 540ms 155ms ease-out both;
 }
 .dashboard-shell .ic-live-field-callout > strong { position: relative; font: inherit; }
-.dashboard-shell .ic-live-callout-kicker {
-  position: relative; display: flex; align-items: center; gap: 6px;
-  color: var(--play-accent); font: 750 clamp(8px,1.4vw,11px)/1 var(--font-body, sans-serif);
-  letter-spacing: .18em;
-}
-.dashboard-shell .ic-live-callout-kicker::before,
-.dashboard-shell .ic-live-callout-kicker::after {
-  content: ""; width: clamp(10px,2.8vw,30px); height: 1px;
-  background: currentColor; opacity: .72;
-}
 .dashboard-shell .ic-live-field-sweep {
   position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; z-index: 1;
   --sweep-alpha: .48;

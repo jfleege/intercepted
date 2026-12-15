@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T10:53:15.468186+00:00",
+  "generated_at": "2026-12-15T13:22:43.439582+00:00",
   "players": [
     {
       "attempt_thresholds": [
@@ -218,14 +218,14 @@
     },
     {
       "availability_evidence": {
-        "blocked": true,
+        "blocked": false,
         "injury": "Knee - MCL",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-14T22:17Z",
+        "report_updated_at": "2026-12-15T12:03Z",
         "source": "https://www.espn.com/nfl/injuries",
-        "status": "Out"
+        "status": "Doubtful"
       },
       "baseline_usage": 4.666666666666667,
       "game_id": "2026_15_SF_LAC",
@@ -233,7 +233,53 @@
       "kind": "rushing",
       "opponent": "SF",
       "player_id": "00-0039391",
-      "receiving_thresholds": [],
+      "receiving_thresholds": [
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.412232,
+          "threshold": 10
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.273566,
+          "threshold": 15
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.198244,
+          "threshold": 20
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.166262,
+          "threshold": 25
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.117982,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.08057,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.054661,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.030713,
+          "threshold": 50
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.014172,
+          "threshold": 60
+        }
+      ],
       "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
       "role_evidence": {
         "rank": 3,
@@ -244,10 +290,51 @@
       },
       "role_rank": 3,
       "team": "LAC",
-      "thresholds": [],
-      "usage": 0,
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.295621,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.206546,
+          "threshold": 25
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.162997,
+          "threshold": 35
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.072364,
+          "threshold": 50
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.049037,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.037171,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.023853,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.015965,
+          "threshold": 100
+        }
+      ],
+      "usage": 4.8,
       "usage_field": "carries",
-      "usage_status": "reported_out"
+      "usage_status": "conditional_model"
     },
     {
       "availability_evidence": {
@@ -547,14 +634,14 @@
     },
     {
       "availability_evidence": {
-        "blocked": true,
+        "blocked": false,
         "injury": "Back",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-14T22:08Z",
+        "report_updated_at": "2026-12-15T12:03Z",
         "source": "https://www.espn.com/nfl/injuries",
-        "status": "Out"
+        "status": "Questionable"
       },
       "baseline_usage": 4.333333333333333,
       "game_id": "2026_15_SF_LAC",
@@ -572,10 +659,66 @@
       },
       "role_rank": 3,
       "team": "LAC",
-      "thresholds": [],
-      "usage": 0,
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.69313,
+          "threshold": 15
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.60605,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.547421,
+          "threshold": 25
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.494137,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.427013,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.360373,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.26212,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.184366,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.100796,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.057508,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.034708,
+          "threshold": 100
+        }
+      ],
+      "usage": 4.9,
       "usage_field": "targets",
-      "usage_status": "reported_out"
+      "usage_status": "role_aware_conditional"
     },
     {
       "availability_evidence": {
@@ -921,7 +1064,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": "Shoulder",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-14T22:12Z",
@@ -1722,7 +1865,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": "Shoulder",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-14T22:57Z",
@@ -1898,7 +2041,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": "Achilles",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-14T22:48Z",
@@ -4317,14 +4460,14 @@
     },
     {
       "availability_evidence": {
-        "blocked": true,
+        "blocked": false,
         "injury": "Shoulder",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-14T16:46Z",
+        "report_updated_at": "2026-12-15T12:03Z",
         "source": "https://www.espn.com/nfl/injuries",
-        "status": "Out"
+        "status": "Doubtful"
       },
       "baseline_usage": 3.0,
       "game_id": "2026_15_SEA_PHI",
@@ -4342,10 +4485,66 @@
       },
       "role_rank": 1,
       "team": "PHI",
-      "thresholds": [],
-      "usage": 0,
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.701458,
+          "threshold": 15
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.566442,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.449821,
+          "threshold": 25
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.344969,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.280811,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.235876,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.147256,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.086314,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.043575,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.023573,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.014273,
+          "threshold": 100
+        }
+      ],
+      "usage": 4.5,
       "usage_field": "targets",
-      "usage_status": "reported_out"
+      "usage_status": "role_aware_conditional"
     },
     {
       "availability_evidence": {
@@ -8016,14 +8215,14 @@
     },
     {
       "availability_evidence": {
-        "blocked": true,
+        "blocked": false,
         "injury": "Knee",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-13T16:44Z",
+        "report_updated_at": "2026-12-15T12:03Z",
         "source": "https://www.espn.com/nfl/injuries",
-        "status": "Out"
+        "status": "Questionable"
       },
       "baseline_usage": 11.333333333333334,
       "game_id": "2026_15_CHI_BUF",
@@ -8031,7 +8230,53 @@
       "kind": "rushing",
       "opponent": "BUF",
       "player_id": "00-0036275",
-      "receiving_thresholds": [],
+      "receiving_thresholds": [
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.644989,
+          "threshold": 10
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.525566,
+          "threshold": 15
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.397117,
+          "threshold": 20
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.316791,
+          "threshold": 25
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.233091,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.191817,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.113777,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.063348,
+          "threshold": 50
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.051268,
+          "threshold": 60
+        }
+      ],
       "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
       "role_evidence": {
         "rank": 1,
@@ -8042,10 +8287,51 @@
       },
       "role_rank": 1,
       "team": "CHI",
-      "thresholds": [],
-      "usage": 0,
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.911973,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.880658,
+          "threshold": 25
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.676594,
+          "threshold": 35
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.591638,
+          "threshold": 50
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.437442,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.17751,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.105657,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.070249,
+          "threshold": 100
+        }
+      ],
+      "usage": 14.1,
       "usage_field": "carries",
-      "usage_status": "reported_out"
+      "usage_status": "conditional_model"
     },
     {
       "availability_evidence": {
@@ -8851,7 +9137,7 @@
       "availability_evidence": {
         "blocked": true,
         "injury": "Knee - MCL",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-14T16:29Z",
@@ -8971,7 +9257,7 @@
       "availability_evidence": {
         "blocked": true,
         "injury": "Knee - ACL",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-14T20:03Z",
@@ -10356,14 +10642,14 @@
     },
     {
       "availability_evidence": {
-        "blocked": true,
+        "blocked": false,
         "injury": "Knee",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-14T16:28Z",
+        "report_updated_at": "2026-12-15T12:03Z",
         "source": "https://www.espn.com/nfl/injuries",
-        "status": "Out"
+        "status": "Questionable"
       },
       "baseline_usage": 3.0,
       "game_id": "2026_15_CIN_CAR",
@@ -10381,10 +10667,66 @@
       },
       "role_rank": 2,
       "team": "CAR",
-      "thresholds": [],
-      "usage": 0,
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.64965,
+          "threshold": 15
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.549849,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.453269,
+          "threshold": 25
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.363954,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.352127,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.288047,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.198876,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.125735,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.064878,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.036692,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.024162,
+          "threshold": 100
+        }
+      ],
+      "usage": 3.8,
       "usage_field": "targets",
-      "usage_status": "reported_out"
+      "usage_status": "role_aware_conditional"
     },
     {
       "availability_evidence": {
@@ -13286,14 +13628,14 @@
     },
     {
       "availability_evidence": {
-        "blocked": true,
+        "blocked": false,
         "injury": "Ribs",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-14T16:32Z",
+        "report_updated_at": "2026-12-15T12:03Z",
         "source": "https://www.espn.com/nfl/injuries",
-        "status": "Out"
+        "status": "Questionable"
       },
       "baseline_usage": 0.3333333333333333,
       "game_id": "2026_15_MIA_GB",
@@ -13311,10 +13653,66 @@
       },
       "role_rank": 5,
       "team": "GB",
-      "thresholds": [],
-      "usage": 0,
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.315434,
+          "threshold": 15
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.236673,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.176854,
+          "threshold": 25
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.159064,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.135711,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.11656,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.083385,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.055055,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.029472,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.016574,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.010604,
+          "threshold": 100
+        }
+      ],
+      "usage": 1.5,
       "usage_field": "targets",
-      "usage_status": "reported_out"
+      "usage_status": "role_aware_conditional"
     },
     {
       "availability_evidence": {
@@ -13408,7 +13806,7 @@
       "availability_evidence": {
         "blocked": true,
         "injury": "Knee - MCL",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-14T21:25Z",
@@ -13709,14 +14107,14 @@
     },
     {
       "availability_evidence": {
-        "blocked": true,
+        "blocked": false,
         "injury": "Ankle",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-14T16:40Z",
+        "report_updated_at": "2026-12-15T12:03Z",
         "source": "https://www.espn.com/nfl/injuries",
-        "status": "Out"
+        "status": "Doubtful"
       },
       "baseline_usage": 11.333333333333334,
       "game_id": "2026_15_MIA_GB",
@@ -13724,7 +14122,53 @@
       "kind": "rushing",
       "opponent": "GB",
       "player_id": "00-0040198",
-      "receiving_thresholds": [],
+      "receiving_thresholds": [
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.45616,
+          "threshold": 10
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.294347,
+          "threshold": 15
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.204454,
+          "threshold": 20
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.164705,
+          "threshold": 25
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.11425,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.081585,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.057065,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.035674,
+          "threshold": 50
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.016729,
+          "threshold": 60
+        }
+      ],
       "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
       "role_evidence": {
         "rank": 1,
@@ -13735,10 +14179,51 @@
       },
       "role_rank": 1,
       "team": "MIA",
-      "thresholds": [],
-      "usage": 0,
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.912314,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.865103,
+          "threshold": 25
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.735605,
+          "threshold": 35
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.6368,
+          "threshold": 50
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.513896,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.351997,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.26462,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.189142,
+          "threshold": 100
+        }
+      ],
+      "usage": 16.7,
       "usage_field": "carries",
-      "usage_status": "reported_out"
+      "usage_status": "conditional_model"
     },
     {
       "availability_evidence": {
@@ -14218,7 +14703,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": "Quadriceps",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-14T17:19Z",
@@ -14738,14 +15223,14 @@
     },
     {
       "availability_evidence": {
-        "blocked": true,
+        "blocked": false,
         "injury": "Quadriceps",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-14T16:41Z",
+        "report_updated_at": "2026-12-15T12:03Z",
         "source": "https://www.espn.com/nfl/injuries",
-        "status": "Out"
+        "status": "Questionable"
       },
       "baseline_usage": 1.3333333333333333,
       "game_id": "2026_15_MIA_GB",
@@ -14763,10 +15248,66 @@
       },
       "role_rank": 5,
       "team": "MIA",
-      "thresholds": [],
-      "usage": 0,
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.291855,
+          "threshold": 15
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.200622,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.141007,
+          "threshold": 25
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.119657,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.103334,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.084665,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.058723,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.036549,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.023113,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.011891,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.008454,
+          "threshold": 100
+        }
+      ],
+      "usage": 2.2,
       "usage_field": "targets",
-      "usage_status": "reported_out"
+      "usage_status": "role_aware_conditional"
     },
     {
       "availability_evidence": {
@@ -14948,7 +15489,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": "Ankle",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-14T19:59Z",
@@ -16013,14 +16554,14 @@
     },
     {
       "availability_evidence": {
-        "blocked": true,
+        "blocked": false,
         "injury": "Hip",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-14T16:34Z",
+        "report_updated_at": "2026-12-15T12:03Z",
         "source": "https://www.espn.com/nfl/injuries",
-        "status": "Out"
+        "status": "Questionable"
       },
       "baseline_usage": 2.6666666666666665,
       "game_id": "2026_15_JAX_HOU",
@@ -16038,10 +16579,66 @@
       },
       "role_rank": 4,
       "team": "HOU",
-      "thresholds": [],
-      "usage": 0,
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.534894,
+          "threshold": 15
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.476754,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.419682,
+          "threshold": 25
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.37335,
+          "threshold": 30
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.37335,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.317786,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.218913,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.157411,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.083136,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.049469,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.0308,
+          "threshold": 100
+        }
+      ],
+      "usage": 3.4,
       "usage_field": "targets",
-      "usage_status": "reported_out"
+      "usage_status": "role_aware_conditional"
     },
     {
       "availability_evidence": {
@@ -16575,7 +17172,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": "Concussion",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-13T19:40Z",
@@ -16954,7 +17551,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": "Concussion",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-15T05:22Z",
@@ -17260,14 +17857,14 @@
     },
     {
       "availability_evidence": {
-        "blocked": true,
-        "injury": "Coach's Decision",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "blocked": false,
+        "injury": null,
+        "observed_at": null,
         "practice": null,
-        "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-14T23:53Z",
-        "source": "https://www.espn.com/nfl/injuries",
-        "status": "Out"
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "report_updated_at": null,
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
       },
       "baseline_usage": 7.666666666666667,
       "game_id": "2026_15_JAX_HOU",
@@ -17275,7 +17872,53 @@
       "kind": "rushing",
       "opponent": "HOU",
       "player_id": "00-0038611",
-      "receiving_thresholds": [],
+      "receiving_thresholds": [
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.264525,
+          "threshold": 10
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.178195,
+          "threshold": 15
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.120873,
+          "threshold": 20
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.10348,
+          "threshold": 25
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.069774,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.049881,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.02725,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.018657,
+          "threshold": 50
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.002249,
+          "threshold": 60
+        }
+      ],
       "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
       "role_evidence": {
         "rank": 5,
@@ -17286,10 +17929,51 @@
       },
       "role_rank": 5,
       "team": "JAX",
-      "thresholds": [],
-      "usage": 0,
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.110864,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.088654,
+          "threshold": 25
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.088654,
+          "threshold": 35
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.023963,
+          "threshold": 50
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.019967,
+          "threshold": 60
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.019967,
+          "threshold": 75
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.019967,
+          "threshold": 90
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.019967,
+          "threshold": 100
+        }
+      ],
+      "usage": 6.9,
       "usage_field": "carries",
-      "usage_status": "reported_out"
+      "usage_status": "conditional_model"
     },
     {
       "availability_evidence": {
@@ -17533,14 +18217,14 @@
     },
     {
       "availability_evidence": {
-        "blocked": true,
+        "blocked": false,
         "injury": "Shoulder - AC Joint",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-14T23:48Z",
+        "report_updated_at": "2026-12-15T12:03Z",
         "source": "https://www.espn.com/nfl/injuries",
-        "status": "Out"
+        "status": "Questionable"
       },
       "baseline_usage": 11.0,
       "game_id": "2026_15_JAX_HOU",
@@ -17558,10 +18242,66 @@
       },
       "role_rank": 1,
       "team": "JAX",
-      "thresholds": [],
-      "usage": 0,
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.930595,
+          "threshold": 15
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.916856,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.896673,
+          "threshold": 25
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.824841,
+          "threshold": 30
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.824841,
+          "threshold": 35
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.824841,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.7253,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.621538,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.442259,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.294164,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.197467,
+          "threshold": 100
+        }
+      ],
+      "usage": 7.7,
       "usage_field": "targets",
-      "usage_status": "reported_out"
+      "usage_status": "role_aware_conditional"
     },
     {
       "availability_evidence": {
@@ -19244,7 +19984,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": "Knee",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-14T15:58Z",
@@ -20287,14 +21027,14 @@
     },
     {
       "availability_evidence": {
-        "blocked": true,
+        "blocked": false,
         "injury": "Concussion",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-14T19:26Z",
+        "report_updated_at": "2026-12-15T12:03Z",
         "source": "https://www.espn.com/nfl/injuries",
-        "status": "Out"
+        "status": "Questionable"
       },
       "baseline_usage": 11.333333333333334,
       "game_id": "2026_15_CLE_NYG",
@@ -20302,7 +21042,53 @@
       "kind": "rushing",
       "opponent": "NYG",
       "player_id": "00-0040784",
-      "receiving_thresholds": [],
+      "receiving_thresholds": [
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.554289,
+          "threshold": 10
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.418899,
+          "threshold": 15
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.310973,
+          "threshold": 20
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.234165,
+          "threshold": 25
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.158883,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.117944,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.083177,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.052825,
+          "threshold": 50
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.029267,
+          "threshold": 60
+        }
+      ],
       "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
       "role_evidence": {
         "rank": 1,
@@ -20313,10 +21099,51 @@
       },
       "role_rank": 1,
       "team": "CLE",
-      "thresholds": [],
-      "usage": 0,
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.878716,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.842258,
+          "threshold": 25
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.636648,
+          "threshold": 35
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.588402,
+          "threshold": 50
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.433876,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.246019,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.160056,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.106442,
+          "threshold": 100
+        }
+      ],
+      "usage": 12.6,
       "usage_field": "carries",
-      "usage_status": "reported_out"
+      "usage_status": "conditional_model"
     },
     {
       "availability_evidence": {
@@ -20940,7 +21767,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": "Concussion",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-13T19:23Z",
@@ -22011,7 +22838,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": "Ankle",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-15T02:17Z",
@@ -22739,14 +23566,14 @@
     },
     {
       "availability_evidence": {
-        "blocked": true,
-        "injury": "Coach's Decision",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "blocked": false,
+        "injury": null,
+        "observed_at": null,
         "practice": null,
-        "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-14T23:55Z",
-        "source": "https://www.espn.com/nfl/injuries",
-        "status": "Out"
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "report_updated_at": null,
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
       },
       "baseline_usage": 0.0,
       "game_id": "2026_15_BAL_PIT",
@@ -22764,10 +23591,66 @@
       },
       "role_rank": 6,
       "team": "PIT",
-      "thresholds": [],
-      "usage": 0,
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.149914,
+          "threshold": 15
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.11261,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.084073,
+          "threshold": 25
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.072917,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.057962,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.046557,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.030752,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.019184,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.01325,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.0085,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.005559,
+          "threshold": 100
+        }
+      ],
+      "usage": 0.2,
       "usage_field": "targets",
-      "usage_status": "reported_out"
+      "usage_status": "role_aware_conditional"
     },
     {
       "availability_evidence": {
@@ -23666,14 +24549,14 @@
     },
     {
       "availability_evidence": {
-        "blocked": true,
+        "blocked": false,
         "injury": "Illness",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-14T22:02Z",
+        "report_updated_at": "2026-12-15T12:03Z",
         "source": "https://www.espn.com/nfl/injuries",
-        "status": "Out"
+        "status": "Questionable"
       },
       "baseline_usage": 4.0,
       "game_id": "2026_15_BAL_PIT",
@@ -23691,16 +24574,72 @@
       },
       "role_rank": 2,
       "team": "BAL",
-      "thresholds": [],
-      "usage": 0,
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.683517,
+          "threshold": 15
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.604024,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.518468,
+          "threshold": 25
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.450054,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.355303,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.284659,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.199672,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.135315,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.070033,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.041273,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.025585,
+          "threshold": 100
+        }
+      ],
+      "usage": 4.1,
       "usage_field": "targets",
-      "usage_status": "reported_out"
+      "usage_status": "role_aware_conditional"
     },
     {
       "availability_evidence": {
         "blocked": false,
         "injury": "Knee",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-13T20:32Z",
@@ -25141,14 +26080,14 @@
     },
     {
       "availability_evidence": {
-        "blocked": true,
+        "blocked": false,
         "injury": "Shoulder",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-14T16:15Z",
+        "report_updated_at": "2026-12-15T12:03Z",
         "source": "https://www.espn.com/nfl/injuries",
-        "status": "Out"
+        "status": "Questionable"
       },
       "baseline_usage": 5.333333333333333,
       "game_id": "2026_15_NO_TB",
@@ -25166,10 +26105,66 @@
       },
       "role_rank": 2,
       "team": "TB",
-      "thresholds": [],
-      "usage": 0,
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.732331,
+          "threshold": 15
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.640174,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.564428,
+          "threshold": 25
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.483272,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.387367,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.326209,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.246172,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.160332,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.085723,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.049626,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.03051,
+          "threshold": 100
+        }
+      ],
+      "usage": 5.2,
       "usage_field": "targets",
-      "usage_status": "reported_out"
+      "usage_status": "role_aware_conditional"
     },
     {
       "availability_evidence": {
@@ -27078,7 +28073,7 @@
       "availability_evidence": {
         "blocked": true,
         "injury": "Knee",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-14T21:35Z",
@@ -29352,14 +30347,14 @@
     },
     {
       "availability_evidence": {
-        "blocked": true,
+        "blocked": false,
         "injury": "Hamstring",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-14T16:36Z",
+        "report_updated_at": "2026-12-15T12:03Z",
         "source": "https://www.espn.com/nfl/injuries",
-        "status": "Out"
+        "status": "Questionable"
       },
       "baseline_usage": 7.0,
       "game_id": "2026_15_IND_TEN",
@@ -29367,7 +30362,53 @@
       "kind": "rushing",
       "opponent": "TEN",
       "player_id": "00-0041125",
-      "receiving_thresholds": [],
+      "receiving_thresholds": [
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.209771,
+          "threshold": 10
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.150694,
+          "threshold": 15
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.101702,
+          "threshold": 20
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.075086,
+          "threshold": 25
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.050447,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.03747,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.022056,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.021618,
+          "threshold": 50
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.004153,
+          "threshold": 60
+        }
+      ],
       "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
       "role_evidence": {
         "rank": 2,
@@ -29378,10 +30419,51 @@
       },
       "role_rank": 2,
       "team": "IND",
-      "thresholds": [],
-      "usage": 0,
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.607688,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.528469,
+          "threshold": 25
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.328748,
+          "threshold": 35
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.208508,
+          "threshold": 50
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.1337,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.084515,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.049615,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.034081,
+          "threshold": 100
+        }
+      ],
+      "usage": 7.3,
       "usage_field": "carries",
-      "usage_status": "reported_out"
+      "usage_status": "conditional_model"
     },
     {
       "availability_evidence": {
@@ -29859,7 +30941,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": "Toe",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-13T20:52Z",
@@ -30203,14 +31285,14 @@
     },
     {
       "availability_evidence": {
-        "blocked": true,
+        "blocked": false,
         "injury": "Hamstring",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-14T16:36Z",
+        "report_updated_at": "2026-12-15T12:03Z",
         "source": "https://www.espn.com/nfl/injuries",
-        "status": "Out"
+        "status": "Questionable"
       },
       "baseline_usage": 3.3333333333333335,
       "game_id": "2026_15_IND_TEN",
@@ -30228,10 +31310,66 @@
       },
       "role_rank": 2,
       "team": "IND",
-      "thresholds": [],
-      "usage": 0,
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.437428,
+          "threshold": 15
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.333324,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.226893,
+          "threshold": 25
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.172475,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.131053,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.097568,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.059554,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.036718,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.018996,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.00861,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.00555,
+          "threshold": 100
+        }
+      ],
+      "usage": 4.0,
       "usage_field": "targets",
-      "usage_status": "reported_out"
+      "usage_status": "role_aware_conditional"
     },
     {
       "availability_evidence": {
@@ -31188,14 +32326,14 @@
     },
     {
       "availability_evidence": {
-        "blocked": true,
+        "blocked": false,
         "injury": "Knee - Meniscus",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-14T20:18Z",
+        "report_updated_at": "2026-12-15T12:03Z",
         "source": "https://www.espn.com/nfl/injuries",
-        "status": "Out"
+        "status": "Questionable"
       },
       "baseline_usage": 5.666666666666667,
       "game_id": "2026_15_ATL_WAS",
@@ -31213,10 +32351,66 @@
       },
       "role_rank": 2,
       "team": "WAS",
-      "thresholds": [],
-      "usage": 0,
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.771979,
+          "threshold": 15
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.726542,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.675358,
+          "threshold": 25
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.626169,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.52604,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.450947,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.329172,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.24449,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.139544,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.077761,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.050127,
+          "threshold": 100
+        }
+      ],
+      "usage": 6.4,
       "usage_field": "targets",
-      "usage_status": "reported_out"
+      "usage_status": "role_aware_conditional"
     },
     {
       "availability_evidence": {
@@ -31486,7 +32680,7 @@
       "availability_evidence": {
         "blocked": true,
         "injury": "Knee",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-14T20:09Z",
@@ -33027,14 +34221,14 @@
     },
     {
       "availability_evidence": {
-        "blocked": true,
+        "blocked": false,
         "injury": "Concussion",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-14T16:26Z",
+        "report_updated_at": "2026-12-15T12:03Z",
         "source": "https://www.espn.com/nfl/injuries",
-        "status": "Out"
+        "status": "Questionable"
       },
       "baseline_usage": 1.3333333333333333,
       "game_id": "2026_15_ATL_WAS",
@@ -33052,10 +34246,66 @@
       },
       "role_rank": 6,
       "team": "ATL",
-      "thresholds": [],
-      "usage": 0,
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.162445,
+          "threshold": 15
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.114453,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.078979,
+          "threshold": 25
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.062287,
+          "threshold": 30
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.062287,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.053872,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.036031,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.022335,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.014874,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.007986,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.005366,
+          "threshold": 100
+        }
+      ],
+      "usage": 1.3,
       "usage_field": "targets",
-      "usage_status": "reported_out"
+      "usage_status": "role_aware_conditional"
     },
     {
       "availability_evidence": {
@@ -33627,13 +34877,13 @@
     {
       "availability_evidence": {
         "blocked": false,
-        "injury": null,
-        "observed_at": null,
+        "injury": "Back",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
+        "reason": "Current-week source row; observation time is not the report update time.",
+        "report_updated_at": "2026-12-15T12:03Z",
+        "source": "https://www.espn.com/nfl/injuries",
+        "status": "Questionable"
       },
       "baseline_usage": 6.666666666666667,
       "game_id": "2026_15_NYJ_ARI",
@@ -37396,7 +38646,7 @@
       "availability_evidence": {
         "blocked": true,
         "injury": "Knee - MCL",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-14T22:39Z",
@@ -37572,7 +38822,7 @@
       "availability_evidence": {
         "blocked": true,
         "injury": "Hamstring",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-14T22:19Z",
@@ -39499,14 +40749,14 @@
     },
     {
       "availability_evidence": {
-        "blocked": true,
+        "blocked": false,
         "injury": "Toe",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-14T19:54Z",
+        "report_updated_at": "2026-12-15T12:03Z",
         "source": "https://www.espn.com/nfl/injuries",
-        "status": "Out"
+        "status": "Questionable"
       },
       "baseline_usage": 2.3333333333333335,
       "game_id": "2026_15_DAL_LA",
@@ -39524,21 +40774,77 @@
       },
       "role_rank": 4,
       "team": "DAL",
-      "thresholds": [],
-      "usage": 0,
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.300114,
+          "threshold": 15
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.228779,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.163406,
+          "threshold": 25
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.125371,
+          "threshold": 30
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.125371,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.102233,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.066971,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.042537,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.025331,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.01745,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.011511,
+          "threshold": 100
+        }
+      ],
+      "usage": 1.6,
       "usage_field": "targets",
-      "usage_status": "reported_out"
+      "usage_status": "role_aware_conditional"
     },
     {
       "availability_evidence": {
         "blocked": false,
-        "injury": null,
-        "observed_at": null,
+        "injury": "Ankle",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
+        "reason": "Current-week source row; observation time is not the report update time.",
+        "report_updated_at": "2026-12-15T12:03Z",
+        "source": "https://www.espn.com/nfl/injuries",
+        "status": "Questionable"
       },
       "baseline_usage": 1.3333333333333333,
       "game_id": "2026_15_DAL_LA",
@@ -39971,14 +41277,14 @@
     },
     {
       "availability_evidence": {
-        "blocked": true,
+        "blocked": false,
         "injury": "Knee - MCL",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-14T17:12Z",
+        "report_updated_at": "2026-12-15T12:03Z",
         "source": "https://www.espn.com/nfl/injuries",
-        "status": "Out"
+        "status": "Questionable"
       },
       "baseline_usage": 2.0,
       "game_id": "2026_15_DAL_LA",
@@ -39996,10 +41302,66 @@
       },
       "role_rank": 1,
       "team": "DAL",
-      "thresholds": [],
-      "usage": 0,
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.515131,
+          "threshold": 15
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.387761,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.255839,
+          "threshold": 25
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.184288,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.150065,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.113966,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.068817,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.042065,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.023211,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.013812,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.009468,
+          "threshold": 100
+        }
+      ],
+      "usage": 3.2,
       "usage_field": "targets",
-      "usage_status": "reported_out"
+      "usage_status": "role_aware_conditional"
     },
     {
       "attempt_thresholds": [
@@ -40548,7 +41910,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": "Concussion",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-14T00:32Z",
@@ -43552,14 +44914,14 @@
     },
     {
       "availability_evidence": {
-        "blocked": true,
+        "blocked": false,
         "injury": "Groin",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-14T16:42Z",
+        "report_updated_at": "2026-12-15T12:03Z",
         "source": "https://www.espn.com/nfl/injuries",
-        "status": "Out"
+        "status": "Questionable"
       },
       "baseline_usage": 2.6666666666666665,
       "game_id": "2026_15_DET_MIN",
@@ -43577,10 +44939,66 @@
       },
       "role_rank": 4,
       "team": "MIN",
-      "thresholds": [],
-      "usage": 0,
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.376639,
+          "threshold": 15
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.315133,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.252004,
+          "threshold": 25
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.22202,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.182833,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.144997,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.094064,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.062269,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.036285,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.021349,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.013858,
+          "threshold": 100
+        }
+      ],
+      "usage": 2.2,
       "usage_field": "targets",
-      "usage_status": "reported_out"
+      "usage_status": "role_aware_conditional"
     },
     {
       "availability_evidence": {
@@ -44377,14 +45795,14 @@
     },
     {
       "availability_evidence": {
-        "blocked": true,
+        "blocked": false,
         "injury": "Ankle",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-13T21:41Z",
+        "report_updated_at": "2026-12-15T12:03Z",
         "source": "https://www.espn.com/nfl/injuries",
-        "status": "Out"
+        "status": "Questionable"
       },
       "baseline_usage": 20.333333333333332,
       "game_id": "2026_15_DET_MIN",
@@ -44392,7 +45810,53 @@
       "kind": "rushing",
       "opponent": "MIN",
       "player_id": "00-0039139",
-      "receiving_thresholds": [],
+      "receiving_thresholds": [
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.894312,
+          "threshold": 10
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.831813,
+          "threshold": 15
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.796418,
+          "threshold": 20
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.718987,
+          "threshold": 25
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.613979,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.521344,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.408485,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.228776,
+          "threshold": 50
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.187735,
+          "threshold": 60
+        }
+      ],
       "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
       "role_evidence": {
         "rank": 1,
@@ -44403,10 +45867,51 @@
       },
       "role_rank": 1,
       "team": "DET",
-      "thresholds": [],
-      "usage": 0,
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.983737,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.978761,
+          "threshold": 25
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.966168,
+          "threshold": 35
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.853306,
+          "threshold": 50
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.764688,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.741332,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.641442,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.573362,
+          "threshold": 100
+        }
+      ],
+      "usage": 20.6,
       "usage_field": "carries",
-      "usage_status": "reported_out"
+      "usage_status": "conditional_model"
     },
     {
       "availability_evidence": {
@@ -44532,7 +46037,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": "Concussion",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-14T19:16Z",
@@ -45122,14 +46627,14 @@
     },
     {
       "availability_evidence": {
-        "blocked": true,
+        "blocked": false,
         "injury": "Abdomen",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-13T17:27Z",
+        "report_updated_at": "2026-12-15T12:03Z",
         "source": "https://www.espn.com/nfl/injuries",
-        "status": "Out"
+        "status": "Questionable"
       },
       "baseline_usage": 0.0,
       "game_id": "2026_15_DET_MIN",
@@ -45147,10 +46652,66 @@
       },
       "role_rank": 5,
       "team": "DET",
-      "thresholds": [],
-      "usage": 0,
+      "thresholds": [
+        {
+          "basis": "role_aware",
+          "probability": 0.150607,
+          "threshold": 15
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.096849,
+          "threshold": 20
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.061101,
+          "threshold": 25
+        },
+        {
+          "basis": "role_aware",
+          "probability": 0.048274,
+          "threshold": 30
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.045586,
+          "threshold": 35
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.037729,
+          "threshold": 40
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.025499,
+          "threshold": 50
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.015437,
+          "threshold": 60
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.009788,
+          "threshold": 75
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.006392,
+          "threshold": 90
+        },
+        {
+          "basis": "conditional_baseline",
+          "probability": 0.00398,
+          "threshold": 100
+        }
+      ],
+      "usage": 0.4,
       "usage_field": "targets",
-      "usage_status": "reported_out"
+      "usage_status": "role_aware_conditional"
     },
     {
       "availability_evidence": {
@@ -45535,7 +47096,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": "Hamstring",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-14T13:47Z",
@@ -47300,7 +48861,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": "Ribs",
-        "observed_at": "2026-12-15T10:52:48.176096+00:00",
+        "observed_at": "2026-12-15T13:22:05.640397+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-14T14:17Z",

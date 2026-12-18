@@ -1,6 +1,48 @@
 {
   "changes": [
     {
+      "after": "unknown",
+      "before": "Injured Reserve",
+      "delta": null,
+      "field": "00-0034796:availability",
+      "game_id": "2026_15_BAL_PIT",
+      "id": "93ea6a715282e357bf3b6859",
+      "label": "Lamar Jackson game status",
+      "matchup": "BAL @ PIT",
+      "observed_at": "2026-12-18T02:08:17.823793+00:00",
+      "player_id": "00-0034796",
+      "previous_observed_at": "2026-12-17T23:02:09.852295+00:00",
+      "reasons": [
+        "Source-backed availability/depth evidence changed; no causal adjustment to yardage is assumed."
+      ],
+      "season": 2026,
+      "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+      "source_at": null,
+      "unit": "status",
+      "week": 15
+    },
+    {
+      "after": "unknown",
+      "before": "Injured Reserve",
+      "delta": null,
+      "field": "00-0036290:availability",
+      "game_id": "2026_15_CHI_BUF",
+      "id": "3c38e209df9c0d84f8bc2af6",
+      "label": "Cole Kmet game status",
+      "matchup": "CHI @ BUF",
+      "observed_at": "2026-12-18T02:08:17.823793+00:00",
+      "player_id": "00-0036290",
+      "previous_observed_at": "2026-12-17T23:02:09.852295+00:00",
+      "reasons": [
+        "Source-backed availability/depth evidence changed; no causal adjustment to yardage is assumed."
+      ],
+      "season": 2026,
+      "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+      "source_at": null,
+      "unit": "status",
+      "week": 15
+    },
+    {
       "after": "Questionable",
       "before": "unknown",
       "delta": null,
@@ -6364,39 +6406,9 @@
       "week": 15
     }
   ],
-  "exported_at": "2026-12-17T23:02:09.852295+00:00",
+  "exported_at": "2026-12-18T02:08:19.345642+00:00",
   "monitoring": {
     "alerts": [
-      {
-        "game_id": "2026_15_SF_LAC",
-        "id": "availability_watch:2026_15_SF_LAC:00-0031408",
-        "message": "Mike Evans: Questionable (Achilles). Forecasts remain conditional on the displayed starters; review backup scenarios where available.",
-        "severity": "watch"
-      },
-      {
-        "game_id": "2026_15_SF_LAC",
-        "id": "availability_watch:2026_15_SF_LAC:00-0035719",
-        "message": "Deebo Samuel Sr.: Questionable (Shoulder). Forecasts remain conditional on the displayed starters; review backup scenarios where available.",
-        "severity": "watch"
-      },
-      {
-        "game_id": "2026_15_SF_LAC",
-        "id": "reported_out:2026_15_SF_LAC:00-0039391",
-        "message": "Kimani Vidal is reported out. Saved projections remain conditional; current recommendations exclude this player.",
-        "severity": "watch"
-      },
-      {
-        "game_id": "2026_15_SF_LAC",
-        "id": "availability_watch:2026_15_SF_LAC:00-0040727",
-        "message": "Tre Harris: Questionable (Back). Forecasts remain conditional on the displayed starters; review backup scenarios where available.",
-        "severity": "watch"
-      },
-      {
-        "game_id": "2026_15_CHI_BUF",
-        "id": "reported_out:2026_15_CHI_BUF:00-0036290",
-        "message": "Cole Kmet is reported out. Saved projections remain conditional; current recommendations exclude this player.",
-        "severity": "watch"
-      },
       {
         "game_id": "2026_15_CIN_CAR",
         "id": "availability_watch:2026_15_CIN_CAR:00-0033526",
@@ -6419,12 +6431,6 @@
         "game_id": "2026_15_MIA_GB",
         "id": "reported_out:2026_15_MIA_GB:00-0038996",
         "message": "Tucker Kraft is reported out. Saved projections remain conditional; current recommendations exclude this player.",
-        "severity": "watch"
-      },
-      {
-        "game_id": "2026_15_BAL_PIT",
-        "id": "reported_out:2026_15_BAL_PIT:00-0034796",
-        "message": "Lamar Jackson is reported out. Saved projections remain conditional; current recommendations exclude this player.",
         "severity": "watch"
       },
       {
@@ -6495,13 +6501,13 @@
       },
       {
         "id": "availability_coverage",
-        "message": "107 of 607 tracked player/game identities have a unique current-week pregame injury/practice row. Missing rows do not mean healthy.",
+        "message": "98 of 607 tracked player/game identities have a unique current-week pregame injury/practice row. Missing rows do not mean healthy.",
         "severity": "info"
       }
     ],
     "automatic_retraining": false,
     "availability_coverage": {
-      "reported": 107,
+      "reported": 98,
       "tracked": 607
     },
     "calibration": [
@@ -6780,7 +6786,7 @@
         ]
       }
     ],
-    "checked_at": "2026-12-17T23:02:09.852295+00:00",
+    "checked_at": "2026-12-18T02:08:19.345642+00:00",
     "policy": {
       "automatic_retraining": false,
       "calibration_gap": 0.1,
@@ -6835,7 +6841,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -7337,7 +7343,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -7461,7 +7467,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -7544,7 +7550,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -7709,7 +7715,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -7874,7 +7880,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -7916,7 +7922,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -8122,7 +8128,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -8164,7 +8170,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -8206,7 +8212,7 @@
       "availability": {
         "blocked": false,
         "injury": "Hamstring",
-        "observed_at": "2026-12-17T23:02:00.546148+00:00",
+        "observed_at": "2026-12-18T02:08:17.804827+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-17T20:27Z",
@@ -8730,14 +8736,14 @@
     },
     {
       "availability": {
-        "blocked": true,
-        "injury": "Thumb",
-        "observed_at": "2026-12-17T23:02:00.546148+00:00",
+        "blocked": false,
+        "injury": null,
+        "observed_at": null,
         "practice": null,
-        "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-16T01:44Z",
-        "source": "https://www.espn.com/nfl/injuries",
-        "status": "Injured Reserve"
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "report_updated_at": null,
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
       },
       "game_id": "2026_15_BAL_PIT",
       "kickoff": "2026-12-20T18:00:00+00:00",
@@ -8855,7 +8861,7 @@
       "availability": {
         "blocked": true,
         "injury": "Ankle",
-        "observed_at": "2026-12-17T23:02:00.546148+00:00",
+        "observed_at": "2026-12-18T02:08:17.804827+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-16T20:10Z",
@@ -9060,7 +9066,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -9340,7 +9346,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -9382,7 +9388,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -9465,7 +9471,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -10402,7 +10408,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -10442,14 +10448,14 @@
     },
     {
       "availability": {
-        "blocked": true,
-        "injury": "Knee",
-        "observed_at": "2026-12-17T23:02:00.546148+00:00",
+        "blocked": false,
+        "injury": null,
+        "observed_at": null,
         "practice": null,
-        "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-16T01:39Z",
-        "source": "https://www.espn.com/nfl/injuries",
-        "status": "Injured Reserve"
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "report_updated_at": null,
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
       },
       "game_id": "2026_15_CHI_BUF",
       "kickoff": "2026-12-20T01:20:00+00:00",
@@ -11076,7 +11082,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -11241,7 +11247,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -11480,7 +11486,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -11522,7 +11528,7 @@
       "availability": {
         "blocked": false,
         "injury": "Hip",
-        "observed_at": "2026-12-17T23:02:00.546148+00:00",
+        "observed_at": "2026-12-18T02:08:17.804827+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-17T21:18Z",
@@ -11768,7 +11774,7 @@
       "availability": {
         "blocked": false,
         "injury": "Ribs",
-        "observed_at": "2026-12-17T23:02:00.546148+00:00",
+        "observed_at": "2026-12-18T02:08:17.804827+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-17T21:13Z",
@@ -11809,7 +11815,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -11851,7 +11857,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -12221,7 +12227,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -12263,7 +12269,7 @@
       "availability": {
         "blocked": true,
         "injury": "Knee",
-        "observed_at": "2026-12-17T23:02:00.546148+00:00",
+        "observed_at": "2026-12-18T02:08:17.804827+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-17T17:28Z",
@@ -13133,7 +13139,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -13339,7 +13345,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -13381,7 +13387,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -13981,7 +13987,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -14179,7 +14185,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -14221,7 +14227,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -14263,7 +14269,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -14428,7 +14434,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -14470,7 +14476,7 @@
       "availability": {
         "blocked": true,
         "injury": "Hamstring",
-        "observed_at": "2026-12-17T23:02:00.546148+00:00",
+        "observed_at": "2026-12-18T02:08:17.804827+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-16T21:26Z",
@@ -15053,7 +15059,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -15095,7 +15101,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -15137,7 +15143,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -15368,7 +15374,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -15689,7 +15695,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -16232,7 +16238,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -16356,7 +16362,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -16505,7 +16511,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -16629,7 +16635,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -16950,7 +16956,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -17271,7 +17277,7 @@
       "availability": {
         "blocked": false,
         "injury": "Abdomen",
-        "observed_at": "2026-12-17T23:02:00.546148+00:00",
+        "observed_at": "2026-12-18T02:08:17.804827+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-17T00:47Z",
@@ -17550,7 +17556,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -17748,7 +17754,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -17913,7 +17919,7 @@
       "availability": {
         "blocked": false,
         "injury": "Ankle",
-        "observed_at": "2026-12-17T23:02:00.546148+00:00",
+        "observed_at": "2026-12-18T02:08:17.804827+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-17T21:27Z",
@@ -18192,7 +18198,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -18234,7 +18240,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -18531,7 +18537,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -18893,7 +18899,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -18935,7 +18941,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -19240,7 +19246,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -19323,7 +19329,7 @@
       "availability": {
         "blocked": true,
         "injury": "Heel",
-        "observed_at": "2026-12-17T23:02:00.546148+00:00",
+        "observed_at": "2026-12-18T02:08:17.804827+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-16T17:00Z",
@@ -19438,7 +19444,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -19587,7 +19593,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -19990,7 +19996,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -20648,7 +20654,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -20731,7 +20737,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -20773,7 +20779,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -20815,7 +20821,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -20857,7 +20863,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -20981,7 +20987,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -21442,7 +21448,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -21632,7 +21638,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -21789,7 +21795,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -21872,7 +21878,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -21955,7 +21961,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -22038,7 +22044,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -22162,7 +22168,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -22352,7 +22358,7 @@
       "availability": {
         "blocked": true,
         "injury": "Knee - MCL",
-        "observed_at": "2026-12-17T23:02:00.546148+00:00",
+        "observed_at": "2026-12-18T02:08:17.804827+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-17T16:58Z",
@@ -22713,7 +22719,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -23001,7 +23007,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -23043,7 +23049,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -23528,7 +23534,7 @@
       "availability": {
         "blocked": false,
         "injury": "Knee",
-        "observed_at": "2026-12-17T23:02:00.546148+00:00",
+        "observed_at": "2026-12-18T02:08:17.804827+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-17T21:40Z",
@@ -23733,7 +23739,7 @@
       "availability": {
         "blocked": false,
         "injury": "Chest",
-        "observed_at": "2026-12-17T23:02:00.546148+00:00",
+        "observed_at": "2026-12-18T02:08:17.804827+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-17T21:34Z",
@@ -23848,7 +23854,7 @@
       "availability": {
         "blocked": false,
         "injury": "Ankle",
-        "observed_at": "2026-12-17T23:02:00.546148+00:00",
+        "observed_at": "2026-12-18T02:08:17.804827+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-17T21:41Z",
@@ -24414,7 +24420,7 @@
       "availability": {
         "blocked": true,
         "injury": "Illness",
-        "observed_at": "2026-12-17T23:02:00.546148+00:00",
+        "observed_at": "2026-12-18T02:08:17.804827+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-17T21:29Z",
@@ -24718,7 +24724,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -24760,7 +24766,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -25114,7 +25120,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -25189,7 +25195,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -25346,7 +25352,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -25749,7 +25755,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -25955,7 +25961,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -25997,7 +26003,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -26597,7 +26603,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -27271,7 +27277,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -27453,7 +27459,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -27733,7 +27739,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -27931,7 +27937,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -28252,7 +28258,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -28417,7 +28423,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -28500,7 +28506,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -28747,7 +28753,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -28871,7 +28877,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -29110,7 +29116,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
+        "observed_at": "2026-12-18T02:08:16.548017+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -29503,26 +29509,18 @@
       "player_id": "00-0030279",
       "position": "WR",
       "starter": {
-        "rank": 3,
+        "rank": null,
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
+        "status": "unknown",
         "updated_at": "2026-12-17T17:01:04Z"
       },
       "team": "SF",
       "usage": {
-        "estimate": 4.3,
+        "estimate": null,
         "field": "targets",
-        "last": 3.0,
-        "method": "Unweighted mean of the prior three same-team appearances; conditional on appearing. Not adjusted for injury or a new role. Observed range is not a prediction interval.",
-        "observed_range": [
-          3.0,
-          7.0
-        ],
-        "recent_average": 4.33,
-        "samples": 3,
-        "status": "estimated",
-        "through_week": 14,
+        "samples": 0,
+        "status": "game_started",
         "version": "recent-opportunities-mean-v1"
       }
     },
@@ -29544,40 +29542,31 @@
       "player_id": "00-0031236",
       "position": "WR",
       "starter": {
-        "rank": 6,
+        "rank": null,
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
+        "status": "unknown",
         "updated_at": "2026-12-17T17:01:04Z"
       },
       "team": "SF",
       "usage": {
-        "estimate": 2.3,
+        "estimate": null,
         "field": "targets",
-        "last": 2.0,
-        "method": "Unweighted mean of the prior three same-team appearances; conditional on appearing. Not adjusted for injury or a new role. Observed range is not a prediction interval.",
-        "observed_range": [
-          2.0,
-          3.0
-        ],
-        "recent_average": 2.33,
-        "samples": 3,
-        "status": "estimated",
-        "through_week": 9,
+        "samples": 0,
+        "status": "game_started",
         "version": "recent-opportunities-mean-v1"
       }
     },
     {
       "availability": {
         "blocked": false,
-        "injury": "Achilles",
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
-        "official_report": true,
-        "practice": "Limited Participation in Practice",
-        "reason": "Official weekly practice and game designation report.",
+        "injury": null,
+        "observed_at": null,
+        "practice": null,
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
         "report_updated_at": null,
-        "source": "https://www.nfl.com/injuries/league/2026/REG15",
-        "status": "Questionable"
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
       },
       "game_id": "2026_15_SF_LAC",
       "kickoff": "2026-12-18T01:15:00+00:00",
@@ -29586,26 +29575,18 @@
       "player_id": "00-0031408",
       "position": "WR",
       "starter": {
-        "rank": 1,
+        "rank": null,
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_first_unit",
+        "status": "unknown",
         "updated_at": "2026-12-17T17:01:04Z"
       },
       "team": "SF",
       "usage": {
-        "estimate": 5.7,
+        "estimate": null,
         "field": "targets",
-        "last": 3.0,
-        "method": "Unweighted mean of the prior three same-team appearances; conditional on appearing. Not adjusted for injury or a new role. Observed range is not a prediction interval.",
-        "observed_range": [
-          3.0,
-          8.0
-        ],
-        "recent_average": 5.67,
-        "samples": 3,
-        "status": "estimated",
-        "through_week": 14,
+        "samples": 0,
+        "status": "game_started",
         "version": "recent-opportunities-mean-v1"
       }
     },
@@ -29627,26 +29608,18 @@
       "player_id": "00-0032775",
       "position": "WR",
       "starter": {
-        "rank": 4,
+        "rank": null,
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
+        "status": "unknown",
         "updated_at": "2026-12-17T17:01:04Z"
       },
       "team": "SF",
       "usage": {
-        "estimate": 2.7,
+        "estimate": null,
         "field": "targets",
-        "last": 1.0,
-        "method": "Unweighted mean of the prior three same-team appearances; conditional on appearing. Not adjusted for injury or a new role. Observed range is not a prediction interval.",
-        "observed_range": [
-          1.0,
-          4.0
-        ],
-        "recent_average": 2.67,
-        "samples": 3,
-        "status": "estimated",
-        "through_week": 14,
+        "samples": 0,
+        "status": "game_started",
         "version": "recent-opportunities-mean-v1"
       }
     },
@@ -29668,26 +29641,18 @@
       "player_id": "00-0033280",
       "position": "RB",
       "starter": {
-        "rank": 1,
+        "rank": null,
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_first_unit",
+        "status": "unknown",
         "updated_at": "2026-12-17T17:01:04Z"
       },
       "team": "SF",
       "usage": {
-        "estimate": 14.7,
+        "estimate": null,
         "field": "carries",
-        "last": 16.0,
-        "method": "Unweighted mean of the prior three same-team appearances; conditional on appearing. Not adjusted for injury or a new role. Observed range is not a prediction interval.",
-        "observed_range": [
-          13.0,
-          16.0
-        ],
-        "recent_average": 14.67,
-        "samples": 3,
-        "status": "estimated",
-        "through_week": 14,
+        "samples": 0,
+        "status": "game_started",
         "version": "recent-opportunities-mean-v1"
       }
     },
@@ -29709,26 +29674,18 @@
       "player_id": "00-0033288",
       "position": "TE",
       "starter": {
-        "rank": 1,
+        "rank": null,
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_first_unit",
+        "status": "unknown",
         "updated_at": "2026-12-17T17:01:04Z"
       },
       "team": "SF",
       "usage": {
-        "estimate": 5.7,
+        "estimate": null,
         "field": "targets",
-        "last": 4.0,
-        "method": "Unweighted mean of the prior three same-team appearances; conditional on appearing. Not adjusted for injury or a new role. Observed range is not a prediction interval.",
-        "observed_range": [
-          4.0,
-          8.0
-        ],
-        "recent_average": 5.67,
-        "samples": 3,
-        "status": "estimated",
-        "through_week": 14,
+        "samples": 0,
+        "status": "game_started",
         "version": "recent-opportunities-mean-v1"
       }
     },
@@ -29736,12 +29693,11 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
-        "official_report": true,
-        "practice": "Limited Participation in Practice",
-        "reason": "Official weekly practice and game designation report.",
+        "observed_at": null,
+        "practice": null,
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
         "report_updated_at": null,
-        "source": "https://www.nfl.com/injuries/league/2026/REG15",
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
         "status": "unknown"
       },
       "game_id": "2026_15_SF_LAC",
@@ -29751,26 +29707,18 @@
       "player_id": "00-0033885",
       "position": "TE",
       "starter": {
-        "rank": 1,
+        "rank": null,
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_first_unit",
+        "status": "unknown",
         "updated_at": "2026-12-17T17:01:04Z"
       },
       "team": "LAC",
       "usage": {
-        "estimate": 3.3,
+        "estimate": null,
         "field": "targets",
-        "last": 3.0,
-        "method": "Unweighted mean of the prior three same-team appearances; conditional on appearing. Not adjusted for injury or a new role. Observed range is not a prediction interval.",
-        "observed_range": [
-          2.0,
-          5.0
-        ],
-        "recent_average": 3.33,
-        "samples": 3,
-        "status": "estimated",
-        "through_week": 14,
+        "samples": 0,
+        "status": "game_started",
         "version": "recent-opportunities-mean-v1"
       }
     },
@@ -29800,18 +29748,10 @@
       },
       "team": "LAC",
       "usage": {
-        "estimate": 1.7,
+        "estimate": null,
         "field": "targets",
-        "last": 3.0,
-        "method": "Unweighted mean of the prior three same-team appearances; conditional on appearing. Not adjusted for injury or a new role. Observed range is not a prediction interval.",
-        "observed_range": [
-          1.0,
-          3.0
-        ],
-        "recent_average": 1.67,
-        "samples": 3,
-        "status": "estimated",
-        "through_week": 5,
+        "samples": 0,
+        "status": "game_started",
         "version": "recent-opportunities-mean-v1"
       }
     },
@@ -29841,32 +29781,23 @@
       },
       "team": "SF",
       "usage": {
-        "estimate": 0.7,
+        "estimate": null,
         "field": "targets",
-        "last": 1.0,
-        "method": "Unweighted mean of the prior three same-team appearances; conditional on appearing. Not adjusted for injury or a new role. Observed range is not a prediction interval.",
-        "observed_range": [
-          0.0,
-          1.0
-        ],
-        "recent_average": 0.67,
-        "samples": 3,
-        "status": "estimated",
-        "through_week": 9,
+        "samples": 0,
+        "status": "game_started",
         "version": "recent-opportunities-mean-v1"
       }
     },
     {
       "availability": {
         "blocked": false,
-        "injury": "Shoulder",
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
-        "official_report": true,
-        "practice": "Limited Participation in Practice",
-        "reason": "Official weekly practice and game designation report.",
+        "injury": null,
+        "observed_at": null,
+        "practice": null,
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
         "report_updated_at": null,
-        "source": "https://www.nfl.com/injuries/league/2026/REG15",
-        "status": "Questionable"
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
       },
       "game_id": "2026_15_SF_LAC",
       "kickoff": "2026-12-18T01:15:00+00:00",
@@ -29875,26 +29806,18 @@
       "player_id": "00-0035719",
       "position": "WR",
       "starter": {
-        "rank": 2,
+        "rank": null,
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
+        "status": "unknown",
         "updated_at": "2026-12-17T17:01:04Z"
       },
       "team": "SF",
       "usage": {
-        "estimate": 6.7,
+        "estimate": null,
         "field": "targets",
-        "last": 8.0,
-        "method": "Unweighted mean of the prior three same-team appearances; conditional on appearing. Not adjusted for injury or a new role. Observed range is not a prediction interval.",
-        "observed_range": [
-          4.0,
-          8.0
-        ],
-        "recent_average": 6.67,
-        "samples": 3,
-        "status": "estimated",
-        "through_week": 14,
+        "samples": 0,
+        "status": "game_started",
         "version": "recent-opportunities-mean-v1"
       }
     },
@@ -29916,26 +29839,18 @@
       "player_id": "00-0036355",
       "position": "QB",
       "starter": {
-        "rank": 1,
+        "rank": null,
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_first_unit",
+        "status": "unknown",
         "updated_at": "2026-12-17T17:01:04Z"
       },
       "team": "LAC",
       "usage": {
-        "estimate": 25.0,
+        "estimate": null,
         "field": "attempts",
-        "last": 26.0,
-        "method": "Unweighted mean of the prior three same-team appearances; conditional on appearing. Not adjusted for injury or a new role. Observed range is not a prediction interval.",
-        "observed_range": [
-          21.0,
-          28.0
-        ],
-        "recent_average": 25.0,
-        "samples": 3,
-        "status": "estimated",
-        "through_week": 14,
+        "samples": 0,
+        "status": "game_started",
         "version": "recent-opportunities-mean-v1"
       }
     },
@@ -29957,26 +29872,18 @@
       "player_id": "00-0036887",
       "position": "TE",
       "starter": {
-        "rank": 2,
+        "rank": null,
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
+        "status": "unknown",
         "updated_at": "2026-12-17T17:01:04Z"
       },
       "team": "SF",
       "usage": {
-        "estimate": 1.7,
+        "estimate": null,
         "field": "targets",
-        "last": 2.0,
-        "method": "Unweighted mean of the prior three same-team appearances; conditional on appearing. Not adjusted for injury or a new role. Observed range is not a prediction interval.",
-        "observed_range": [
-          1.0,
-          2.0
-        ],
-        "recent_average": 1.67,
-        "samples": 3,
-        "status": "estimated",
-        "through_week": 13,
+        "samples": 0,
+        "status": "game_started",
         "version": "recent-opportunities-mean-v1"
       }
     },
@@ -29984,12 +29891,11 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
-        "official_report": true,
-        "practice": "Full Participation in Practice",
-        "reason": "Official weekly practice and game designation report.",
+        "observed_at": null,
+        "practice": null,
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
         "report_updated_at": null,
-        "source": "https://www.nfl.com/injuries/league/2026/REG15",
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
         "status": "unknown"
       },
       "game_id": "2026_15_SF_LAC",
@@ -29999,26 +29905,18 @@
       "player_id": "00-0036972",
       "position": "QB",
       "starter": {
-        "rank": 2,
+        "rank": null,
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
+        "status": "unknown",
         "updated_at": "2026-12-17T17:01:04Z"
       },
       "team": "SF",
       "usage": {
-        "estimate": 12.0,
+        "estimate": null,
         "field": "attempts",
-        "last": 35.0,
-        "method": "Unweighted mean of the prior three same-team appearances; conditional on appearing. Not adjusted for injury or a new role. Observed range is not a prediction interval.",
-        "observed_range": [
-          0.0,
-          35.0
-        ],
-        "recent_average": 12.0,
-        "samples": 3,
-        "status": "estimated",
-        "through_week": 12,
+        "samples": 0,
+        "status": "game_started",
         "version": "recent-opportunities-mean-v1"
       }
     },
@@ -30040,26 +29938,18 @@
       "player_id": "00-0037834",
       "position": "QB",
       "starter": {
-        "rank": 1,
+        "rank": null,
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_first_unit",
+        "status": "unknown",
         "updated_at": "2026-12-17T17:01:04Z"
       },
       "team": "SF",
       "usage": {
-        "estimate": 29.3,
+        "estimate": null,
         "field": "attempts",
-        "last": 28.0,
-        "method": "Unweighted mean of the prior three same-team appearances; conditional on appearing. Not adjusted for injury or a new role. Observed range is not a prediction interval.",
-        "observed_range": [
-          26.0,
-          34.0
-        ],
-        "recent_average": 29.33,
-        "samples": 3,
-        "status": "estimated",
-        "through_week": 14,
+        "samples": 0,
+        "status": "game_started",
         "version": "recent-opportunities-mean-v1"
       }
     },
@@ -30081,26 +29971,18 @@
       "player_id": "00-0038046",
       "position": "TE",
       "starter": {
-        "rank": 2,
+        "rank": null,
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
+        "status": "unknown",
         "updated_at": "2026-12-17T17:01:04Z"
       },
       "team": "LAC",
       "usage": {
-        "estimate": 1.3,
+        "estimate": null,
         "field": "targets",
-        "last": 2.0,
-        "method": "Unweighted mean of the prior three same-team appearances; conditional on appearing. Not adjusted for injury or a new role. Observed range is not a prediction interval.",
-        "observed_range": [
-          1.0,
-          2.0
-        ],
-        "recent_average": 1.33,
-        "samples": 3,
-        "status": "estimated",
-        "through_week": 14,
+        "samples": 0,
+        "status": "game_started",
         "version": "recent-opportunities-mean-v1"
       }
     },
@@ -30122,26 +30004,18 @@
       "player_id": "00-0038454",
       "position": "RB",
       "starter": {
-        "rank": 2,
+        "rank": null,
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
+        "status": "unknown",
         "updated_at": "2026-12-17T17:01:04Z"
       },
       "team": "LAC",
       "usage": {
-        "estimate": 1.3,
+        "estimate": null,
         "field": "carries",
-        "last": 1.0,
-        "method": "Unweighted mean of the prior three same-team appearances; conditional on appearing. Not adjusted for injury or a new role. Observed range is not a prediction interval.",
-        "observed_range": [
-          0.0,
-          3.0
-        ],
-        "recent_average": 1.33,
-        "samples": 3,
-        "status": "estimated",
-        "through_week": 14,
+        "samples": 0,
+        "status": "game_started",
         "version": "recent-opportunities-mean-v1"
       }
     },
@@ -30163,26 +30037,18 @@
       "player_id": "00-0038544",
       "position": "WR",
       "starter": {
-        "rank": 2,
+        "rank": null,
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
+        "status": "unknown",
         "updated_at": "2026-12-17T17:01:04Z"
       },
       "team": "LAC",
       "usage": {
-        "estimate": 5.0,
+        "estimate": null,
         "field": "targets",
-        "last": 8.0,
-        "method": "Unweighted mean of the prior three same-team appearances; conditional on appearing. Not adjusted for injury or a new role. Observed range is not a prediction interval.",
-        "observed_range": [
-          3.0,
-          8.0
-        ],
-        "recent_average": 5.0,
-        "samples": 3,
-        "status": "estimated",
-        "through_week": 14,
+        "samples": 0,
+        "status": "game_started",
         "version": "recent-opportunities-mean-v1"
       }
     },
@@ -30204,36 +30070,28 @@
       "player_id": "00-0038573",
       "position": "WR",
       "starter": {
-        "rank": 4,
+        "rank": null,
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
+        "status": "unknown",
         "updated_at": "2026-12-17T17:01:04Z"
       },
       "team": "LAC",
       "usage": {
-        "estimate": 0.3,
+        "estimate": null,
         "field": "targets",
-        "last": 1.0,
-        "method": "Unweighted mean of the prior three same-team appearances; conditional on appearing. Not adjusted for injury or a new role. Observed range is not a prediction interval.",
-        "observed_range": [
-          0.0,
-          1.0
-        ],
-        "recent_average": 0.33,
-        "samples": 3,
-        "status": "estimated",
-        "through_week": 14,
+        "samples": 0,
+        "status": "game_started",
         "version": "recent-opportunities-mean-v1"
       }
     },
     {
       "availability": {
         "blocked": false,
-        "injury": "Illness",
-        "observed_at": "2026-12-17T23:01:59.544677+00:00",
-        "practice": "Full Participation in Practice",
-        "reason": "Current-week source row; observation time is not the report update time.",
+        "injury": null,
+        "observed_at": null,
+        "practice": null,
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
         "report_updated_at": null,
         "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
         "status": "unknown"
@@ -30253,18 +30111,10 @@
       },
       "team": "LAC",
       "usage": {
-        "estimate": 0.0,
+        "estimate": null,
         "field": "carries",
-        "last": 0.0,
-        "method": "Unweighted mean of the prior three same-team appearances; conditional on appearing. Not adjusted for injury or a new role. Observed range is not a prediction interval.",
-        "observed_range": [
-          0.0,
-          0.0
-        ],
-        "recent_average": 0.0,
-        "samples": 3,
-        "status": "estimated",
-        "through_week": 14,
+        "samples": 0,
+        "status": "game_started",
         "version": "recent-opportunities-mean-v1"
       }
     },
@@ -30286,26 +30136,18 @@
       "player_id": "00-0038643",
       "position": "TE",
       "starter": {
-        "rank": 3,
+        "rank": null,
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
+        "status": "unknown",
         "updated_at": "2026-12-17T17:01:04Z"
       },
       "team": "SF",
       "usage": {
-        "estimate": 0.0,
+        "estimate": null,
         "field": "targets",
-        "last": 0.0,
-        "method": "Unweighted mean of the prior three same-team appearances; conditional on appearing. Not adjusted for injury or a new role. Observed range is not a prediction interval.",
-        "observed_range": [
-          0.0,
-          0.0
-        ],
-        "recent_average": 0.0,
-        "samples": 3,
-        "status": "estimated",
-        "through_week": 14,
+        "samples": 0,
+        "status": "game_started",
         "version": "recent-opportunities-mean-v1"
       }
     },
@@ -30327,40 +30169,31 @@
       "player_id": "00-0039365",
       "position": "WR",
       "starter": {
-        "rank": 7,
+        "rank": null,
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
+        "status": "unknown",
         "updated_at": "2026-12-17T17:01:04Z"
       },
       "team": "SF",
       "usage": {
-        "estimate": 0.0,
+        "estimate": null,
         "field": "targets",
-        "last": 0.0,
-        "method": "Unweighted mean of the prior three same-team appearances; conditional on appearing. Not adjusted for injury or a new role. Observed range is not a prediction interval.",
-        "observed_range": [
-          0.0,
-          0.0
-        ],
-        "recent_average": 0.0,
-        "samples": 3,
-        "status": "estimated",
-        "through_week": 13,
+        "samples": 0,
+        "status": "game_started",
         "version": "recent-opportunities-mean-v1"
       }
     },
     {
       "availability": {
-        "blocked": true,
-        "injury": "Knee",
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
-        "official_report": true,
-        "practice": "Did Not Participate In Practice",
-        "reason": "Official weekly practice and game designation report.",
+        "blocked": false,
+        "injury": null,
+        "observed_at": null,
+        "practice": null,
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
         "report_updated_at": null,
-        "source": "https://www.nfl.com/injuries/league/2026/REG15",
-        "status": "Out"
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
       },
       "game_id": "2026_15_SF_LAC",
       "kickoff": "2026-12-18T01:15:00+00:00",
@@ -30369,26 +30202,18 @@
       "player_id": "00-0039391",
       "position": "RB",
       "starter": {
-        "rank": 3,
+        "rank": null,
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
+        "status": "unknown",
         "updated_at": "2026-12-17T17:01:04Z"
       },
       "team": "LAC",
       "usage": {
-        "estimate": 4.7,
+        "estimate": null,
         "field": "carries",
-        "last": 5.0,
-        "method": "Unweighted mean of the prior three same-team appearances; conditional on appearing. Not adjusted for injury or a new role. Observed range is not a prediction interval.",
-        "observed_range": [
-          2.0,
-          7.0
-        ],
-        "recent_average": 4.67,
-        "samples": 3,
-        "status": "estimated",
-        "through_week": 12,
+        "samples": 0,
+        "status": "game_started",
         "version": "recent-opportunities-mean-v1"
       }
     },
@@ -30418,18 +30243,10 @@
       },
       "team": "LAC",
       "usage": {
-        "estimate": 0.3,
+        "estimate": null,
         "field": "targets",
-        "last": 0.0,
-        "method": "Unweighted mean of the prior three same-team appearances; conditional on appearing. Not adjusted for injury or a new role. Observed range is not a prediction interval.",
-        "observed_range": [
-          0.0,
-          1.0
-        ],
-        "recent_average": 0.33,
-        "samples": 3,
-        "status": "estimated",
-        "through_week": 9,
+        "samples": 0,
+        "status": "game_started",
         "version": "recent-opportunities-mean-v1"
       }
     },
@@ -30451,26 +30268,18 @@
       "player_id": "00-0039915",
       "position": "WR",
       "starter": {
-        "rank": 1,
+        "rank": null,
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_first_unit",
+        "status": "unknown",
         "updated_at": "2026-12-17T17:01:04Z"
       },
       "team": "LAC",
       "usage": {
-        "estimate": 7.3,
+        "estimate": null,
         "field": "targets",
-        "last": 7.0,
-        "method": "Unweighted mean of the prior three same-team appearances; conditional on appearing. Not adjusted for injury or a new role. Observed range is not a prediction interval.",
-        "observed_range": [
-          6.0,
-          9.0
-        ],
-        "recent_average": 7.33,
-        "samples": 3,
-        "status": "estimated",
-        "through_week": 14,
+        "samples": 0,
+        "status": "game_started",
         "version": "recent-opportunities-mean-v1"
       }
     },
@@ -30502,8 +30311,8 @@
       "usage": {
         "estimate": null,
         "field": "carries",
-        "samples": 2,
-        "status": "insufficient_history",
+        "samples": 0,
+        "status": "game_started",
         "version": "recent-opportunities-mean-v1"
       }
     },
@@ -30525,26 +30334,18 @@
       "player_id": "00-0040172",
       "position": "WR",
       "starter": {
-        "rank": 5,
+        "rank": null,
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
+        "status": "unknown",
         "updated_at": "2026-12-17T17:01:04Z"
       },
       "team": "SF",
       "usage": {
-        "estimate": 1.3,
+        "estimate": null,
         "field": "targets",
-        "last": 0.0,
-        "method": "Unweighted mean of the prior three same-team appearances; conditional on appearing. Not adjusted for injury or a new role. Observed range is not a prediction interval.",
-        "observed_range": [
-          0.0,
-          3.0
-        ],
-        "recent_average": 1.33,
-        "samples": 3,
-        "status": "estimated",
-        "through_week": 14,
+        "samples": 0,
+        "status": "game_started",
         "version": "recent-opportunities-mean-v1"
       }
     },
@@ -30566,26 +30367,18 @@
       "player_id": "00-0040177",
       "position": "RB",
       "starter": {
-        "rank": 3,
+        "rank": null,
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
+        "status": "unknown",
         "updated_at": "2026-12-17T17:01:04Z"
       },
       "team": "SF",
       "usage": {
-        "estimate": 0.0,
+        "estimate": null,
         "field": "carries",
-        "last": 0.0,
-        "method": "Unweighted mean of the prior three same-team appearances; conditional on appearing. Not adjusted for injury or a new role. Observed range is not a prediction interval.",
-        "observed_range": [
-          0.0,
-          0.0
-        ],
-        "recent_average": 0.0,
-        "samples": 3,
-        "status": "estimated",
-        "through_week": 14,
+        "samples": 0,
+        "status": "game_started",
         "version": "recent-opportunities-mean-v1"
       }
     },
@@ -30607,26 +30400,18 @@
       "player_id": "00-0040184",
       "position": "WR",
       "starter": {
-        "rank": 5,
+        "rank": null,
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
+        "status": "unknown",
         "updated_at": "2026-12-17T17:01:04Z"
       },
       "team": "LAC",
       "usage": {
-        "estimate": 1.3,
+        "estimate": null,
         "field": "targets",
-        "last": 1.0,
-        "method": "Unweighted mean of the prior three same-team appearances; conditional on appearing. Not adjusted for injury or a new role. Observed range is not a prediction interval.",
-        "observed_range": [
-          0.0,
-          3.0
-        ],
-        "recent_average": 1.33,
-        "samples": 3,
-        "status": "estimated",
-        "through_week": 14,
+        "samples": 0,
+        "status": "game_started",
         "version": "recent-opportunities-mean-v1"
       }
     },
@@ -30648,26 +30433,18 @@
       "player_id": "00-0040189",
       "position": "TE",
       "starter": {
-        "rank": 3,
+        "rank": null,
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
+        "status": "unknown",
         "updated_at": "2026-12-17T17:01:04Z"
       },
       "team": "LAC",
       "usage": {
-        "estimate": 1.3,
+        "estimate": null,
         "field": "targets",
-        "last": 2.0,
-        "method": "Unweighted mean of the prior three same-team appearances; conditional on appearing. Not adjusted for injury or a new role. Observed range is not a prediction interval.",
-        "observed_range": [
-          1.0,
-          2.0
-        ],
-        "recent_average": 1.33,
-        "samples": 3,
-        "status": "estimated",
-        "through_week": 14,
+        "samples": 0,
+        "status": "game_started",
         "version": "recent-opportunities-mean-v1"
       }
     },
@@ -30697,18 +30474,10 @@
       },
       "team": "LAC",
       "usage": {
-        "estimate": 1.7,
+        "estimate": null,
         "field": "targets",
-        "last": 1.0,
-        "method": "Unweighted mean of the prior three same-team appearances; conditional on appearing. Not adjusted for injury or a new role. Observed range is not a prediction interval.",
-        "observed_range": [
-          1.0,
-          3.0
-        ],
-        "recent_average": 1.67,
-        "samples": 3,
-        "status": "estimated",
-        "through_week": 10,
+        "samples": 0,
+        "status": "game_started",
         "version": "recent-opportunities-mean-v1"
       }
     },
@@ -30740,8 +30509,8 @@
       "usage": {
         "estimate": null,
         "field": "targets",
-        "samples": 1,
-        "status": "insufficient_history",
+        "samples": 0,
+        "status": "game_started",
         "version": "recent-opportunities-mean-v1"
       }
     },
@@ -30763,18 +30532,18 @@
       "player_id": "00-0040464",
       "position": "QB",
       "starter": {
-        "rank": 2,
+        "rank": null,
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
+        "status": "unknown",
         "updated_at": "2026-12-17T17:01:04Z"
       },
       "team": "LAC",
       "usage": {
         "estimate": null,
         "field": "attempts",
-        "samples": 2,
-        "status": "insufficient_history",
+        "samples": 0,
+        "status": "game_started",
         "version": "recent-opportunities-mean-v1"
       }
     },
@@ -30796,40 +30565,31 @@
       "player_id": "00-0040666",
       "position": "RB",
       "starter": {
-        "rank": 1,
+        "rank": null,
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_first_unit",
+        "status": "unknown",
         "updated_at": "2026-12-17T17:01:04Z"
       },
       "team": "LAC",
       "usage": {
-        "estimate": 18.0,
+        "estimate": null,
         "field": "carries",
-        "last": 16.0,
-        "method": "Unweighted mean of the prior three same-team appearances; conditional on appearing. Not adjusted for injury or a new role. Observed range is not a prediction interval.",
-        "observed_range": [
-          16.0,
-          22.0
-        ],
-        "recent_average": 18.0,
-        "samples": 3,
-        "status": "estimated",
-        "through_week": 14,
+        "samples": 0,
+        "status": "game_started",
         "version": "recent-opportunities-mean-v1"
       }
     },
     {
       "availability": {
         "blocked": false,
-        "injury": "Back",
-        "observed_at": "2026-12-17T23:01:59.361460+00:00",
-        "official_report": true,
-        "practice": "Did Not Participate In Practice",
-        "reason": "Official weekly practice and game designation report.",
+        "injury": null,
+        "observed_at": null,
+        "practice": null,
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
         "report_updated_at": null,
-        "source": "https://www.nfl.com/injuries/league/2026/REG15",
-        "status": "Questionable"
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
       },
       "game_id": "2026_15_SF_LAC",
       "kickoff": "2026-12-18T01:15:00+00:00",
@@ -30838,26 +30598,18 @@
       "player_id": "00-0040727",
       "position": "WR",
       "starter": {
-        "rank": 3,
+        "rank": null,
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
+        "status": "unknown",
         "updated_at": "2026-12-17T17:01:04Z"
       },
       "team": "LAC",
       "usage": {
-        "estimate": 4.3,
+        "estimate": null,
         "field": "targets",
-        "last": 3.0,
-        "method": "Unweighted mean of the prior three same-team appearances; conditional on appearing. Not adjusted for injury or a new role. Observed range is not a prediction interval.",
-        "observed_range": [
-          2.0,
-          8.0
-        ],
-        "recent_average": 4.33,
-        "samples": 3,
-        "status": "estimated",
-        "through_week": 13,
+        "samples": 0,
+        "status": "game_started",
         "version": "recent-opportunities-mean-v1"
       }
     },
@@ -30879,26 +30631,18 @@
       "player_id": "00-0041052",
       "position": "RB",
       "starter": {
-        "rank": 2,
+        "rank": null,
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
+        "status": "unknown",
         "updated_at": "2026-12-17T17:01:04Z"
       },
       "team": "SF",
       "usage": {
-        "estimate": 5.0,
+        "estimate": null,
         "field": "carries",
-        "last": 6.0,
-        "method": "Unweighted mean of the prior three same-team appearances; conditional on appearing. Not adjusted for injury or a new role. Observed range is not a prediction interval.",
-        "observed_range": [
-          3.0,
-          6.0
-        ],
-        "recent_average": 5.0,
-        "samples": 3,
-        "status": "estimated",
-        "through_week": 14,
+        "samples": 0,
+        "status": "game_started",
         "version": "recent-opportunities-mean-v1"
       }
     },
@@ -30920,18 +30664,18 @@
       "player_id": "00-0041550",
       "position": "WR",
       "starter": {
-        "rank": 6,
+        "rank": null,
         "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
         "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
+        "status": "unknown",
         "updated_at": "2026-12-17T17:01:04Z"
       },
       "team": "LAC",
       "usage": {
         "estimate": null,
         "field": "targets",
-        "samples": 1,
-        "status": "insufficient_history",
+        "samples": 0,
+        "status": "game_started",
         "version": "recent-opportunities-mean-v1"
       }
     }
@@ -30942,24 +30686,24 @@
   "sources": {
     "depth_charts": {
       "latest_report_at": "2026-12-17T17:01:04Z",
-      "observed_at": "2026-12-17T23:01:59.544677+00:00",
+      "observed_at": "2026-12-18T02:08:16.730975+00:00",
       "rows": 2429,
       "status": "available"
     },
     "espn_injuries": {
-      "observed_at": "2026-12-17T23:02:00.546148+00:00",
-      "rows": 63,
+      "observed_at": "2026-12-18T02:08:17.804827+00:00",
+      "rows": 60,
       "source": "https://www.espn.com/nfl/injuries",
       "status": "available"
     },
     "injuries": {
       "latest_report_at": null,
-      "observed_at": "2026-12-17T23:01:59.544677+00:00",
+      "observed_at": "2026-12-18T02:08:16.730975+00:00",
       "rows": 4789,
       "status": "available"
     },
     "nfl_weekly_injuries": {
-      "observed_at": "2026-12-17T23:01:59.361460+00:00",
+      "observed_at": "2026-12-18T02:08:16.548017+00:00",
       "rows": 278,
       "source": "https://www.nfl.com/injuries/league/2026/REG15",
       "status": "available"

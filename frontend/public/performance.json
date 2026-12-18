@@ -60221,11 +60221,11 @@
         "calibration": [
           {
             "bin": "10\u201320%",
-            "games": 1,
+            "games": 2,
             "lower": 0.0,
             "observed": 0.0,
-            "predicted": 0.18852236474570716,
-            "upper": 0.7934567085261071
+            "predicted": 0.18833636293529266,
+            "upper": 0.6576280471103807
           },
           {
             "bin": "20\u201330%",
@@ -64041,21 +64041,21 @@
             "week": 14
           },
           {
-            "away_score": null,
+            "away_score": 31,
             "away_team": "SF",
-            "brier": null,
+            "brier": 0.03540055839142207,
             "eligibility": "verified",
             "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
             "game_date": "2026-12-17",
             "game_id": "2026_15_SF_LAC",
-            "grade": "pending",
-            "home_score": null,
+            "grade": "correct",
+            "home_score": 21,
             "home_team": "LAC",
             "kickoff": "2026-12-18T01:15:00+00:00",
-            "log_loss": null,
+            "log_loss": 0.20844012976635484,
             "model": "v4_a",
             "model_version": "ac161c2fa5d3",
-            "outcome": null,
+            "outcome": 0,
             "pick": "SF",
             "probability": 0.18815036112487818,
             "provenance": {
@@ -64065,7 +64065,7 @@
             "saved_at": "2026-12-15T10:52:08.798700+00:00",
             "season": 2026,
             "snapshot_id": "6434821c9a40812bf8d06703c39ef78b07e8062bd8ce194fc04f794e36abe337",
-            "status": "pending",
+            "status": "final",
             "training_cutoff": "2026 W5",
             "week": 15
           },
@@ -64506,14 +64506,14 @@
           }
         ],
         "summary": {
-          "accuracy": 0.6589147286821705,
-          "brier": 0.21766374401249183,
+          "accuracy": 0.6615384615384615,
+          "brier": 0.21626171950771433,
           "cancelled": 0,
-          "correct": 85,
-          "games": 129,
+          "correct": 86,
+          "games": 130,
           "incorrect": 44,
-          "log_loss": 0.6237993176561076,
-          "pending": 16,
+          "log_loss": 0.6206042469800327,
+          "pending": 15,
           "ties": 0
         },
         "trend": [
@@ -65935,6 +65935,17 @@
             "game_number": 129,
             "label": "PIT @ JAX",
             "log_loss": 0.6237993176561076
+          },
+          {
+            "accuracy": 0.6615384615384615,
+            "brier": 0.21626171950771433,
+            "correct": true,
+            "date": "2026-12-17",
+            "game_brier": 0.03540055839142207,
+            "game_id": "2026_15_SF_LAC",
+            "game_number": 130,
+            "label": "SF @ LAC",
+            "log_loss": 0.6206042469800327
           }
         ],
         "weekly": [
@@ -66056,14 +66067,14 @@
             "week": 14
           },
           {
-            "accuracy": null,
-            "brier": null,
+            "accuracy": 1.0,
+            "brier": 0.03540055839142207,
             "cancelled": 0,
-            "correct": 0,
-            "games": 0,
+            "correct": 1,
+            "games": 1,
             "incorrect": 0,
-            "log_loss": null,
-            "pending": 16,
+            "log_loss": 0.20844012976635484,
+            "pending": 15,
             "season": 2026,
             "ties": 0,
             "week": 15
@@ -66082,11 +66093,11 @@
           },
           {
             "bin": "20\u201330%",
-            "games": 15,
-            "lower": 0.1089727610318281,
-            "observed": 0.26666666666666666,
-            "predicted": 0.26175597211335166,
-            "upper": 0.5195088965768675
+            "games": 16,
+            "lower": 0.10181901984237346,
+            "observed": 0.25,
+            "predicted": 0.258118094319637,
+            "upper": 0.49498768929398645
           },
           {
             "bin": "30\u201340%",
@@ -69894,21 +69905,21 @@
             "week": 14
           },
           {
-            "away_score": null,
+            "away_score": 31,
             "away_team": "SF",
-            "brier": null,
+            "brier": 0.041432572950210945,
             "eligibility": "verified",
             "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
             "game_date": "2026-12-17",
             "game_id": "2026_15_SF_LAC",
-            "grade": "pending",
-            "home_score": null,
+            "grade": "correct",
+            "home_score": 21,
             "home_team": "LAC",
             "kickoff": "2026-12-18T01:15:00+00:00",
-            "log_loss": null,
+            "log_loss": 0.2275908351044699,
             "model": "v4_qb_plus",
             "model_version": "ac161c2fa5d3",
-            "outcome": null,
+            "outcome": 0,
             "pick": "SF",
             "probability": 0.20354992741391717,
             "provenance": {
@@ -69918,7 +69929,7 @@
             "saved_at": "2026-12-15T10:52:08.798700+00:00",
             "season": 2026,
             "snapshot_id": "6434821c9a40812bf8d06703c39ef78b07e8062bd8ce194fc04f794e36abe337",
-            "status": "pending",
+            "status": "final",
             "training_cutoff": "2026 W5",
             "week": 15
           },
@@ -70359,14 +70370,14 @@
           }
         ],
         "summary": {
-          "accuracy": 0.6666666666666666,
-          "brier": 0.21520685013900503,
+          "accuracy": 0.6692307692307692,
+          "brier": 0.21387012492986046,
           "cancelled": 0,
-          "correct": 86,
-          "games": 129,
+          "correct": 87,
+          "games": 130,
           "incorrect": 43,
-          "log_loss": 0.6178146715847944,
-          "pending": 16,
+          "log_loss": 0.6148129497657151,
+          "pending": 15,
           "ties": 0
         },
         "trend": [
@@ -71788,6 +71799,17 @@
             "game_number": 129,
             "label": "PIT @ JAX",
             "log_loss": 0.6178146715847944
+          },
+          {
+            "accuracy": 0.6692307692307692,
+            "brier": 0.21387012492986046,
+            "correct": true,
+            "date": "2026-12-17",
+            "game_brier": 0.041432572950210945,
+            "game_id": "2026_15_SF_LAC",
+            "game_number": 130,
+            "label": "SF @ LAC",
+            "log_loss": 0.6148129497657151
           }
         ],
         "weekly": [
@@ -71909,14 +71931,14 @@
             "week": 14
           },
           {
-            "accuracy": null,
-            "brier": null,
+            "accuracy": 1.0,
+            "brier": 0.041432572950210945,
             "cancelled": 0,
-            "correct": 0,
-            "games": 0,
+            "correct": 1,
+            "games": 1,
             "incorrect": 0,
-            "log_loss": null,
-            "pending": 16,
+            "log_loss": 0.2275908351044699,
+            "pending": 15,
             "season": 2026,
             "ties": 0,
             "week": 15
@@ -71927,11 +71949,11 @@
         "calibration": [
           {
             "bin": "20\u201330%",
-            "games": 10,
-            "lower": 0.01787574951572113,
-            "observed": 0.1,
-            "predicted": 0.2681149753024473,
-            "upper": 0.4041563854975721
+            "games": 11,
+            "lower": 0.01623175226282597,
+            "observed": 0.09090909090909091,
+            "predicted": 0.27079212459979274,
+            "upper": 0.3773646254862038
           },
           {
             "bin": "30\u201340%",
@@ -75319,21 +75341,21 @@
             "week": 14
           },
           {
-            "away_score": null,
+            "away_score": 31,
             "away_team": "SF",
-            "brier": null,
+            "brier": 0.0885441065032776,
             "eligibility": "verified",
             "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
             "game_date": "2026-12-17",
             "game_id": "2026_15_SF_LAC",
-            "grade": "pending",
-            "home_score": null,
+            "grade": "correct",
+            "home_score": 21,
             "home_team": "LAC",
             "kickoff": "2026-12-18T01:15:00+00:00",
-            "log_loss": null,
+            "log_loss": 0.35320044069806145,
             "model": "v5_boosted",
             "model_version": "ac161c2fa5d3",
-            "outcome": null,
+            "outcome": 0,
             "pick": "SF",
             "probability": 0.297563617573247,
             "provenance": {
@@ -75343,7 +75365,7 @@
             "saved_at": "2026-12-15T10:52:08.798700+00:00",
             "season": 2026,
             "snapshot_id": "6434821c9a40812bf8d06703c39ef78b07e8062bd8ce194fc04f794e36abe337",
-            "status": "pending",
+            "status": "final",
             "training_cutoff": "2026 W6",
             "week": 15
           },
@@ -75784,14 +75806,14 @@
           }
         ],
         "summary": {
-          "accuracy": 0.6608695652173913,
-          "brier": 0.20963982917425286,
+          "accuracy": 0.6637931034482759,
+          "brier": 0.2085959005305376,
           "cancelled": 0,
-          "correct": 76,
-          "games": 115,
+          "correct": 77,
+          "games": 116,
           "incorrect": 39,
-          "log_loss": 0.6056640122602199,
-          "pending": 16,
+          "log_loss": 0.6034876021605461,
+          "pending": 15,
           "ties": 0
         },
         "trend": [
@@ -77059,6 +77081,17 @@
             "game_number": 115,
             "label": "PIT @ JAX",
             "log_loss": 0.6056640122602199
+          },
+          {
+            "accuracy": 0.6637931034482759,
+            "brier": 0.2085959005305376,
+            "correct": true,
+            "date": "2026-12-17",
+            "game_brier": 0.0885441065032776,
+            "game_id": "2026_15_SF_LAC",
+            "game_number": 116,
+            "label": "SF @ LAC",
+            "log_loss": 0.6034876021605461
           }
         ],
         "weekly": [
@@ -77167,14 +77200,14 @@
             "week": 14
           },
           {
-            "accuracy": null,
-            "brier": null,
+            "accuracy": 1.0,
+            "brier": 0.0885441065032776,
             "cancelled": 0,
-            "correct": 0,
-            "games": 0,
+            "correct": 1,
+            "games": 1,
             "incorrect": 0,
-            "log_loss": null,
-            "pending": 16,
+            "log_loss": 0.35320044069806145,
+            "pending": 15,
             "season": 2026,
             "ties": 0,
             "week": 15
@@ -77185,11 +77218,11 @@
         "calibration": [
           {
             "bin": "10\u201320%",
-            "games": 1,
+            "games": 2,
             "lower": 0.0,
             "observed": 0.0,
-            "predicted": 0.18199936862997854,
-            "upper": 0.7934567085261071
+            "predicted": 0.18819379172739975,
+            "upper": 0.6576280471103807
           },
           {
             "bin": "20\u201330%",
@@ -80585,21 +80618,21 @@
             "week": 14
           },
           {
-            "away_score": null,
+            "away_score": 31,
             "away_team": "SF",
-            "brier": null,
+            "brier": 0.037786778062780746,
             "eligibility": "verified",
             "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
             "game_date": "2026-12-17",
             "game_id": "2026_15_SF_LAC",
-            "grade": "pending",
-            "home_score": null,
+            "grade": "correct",
+            "home_score": 21,
             "home_team": "LAC",
             "kickoff": "2026-12-18T01:15:00+00:00",
-            "log_loss": null,
+            "log_loss": 0.21615330861927304,
             "model": "v5_qb_plus",
             "model_version": "ac161c2fa5d3",
-            "outcome": null,
+            "outcome": 0,
             "pick": "SF",
             "probability": 0.19438821482482097,
             "provenance": {
@@ -80609,7 +80642,7 @@
             "saved_at": "2026-12-15T10:52:08.798700+00:00",
             "season": 2026,
             "snapshot_id": "6434821c9a40812bf8d06703c39ef78b07e8062bd8ce194fc04f794e36abe337",
-            "status": "pending",
+            "status": "final",
             "training_cutoff": "2026 W6",
             "week": 15
           },
@@ -81050,14 +81083,14 @@
           }
         ],
         "summary": {
-          "accuracy": 0.6956521739130435,
-          "brier": 0.20520597993800727,
+          "accuracy": 0.6982758620689655,
+          "brier": 0.20376271095632428,
           "cancelled": 0,
-          "correct": 80,
-          "games": 115,
+          "correct": 81,
+          "games": 116,
           "incorrect": 35,
-          "log_loss": 0.596476575911615,
-          "pending": 16,
+          "log_loss": 0.5931979270556466,
+          "pending": 15,
           "ties": 0
         },
         "trend": [
@@ -82325,6 +82358,17 @@
             "game_number": 115,
             "label": "PIT @ JAX",
             "log_loss": 0.596476575911615
+          },
+          {
+            "accuracy": 0.6982758620689655,
+            "brier": 0.20376271095632428,
+            "correct": true,
+            "date": "2026-12-17",
+            "game_brier": 0.037786778062780746,
+            "game_id": "2026_15_SF_LAC",
+            "game_number": 116,
+            "label": "SF @ LAC",
+            "log_loss": 0.5931979270556466
           }
         ],
         "weekly": [
@@ -82433,14 +82477,14 @@
             "week": 14
           },
           {
-            "accuracy": null,
-            "brier": null,
+            "accuracy": 1.0,
+            "brier": 0.037786778062780746,
             "cancelled": 0,
-            "correct": 0,
-            "games": 0,
+            "correct": 1,
+            "games": 1,
             "incorrect": 0,
-            "log_loss": null,
-            "pending": 16,
+            "log_loss": 0.21615330861927304,
+            "pending": 15,
             "season": 2026,
             "ties": 0,
             "week": 15
@@ -82451,7 +82495,7 @@
   },
   "policy": "First verified pregame snapshot per game and model; ties excluded from binary metrics; historical experiments separate.",
   "schema_version": 1,
-  "snapshot_count": 111,
+  "snapshot_count": 112,
   "source": "nflverse schedules / repository forecast archive",
-  "updated_at": "2026-12-17T21:18:43.362156+00:00"
+  "updated_at": "2026-12-18T08:09:08.149364+00:00"
 }

@@ -60229,11 +60229,11 @@
           },
           {
             "bin": "20\u201330%",
-            "games": 10,
-            "lower": 0.10778928748621183,
-            "observed": 0.3,
-            "predicted": 0.2811771011057559,
-            "upper": 0.6032267800204347
+            "games": 11,
+            "lower": 0.09745880573921467,
+            "observed": 0.2727272727272727,
+            "predicted": 0.2809221606868181,
+            "upper": 0.5656502930102463
           },
           {
             "bin": "30\u201340%",
@@ -60261,11 +60261,11 @@
           },
           {
             "bin": "60\u201370%",
-            "games": 29,
-            "lower": 0.4400222620928496,
-            "observed": 0.6206896551724138,
-            "predicted": 0.6473480865744976,
-            "upper": 0.7731220426913266
+            "games": 30,
+            "lower": 0.45513246433604937,
+            "observed": 0.6333333333333333,
+            "predicted": 0.6457769401428244,
+            "upper": 0.7812629779598231
           },
           {
             "bin": "70\u201380%",
@@ -64070,21 +64070,21 @@
             "week": 15
           },
           {
-            "away_score": null,
+            "away_score": 28,
             "away_team": "CHI",
-            "brier": null,
+            "brier": 0.1598290907655226,
             "eligibility": "verified",
             "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
             "game_date": "2026-12-19",
             "game_id": "2026_15_CHI_BUF",
-            "grade": "pending",
-            "home_score": null,
+            "grade": "correct",
+            "home_score": 34,
             "home_team": "BUF",
             "kickoff": "2026-12-20T01:20:00+00:00",
-            "log_loss": null,
+            "log_loss": 0.510469531133993,
             "model": "v4_a",
             "model_version": "ac161c2fa5d3",
-            "outcome": null,
+            "outcome": 1,
             "pick": "BUF",
             "probability": 0.6002136936243031,
             "provenance": {
@@ -64094,26 +64094,26 @@
             "saved_at": "2026-12-15T10:52:08.798700+00:00",
             "season": 2026,
             "snapshot_id": "6434821c9a40812bf8d06703c39ef78b07e8062bd8ce194fc04f794e36abe337",
-            "status": "pending",
+            "status": "final",
             "training_cutoff": "2026 W5",
             "week": 15
           },
           {
-            "away_score": null,
+            "away_score": 25,
             "away_team": "SEA",
-            "brier": null,
+            "brier": 0.07749139155998319,
             "eligibility": "verified",
             "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
             "game_date": "2026-12-19",
             "game_id": "2026_15_SEA_PHI",
-            "grade": "pending",
-            "home_score": null,
+            "grade": "correct",
+            "home_score": 17,
             "home_team": "PHI",
             "kickoff": "2026-12-19T22:00:00+00:00",
-            "log_loss": null,
+            "log_loss": 0.32624655664684266,
             "model": "v4_a",
             "model_version": "ac161c2fa5d3",
-            "outcome": null,
+            "outcome": 0,
             "pick": "SEA",
             "probability": 0.2783727564974403,
             "provenance": {
@@ -64123,7 +64123,7 @@
             "saved_at": "2026-12-15T10:52:08.798700+00:00",
             "season": 2026,
             "snapshot_id": "6434821c9a40812bf8d06703c39ef78b07e8062bd8ce194fc04f794e36abe337",
-            "status": "pending",
+            "status": "final",
             "training_cutoff": "2026 W5",
             "week": 15
           },
@@ -64506,14 +64506,14 @@
           }
         ],
         "summary": {
-          "accuracy": 0.6615384615384615,
-          "brier": 0.21626171950771433,
+          "accuracy": 0.6666666666666666,
+          "brier": 0.2147829092297604,
           "cancelled": 0,
-          "correct": 86,
-          "games": 130,
+          "correct": 88,
+          "games": 132,
           "incorrect": 44,
-          "log_loss": 0.6206042469800327,
-          "pending": 15,
+          "log_loss": 0.6175399105695839,
+          "pending": 13,
           "ties": 0
         },
         "trend": [
@@ -65946,6 +65946,28 @@
             "game_number": 130,
             "label": "SF @ LAC",
             "log_loss": 0.6206042469800327
+          },
+          {
+            "accuracy": 0.6641221374045801,
+            "brier": 0.2152024040271973,
+            "correct": true,
+            "date": "2026-12-19",
+            "game_brier": 0.07749139155998319,
+            "game_id": "2026_15_SEA_PHI",
+            "game_number": 131,
+            "label": "SEA @ PHI",
+            "log_loss": 0.6183572417103136
+          },
+          {
+            "accuracy": 0.6666666666666666,
+            "brier": 0.2147829092297604,
+            "correct": true,
+            "date": "2026-12-19",
+            "game_brier": 0.1598290907655226,
+            "game_id": "2026_15_CHI_BUF",
+            "game_number": 132,
+            "label": "CHI @ BUF",
+            "log_loss": 0.6175399105695839
           }
         ],
         "weekly": [
@@ -66068,13 +66090,13 @@
           },
           {
             "accuracy": 1.0,
-            "brier": 0.03540055839142207,
+            "brier": 0.09090701357230929,
             "cancelled": 0,
-            "correct": 1,
-            "games": 1,
+            "correct": 3,
+            "games": 3,
             "incorrect": 0,
-            "log_loss": 0.20844012976635484,
-            "pending": 15,
+            "log_loss": 0.34838540584906347,
+            "pending": 13,
             "season": 2026,
             "ties": 0,
             "week": 15
@@ -66093,11 +66115,11 @@
           },
           {
             "bin": "20\u201330%",
-            "games": 16,
-            "lower": 0.10181901984237346,
-            "observed": 0.25,
-            "predicted": 0.258118094319637,
-            "upper": 0.49498768929398645
+            "games": 17,
+            "lower": 0.0955488907167594,
+            "observed": 0.23529411764705882,
+            "predicted": 0.25680506619232085,
+            "upper": 0.47262245889171595
           },
           {
             "bin": "30\u201340%",
@@ -66117,11 +66139,11 @@
           },
           {
             "bin": "50\u201360%",
-            "games": 26,
-            "lower": 0.3894829692111983,
-            "observed": 0.5769230769230769,
-            "predicted": 0.5501127133725704,
-            "upper": 0.744558100972706
+            "games": 27,
+            "lower": 0.4072638305536409,
+            "observed": 0.5925925925925926,
+            "predicted": 0.5518987924082832,
+            "upper": 0.7548548662714265
           },
           {
             "bin": "60\u201370%",
@@ -69934,21 +69956,21 @@
             "week": 15
           },
           {
-            "away_score": null,
+            "away_score": 28,
             "away_team": "CHI",
-            "brier": null,
+            "brier": 0.16133328820732798,
             "eligibility": "verified",
             "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
             "game_date": "2026-12-19",
             "game_id": "2026_15_CHI_BUF",
-            "grade": "pending",
-            "home_score": null,
+            "grade": "correct",
+            "home_score": 34,
             "home_team": "BUF",
             "kickoff": "2026-12-20T01:20:00+00:00",
-            "log_loss": null,
+            "log_loss": 0.5136013937587908,
             "model": "v4_qb_plus",
             "model_version": "ac161c2fa5d3",
-            "outcome": null,
+            "outcome": 1,
             "pick": "BUF",
             "probability": 0.5983368473368164,
             "provenance": {
@@ -69958,26 +69980,26 @@
             "saved_at": "2026-12-15T10:52:08.798700+00:00",
             "season": 2026,
             "snapshot_id": "6434821c9a40812bf8d06703c39ef78b07e8062bd8ce194fc04f794e36abe337",
-            "status": "pending",
+            "status": "final",
             "training_cutoff": "2026 W5",
             "week": 15
           },
           {
-            "away_score": null,
+            "away_score": 25,
             "away_team": "SEA",
-            "brier": null,
+            "brier": 0.05560004419027227,
             "eligibility": "verified",
             "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
             "game_date": "2026-12-19",
             "game_id": "2026_15_SEA_PHI",
-            "grade": "pending",
-            "home_score": null,
+            "grade": "correct",
+            "home_score": 17,
             "home_team": "PHI",
             "kickoff": "2026-12-19T22:00:00+00:00",
-            "log_loss": null,
+            "log_loss": 0.2689213160221436,
             "model": "v4_qb_plus",
             "model_version": "ac161c2fa5d3",
-            "outcome": null,
+            "outcome": 0,
             "pick": "SEA",
             "probability": 0.23579661615526265,
             "provenance": {
@@ -69987,7 +70009,7 @@
             "saved_at": "2026-12-15T10:52:08.798700+00:00",
             "season": 2026,
             "snapshot_id": "6434821c9a40812bf8d06703c39ef78b07e8062bd8ce194fc04f794e36abe337",
-            "status": "pending",
+            "status": "final",
             "training_cutoff": "2026 W5",
             "week": 15
           },
@@ -70370,14 +70392,14 @@
           }
         ],
         "summary": {
-          "accuracy": 0.6692307692307692,
-          "brier": 0.21387012492986046,
+          "accuracy": 0.6742424242424242,
+          "brier": 0.2122731028278747,
           "cancelled": 0,
-          "correct": 87,
-          "games": 130,
+          "correct": 89,
+          "games": 132,
           "incorrect": 43,
-          "log_loss": 0.6148129497657151,
-          "pending": 15,
+          "log_loss": 0.6114258043888174,
+          "pending": 13,
           "ties": 0
         },
         "trend": [
@@ -71810,6 +71832,28 @@
             "game_number": 130,
             "label": "SF @ LAC",
             "log_loss": 0.6148129497657151
+          },
+          {
+            "accuracy": 0.6717557251908397,
+            "brier": 0.21266195637459645,
+            "correct": true,
+            "date": "2026-12-19",
+            "game_brier": 0.05560004419027227,
+            "game_id": "2026_15_SEA_PHI",
+            "game_number": 131,
+            "label": "SEA @ PHI",
+            "log_loss": 0.6121725556150008
+          },
+          {
+            "accuracy": 0.6742424242424242,
+            "brier": 0.2122731028278747,
+            "correct": true,
+            "date": "2026-12-19",
+            "game_brier": 0.16133328820732798,
+            "game_id": "2026_15_CHI_BUF",
+            "game_number": 132,
+            "label": "CHI @ BUF",
+            "log_loss": 0.6114258043888174
           }
         ],
         "weekly": [
@@ -71932,13 +71976,13 @@
           },
           {
             "accuracy": 1.0,
-            "brier": 0.041432572950210945,
+            "brier": 0.08612196844927039,
             "cancelled": 0,
-            "correct": 1,
-            "games": 1,
+            "correct": 3,
+            "games": 3,
             "incorrect": 0,
-            "log_loss": 0.2275908351044699,
-            "pending": 15,
+            "log_loss": 0.33670451496180137,
+            "pending": 13,
             "season": 2026,
             "ties": 0,
             "week": 15
@@ -71949,11 +71993,11 @@
         "calibration": [
           {
             "bin": "20\u201330%",
-            "games": 11,
-            "lower": 0.01623175226282597,
-            "observed": 0.09090909090909091,
-            "predicted": 0.27079212459979274,
-            "upper": 0.3773646254862038
+            "games": 12,
+            "lower": 0.014864709450773478,
+            "observed": 0.08333333333333333,
+            "predicted": 0.26868874546244687,
+            "upper": 0.35388592179859524
           },
           {
             "bin": "30\u201340%",
@@ -71981,11 +72025,11 @@
           },
           {
             "bin": "60\u201370%",
-            "games": 17,
-            "lower": 0.26164801196088106,
-            "observed": 0.47058823529411764,
-            "predicted": 0.6420272501561989,
-            "upper": 0.6903710268845051
+            "games": 18,
+            "lower": 0.2903070395897999,
+            "observed": 0.5,
+            "predicted": 0.6397740662110233,
+            "upper": 0.7096929604102
           },
           {
             "bin": "70\u201380%",
@@ -75370,21 +75414,21 @@
             "week": 15
           },
           {
-            "away_score": null,
+            "away_score": 28,
             "away_team": "CHI",
-            "brier": null,
+            "brier": 0.1588262094066533,
             "eligibility": "verified",
             "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
             "game_date": "2026-12-19",
             "game_id": "2026_15_CHI_BUF",
-            "grade": "pending",
-            "home_score": null,
+            "grade": "correct",
+            "home_score": 34,
             "home_team": "BUF",
             "kickoff": "2026-12-20T01:20:00+00:00",
-            "log_loss": null,
+            "log_loss": 0.508378721303321,
             "model": "v5_boosted",
             "model_version": "ac161c2fa5d3",
-            "outcome": null,
+            "outcome": 1,
             "pick": "BUF",
             "probability": 0.6014699391430387,
             "provenance": {
@@ -75394,26 +75438,26 @@
             "saved_at": "2026-12-15T10:52:08.798700+00:00",
             "season": 2026,
             "snapshot_id": "6434821c9a40812bf8d06703c39ef78b07e8062bd8ce194fc04f794e36abe337",
-            "status": "pending",
+            "status": "final",
             "training_cutoff": "2026 W6",
             "week": 15
           },
           {
-            "away_score": null,
+            "away_score": 25,
             "away_team": "SEA",
-            "brier": null,
+            "brier": 0.060295575961231807,
             "eligibility": "verified",
             "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
             "game_date": "2026-12-19",
             "game_id": "2026_15_SEA_PHI",
-            "grade": "pending",
-            "home_score": null,
+            "grade": "correct",
+            "home_score": 17,
             "home_team": "PHI",
             "kickoff": "2026-12-19T22:00:00+00:00",
-            "log_loss": null,
+            "log_loss": 0.2817683595740518,
             "model": "v5_boosted",
             "model_version": "ac161c2fa5d3",
-            "outcome": null,
+            "outcome": 0,
             "pick": "SEA",
             "probability": 0.2455515749516419,
             "provenance": {
@@ -75423,7 +75467,7 @@
             "saved_at": "2026-12-15T10:52:08.798700+00:00",
             "season": 2026,
             "snapshot_id": "6434821c9a40812bf8d06703c39ef78b07e8062bd8ce194fc04f794e36abe337",
-            "status": "pending",
+            "status": "final",
             "training_cutoff": "2026 W6",
             "week": 15
           },
@@ -75806,14 +75850,14 @@
           }
         ],
         "summary": {
-          "accuracy": 0.6637931034482759,
-          "brier": 0.2085959005305376,
+          "accuracy": 0.6694915254237288,
+          "brier": 0.20691734107551055,
           "cancelled": 0,
-          "correct": 77,
-          "games": 116,
+          "correct": 79,
+          "games": 118,
           "incorrect": 39,
-          "log_loss": 0.6034876021605461,
-          "pending": 15,
+          "log_loss": 0.5999551604364468,
+          "pending": 13,
           "ties": 0
         },
         "trend": [
@@ -77092,6 +77136,28 @@
             "game_number": 116,
             "label": "SF @ LAC",
             "log_loss": 0.6034876021605461
+          },
+          {
+            "accuracy": 0.6666666666666666,
+            "brier": 0.2073283763889196,
+            "correct": true,
+            "date": "2026-12-19",
+            "game_brier": 0.060295575961231807,
+            "game_id": "2026_15_SEA_PHI",
+            "game_number": 117,
+            "label": "SEA @ PHI",
+            "log_loss": 0.6007378650444223
+          },
+          {
+            "accuracy": 0.6694915254237288,
+            "brier": 0.20691734107551055,
+            "correct": true,
+            "date": "2026-12-19",
+            "game_brier": 0.1588262094066533,
+            "game_id": "2026_15_CHI_BUF",
+            "game_number": 118,
+            "label": "CHI @ BUF",
+            "log_loss": 0.5999551604364468
           }
         ],
         "weekly": [
@@ -77201,13 +77267,13 @@
           },
           {
             "accuracy": 1.0,
-            "brier": 0.0885441065032776,
+            "brier": 0.10255529729038755,
             "cancelled": 0,
-            "correct": 1,
-            "games": 1,
+            "correct": 3,
+            "games": 3,
             "incorrect": 0,
-            "log_loss": 0.35320044069806145,
-            "pending": 15,
+            "log_loss": 0.38111584052514474,
+            "pending": 13,
             "season": 2026,
             "ties": 0,
             "week": 15
@@ -77226,11 +77292,11 @@
           },
           {
             "bin": "20\u201330%",
-            "games": 12,
-            "lower": 0.04696414761482223,
-            "observed": 0.16666666666666666,
-            "predicted": 0.2608980224393085,
-            "upper": 0.44803635738467273
+            "games": 13,
+            "lower": 0.04325726318273798,
+            "observed": 0.15384615384615385,
+            "predicted": 0.25979972799943757,
+            "upper": 0.4223517050863101
           },
           {
             "bin": "30\u201340%",
@@ -77250,11 +77316,11 @@
           },
           {
             "bin": "50\u201360%",
-            "games": 21,
-            "lower": 0.45373075657210293,
-            "observed": 0.6666666666666666,
-            "predicted": 0.549354587878377,
-            "upper": 0.8280546356731631
+            "games": 22,
+            "lower": 0.47318222782839336,
+            "observed": 0.6818181818181818,
+            "predicted": 0.550817899423889,
+            "upper": 0.8363961264530752
           },
           {
             "bin": "60\u201370%",
@@ -80647,21 +80713,21 @@
             "week": 15
           },
           {
-            "away_score": null,
+            "away_score": 28,
             "away_team": "CHI",
-            "brier": null,
+            "brier": 0.17510254339747147,
             "eligibility": "verified",
             "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
             "game_date": "2026-12-19",
             "game_id": "2026_15_CHI_BUF",
-            "grade": "pending",
-            "home_score": null,
+            "grade": "correct",
+            "home_score": 34,
             "home_team": "BUF",
             "kickoff": "2026-12-20T01:20:00+00:00",
-            "log_loss": null,
+            "log_loss": 0.5420627250036995,
             "model": "v5_qb_plus",
             "model_version": "ac161c2fa5d3",
-            "outcome": null,
+            "outcome": 1,
             "pick": "BUF",
             "probability": 0.5815474418796421,
             "provenance": {
@@ -80671,26 +80737,26 @@
             "saved_at": "2026-12-15T10:52:08.798700+00:00",
             "season": 2026,
             "snapshot_id": "6434821c9a40812bf8d06703c39ef78b07e8062bd8ce194fc04f794e36abe337",
-            "status": "pending",
+            "status": "final",
             "training_cutoff": "2026 W6",
             "week": 15
           },
           {
-            "away_score": null,
+            "away_score": 25,
             "away_team": "SEA",
-            "brier": null,
+            "brier": 0.06082152044421734,
             "eligibility": "verified",
             "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
             "game_date": "2026-12-19",
             "game_id": "2026_15_SEA_PHI",
-            "grade": "pending",
-            "home_score": null,
+            "grade": "correct",
+            "home_score": 17,
             "home_team": "PHI",
             "kickoff": "2026-12-19T22:00:00+00:00",
-            "log_loss": null,
+            "log_loss": 0.28318578886309864,
             "model": "v5_qb_plus",
             "model_version": "ac161c2fa5d3",
-            "outcome": null,
+            "outcome": 0,
             "pick": "SEA",
             "probability": 0.2466201947209866,
             "provenance": {
@@ -80700,7 +80766,7 @@
             "saved_at": "2026-12-15T10:52:08.798700+00:00",
             "season": 2026,
             "snapshot_id": "6434821c9a40812bf8d06703c39ef78b07e8062bd8ce194fc04f794e36abe337",
-            "status": "pending",
+            "status": "final",
             "training_cutoff": "2026 W6",
             "week": 15
           },
@@ -81083,14 +81149,14 @@
           }
         ],
         "summary": {
-          "accuracy": 0.6982758620689655,
-          "brier": 0.20376271095632428,
+          "accuracy": 0.7033898305084746,
+          "brier": 0.20230846215911277,
           "cancelled": 0,
-          "correct": 81,
-          "games": 116,
+          "correct": 83,
+          "games": 118,
           "incorrect": 35,
-          "log_loss": 0.5931979270556466,
-          "pending": 15,
+          "log_loss": 0.5901373563756084,
+          "pending": 13,
           "ties": 0
         },
         "trend": [
@@ -82369,6 +82435,28 @@
             "game_number": 116,
             "label": "SF @ LAC",
             "log_loss": 0.5931979270556466
+          },
+          {
+            "accuracy": 0.7008547008547008,
+            "brier": 0.20254099137929774,
+            "correct": true,
+            "date": "2026-12-19",
+            "game_brier": 0.06082152044421734,
+            "game_id": "2026_15_SEA_PHI",
+            "game_number": 117,
+            "label": "SEA @ PHI",
+            "log_loss": 0.5905482506608385
+          },
+          {
+            "accuracy": 0.7033898305084746,
+            "brier": 0.20230846215911277,
+            "correct": true,
+            "date": "2026-12-19",
+            "game_brier": 0.17510254339747147,
+            "game_id": "2026_15_CHI_BUF",
+            "game_number": 118,
+            "label": "CHI @ BUF",
+            "log_loss": 0.5901373563756084
           }
         ],
         "weekly": [
@@ -82478,13 +82566,13 @@
           },
           {
             "accuracy": 1.0,
-            "brier": 0.037786778062780746,
+            "brier": 0.09123694730148985,
             "cancelled": 0,
-            "correct": 1,
-            "games": 1,
+            "correct": 3,
+            "games": 3,
             "incorrect": 0,
-            "log_loss": 0.21615330861927304,
-            "pending": 15,
+            "log_loss": 0.34713394082869037,
+            "pending": 13,
             "season": 2026,
             "ties": 0,
             "week": 15
@@ -82497,5 +82585,5 @@
   "schema_version": 1,
   "snapshot_count": 113,
   "source": "nflverse schedules / repository forecast archive",
-  "updated_at": "2026-12-19T23:56:07.404284+00:00"
+  "updated_at": "2026-12-20T06:08:36.471205+00:00"
 }

@@ -9682,39 +9682,9 @@
       "week": 15
     }
   ],
-  "exported_at": "2026-12-20T00:49:32.300190+00:00",
+  "exported_at": "2026-12-20T06:08:44.644785+00:00",
   "monitoring": {
     "alerts": [
-      {
-        "game_id": "2026_15_CHI_BUF",
-        "id": "reported_out:2026_15_CHI_BUF:00-0028986",
-        "message": "Case Keenum is reported out. Saved projections remain conditional; current recommendations exclude this player.",
-        "severity": "watch"
-      },
-      {
-        "game_id": "2026_15_CHI_BUF",
-        "id": "reported_out:2026_15_CHI_BUF:00-0036020",
-        "message": "Salvon Ahmed is reported out. Saved projections remain conditional; current recommendations exclude this player.",
-        "severity": "watch"
-      },
-      {
-        "game_id": "2026_15_CHI_BUF",
-        "id": "reported_out:2026_15_CHI_BUF:00-0040126",
-        "message": "Colston Loveland is reported out. Saved projections remain conditional; current recommendations exclude this player.",
-        "severity": "watch"
-      },
-      {
-        "game_id": "2026_15_CHI_BUF",
-        "id": "reported_out:2026_15_CHI_BUF:00-0040363",
-        "message": "Keleki Latu is reported out. Saved projections remain conditional; current recommendations exclude this player.",
-        "severity": "watch"
-      },
-      {
-        "game_id": "2026_15_CHI_BUF",
-        "id": "reported_out:2026_15_CHI_BUF:00-0041443",
-        "message": "Skyler Bell is reported out. Saved projections remain conditional; current recommendations exclude this player.",
-        "severity": "watch"
-      },
       {
         "game_id": "2026_15_CIN_CAR",
         "id": "availability_watch:2026_15_CIN_CAR:00-0031610",
@@ -9933,7 +9903,7 @@
       },
       {
         "id": "availability_coverage",
-        "message": "99 of 607 tracked player/game identities have a unique current-week pregame injury/practice row. Missing rows do not mean healthy.",
+        "message": "92 of 607 tracked player/game identities have a unique current-week pregame injury/practice row. Missing rows do not mean healthy.",
         "severity": "info"
       },
       {
@@ -9946,7 +9916,7 @@
     ],
     "automatic_retraining": false,
     "availability_coverage": {
-      "reported": 99,
+      "reported": 92,
       "tracked": 607
     },
     "calibration": [
@@ -9998,7 +9968,7 @@
       {
         "family": "touchdowns",
         "minimum": 500,
-        "samples": 20,
+        "samples": 65,
         "status": "sample_building",
         "target": "any_td",
         "version": "65e9c30b1c130f8d",
@@ -10097,7 +10067,7 @@
       {
         "family": "touchdowns",
         "minimum": 500,
-        "samples": 2,
+        "samples": 6,
         "status": "sample_building",
         "target": "pass_td",
         "version": "65e9c30b1c130f8d",
@@ -10151,17 +10121,17 @@
       {
         "family": "winners",
         "minimum": 100,
-        "samples": 116,
+        "samples": 118,
         "status": "sample_building",
         "target": "winner:v4_a",
         "version": "ac161c2fa5d3",
         "windows": [
           {
-            "ece": 0.08029554812382989,
-            "end": "2026-12-17",
-            "gap": -0.03053992797776972,
-            "observed": 0.56,
-            "predicted": 0.5294600720222303,
+            "ece": 0.07807643316241619,
+            "end": "2026-12-19",
+            "gap": -0.0227533578864072,
+            "observed": 0.55,
+            "predicted": 0.5272466421135928,
             "samples": 100,
             "start": "2026-11-01"
           }
@@ -10179,17 +10149,17 @@
       {
         "family": "winners",
         "minimum": 100,
-        "samples": 116,
+        "samples": 118,
         "status": "sample_building",
         "target": "winner:v4_qb_plus",
         "version": "ac161c2fa5d3",
         "windows": [
           {
-            "ece": 0.09839271148397734,
-            "end": "2026-12-17",
-            "gap": -0.028775944976018764,
-            "observed": 0.56,
-            "predicted": 0.5312240550239813,
+            "ece": 0.10428184850798546,
+            "end": "2026-12-19",
+            "gap": -0.022868109564520345,
+            "observed": 0.55,
+            "predicted": 0.5271318904354797,
             "samples": 100,
             "start": "2026-11-01"
           }
@@ -10207,17 +10177,17 @@
       {
         "family": "winners",
         "minimum": 100,
-        "samples": 116,
+        "samples": 118,
         "status": "sample_building",
         "target": "winner:v5_boosted",
         "version": "ac161c2fa5d3",
         "windows": [
           {
-            "ece": 0.1015039061781686,
-            "end": "2026-12-17",
-            "gap": -0.026953775106815514,
-            "observed": 0.56,
-            "predicted": 0.5330462248931845,
+            "ece": 0.1065196134374118,
+            "end": "2026-12-19",
+            "gap": -0.02193806784757235,
+            "observed": 0.55,
+            "predicted": 0.5280619321524277,
             "samples": 100,
             "start": "2026-11-01"
           }
@@ -10226,24 +10196,24 @@
       {
         "family": "winners",
         "minimum": 100,
-        "samples": 116,
+        "samples": 118,
         "status": "sample_building",
         "target": "winner:v5_qb_plus",
         "version": "ac161c2fa5d3",
         "windows": [
           {
-            "ece": 0.09568639686976571,
-            "end": "2026-12-17",
-            "gap": -0.02549480908201296,
-            "observed": 0.56,
-            "predicted": 0.5345051909179871,
+            "ece": 0.10177827052875789,
+            "end": "2026-12-19",
+            "gap": -0.01967849602946692,
+            "observed": 0.55,
+            "predicted": 0.5303215039705331,
             "samples": 100,
             "start": "2026-11-01"
           }
         ]
       }
     ],
-    "checked_at": "2026-12-20T00:49:32.300190+00:00",
+    "checked_at": "2026-12-20T06:08:44.644785+00:00",
     "policy": {
       "automatic_retraining": false,
       "calibration_gap": 0.1,

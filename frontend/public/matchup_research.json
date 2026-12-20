@@ -10136,9 +10136,9 @@
     },
     "2026_15_DAL_LA": {
       "game_id": "2026_15_DAL_LA",
-      "generated_at": "2026-12-20T17:49:36.704542+00:00",
+      "generated_at": "2026-12-20T20:37:11.132101+00:00",
       "kickoff": "2026-12-20T21:25:00+00:00",
-      "model_version": "65e9c30b1c130f8d",
+      "model_version": "d7bb6c669019db79",
       "players": [
         {
           "anytime_td_probability": 0.164,
@@ -12332,9 +12332,9 @@
     },
     "2026_15_DEN_LV": {
       "game_id": "2026_15_DEN_LV",
-      "generated_at": "2026-12-20T17:49:36.704542+00:00",
+      "generated_at": "2026-12-20T20:37:11.132101+00:00",
       "kickoff": "2026-12-20T21:25:00+00:00",
-      "model_version": "65e9c30b1c130f8d",
+      "model_version": "d7bb6c669019db79",
       "players": [
         {
           "anytime_td_probability": 0.1528,
@@ -14061,9 +14061,9 @@
     },
     "2026_15_DET_MIN": {
       "game_id": "2026_15_DET_MIN",
-      "generated_at": "2026-12-20T17:49:36.704542+00:00",
+      "generated_at": "2026-12-20T20:37:11.132101+00:00",
       "kickoff": "2026-12-21T01:20:00+00:00",
-      "model_version": "65e9c30b1c130f8d",
+      "model_version": "d7bb6c669019db79",
       "players": [
         {
           "anytime_td_probability": 0.144,
@@ -22418,9 +22418,9 @@
     },
     "2026_15_NE_KC": {
       "game_id": "2026_15_NE_KC",
-      "generated_at": "2026-12-20T17:49:36.704542+00:00",
+      "generated_at": "2026-12-20T20:37:11.132101+00:00",
       "kickoff": "2026-12-22T01:15:00+00:00",
-      "model_version": "65e9c30b1c130f8d",
+      "model_version": "d7bb6c669019db79",
       "players": [
         {
           "anytime_td_probability": 0.041,
@@ -26472,9 +26472,9 @@
     },
     "2026_15_NYJ_ARI": {
       "game_id": "2026_15_NYJ_ARI",
-      "generated_at": "2026-12-20T17:49:36.704542+00:00",
+      "generated_at": "2026-12-20T20:37:11.132101+00:00",
       "kickoff": "2026-12-20T21:05:00+00:00",
-      "model_version": "65e9c30b1c130f8d",
+      "model_version": "d7bb6c669019db79",
       "players": [
         {
           "anytime_td_probability": 0.0785,
@@ -33132,8 +33132,8 @@
       }
     }
   },
-  "generated_at": "2026-12-20T17:49:36.704542+00:00",
-  "input_fingerprint": "6233097498a470e4e995ec425c8088e8e614f36b992979fa6f72e39d03bb0667",
+  "generated_at": "2026-12-20T20:37:11.132101+00:00",
+  "input_fingerprint": "4dae4e90ec979dbf1f80d0a4b0b1bd05a04aea6f9793e537b4cff79d1eae312c",
   "model_versions": {
     "65e9c30b1c130f8d": {
       "created_at": "2026-12-20T17:49:23.786526+00:00",
@@ -33914,6 +33914,789 @@
         "players_current": "64f995b33da6489437ea72a7c6d4a651abbdb19582f16d9087d36530c3ff27ed",
         "players_historical": "f198cfe1a734cd1946aa12a857c52209e70a11376288cb63a4dc71a0fcc9543c",
         "schedules_current": "ba56673e3ca83bccfe727dc86808189760cfc53130f83a5ab0dc43072519a4dc",
+        "schedules_historical": "9cd42f6c4b09527de338db17383a0e170530e6a34065036ab17b0566daf1778e"
+      },
+      "status": "experimental"
+    },
+    "d7bb6c669019db79": {
+      "created_at": "2026-12-20T20:36:52.214432+00:00",
+      "models": {
+        "anytime_td": {
+          "calibration_cutoff": [
+            2026,
+            14
+          ],
+          "calibration_samples": 4368,
+          "features": [
+            "recent_yards",
+            "season_yards",
+            "last10_yards",
+            "recent_usage",
+            "season_usage",
+            "yards_per_opportunity",
+            "recent_any_td",
+            "recent_pass_td",
+            "season_any_td",
+            "season_pass_td",
+            "appearances",
+            "season_appearances",
+            "opp_pass",
+            "opp_rush",
+            "opp_points",
+            "team_points",
+            "home",
+            "rest",
+            "week",
+            "is_qb",
+            "is_rb",
+            "is_wr",
+            "is_te"
+          ],
+          "method": "standardized logistic regression + held-out sigmoid calibration",
+          "sha256": "350029f485acce425a4ff39901674387bf1337bed092a66fb75b603b0d4c014f",
+          "training_cutoff": [
+            2025,
+            18
+          ],
+          "training_samples": 41529
+        },
+        "passing_td": {
+          "calibration_cutoff": [
+            2026,
+            14
+          ],
+          "calibration_samples": 470,
+          "features": [
+            "recent_yards",
+            "season_yards",
+            "last10_yards",
+            "recent_usage",
+            "season_usage",
+            "yards_per_opportunity",
+            "recent_any_td",
+            "recent_pass_td",
+            "season_any_td",
+            "season_pass_td",
+            "appearances",
+            "season_appearances",
+            "opp_pass",
+            "opp_rush",
+            "opp_points",
+            "team_points",
+            "home",
+            "rest",
+            "week",
+            "is_qb",
+            "is_rb",
+            "is_wr",
+            "is_te"
+          ],
+          "method": "standardized logistic regression + held-out sigmoid calibration",
+          "sha256": "6f61a8d68c50b372a93fe59a4a6f87f3f0a17fa65ac7662d25c4c03ddc2959e2",
+          "training_cutoff": [
+            2025,
+            18
+          ],
+          "training_samples": 4614
+        },
+        "passing_two_td": {
+          "calibration_cutoff": [
+            2026,
+            14
+          ],
+          "calibration_samples": 470,
+          "features": [
+            "recent_yards",
+            "season_yards",
+            "last10_yards",
+            "recent_usage",
+            "season_usage",
+            "yards_per_opportunity",
+            "recent_any_td",
+            "recent_pass_td",
+            "season_any_td",
+            "season_pass_td",
+            "appearances",
+            "season_appearances",
+            "opp_pass",
+            "opp_rush",
+            "opp_points",
+            "team_points",
+            "home",
+            "rest",
+            "week",
+            "is_qb",
+            "is_rb",
+            "is_wr",
+            "is_te",
+            "recent_two_pass_td",
+            "season_pass_two_td"
+          ],
+          "method": "standardized logistic regression + held-out sigmoid calibration",
+          "sha256": "09c30d198ad3244a838a529b2c9554eb4d4dbd9036f5e38aeeb41d2b864d2b77",
+          "training_cutoff": [
+            2025,
+            18
+          ],
+          "training_samples": 4614
+        },
+        "passing_yards": {
+          "calibration_cutoff": [
+            2026,
+            14
+          ],
+          "calibration_samples": 470,
+          "features": [
+            "recent_yards",
+            "season_yards",
+            "last10_yards",
+            "recent_usage",
+            "season_usage",
+            "yards_per_opportunity",
+            "recent_any_td",
+            "recent_pass_td",
+            "season_any_td",
+            "season_pass_td",
+            "appearances",
+            "season_appearances",
+            "opp_pass",
+            "opp_rush",
+            "opp_points",
+            "team_points",
+            "home",
+            "rest",
+            "week",
+            "is_qb",
+            "is_rb",
+            "is_wr",
+            "is_te"
+          ],
+          "method": "histogram gradient boosting + held-out absolute-residual intervals",
+          "sha256": "68cda3eda316378b00fcf39f761097a9ec5b9234699ca2b9f7dd096ce7ef3b98",
+          "training_cutoff": [
+            2025,
+            18
+          ],
+          "training_samples": 4614
+        },
+        "rb_receiving_yards": {
+          "calibration_cutoff": [
+            2026,
+            14
+          ],
+          "calibration_samples": 1119,
+          "features": [
+            "recent_yards",
+            "season_yards",
+            "last10_yards",
+            "recent_usage",
+            "season_usage",
+            "yards_per_opportunity",
+            "recent_any_td",
+            "recent_pass_td",
+            "season_any_td",
+            "season_pass_td",
+            "appearances",
+            "season_appearances",
+            "opp_pass",
+            "opp_rush",
+            "opp_points",
+            "team_points",
+            "home",
+            "rest",
+            "week",
+            "is_qb",
+            "is_rb",
+            "is_wr",
+            "is_te"
+          ],
+          "method": "histogram gradient boosting + held-out absolute-residual intervals",
+          "sha256": "26202d9e65d173160316917ea486194f92e6f6543aa94ae5d2145b0ccefddb63",
+          "training_cutoff": [
+            2025,
+            18
+          ],
+          "training_samples": 10906
+        },
+        "receive_td": {
+          "calibration_cutoff": [
+            2026,
+            14
+          ],
+          "calibration_samples": 4368,
+          "features": [
+            "recent_yards",
+            "season_yards",
+            "last10_yards",
+            "recent_usage",
+            "season_usage",
+            "yards_per_opportunity",
+            "recent_any_td",
+            "recent_pass_td",
+            "season_any_td",
+            "season_pass_td",
+            "appearances",
+            "season_appearances",
+            "opp_pass",
+            "opp_rush",
+            "opp_points",
+            "team_points",
+            "home",
+            "rest",
+            "week",
+            "is_qb",
+            "is_rb",
+            "is_wr",
+            "is_te"
+          ],
+          "method": "standardized logistic regression + held-out sigmoid calibration",
+          "sha256": "061eb90be32b2b48d044c4399613651f70ab19ef95d989d1bcca2e8181f26be3",
+          "training_cutoff": [
+            2025,
+            18
+          ],
+          "training_samples": 41529
+        },
+        "receiving_yards": {
+          "calibration_cutoff": [
+            2026,
+            14
+          ],
+          "calibration_samples": 2779,
+          "features": [
+            "recent_yards",
+            "season_yards",
+            "last10_yards",
+            "recent_usage",
+            "season_usage",
+            "yards_per_opportunity",
+            "recent_any_td",
+            "recent_pass_td",
+            "season_any_td",
+            "season_pass_td",
+            "appearances",
+            "season_appearances",
+            "opp_pass",
+            "opp_rush",
+            "opp_points",
+            "team_points",
+            "home",
+            "rest",
+            "week",
+            "is_qb",
+            "is_rb",
+            "is_wr",
+            "is_te"
+          ],
+          "method": "histogram gradient boosting + held-out absolute-residual intervals",
+          "sha256": "6dbf94c318b352ea548deea24f6120ee19ea5aa8c7fe6b342ef0d8f5a42db177",
+          "training_cutoff": [
+            2025,
+            18
+          ],
+          "training_samples": 26009
+        },
+        "receptions": {
+          "calibration_cutoff": [
+            2026,
+            14
+          ],
+          "calibration_samples": 3898,
+          "features": [
+            "recent_yards",
+            "season_yards",
+            "last10_yards",
+            "recent_usage",
+            "season_usage",
+            "yards_per_opportunity",
+            "recent_any_td",
+            "recent_pass_td",
+            "season_any_td",
+            "season_pass_td",
+            "appearances",
+            "season_appearances",
+            "opp_pass",
+            "opp_rush",
+            "opp_points",
+            "team_points",
+            "home",
+            "rest",
+            "week",
+            "is_qb",
+            "is_rb",
+            "is_wr",
+            "is_te",
+            "recent_receptions",
+            "season_receptions",
+            "recent_targets",
+            "season_targets"
+          ],
+          "method": "histogram gradient boosting + held-out absolute-residual intervals",
+          "sha256": "b7135cac09419ccb3c938aea00e6963bfff8348f0f64ae568ab5d7eb3a97ed10",
+          "training_cutoff": [
+            2025,
+            18
+          ],
+          "training_samples": 36915
+        },
+        "receptions_1_plus": {
+          "calibration_cutoff": [
+            2026,
+            14
+          ],
+          "calibration_samples": 3898,
+          "features": [
+            "recent_yards",
+            "season_yards",
+            "last10_yards",
+            "recent_usage",
+            "season_usage",
+            "yards_per_opportunity",
+            "recent_any_td",
+            "recent_pass_td",
+            "season_any_td",
+            "season_pass_td",
+            "appearances",
+            "season_appearances",
+            "opp_pass",
+            "opp_rush",
+            "opp_points",
+            "team_points",
+            "home",
+            "rest",
+            "week",
+            "is_qb",
+            "is_rb",
+            "is_wr",
+            "is_te",
+            "recent_receptions",
+            "season_receptions",
+            "recent_targets",
+            "season_targets"
+          ],
+          "method": "standardized logistic regression + held-out sigmoid calibration",
+          "sha256": "d7f5689f5f24c2ee63ea5104013f533a339c88f63563c3d14b84eb1cdf2af5c3",
+          "training_cutoff": [
+            2025,
+            18
+          ],
+          "training_samples": 36915
+        },
+        "receptions_2_plus": {
+          "calibration_cutoff": [
+            2026,
+            14
+          ],
+          "calibration_samples": 3898,
+          "features": [
+            "recent_yards",
+            "season_yards",
+            "last10_yards",
+            "recent_usage",
+            "season_usage",
+            "yards_per_opportunity",
+            "recent_any_td",
+            "recent_pass_td",
+            "season_any_td",
+            "season_pass_td",
+            "appearances",
+            "season_appearances",
+            "opp_pass",
+            "opp_rush",
+            "opp_points",
+            "team_points",
+            "home",
+            "rest",
+            "week",
+            "is_qb",
+            "is_rb",
+            "is_wr",
+            "is_te",
+            "recent_receptions",
+            "season_receptions",
+            "recent_targets",
+            "season_targets"
+          ],
+          "method": "standardized logistic regression + held-out sigmoid calibration",
+          "sha256": "a48e559858af81e378a0fd40fa5e7a081438cb1ae2e8704a7437a045fbc31312",
+          "training_cutoff": [
+            2025,
+            18
+          ],
+          "training_samples": 36915
+        },
+        "receptions_3_plus": {
+          "calibration_cutoff": [
+            2026,
+            14
+          ],
+          "calibration_samples": 3898,
+          "features": [
+            "recent_yards",
+            "season_yards",
+            "last10_yards",
+            "recent_usage",
+            "season_usage",
+            "yards_per_opportunity",
+            "recent_any_td",
+            "recent_pass_td",
+            "season_any_td",
+            "season_pass_td",
+            "appearances",
+            "season_appearances",
+            "opp_pass",
+            "opp_rush",
+            "opp_points",
+            "team_points",
+            "home",
+            "rest",
+            "week",
+            "is_qb",
+            "is_rb",
+            "is_wr",
+            "is_te",
+            "recent_receptions",
+            "season_receptions",
+            "recent_targets",
+            "season_targets"
+          ],
+          "method": "standardized logistic regression + held-out sigmoid calibration",
+          "sha256": "031cf5031a2c238194d52d93a8fb6f483ff8741cbbc8b43690595651562b61b0",
+          "training_cutoff": [
+            2025,
+            18
+          ],
+          "training_samples": 36915
+        },
+        "receptions_4_plus": {
+          "calibration_cutoff": [
+            2026,
+            14
+          ],
+          "calibration_samples": 3898,
+          "features": [
+            "recent_yards",
+            "season_yards",
+            "last10_yards",
+            "recent_usage",
+            "season_usage",
+            "yards_per_opportunity",
+            "recent_any_td",
+            "recent_pass_td",
+            "season_any_td",
+            "season_pass_td",
+            "appearances",
+            "season_appearances",
+            "opp_pass",
+            "opp_rush",
+            "opp_points",
+            "team_points",
+            "home",
+            "rest",
+            "week",
+            "is_qb",
+            "is_rb",
+            "is_wr",
+            "is_te",
+            "recent_receptions",
+            "season_receptions",
+            "recent_targets",
+            "season_targets"
+          ],
+          "method": "standardized logistic regression + held-out sigmoid calibration",
+          "sha256": "91a8aa291b32949ebd0494c9c125d5d3bbb43753151a0370760f1f610b6c3d27",
+          "training_cutoff": [
+            2025,
+            18
+          ],
+          "training_samples": 36915
+        },
+        "receptions_5_plus": {
+          "calibration_cutoff": [
+            2026,
+            14
+          ],
+          "calibration_samples": 3898,
+          "features": [
+            "recent_yards",
+            "season_yards",
+            "last10_yards",
+            "recent_usage",
+            "season_usage",
+            "yards_per_opportunity",
+            "recent_any_td",
+            "recent_pass_td",
+            "season_any_td",
+            "season_pass_td",
+            "appearances",
+            "season_appearances",
+            "opp_pass",
+            "opp_rush",
+            "opp_points",
+            "team_points",
+            "home",
+            "rest",
+            "week",
+            "is_qb",
+            "is_rb",
+            "is_wr",
+            "is_te",
+            "recent_receptions",
+            "season_receptions",
+            "recent_targets",
+            "season_targets"
+          ],
+          "method": "standardized logistic regression + held-out sigmoid calibration",
+          "sha256": "575d994133f1234421f245ca65fca91d2101649bf109c1dca669828e2287a874",
+          "training_cutoff": [
+            2025,
+            18
+          ],
+          "training_samples": 36915
+        },
+        "receptions_6_plus": {
+          "calibration_cutoff": [
+            2026,
+            14
+          ],
+          "calibration_samples": 3898,
+          "features": [
+            "recent_yards",
+            "season_yards",
+            "last10_yards",
+            "recent_usage",
+            "season_usage",
+            "yards_per_opportunity",
+            "recent_any_td",
+            "recent_pass_td",
+            "season_any_td",
+            "season_pass_td",
+            "appearances",
+            "season_appearances",
+            "opp_pass",
+            "opp_rush",
+            "opp_points",
+            "team_points",
+            "home",
+            "rest",
+            "week",
+            "is_qb",
+            "is_rb",
+            "is_wr",
+            "is_te",
+            "recent_receptions",
+            "season_receptions",
+            "recent_targets",
+            "season_targets"
+          ],
+          "method": "standardized logistic regression + held-out sigmoid calibration",
+          "sha256": "9f459a98fb60e7af9be8c6cd3186f504ca80adb8a5783d00dd75658ba839de14",
+          "training_cutoff": [
+            2025,
+            18
+          ],
+          "training_samples": 36915
+        },
+        "receptions_7_plus": {
+          "calibration_cutoff": [
+            2026,
+            14
+          ],
+          "calibration_samples": 3898,
+          "features": [
+            "recent_yards",
+            "season_yards",
+            "last10_yards",
+            "recent_usage",
+            "season_usage",
+            "yards_per_opportunity",
+            "recent_any_td",
+            "recent_pass_td",
+            "season_any_td",
+            "season_pass_td",
+            "appearances",
+            "season_appearances",
+            "opp_pass",
+            "opp_rush",
+            "opp_points",
+            "team_points",
+            "home",
+            "rest",
+            "week",
+            "is_qb",
+            "is_rb",
+            "is_wr",
+            "is_te",
+            "recent_receptions",
+            "season_receptions",
+            "recent_targets",
+            "season_targets"
+          ],
+          "method": "standardized logistic regression + held-out sigmoid calibration",
+          "sha256": "6264cc25e4517ebcee8744765dd652bb52cdafe365e8c8a2a7c4add7701ed8c3",
+          "training_cutoff": [
+            2025,
+            18
+          ],
+          "training_samples": 36915
+        },
+        "receptions_8_plus": {
+          "calibration_cutoff": [
+            2026,
+            14
+          ],
+          "calibration_samples": 3898,
+          "features": [
+            "recent_yards",
+            "season_yards",
+            "last10_yards",
+            "recent_usage",
+            "season_usage",
+            "yards_per_opportunity",
+            "recent_any_td",
+            "recent_pass_td",
+            "season_any_td",
+            "season_pass_td",
+            "appearances",
+            "season_appearances",
+            "opp_pass",
+            "opp_rush",
+            "opp_points",
+            "team_points",
+            "home",
+            "rest",
+            "week",
+            "is_qb",
+            "is_rb",
+            "is_wr",
+            "is_te",
+            "recent_receptions",
+            "season_receptions",
+            "recent_targets",
+            "season_targets"
+          ],
+          "method": "standardized logistic regression + held-out sigmoid calibration",
+          "sha256": "a999bc55668ea76f379775d02ae46c5d3ce3a4dac7d82a2ed85eee6fbcbc5eeb",
+          "training_cutoff": [
+            2025,
+            18
+          ],
+          "training_samples": 36915
+        },
+        "rush_td": {
+          "calibration_cutoff": [
+            2026,
+            14
+          ],
+          "calibration_samples": 4368,
+          "features": [
+            "recent_yards",
+            "season_yards",
+            "last10_yards",
+            "recent_usage",
+            "season_usage",
+            "yards_per_opportunity",
+            "recent_any_td",
+            "recent_pass_td",
+            "season_any_td",
+            "season_pass_td",
+            "appearances",
+            "season_appearances",
+            "opp_pass",
+            "opp_rush",
+            "opp_points",
+            "team_points",
+            "home",
+            "rest",
+            "week",
+            "is_qb",
+            "is_rb",
+            "is_wr",
+            "is_te"
+          ],
+          "method": "standardized logistic regression + held-out sigmoid calibration",
+          "sha256": "8b1ecf9195e1def84eff2b762a4a19e91e3f359ccf87d60c2af906d188e9785f",
+          "training_cutoff": [
+            2025,
+            18
+          ],
+          "training_samples": 41529
+        },
+        "rushing_yards": {
+          "calibration_cutoff": [
+            2026,
+            14
+          ],
+          "calibration_samples": 1119,
+          "features": [
+            "recent_yards",
+            "season_yards",
+            "last10_yards",
+            "recent_usage",
+            "season_usage",
+            "yards_per_opportunity",
+            "recent_any_td",
+            "recent_pass_td",
+            "season_any_td",
+            "season_pass_td",
+            "appearances",
+            "season_appearances",
+            "opp_pass",
+            "opp_rush",
+            "opp_points",
+            "team_points",
+            "home",
+            "rest",
+            "week",
+            "is_qb",
+            "is_rb",
+            "is_wr",
+            "is_te"
+          ],
+          "method": "histogram gradient boosting + held-out absolute-residual intervals",
+          "sha256": "cb9098b006e40bbb92a228bd3ba8421e7cae5070e6943379bc920338fbab867a",
+          "training_cutoff": [
+            2025,
+            18
+          ],
+          "training_samples": 10906
+        },
+        "scoring": {
+          "calibration_cutoff": [
+            2026,
+            14
+          ],
+          "calibration_samples": 416,
+          "features": [
+            "own_points_recent",
+            "own_points_season",
+            "opp_points_recent",
+            "opp_points_season",
+            "own_pass",
+            "own_rush",
+            "opp_pass",
+            "opp_rush",
+            "home",
+            "rest",
+            "opp_rest",
+            "season_games",
+            "week"
+          ],
+          "method": "histogram gradient boosting + held-out absolute-residual intervals",
+          "sha256": "4c0a4fd1de14ad959274b3c56be839e32de07bb848bfe7d1a1bf614410c6837c",
+          "training_cutoff": [
+            2025,
+            18
+          ],
+          "training_samples": 4254
+        }
+      },
+      "notes": "Player estimates are conditional on appearing in the game, not an availability model. Anytime TD means rushing/receiving TD; passing TD is a separate QB event. Ranges target 80% coverage, not guarantees.",
+      "source_sha256": {
+        "pbp_current": "c6fef3b51f4fd0621f98ed007c060053682c98d3ff9111e0ff6f048d79ef7a63",
+        "players_current": "64f995b33da6489437ea72a7c6d4a651abbdb19582f16d9087d36530c3ff27ed",
+        "players_historical": "f198cfe1a734cd1946aa12a857c52209e70a11376288cb63a4dc71a0fcc9543c",
+        "schedules_current": "96f970a98aa41f4eb7cc74d22684a045a0a111c8e7fa626dbc5492439b873c58",
         "schedules_historical": "9cd42f6c4b09527de338db17383a0e170530e6a34065036ab17b0566daf1778e"
       },
       "status": "experimental"

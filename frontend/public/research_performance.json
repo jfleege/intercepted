@@ -5735,26 +5735,26 @@
       "groups": [
         {
           "accuracy": null,
-          "baseline_error": 8.104424778761063,
-          "baseline_samples": 226,
-          "bias": 0.5192913385826772,
+          "baseline_error": 8.091666666666667,
+          "baseline_samples": 228,
+          "bias": 0.572265625,
           "calibration": [],
           "counts": {
             "cancelled": 0,
             "missing_stats": 0,
-            "pending": 6,
+            "pending": 4,
             "tie": 0,
             "unavailable": 0
           },
-          "coverage": 0.7874015748031497,
+          "coverage": 0.7890625,
           "descriptive_trend": [],
-          "error": 7.904330708661417,
+          "error": 7.899609375,
           "family": "scoring",
-          "games": 127,
+          "games": 128,
           "health": {
             "minimum": 100,
             "reason": "Choose one model version for health assessment.",
-            "samples": 127,
+            "samples": 128,
             "status": "version_required",
             "unit": "games",
             "windows": []
@@ -5768,11 +5768,11 @@
             15
           ],
           "log_loss": null,
-          "paired_error": 7.899115044247788,
-          "range_samples": 254,
-          "range_width": 24.01456692913386,
-          "rmse": 9.564462191251216,
-          "samples": 254,
+          "paired_error": 7.893859649122807,
+          "range_samples": 256,
+          "range_width": 24.015625,
+          "rmse": 9.54891805062228,
+          "samples": 256,
           "target": "team_points",
           "trend": [
             {
@@ -7806,6 +7806,22 @@
               "loss": 7.904330708661417,
               "n": 254,
               "prediction": 28.2
+            },
+            {
+              "actual": 31,
+              "date": "2026-12-20",
+              "label": "DEN points",
+              "loss": 7.900392156862746,
+              "n": 255,
+              "prediction": 24.1
+            },
+            {
+              "actual": 30,
+              "date": "2026-12-20",
+              "label": "LV points",
+              "loss": 7.899609375000001,
+              "n": 256,
+              "prediction": 22.3
             }
           ],
           "version": "all",
@@ -8110,26 +8126,26 @@
         },
         {
           "accuracy": null,
-          "baseline_error": 11.332743362831858,
-          "baseline_samples": 113,
-          "bias": 1.0385826771653544,
+          "baseline_error": 11.35,
+          "baseline_samples": 114,
+          "bias": 1.14453125,
           "calibration": [],
           "counts": {
             "cancelled": 0,
             "missing_stats": 0,
-            "pending": 3,
+            "pending": 2,
             "tie": 0,
             "unavailable": 0
           },
-          "coverage": 0.7952755905511811,
+          "coverage": 0.796875,
           "descriptive_trend": [],
-          "error": 11.066929133858268,
+          "error": 11.09453125,
           "family": "scoring",
-          "games": 127,
+          "games": 128,
           "health": {
             "minimum": 100,
             "reason": "Choose one model version for health assessment.",
-            "samples": 127,
+            "samples": 128,
             "status": "version_required",
             "unit": "games",
             "windows": []
@@ -8143,11 +8159,11 @@
             15
           ],
           "log_loss": null,
-          "paired_error": 11.102654867256637,
-          "range_samples": 127,
-          "range_width": 34.818897637795274,
-          "rmse": 14.10004467519588,
-          "samples": 127,
+          "paired_error": 11.133333333333333,
+          "range_samples": 128,
+          "range_width": 34.8390625,
+          "rmse": 14.104019263139142,
+          "samples": 128,
           "target": "total",
           "trend": [
             {
@@ -9165,6 +9181,14 @@
               "loss": 11.066929133858274,
               "n": 127,
               "prediction": 56.7
+            },
+            {
+              "actual": 61,
+              "date": "2026-12-20",
+              "label": "DEN @ LV total",
+              "loss": 11.094531250000005,
+              "n": 128,
+              "prediction": 46.4
             }
           ],
           "version": "all",
@@ -9357,26 +9381,26 @@
         },
         {
           "accuracy": null,
-          "baseline_error": 10.713274336283186,
-          "baseline_samples": 113,
-          "bias": 0.28425196850393697,
+          "baseline_error": 10.692105263157895,
+          "baseline_samples": 114,
+          "bias": 0.28828124999999993,
           "calibration": [],
           "counts": {
             "cancelled": 0,
             "missing_stats": 0,
-            "pending": 3,
+            "pending": 2,
             "tie": 0,
             "unavailable": 0
           },
-          "coverage": 0.7952755905511811,
+          "coverage": 0.796875,
           "descriptive_trend": [],
-          "error": 10.388188976377952,
+          "error": 10.31328125,
           "family": "scoring",
-          "games": 127,
+          "games": 128,
           "health": {
             "minimum": 100,
             "reason": "Choose one model version for health assessment.",
-            "samples": 127,
+            "samples": 128,
             "status": "version_required",
             "unit": "games",
             "windows": []
@@ -9390,11 +9414,11 @@
             15
           ],
           "log_loss": null,
-          "paired_error": 10.251327433628319,
-          "range_samples": 127,
+          "paired_error": 10.16842105263158,
+          "range_samples": 128,
           "range_width": 33.6,
-          "rmse": 12.926890120557859,
-          "samples": 127,
+          "rmse": 12.876489598295025,
+          "samples": 128,
           "target": "margin",
           "trend": [
             {
@@ -10412,6 +10436,14 @@
               "loss": 10.388188976377958,
               "n": 127,
               "prediction": -0.3
+            },
+            {
+              "actual": -1,
+              "date": "2026-12-20",
+              "label": "LV margin",
+              "loss": 10.313281250000005,
+              "n": 128,
+              "prediction": -1.8
             }
           ],
           "version": "all",
@@ -10610,8 +10642,8 @@
           "calibration": [],
           "counts": {
             "cancelled": 0,
-            "missing_stats": 24,
-            "pending": 6,
+            "missing_stats": 26,
+            "pending": 4,
             "tie": 0,
             "unavailable": 8
           },
@@ -12860,8 +12892,8 @@
           ],
           "counts": {
             "cancelled": 0,
-            "missing_stats": 1139,
-            "pending": 93,
+            "missing_stats": 1167,
+            "pending": 65,
             "tie": 0,
             "unavailable": 208
           },
@@ -31887,8 +31919,8 @@
           ],
           "counts": {
             "cancelled": 0,
-            "missing_stats": 24,
-            "pending": 6,
+            "missing_stats": 26,
+            "pending": 4,
             "tie": 0,
             "unavailable": 8
           },
@@ -34105,8 +34137,8 @@
           "calibration": [],
           "counts": {
             "cancelled": 0,
-            "missing_stats": 943,
-            "pending": 87,
+            "missing_stats": 969,
+            "pending": 61,
             "tie": 0,
             "unavailable": 141
           },
@@ -48002,8 +48034,8 @@
           "calibration": [],
           "counts": {
             "cancelled": 0,
-            "missing_stats": 332,
-            "pending": 27,
+            "missing_stats": 339,
+            "pending": 20,
             "tie": 0,
             "unavailable": 59
           },
@@ -73314,8 +73346,8 @@
           "calibration": [],
           "counts": {
             "cancelled": 0,
-            "missing_stats": 813,
-            "pending": 87,
+            "missing_stats": 839,
+            "pending": 61,
             "tie": 0,
             "unavailable": 0
           },
@@ -113844,25 +113876,25 @@
         },
         {
           "accuracy": null,
-          "baseline_error": 6.596153846153846,
-          "baseline_samples": 26,
-          "bias": -1.2,
+          "baseline_error": 6.6,
+          "baseline_samples": 28,
+          "bias": -0.5928571428571429,
           "calibration": [],
           "counts": {
             "cancelled": 0,
             "missing_stats": 0,
-            "pending": 6,
+            "pending": 4,
             "tie": 0,
             "unavailable": 0
           },
-          "coverage": 0.8846153846153846,
+          "coverage": 0.8928571428571429,
           "descriptive_trend": [
             {
-              "error": 7.015000000000001,
-              "games": 10,
+              "error": 7.040909090909091,
+              "games": 11,
               "partial": true,
               "period": "2026-12-20",
-              "samples": 20
+              "samples": 22
             },
             {
               "error": 3.9000000000000004,
@@ -113872,13 +113904,13 @@
               "samples": 4
             }
           ],
-          "error": 6.176923076923077,
+          "error": 6.257142857142857,
           "family": "scoring",
-          "games": 13,
+          "games": 14,
           "health": {
             "minimum": 100,
             "reason": "Need 100 graded games per non-overlapping window.",
-            "samples": 13,
+            "samples": 14,
             "status": "sample_building",
             "unit": "games",
             "windows": []
@@ -113892,11 +113924,11 @@
             15
           ],
           "log_loss": null,
-          "paired_error": 6.176923076923077,
-          "range_samples": 26,
-          "range_width": 24.173076923076923,
-          "rmse": 7.488966242721046,
-          "samples": 26,
+          "paired_error": 6.257142857142857,
+          "range_samples": 28,
+          "range_width": 24.17142857142857,
+          "rmse": 7.476391413738888,
+          "samples": 28,
           "target": "team_points",
           "trend": [
             {
@@ -114106,6 +114138,22 @@
               "loss": 6.176923076923078,
               "n": 26,
               "prediction": 28.2
+            },
+            {
+              "actual": 31,
+              "date": "2026-12-20",
+              "label": "DEN points",
+              "loss": 6.203703703703705,
+              "n": 27,
+              "prediction": 24.1
+            },
+            {
+              "actual": 30,
+              "date": "2026-12-20",
+              "label": "LV points",
+              "loss": 6.257142857142858,
+              "n": 28,
+              "prediction": 22.3
             }
           ],
           "version": "65e9c30b1c130f8d",
@@ -114115,25 +114163,25 @@
         },
         {
           "accuracy": null,
-          "baseline_error": 9.284615384615384,
-          "baseline_samples": 13,
-          "bias": -2.4000000000000012,
+          "baseline_error": 9.571428571428571,
+          "baseline_samples": 14,
+          "bias": -1.1857142857142868,
           "calibration": [],
           "counts": {
             "cancelled": 0,
             "missing_stats": 0,
-            "pending": 3,
+            "pending": 2,
             "tie": 0,
             "unavailable": 0
           },
           "coverage": 1,
           "descriptive_trend": [
             {
-              "error": 8.93,
-              "games": 10,
+              "error": 9.445454545454545,
+              "games": 11,
               "partial": true,
               "period": "2026-12-20",
-              "samples": 10
+              "samples": 11
             },
             {
               "error": 7.800000000000001,
@@ -114143,13 +114191,13 @@
               "samples": 2
             }
           ],
-          "error": 8.430769230769231,
+          "error": 8.871428571428572,
           "family": "scoring",
-          "games": 13,
+          "games": 14,
           "health": {
             "minimum": 100,
             "reason": "Need 100 graded games per non-overlapping window.",
-            "samples": 13,
+            "samples": 14,
             "status": "sample_building",
             "unit": "games",
             "windows": []
@@ -114163,11 +114211,11 @@
             15
           ],
           "log_loss": null,
-          "paired_error": 8.430769230769231,
-          "range_samples": 13,
+          "paired_error": 8.871428571428572,
+          "range_samples": 14,
           "range_width": 37.4,
-          "rmse": 9.737319169842623,
-          "samples": 13,
+          "rmse": 10.16211451561984,
+          "samples": 14,
           "target": "total",
           "trend": [
             {
@@ -114273,6 +114321,14 @@
               "loss": 8.430769230769233,
               "n": 13,
               "prediction": 56.7
+            },
+            {
+              "actual": 61,
+              "date": "2026-12-20",
+              "label": "DEN @ LV total",
+              "loss": 8.871428571428575,
+              "n": 14,
+              "prediction": 46.4
             }
           ],
           "version": "65e9c30b1c130f8d",
@@ -114282,25 +114338,25 @@
         },
         {
           "accuracy": null,
-          "baseline_error": 9.76153846153846,
-          "baseline_samples": 13,
-          "bias": 0.16923076923076935,
+          "baseline_error": 9.657142857142857,
+          "baseline_samples": 14,
+          "bias": 0.21428571428571438,
           "calibration": [],
           "counts": {
             "cancelled": 0,
             "missing_stats": 0,
-            "pending": 3,
+            "pending": 2,
             "tie": 0,
             "unavailable": 0
           },
-          "coverage": 0.7692307692307693,
+          "coverage": 0.7857142857142857,
           "descriptive_trend": [
             {
-              "error": 11.35,
-              "games": 10,
+              "error": 10.39090909090909,
+              "games": 11,
               "partial": true,
               "period": "2026-12-20",
-              "samples": 10
+              "samples": 11
             },
             {
               "error": 1.9999999999999998,
@@ -114310,13 +114366,13 @@
               "samples": 2
             }
           ],
-          "error": 9.092307692307692,
+          "error": 8.5,
           "family": "scoring",
-          "games": 13,
+          "games": 14,
           "health": {
             "minimum": 100,
             "reason": "Need 100 graded games per non-overlapping window.",
-            "samples": 13,
+            "samples": 14,
             "status": "sample_building",
             "unit": "games",
             "windows": []
@@ -114330,11 +114386,11 @@
             15
           ],
           "log_loss": null,
-          "paired_error": 9.092307692307692,
-          "range_samples": 13,
+          "paired_error": 8.5,
+          "range_samples": 14,
           "range_width": 33.6,
-          "rmse": 11.380820573362755,
-          "samples": 13,
+          "rmse": 10.968917123268954,
+          "samples": 14,
           "target": "margin",
           "trend": [
             {
@@ -114440,6 +114496,14 @@
               "loss": 9.092307692307692,
               "n": 13,
               "prediction": -0.3
+            },
+            {
+              "actual": -1,
+              "date": "2026-12-20",
+              "label": "LV margin",
+              "loss": 8.5,
+              "n": 14,
+              "prediction": -1.8
             }
           ],
           "version": "65e9c30b1c130f8d",
@@ -114455,8 +114519,8 @@
           "calibration": [],
           "counts": {
             "cancelled": 0,
-            "missing_stats": 6,
-            "pending": 6,
+            "missing_stats": 8,
+            "pending": 4,
             "tie": 0,
             "unavailable": 0
           },
@@ -114759,8 +114823,8 @@
           ],
           "counts": {
             "cancelled": 0,
-            "missing_stats": 205,
-            "pending": 93,
+            "missing_stats": 233,
+            "pending": 65,
             "tie": 0,
             "unavailable": 28
           },
@@ -116751,8 +116815,8 @@
           ],
           "counts": {
             "cancelled": 0,
-            "missing_stats": 6,
-            "pending": 6,
+            "missing_stats": 8,
+            "pending": 4,
             "tie": 0,
             "unavailable": 0
           },
@@ -116982,8 +117046,8 @@
           "calibration": [],
           "counts": {
             "cancelled": 0,
-            "missing_stats": 59,
-            "pending": 27,
+            "missing_stats": 66,
+            "pending": 20,
             "tie": 0,
             "unavailable": 8
           },
@@ -117533,8 +117597,8 @@
           "calibration": [],
           "counts": {
             "cancelled": 0,
-            "missing_stats": 199,
-            "pending": 87,
+            "missing_stats": 225,
+            "pending": 61,
             "tie": 0,
             "unavailable": 20
           },
@@ -119308,8 +119372,8 @@
           "calibration": [],
           "counts": {
             "cancelled": 0,
-            "missing_stats": 199,
-            "pending": 87,
+            "missing_stats": 225,
+            "pending": 61,
             "tie": 0,
             "unavailable": 0
           },
@@ -121076,10 +121140,10 @@
           ]
         },
         {
-          "accuracy": 0.6595744680851063,
+          "accuracy": 0.6619718309859155,
           "baseline_error": 0.25,
-          "baseline_samples": 141,
-          "bias": -0.006150951175259665,
+          "baseline_samples": 142,
+          "bias": -0.008667582043878743,
           "calibration": [
             {
               "bin": "10\u201320%",
@@ -121099,11 +121163,11 @@
             },
             {
               "bin": "30\u201340%",
-              "lower": 0.1636038735469248,
-              "observed": 0.3181818181818182,
-              "predicted": 0.35339109837631977,
-              "samples": 22,
-              "upper": 0.5268177721716065
+              "lower": 0.15603828020972454,
+              "observed": 0.30434782608695654,
+              "predicted": 0.3538311608173132,
+              "samples": 23,
+              "upper": 0.5086612906057261
             },
             {
               "bin": "40\u201350%",
@@ -121149,19 +121213,19 @@
           "counts": {
             "cancelled": 0,
             "missing_stats": 0,
-            "pending": 3,
+            "pending": 2,
             "tie": 1,
             "unavailable": 0
           },
           "coverage": null,
           "descriptive_trend": [],
-          "error": 0.2157582542172201,
+          "error": 0.21516940286887737,
           "family": "winners",
-          "games": 141,
+          "games": 142,
           "health": {
             "minimum": 100,
             "reason": "Choose one model version for health assessment.",
-            "samples": 141,
+            "samples": 142,
             "status": "version_required",
             "unit": "games",
             "windows": []
@@ -121174,12 +121238,12 @@
             2026,
             15
           ],
-          "log_loss": 0.6196029667676641,
-          "paired_error": 0.2157582542172201,
+          "log_loss": 0.6184211892133864,
+          "paired_error": 0.21516940286887737,
           "range_samples": 0,
           "range_width": null,
-          "rmse": 0.4644978516820289,
-          "samples": 141,
+          "rmse": 0.46386356061764256,
+          "samples": 142,
           "target": "winner:v4_a",
           "trend": [
             {
@@ -122309,6 +122373,14 @@
               "loss": 0.21575825421722003,
               "n": 141,
               "prediction": 0.6546772164148575
+            },
+            {
+              "actual": 0,
+              "date": "2026-12-20",
+              "label": "DEN @ LV",
+              "loss": 0.21516940286887729,
+              "n": 142,
+              "prediction": 0.3635125345191687
             }
           ],
           "version": "all",
@@ -122550,10 +122622,10 @@
           ]
         },
         {
-          "accuracy": 0.6850393700787402,
+          "accuracy": 0.6875,
           "baseline_error": 0.25,
-          "baseline_samples": 127,
-          "bias": 0.007533601887448374,
+          "baseline_samples": 128,
+          "bias": 0.004634803946771678,
           "calibration": [
             {
               "bin": "10\u201320%",
@@ -122573,11 +122645,11 @@
             },
             {
               "bin": "30\u201340%",
-              "lower": 0.14547527396899385,
-              "observed": 0.3,
-              "predicted": 0.35317470079621355,
-              "samples": 20,
-              "upper": 0.5189767762289793
+              "lower": 0.13813675745628204,
+              "observed": 0.2857142857142857,
+              "predicted": 0.35366697859254476,
+              "samples": 21,
+              "upper": 0.49956773822837586
             },
             {
               "bin": "40\u201350%",
@@ -122623,18 +122695,18 @@
           "counts": {
             "cancelled": 0,
             "missing_stats": 0,
-            "pending": 3,
+            "pending": 2,
             "tie": 1,
             "unavailable": 0
           },
           "coverage": null,
           "descriptive_trend": [
             {
-              "error": 0.1952742389180494,
-              "games": 12,
+              "error": 0.1904178638283956,
+              "games": 13,
               "partial": true,
               "period": "2026 week 15",
-              "samples": 12
+              "samples": 13
             },
             {
               "error": 0.20919049465583914,
@@ -122644,23 +122716,23 @@
               "samples": 15
             }
           ],
-          "error": 0.20785379503509394,
+          "error": 0.20726229165788657,
           "family": "winners",
-          "games": 127,
+          "games": 128,
           "health": {
             "minimum": 100,
             "reason": "First window is complete; waiting for a second non-overlapping window.",
-            "samples": 127,
+            "samples": 128,
             "status": "sample_building",
             "unit": "games",
             "windows": [
               {
                 "baseline_error": 0.25,
                 "end": "2026-12-20",
-                "model_error": 0.19890648039404205,
-                "relative_error": -0.20437407842383182,
+                "model_error": 0.19736168553386996,
+                "relative_error": -0.21055325786452017,
                 "samples": 100,
-                "start": "2026-11-02"
+                "start": "2026-11-05"
               }
             ]
           },
@@ -122672,12 +122744,12 @@
             2026,
             15
           ],
-          "log_loss": 0.6027073512363703,
-          "paired_error": 0.20785379503509394,
+          "log_loss": 0.6015283137584317,
+          "paired_error": 0.20726229165788657,
           "range_samples": 0,
           "range_width": null,
-          "rmse": 0.4559098540666717,
-          "samples": 127,
+          "rmse": 0.4552606853857321,
+          "samples": 128,
           "target": "winner:v4_a",
           "trend": [
             {
@@ -123695,6 +123767,14 @@
               "loss": 0.20785379503509396,
               "n": 127,
               "prediction": 0.6546772164148575
+            },
+            {
+              "actual": 0,
+              "date": "2026-12-20",
+              "label": "DEN @ LV",
+              "loss": 0.20726229165788657,
+              "n": 128,
+              "prediction": 0.3635125345191687
             }
           ],
           "version": "ac161c2fa5d3",
@@ -123703,10 +123783,10 @@
           ]
         },
         {
-          "accuracy": 0.6737588652482269,
+          "accuracy": 0.676056338028169,
           "baseline_error": 0.25,
-          "baseline_samples": 141,
-          "bias": -0.0072330484898372824,
+          "baseline_samples": 142,
+          "bias": -0.009237754479576836,
           "calibration": [
             {
               "bin": "10\u201320%",
@@ -123718,11 +123798,11 @@
             },
             {
               "bin": "20\u201330%",
-              "lower": 0.0955488907167594,
-              "observed": 0.23529411764705882,
-              "predicted": 0.25680506619232085,
-              "samples": 17,
-              "upper": 0.47262245889171595
+              "lower": 0.09000781913382,
+              "observed": 0.2222222222222222,
+              "predicted": 0.2587548569056838,
+              "samples": 18,
+              "upper": 0.4521502645230549
             },
             {
               "bin": "30\u201340%",
@@ -123776,19 +123856,19 @@
           "counts": {
             "cancelled": 0,
             "missing_stats": 0,
-            "pending": 3,
+            "pending": 2,
             "tie": 1,
             "unavailable": 0
           },
           "coverage": null,
           "descriptive_trend": [],
-          "error": 0.21320768312083757,
+          "error": 0.2123062654113744,
           "family": "winners",
-          "games": 141,
+          "games": 142,
           "health": {
             "minimum": 100,
             "reason": "Choose one model version for health assessment.",
-            "samples": 141,
+            "samples": 142,
             "status": "version_required",
             "unit": "games",
             "windows": []
@@ -123801,12 +123881,12 @@
             2026,
             15
           ],
-          "log_loss": 0.6135112493168828,
-          "paired_error": 0.21320768312083757,
+          "log_loss": 0.6116215347925326,
+          "paired_error": 0.2123062654113744,
           "range_samples": 0,
           "range_width": null,
-          "rmse": 0.46174417497228654,
-          "samples": 141,
+          "rmse": 0.4607670402832373,
+          "samples": 142,
           "target": "winner:v4_qb_plus",
           "trend": [
             {
@@ -124936,6 +125016,14 @@
               "loss": 0.21320768312083765,
               "n": 141,
               "prediction": 0.6510946890019947
+            },
+            {
+              "actual": 0,
+              "date": "2026-12-20",
+              "label": "DEN @ LV",
+              "loss": 0.21230626541137448,
+              "n": 142,
+              "prediction": 0.29190129903285394
             }
           ],
           "version": "all",
@@ -125177,10 +125265,10 @@
           ]
         },
         {
-          "accuracy": 0.7086614173228346,
+          "accuracy": 0.7109375,
           "baseline_error": 0.25,
-          "baseline_samples": 127,
-          "bias": 0.006975607176432816,
+          "baseline_samples": 128,
+          "bias": 0.0046406313466727635,
           "calibration": [
             {
               "bin": "10\u201320%",
@@ -125192,11 +125280,11 @@
             },
             {
               "bin": "20\u201330%",
-              "lower": 0.06591478773586765,
-              "observed": 0.1875,
-              "predicted": 0.2562512476327223,
-              "samples": 16,
-              "upper": 0.4300935986845823
+              "lower": 0.0619101371254899,
+              "observed": 0.17647058823529413,
+              "predicted": 0.2583483094797888,
+              "samples": 17,
+              "upper": 0.41029929017375777
             },
             {
               "bin": "30\u201340%",
@@ -125250,18 +125338,18 @@
           "counts": {
             "cancelled": 0,
             "missing_stats": 0,
-            "pending": 3,
+            "pending": 2,
             "tie": 1,
             "unavailable": 0
           },
           "coverage": null,
           "descriptive_trend": [
             {
-              "error": 0.19171663767553734,
-              "games": 12,
+              "error": 0.1835235400371935,
+              "games": 13,
               "partial": true,
               "period": "2026 week 15",
-              "samples": 12
+              "samples": 13
             },
             {
               "error": 0.1966082050953971,
@@ -125271,23 +125359,23 @@
               "samples": 15
             }
           ],
-          "error": 0.20415645533443744,
+          "error": 0.20322715778008296,
           "family": "winners",
-          "games": 127,
+          "games": 128,
           "health": {
             "minimum": 100,
             "reason": "First window is complete; waiting for a second non-overlapping window.",
-            "samples": 127,
+            "samples": 128,
             "status": "sample_building",
             "unit": "games",
             "windows": [
               {
                 "baseline_error": 0.25,
                 "end": "2026-12-20",
-                "model_error": 0.19548960009374233,
-                "relative_error": -0.21804159962503067,
+                "model_error": 0.1938559585308543,
+                "relative_error": -0.2245761658765828,
                 "samples": 100,
-                "start": "2026-11-02"
+                "start": "2026-11-05"
               }
             ]
           },
@@ -125299,12 +125387,12 @@
             2026,
             15
           ],
-          "log_loss": 0.5943347470115862,
-          "paired_error": 0.20415645533443744,
+          "log_loss": 0.5923881613853952,
+          "paired_error": 0.20322715778008296,
           "range_samples": 0,
           "range_width": null,
-          "rmse": 0.4518367573963383,
-          "samples": 127,
+          "rmse": 0.45080722906812726,
+          "samples": 128,
           "target": "winner:v4_qb_plus",
           "trend": [
             {
@@ -126322,6 +126410,14 @@
               "loss": 0.2041564553344374,
               "n": 127,
               "prediction": 0.6510946890019947
+            },
+            {
+              "actual": 0,
+              "date": "2026-12-20",
+              "label": "DEN @ LV",
+              "loss": 0.20322715778008296,
+              "n": 128,
+              "prediction": 0.29190129903285394
             }
           ],
           "version": "ac161c2fa5d3",
@@ -126330,18 +126426,18 @@
           ]
         },
         {
-          "accuracy": 0.6692913385826772,
+          "accuracy": 0.671875,
           "baseline_error": 0.25,
-          "baseline_samples": 127,
-          "bias": 0.006461052935158087,
+          "baseline_samples": 128,
+          "bias": 0.00444873060094031,
           "calibration": [
             {
               "bin": "20\u201330%",
-              "lower": 0.014864709450773478,
-              "observed": 0.08333333333333333,
-              "predicted": 0.2686887454624468,
-              "samples": 12,
-              "upper": 0.35388592179859524
+              "lower": 0.013710066379696323,
+              "observed": 0.07692307692307693,
+              "predicted": 0.2673370116456984,
+              "samples": 13,
+              "upper": 0.3331453392824736
             },
             {
               "bin": "30\u201340%",
@@ -126395,29 +126491,29 @@
           "counts": {
             "cancelled": 0,
             "missing_stats": 0,
-            "pending": 3,
+            "pending": 2,
             "tie": 1,
             "unavailable": 0
           },
           "coverage": null,
           "descriptive_trend": [],
-          "error": 0.2091619186203516,
+          "error": 0.20802049229392577,
           "family": "winners",
-          "games": 127,
+          "games": 128,
           "health": {
             "minimum": 100,
             "reason": "First window is complete; waiting for a second non-overlapping window.",
-            "samples": 127,
+            "samples": 128,
             "status": "sample_building",
             "unit": "games",
             "windows": [
               {
                 "baseline_error": 0.25,
                 "end": "2026-12-20",
-                "model_error": 0.19886882849207296,
-                "relative_error": -0.20452468603170815,
+                "model_error": 0.19738687530559926,
+                "relative_error": -0.21045249877760297,
                 "samples": 100,
-                "start": "2026-11-02"
+                "start": "2026-11-05"
               }
             ]
           },
@@ -126429,12 +126525,12 @@
             2026,
             15
           ],
-          "log_loss": 0.6047772111657892,
-          "paired_error": 0.2091619186203516,
+          "log_loss": 0.6023115411995869,
+          "paired_error": 0.20802049229392577,
           "range_samples": 0,
           "range_width": null,
-          "rmse": 0.4573422335848195,
-          "samples": 127,
+          "rmse": 0.45609263564973923,
+          "samples": 128,
           "target": "winner:v5_boosted",
           "trend": [
             {
@@ -127452,6 +127548,14 @@
               "loss": 0.20916191862035158,
               "n": 127,
               "prediction": 0.5501825238508539
+            },
+            {
+              "actual": 0,
+              "date": "2026-12-20",
+              "label": "DEN @ LV",
+              "loss": 0.20802049229392575,
+              "n": 128,
+              "prediction": 0.25111620584471733
             }
           ],
           "version": "all",
@@ -127460,18 +127564,18 @@
           ]
         },
         {
-          "accuracy": 0.6692913385826772,
+          "accuracy": 0.671875,
           "baseline_error": 0.25,
-          "baseline_samples": 127,
-          "bias": 0.006461052935158087,
+          "baseline_samples": 128,
+          "bias": 0.00444873060094031,
           "calibration": [
             {
               "bin": "20\u201330%",
-              "lower": 0.014864709450773478,
-              "observed": 0.08333333333333333,
-              "predicted": 0.2686887454624468,
-              "samples": 12,
-              "upper": 0.35388592179859524
+              "lower": 0.013710066379696323,
+              "observed": 0.07692307692307693,
+              "predicted": 0.2673370116456984,
+              "samples": 13,
+              "upper": 0.3331453392824736
             },
             {
               "bin": "30\u201340%",
@@ -127525,18 +127629,18 @@
           "counts": {
             "cancelled": 0,
             "missing_stats": 0,
-            "pending": 3,
+            "pending": 2,
             "tie": 1,
             "unavailable": 0
           },
           "coverage": null,
           "descriptive_trend": [
             {
-              "error": 0.20458194247879766,
-              "games": 12,
+              "error": 0.1936955891218014,
+              "games": 13,
               "partial": true,
               "period": "2026 week 15",
-              "samples": 12
+              "samples": 13
             },
             {
               "error": 0.1908182541500714,
@@ -127546,23 +127650,23 @@
               "samples": 15
             }
           ],
-          "error": 0.2091619186203516,
+          "error": 0.20802049229392577,
           "family": "winners",
-          "games": 127,
+          "games": 128,
           "health": {
             "minimum": 100,
             "reason": "First window is complete; waiting for a second non-overlapping window.",
-            "samples": 127,
+            "samples": 128,
             "status": "sample_building",
             "unit": "games",
             "windows": [
               {
                 "baseline_error": 0.25,
                 "end": "2026-12-20",
-                "model_error": 0.19886882849207296,
-                "relative_error": -0.20452468603170815,
+                "model_error": 0.19738687530559926,
+                "relative_error": -0.21045249877760297,
                 "samples": 100,
-                "start": "2026-11-02"
+                "start": "2026-11-05"
               }
             ]
           },
@@ -127574,12 +127678,12 @@
             2026,
             15
           ],
-          "log_loss": 0.6047772111657892,
-          "paired_error": 0.2091619186203516,
+          "log_loss": 0.6023115411995869,
+          "paired_error": 0.20802049229392577,
           "range_samples": 0,
           "range_width": null,
-          "rmse": 0.4573422335848195,
-          "samples": 127,
+          "rmse": 0.45609263564973923,
+          "samples": 128,
           "target": "winner:v5_boosted",
           "trend": [
             {
@@ -128597,6 +128701,14 @@
               "loss": 0.20916191862035158,
               "n": 127,
               "prediction": 0.5501825238508539
+            },
+            {
+              "actual": 0,
+              "date": "2026-12-20",
+              "label": "DEN @ LV",
+              "loss": 0.20802049229392575,
+              "n": 128,
+              "prediction": 0.25111620584471733
             }
           ],
           "version": "ac161c2fa5d3",
@@ -128605,10 +128717,10 @@
           ]
         },
         {
-          "accuracy": 0.6929133858267716,
+          "accuracy": 0.6953125,
           "baseline_error": 0.25,
-          "baseline_samples": 127,
-          "bias": 0.0037528309893279208,
+          "baseline_samples": 128,
+          "bias": 0.0012999982647720796,
           "calibration": [
             {
               "bin": "10\u201320%",
@@ -128628,11 +128740,11 @@
             },
             {
               "bin": "30\u201340%",
-              "lower": 0.1627855436366286,
-              "observed": 0.3333333333333333,
-              "predicted": 0.3498736757261509,
-              "samples": 18,
-              "upper": 0.5625093065574964
+              "lower": 0.15364171004428598,
+              "observed": 0.3157894736842105,
+              "predicted": 0.3477861010960282,
+              "samples": 19,
+              "upper": 0.5398998982493537
             },
             {
               "bin": "40\u201350%",
@@ -128678,29 +128790,29 @@
           "counts": {
             "cancelled": 0,
             "missing_stats": 0,
-            "pending": 3,
+            "pending": 2,
             "tie": 1,
             "unavailable": 0
           },
           "coverage": null,
           "descriptive_trend": [],
-          "error": 0.2041960523742622,
+          "error": 0.20335256832294518,
           "family": "winners",
-          "games": 127,
+          "games": 128,
           "health": {
             "minimum": 100,
             "reason": "First window is complete; waiting for a second non-overlapping window.",
-            "samples": 127,
+            "samples": 128,
             "status": "sample_building",
             "unit": "games",
             "windows": [
               {
                 "baseline_error": 0.25,
                 "end": "2026-12-20",
-                "model_error": 0.19544053098776726,
-                "relative_error": -0.21823787604893097,
+                "model_error": 0.19394664263341135,
+                "relative_error": -0.22421342946635459,
                 "samples": 100,
-                "start": "2026-11-02"
+                "start": "2026-11-05"
               }
             ]
           },
@@ -128712,12 +128824,12 @@
             2026,
             15
           ],
-          "log_loss": 0.5942103173517492,
-          "paired_error": 0.2041960523742622,
+          "log_loss": 0.5924693595939378,
+          "paired_error": 0.20335256832294518,
           "range_samples": 0,
           "range_width": null,
-          "rmse": 0.45188057313217417,
-          "samples": 127,
+          "rmse": 0.45094630314810785,
+          "samples": 128,
           "target": "winner:v5_qb_plus",
           "trend": [
             {
@@ -129735,6 +129847,14 @@
               "loss": 0.20419605237426222,
               "n": 127,
               "prediction": 0.6573201263342913
+            },
+            {
+              "actual": 0,
+              "date": "2026-12-20",
+              "label": "DEN @ LV",
+              "loss": 0.2033525683229452,
+              "n": 128,
+              "prediction": 0.31020975775381976
             }
           ],
           "version": "all",
@@ -129743,10 +129863,10 @@
           ]
         },
         {
-          "accuracy": 0.6929133858267716,
+          "accuracy": 0.6953125,
           "baseline_error": 0.25,
-          "baseline_samples": 127,
-          "bias": 0.0037528309893279208,
+          "baseline_samples": 128,
+          "bias": 0.0012999982647720796,
           "calibration": [
             {
               "bin": "10\u201320%",
@@ -129766,11 +129886,11 @@
             },
             {
               "bin": "30\u201340%",
-              "lower": 0.1627855436366286,
-              "observed": 0.3333333333333333,
-              "predicted": 0.3498736757261509,
-              "samples": 18,
-              "upper": 0.5625093065574964
+              "lower": 0.15364171004428598,
+              "observed": 0.3157894736842105,
+              "predicted": 0.3477861010960282,
+              "samples": 19,
+              "upper": 0.5398998982493537
             },
             {
               "bin": "40\u201350%",
@@ -129817,46 +129937,46 @@
             "comparisons": [
               {
                 "model": {
-                  "accuracy": 0.6929133858267716,
-                  "brier": 0.2041960523742622,
-                  "games": 127,
-                  "log_loss": 0.5942103173517492
+                  "accuracy": 0.6953125,
+                  "brier": 0.20335256832294518,
+                  "games": 128,
+                  "log_loss": 0.5924693595939378
                 },
                 "reference": {
-                  "accuracy": 0.6850393700787402,
-                  "brier": 0.20785379503509394,
-                  "games": 127,
-                  "log_loss": 0.6027073512363703
+                  "accuracy": 0.6875,
+                  "brier": 0.20726229165788657,
+                  "games": 128,
+                  "log_loss": 0.6015283137584317
                 },
                 "target": "winner:v4_a"
               },
               {
                 "model": {
-                  "accuracy": 0.6929133858267716,
-                  "brier": 0.2041960523742622,
-                  "games": 127,
-                  "log_loss": 0.5942103173517492
+                  "accuracy": 0.6953125,
+                  "brier": 0.20335256832294518,
+                  "games": 128,
+                  "log_loss": 0.5924693595939378
                 },
                 "reference": {
-                  "accuracy": 0.7086614173228346,
-                  "brier": 0.20415645533443744,
-                  "games": 127,
-                  "log_loss": 0.5943347470115862
+                  "accuracy": 0.7109375,
+                  "brier": 0.20322715778008296,
+                  "games": 128,
+                  "log_loss": 0.5923881613853952
                 },
                 "target": "winner:v4_qb_plus"
               },
               {
                 "model": {
-                  "accuracy": 0.6929133858267716,
-                  "brier": 0.2041960523742622,
-                  "games": 127,
-                  "log_loss": 0.5942103173517492
+                  "accuracy": 0.6953125,
+                  "brier": 0.20335256832294518,
+                  "games": 128,
+                  "log_loss": 0.5924693595939378
                 },
                 "reference": {
-                  "accuracy": 0.6692913385826772,
-                  "brier": 0.2091619186203516,
-                  "games": 127,
-                  "log_loss": 0.6047772111657892
+                  "accuracy": 0.671875,
+                  "brier": 0.20802049229392577,
+                  "games": 128,
+                  "log_loss": 0.6023115411995869
                 },
                 "target": "winner:v5_boosted"
               }
@@ -129887,18 +130007,18 @@
           "counts": {
             "cancelled": 0,
             "missing_stats": 0,
-            "pending": 3,
+            "pending": 2,
             "tie": 1,
             "unavailable": 0
           },
           "coverage": null,
           "descriptive_trend": [
             {
-              "error": 0.19451757988837193,
-              "games": 12,
+              "error": 0.18695700403585744,
+              "games": 13,
               "partial": true,
               "period": "2026 week 15",
-              "samples": 12
+              "samples": 13
             },
             {
               "error": 0.19627300819836394,
@@ -129908,23 +130028,23 @@
               "samples": 15
             }
           ],
-          "error": 0.2041960523742622,
+          "error": 0.20335256832294518,
           "family": "winners",
-          "games": 127,
+          "games": 128,
           "health": {
             "minimum": 100,
             "reason": "First window is complete; waiting for a second non-overlapping window.",
-            "samples": 127,
+            "samples": 128,
             "status": "sample_building",
             "unit": "games",
             "windows": [
               {
                 "baseline_error": 0.25,
                 "end": "2026-12-20",
-                "model_error": 0.19544053098776726,
-                "relative_error": -0.21823787604893097,
+                "model_error": 0.19394664263341135,
+                "relative_error": -0.22421342946635459,
                 "samples": 100,
-                "start": "2026-11-02"
+                "start": "2026-11-05"
               }
             ]
           },
@@ -129936,12 +130056,12 @@
             2026,
             15
           ],
-          "log_loss": 0.5942103173517492,
-          "paired_error": 0.2041960523742622,
+          "log_loss": 0.5924693595939378,
+          "paired_error": 0.20335256832294518,
           "range_samples": 0,
           "range_width": null,
-          "rmse": 0.45188057313217417,
-          "samples": 127,
+          "rmse": 0.45094630314810785,
+          "samples": 128,
           "target": "winner:v5_qb_plus",
           "trend": [
             {
@@ -130959,6 +131079,14 @@
               "loss": 0.20419605237426222,
               "n": 127,
               "prediction": 0.6573201263342913
+            },
+            {
+              "actual": 0,
+              "date": "2026-12-20",
+              "label": "DEN @ LV",
+              "loss": 0.2033525683229452,
+              "n": 128,
+              "prediction": 0.31020975775381976
             }
           ],
           "version": "ac161c2fa5d3",
@@ -485134,7 +485262,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0033881",
           "target": "any_td",
           "team": "DEN",
@@ -485166,7 +485294,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0034348",
           "target": "any_td",
           "team": "DEN",
@@ -485198,7 +485326,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0034365",
           "target": "any_td",
           "team": "LV",
@@ -485230,7 +485358,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0035406",
           "target": "any_td",
           "team": "DEN",
@@ -485262,7 +485390,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0036422",
           "target": "any_td",
           "team": "DEN",
@@ -485294,7 +485422,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0036613",
           "target": "any_td",
           "team": "DEN",
@@ -485326,7 +485454,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0037085",
           "target": "any_td",
           "team": "DEN",
@@ -485358,7 +485486,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0037093",
           "target": "any_td",
           "team": "LV",
@@ -485390,7 +485518,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0037291",
           "target": "any_td",
           "team": "LV",
@@ -485422,7 +485550,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0037487",
           "target": "any_td",
           "team": "LV",
@@ -485454,7 +485582,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0038563",
           "target": "any_td",
           "team": "LV",
@@ -485486,7 +485614,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0038783",
           "target": "any_td",
           "team": "DEN",
@@ -485518,7 +485646,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0038976",
           "target": "any_td",
           "team": "DEN",
@@ -485550,7 +485678,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0039066",
           "target": "any_td",
           "team": "LV",
@@ -485582,7 +485710,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0039338",
           "target": "any_td",
           "team": "LV",
@@ -485614,7 +485742,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0039407",
           "target": "any_td",
           "team": "LV",
@@ -485646,7 +485774,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0039703",
           "target": "any_td",
           "team": "DEN",
@@ -485678,7 +485806,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0039732",
           "target": "any_td",
           "team": "DEN",
@@ -485710,7 +485838,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0039868",
           "target": "any_td",
           "team": "DEN",
@@ -485742,7 +485870,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0040122",
           "target": "any_td",
           "team": "LV",
@@ -485774,7 +485902,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0040134",
           "target": "any_td",
           "team": "DEN",
@@ -485806,7 +485934,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0040488",
           "target": "any_td",
           "team": "LV",
@@ -485838,7 +485966,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0040729",
           "target": "any_td",
           "team": "LV",
@@ -485870,7 +485998,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0040730",
           "target": "any_td",
           "team": "DEN",
@@ -485902,7 +486030,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0040878",
           "target": "any_td",
           "team": "LV",
@@ -485934,7 +486062,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0040894",
           "target": "any_td",
           "team": "LV",
@@ -485998,7 +486126,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0041496",
           "target": "any_td",
           "team": "DEN",
@@ -486030,7 +486158,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0041562",
           "target": "any_td",
           "team": "LV",
@@ -486038,22 +486166,22 @@
           "week": 15
         },
         {
-          "actual": null,
+          "actual": -1,
           "away_team": "DEN",
           "baseline": -9.3,
-          "baseline_loss": null,
+          "baseline_loss": 8.3,
           "date": "2026-12-20",
           "eligibility": "verified",
           "eligibility_reason": "Pregame evidence and model cutoffs verified",
-          "error": null,
+          "error": 0.8,
           "family": "scoring",
           "game_id": "2026_15_DEN_LV",
           "generated_at": "2026-12-15T10:52:35.175973+00:00",
           "home_team": "LV",
-          "inside_range": null,
+          "inside_range": true,
           "kickoff": "2026-12-20T21:25:00+00:00",
           "label": "LV margin",
-          "loss": null,
+          "loss": 0.8,
           "prediction": -1.8,
           "range": [
             -18.6,
@@ -486062,7 +486190,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "graded",
           "subject": "game",
           "target": "margin",
           "version": "65e9c30b1c130f8d",
@@ -486093,7 +486221,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0039732",
           "target": "pass_td",
           "team": "DEN",
@@ -486125,7 +486253,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0041562",
           "target": "pass_td",
           "team": "LV",
@@ -486160,7 +486288,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0039732",
           "target": "passing",
           "team": "DEN",
@@ -486195,7 +486323,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0041562",
           "target": "passing",
           "team": "LV",
@@ -486230,7 +486358,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0033881",
           "target": "receiving",
           "team": "DEN",
@@ -486265,7 +486393,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0034348",
           "target": "receiving",
           "team": "DEN",
@@ -486300,7 +486428,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0034365",
           "target": "receiving",
           "team": "LV",
@@ -486335,7 +486463,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0035406",
           "target": "receiving",
           "team": "DEN",
@@ -486370,7 +486498,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0036422",
           "target": "receiving",
           "team": "DEN",
@@ -486405,7 +486533,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0036613",
           "target": "receiving",
           "team": "DEN",
@@ -486440,7 +486568,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0037085",
           "target": "receiving",
           "team": "DEN",
@@ -486475,7 +486603,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0037093",
           "target": "receiving",
           "team": "LV",
@@ -486510,7 +486638,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0037291",
           "target": "receiving",
           "team": "LV",
@@ -486545,7 +486673,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0037487",
           "target": "receiving",
           "team": "LV",
@@ -486580,7 +486708,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0038563",
           "target": "receiving",
           "team": "LV",
@@ -486615,7 +486743,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0038783",
           "target": "receiving",
           "team": "DEN",
@@ -486650,7 +486778,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0038976",
           "target": "receiving",
           "team": "DEN",
@@ -486685,7 +486813,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0039066",
           "target": "receiving",
           "team": "LV",
@@ -486720,7 +486848,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0039338",
           "target": "receiving",
           "team": "LV",
@@ -486755,7 +486883,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0039407",
           "target": "receiving",
           "team": "LV",
@@ -486790,7 +486918,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0039703",
           "target": "receiving",
           "team": "DEN",
@@ -486825,7 +486953,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0039868",
           "target": "receiving",
           "team": "DEN",
@@ -486860,7 +486988,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0040122",
           "target": "receiving",
           "team": "LV",
@@ -486895,7 +487023,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0040134",
           "target": "receiving",
           "team": "DEN",
@@ -486930,7 +487058,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0040488",
           "target": "receiving",
           "team": "LV",
@@ -486965,7 +487093,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0040729",
           "target": "receiving",
           "team": "LV",
@@ -487000,7 +487128,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0040730",
           "target": "receiving",
           "team": "DEN",
@@ -487035,7 +487163,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0040878",
           "target": "receiving",
           "team": "LV",
@@ -487070,7 +487198,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0040894",
           "target": "receiving",
           "team": "LV",
@@ -487137,7 +487265,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0041496",
           "target": "receiving",
           "team": "DEN",
@@ -487172,7 +487300,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0033881",
           "target": "receptions",
           "team": "DEN",
@@ -487207,7 +487335,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0034348",
           "target": "receptions",
           "team": "DEN",
@@ -487242,7 +487370,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0034365",
           "target": "receptions",
           "team": "LV",
@@ -487277,7 +487405,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0035406",
           "target": "receptions",
           "team": "DEN",
@@ -487312,7 +487440,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0036422",
           "target": "receptions",
           "team": "DEN",
@@ -487347,7 +487475,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0036613",
           "target": "receptions",
           "team": "DEN",
@@ -487382,7 +487510,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0037085",
           "target": "receptions",
           "team": "DEN",
@@ -487417,7 +487545,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0037093",
           "target": "receptions",
           "team": "LV",
@@ -487452,7 +487580,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0037291",
           "target": "receptions",
           "team": "LV",
@@ -487487,7 +487615,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0037487",
           "target": "receptions",
           "team": "LV",
@@ -487522,7 +487650,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0038563",
           "target": "receptions",
           "team": "LV",
@@ -487557,7 +487685,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0038783",
           "target": "receptions",
           "team": "DEN",
@@ -487592,7 +487720,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0038976",
           "target": "receptions",
           "team": "DEN",
@@ -487627,7 +487755,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0039066",
           "target": "receptions",
           "team": "LV",
@@ -487662,7 +487790,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0039338",
           "target": "receptions",
           "team": "LV",
@@ -487697,7 +487825,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0039407",
           "target": "receptions",
           "team": "LV",
@@ -487732,7 +487860,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0039703",
           "target": "receptions",
           "team": "DEN",
@@ -487767,7 +487895,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0039868",
           "target": "receptions",
           "team": "DEN",
@@ -487802,7 +487930,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0040122",
           "target": "receptions",
           "team": "LV",
@@ -487837,7 +487965,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0040134",
           "target": "receptions",
           "team": "DEN",
@@ -487872,7 +488000,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0040488",
           "target": "receptions",
           "team": "LV",
@@ -487907,7 +488035,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0040729",
           "target": "receptions",
           "team": "LV",
@@ -487942,7 +488070,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0040730",
           "target": "receptions",
           "team": "DEN",
@@ -487977,7 +488105,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0040878",
           "target": "receptions",
           "team": "LV",
@@ -488012,7 +488140,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0040894",
           "target": "receptions",
           "team": "LV",
@@ -488047,7 +488175,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0041496",
           "target": "receptions",
           "team": "DEN",
@@ -488082,7 +488210,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0037085",
           "target": "rushing",
           "team": "DEN",
@@ -488117,7 +488245,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0039407",
           "target": "rushing",
           "team": "LV",
@@ -488152,7 +488280,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0039703",
           "target": "rushing",
           "team": "DEN",
@@ -488187,7 +488315,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0040122",
           "target": "rushing",
           "team": "LV",
@@ -488222,7 +488350,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0040730",
           "target": "rushing",
           "team": "DEN",
@@ -488257,7 +488385,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0040878",
           "target": "rushing",
           "team": "LV",
@@ -488292,7 +488420,7 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0041496",
           "target": "rushing",
           "team": "DEN",
@@ -488300,22 +488428,22 @@
           "week": 15
         },
         {
-          "actual": null,
+          "actual": 31,
           "away_team": "DEN",
           "baseline": 28.5,
-          "baseline_loss": null,
+          "baseline_loss": 2.5,
           "date": "2026-12-20",
           "eligibility": "verified",
           "eligibility_reason": "Pregame evidence and model cutoffs verified",
-          "error": null,
+          "error": 6.899999999999999,
           "family": "scoring",
           "game_id": "2026_15_DEN_LV",
           "generated_at": "2026-12-15T10:52:35.175973+00:00",
           "home_team": "LV",
-          "inside_range": null,
+          "inside_range": true,
           "kickoff": "2026-12-20T21:25:00+00:00",
           "label": "DEN points",
-          "loss": null,
+          "loss": 6.899999999999999,
           "prediction": 24.1,
           "range": [
             12.0,
@@ -488324,29 +488452,29 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "graded",
           "subject": "away",
           "target": "team_points",
           "version": "65e9c30b1c130f8d",
           "week": 15
         },
         {
-          "actual": null,
+          "actual": 30,
           "away_team": "DEN",
           "baseline": 19.2,
-          "baseline_loss": null,
+          "baseline_loss": 10.8,
           "date": "2026-12-20",
           "eligibility": "verified",
           "eligibility_reason": "Pregame evidence and model cutoffs verified",
-          "error": null,
+          "error": 7.699999999999999,
           "family": "scoring",
           "game_id": "2026_15_DEN_LV",
           "generated_at": "2026-12-15T10:52:35.175973+00:00",
           "home_team": "LV",
-          "inside_range": null,
+          "inside_range": true,
           "kickoff": "2026-12-20T21:25:00+00:00",
           "label": "LV points",
-          "loss": null,
+          "loss": 7.699999999999999,
           "prediction": 22.3,
           "range": [
             10.2,
@@ -488355,29 +488483,29 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "graded",
           "subject": "home",
           "target": "team_points",
           "version": "65e9c30b1c130f8d",
           "week": 15
         },
         {
-          "actual": null,
+          "actual": 61,
           "away_team": "DEN",
           "baseline": 47.7,
-          "baseline_loss": null,
+          "baseline_loss": 13.299999999999997,
           "date": "2026-12-20",
           "eligibility": "verified",
           "eligibility_reason": "Pregame evidence and model cutoffs verified",
-          "error": null,
+          "error": 14.600000000000001,
           "family": "scoring",
           "game_id": "2026_15_DEN_LV",
           "generated_at": "2026-12-15T10:52:35.175973+00:00",
           "home_team": "LV",
-          "inside_range": null,
+          "inside_range": true,
           "kickoff": "2026-12-20T21:25:00+00:00",
           "label": "DEN @ LV total",
-          "loss": null,
+          "loss": 14.600000000000001,
           "prediction": 46.4,
           "range": [
             27.7,
@@ -488386,37 +488514,37 @@
           "saved_at": "2026-12-15T10:52:41.640106+00:00",
           "season": 2026,
           "snapshot_id": "4e72486d5bb2942f7148f580baf082bba6d77d4f25474c8c06f7ed3e85251bf1",
-          "status": "pending",
+          "status": "graded",
           "subject": "game",
           "target": "total",
           "version": "65e9c30b1c130f8d",
           "week": 15
         },
         {
-          "actual": null,
-          "away_score": null,
+          "actual": 0,
+          "away_score": 31,
           "away_team": "DEN",
           "baseline": 0.5,
-          "baseline_loss": null,
-          "brier": null,
+          "baseline_loss": 0.25,
+          "brier": 0.1321413627525498,
           "date": "2026-12-20",
           "eligibility": "verified",
           "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
-          "error": null,
+          "error": -0.3635125345191687,
           "family": "winners",
           "game_date": "2026-12-20",
           "game_id": "2026_15_DEN_LV",
-          "grade": "pending",
-          "home_score": null,
+          "grade": "correct",
+          "home_score": 30,
           "home_team": "LV",
           "inside_range": null,
           "kickoff": "2026-12-20T21:25:00+00:00",
           "label": "DEN @ LV",
-          "log_loss": null,
-          "loss": null,
+          "log_loss": 0.4517905540602309,
+          "loss": 0.1321413627525498,
           "model": "v4_a",
           "model_version": "ac161c2fa5d3",
-          "outcome": null,
+          "outcome": 0,
           "pick": "DEN",
           "prediction": 0.3635125345191687,
           "probability": 0.3635125345191687,
@@ -488428,7 +488556,7 @@
           "saved_at": "2026-12-15T10:52:08.798700+00:00",
           "season": 2026,
           "snapshot_id": "6434821c9a40812bf8d06703c39ef78b07e8062bd8ce194fc04f794e36abe337",
-          "status": "pending",
+          "status": "graded",
           "subject": "game",
           "target": "winner:v4_a",
           "training_cutoff": "2026 W5",
@@ -488436,30 +488564,30 @@
           "week": 15
         },
         {
-          "actual": null,
-          "away_score": null,
+          "actual": 0,
+          "away_score": 31,
           "away_team": "DEN",
           "baseline": 0.5,
-          "baseline_loss": null,
-          "brier": null,
+          "baseline_loss": 0.25,
+          "brier": 0.08520636837706762,
           "date": "2026-12-20",
           "eligibility": "verified",
           "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
-          "error": null,
+          "error": -0.29190129903285394,
           "family": "winners",
           "game_date": "2026-12-20",
           "game_id": "2026_15_DEN_LV",
-          "grade": "pending",
-          "home_score": null,
+          "grade": "correct",
+          "home_score": 30,
           "home_team": "LV",
           "inside_range": null,
           "kickoff": "2026-12-20T21:25:00+00:00",
           "label": "DEN @ LV",
-          "log_loss": null,
-          "loss": null,
+          "log_loss": 0.34517178685914335,
+          "loss": 0.08520636837706762,
           "model": "v4_qb_plus",
           "model_version": "ac161c2fa5d3",
-          "outcome": null,
+          "outcome": 0,
           "pick": "DEN",
           "prediction": 0.29190129903285394,
           "probability": 0.29190129903285394,
@@ -488471,7 +488599,7 @@
           "saved_at": "2026-12-15T10:52:08.798700+00:00",
           "season": 2026,
           "snapshot_id": "6434821c9a40812bf8d06703c39ef78b07e8062bd8ce194fc04f794e36abe337",
-          "status": "pending",
+          "status": "graded",
           "subject": "game",
           "target": "winner:v4_qb_plus",
           "training_cutoff": "2026 W5",
@@ -488479,30 +488607,30 @@
           "week": 15
         },
         {
-          "actual": null,
-          "away_score": null,
+          "actual": 0,
+          "away_score": 31,
           "away_team": "DEN",
           "baseline": 0.5,
-          "baseline_loss": null,
-          "brier": null,
+          "baseline_loss": 0.25,
+          "brier": 0.06305934883784645,
           "date": "2026-12-20",
           "eligibility": "verified",
           "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
-          "error": null,
+          "error": -0.25111620584471733,
           "family": "winners",
           "game_date": "2026-12-20",
           "game_id": "2026_15_DEN_LV",
-          "grade": "pending",
-          "home_score": null,
+          "grade": "correct",
+          "home_score": 30,
           "home_team": "LV",
           "inside_range": null,
           "kickoff": "2026-12-20T21:25:00+00:00",
           "label": "DEN @ LV",
-          "log_loss": null,
-          "loss": null,
+          "log_loss": 0.2891714554918889,
+          "loss": 0.06305934883784645,
           "model": "v5_boosted",
           "model_version": "ac161c2fa5d3",
-          "outcome": null,
+          "outcome": 0,
           "pick": "DEN",
           "prediction": 0.25111620584471733,
           "probability": 0.25111620584471733,
@@ -488514,7 +488642,7 @@
           "saved_at": "2026-12-15T10:52:08.798700+00:00",
           "season": 2026,
           "snapshot_id": "6434821c9a40812bf8d06703c39ef78b07e8062bd8ce194fc04f794e36abe337",
-          "status": "pending",
+          "status": "graded",
           "subject": "game",
           "target": "winner:v5_boosted",
           "training_cutoff": "2026 W6",
@@ -488522,30 +488650,30 @@
           "week": 15
         },
         {
-          "actual": null,
-          "away_score": null,
+          "actual": 0,
+          "away_score": 31,
           "away_team": "DEN",
           "baseline": 0.5,
-          "baseline_loss": null,
-          "brier": null,
+          "baseline_loss": 0.25,
+          "brier": 0.09623009380568354,
           "date": "2026-12-20",
           "eligibility": "verified",
           "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
-          "error": null,
+          "error": -0.31020975775381976,
           "family": "winners",
           "game_date": "2026-12-20",
           "game_id": "2026_15_DEN_LV",
-          "grade": "pending",
-          "home_score": null,
+          "grade": "correct",
+          "home_score": 30,
           "home_team": "LV",
           "inside_range": null,
           "kickoff": "2026-12-20T21:25:00+00:00",
           "label": "DEN @ LV",
-          "log_loss": null,
-          "loss": null,
+          "log_loss": 0.3713677243518753,
+          "loss": 0.09623009380568354,
           "model": "v5_qb_plus",
           "model_version": "ac161c2fa5d3",
-          "outcome": null,
+          "outcome": 0,
           "pick": "DEN",
           "prediction": 0.31020975775381976,
           "probability": 0.31020975775381976,
@@ -488557,7 +488685,7 @@
           "saved_at": "2026-12-15T10:52:08.798700+00:00",
           "season": 2026,
           "snapshot_id": "6434821c9a40812bf8d06703c39ef78b07e8062bd8ce194fc04f794e36abe337",
-          "status": "pending",
+          "status": "graded",
           "subject": "game",
           "target": "winner:v5_qb_plus",
           "training_cutoff": "2026 W6",
@@ -517874,8 +518002,8 @@
     "windows": 2
   },
   "research_retained": false,
-  "research_updated_at": "2026-12-21T00:30:35.039059+00:00",
+  "research_updated_at": "2026-12-21T00:41:25.080855+00:00",
   "schema_version": 1,
-  "updated_at": "2026-12-21T00:30:35.039059+00:00",
-  "winner_updated_at": "2026-12-21T00:30:11.182784+00:00"
+  "updated_at": "2026-12-21T00:41:25.080855+00:00",
+  "winner_updated_at": "2026-12-21T00:41:24.541594+00:00"
 }

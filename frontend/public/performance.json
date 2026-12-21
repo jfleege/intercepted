@@ -60245,11 +60245,11 @@
           },
           {
             "bin": "40\u201350%",
-            "games": 25,
-            "lower": 0.2666537494700256,
-            "observed": 0.44,
-            "predicted": 0.4604048431985334,
-            "upper": 0.6293298298043557
+            "games": 26,
+            "lower": 0.255441899027294,
+            "observed": 0.4230769230769231,
+            "predicted": 0.46164663875121226,
+            "upper": 0.6105170307888017
           },
           {
             "bin": "50\u201360%",
@@ -60261,11 +60261,11 @@
           },
           {
             "bin": "60\u201370%",
-            "games": 32,
-            "lower": 0.4225972657298823,
-            "observed": 0.59375,
-            "predicted": 0.6432667773891698,
-            "upper": 0.744805975196862
+            "games": 33,
+            "lower": 0.4368314280651038,
+            "observed": 0.6060606060606061,
+            "predicted": 0.6436125482687362,
+            "upper": 0.7531711776849179
           },
           {
             "bin": "70\u201380%",
@@ -64157,15 +64157,15 @@
             "week": 15
           },
           {
-            "away_score": null,
+            "away_score": 13,
             "away_team": "BAL",
             "brier": null,
             "eligibility": "verified",
             "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
             "game_date": "2026-12-20",
             "game_id": "2026_15_BAL_PIT",
-            "grade": "pending",
-            "home_score": null,
+            "grade": "tie",
+            "home_score": 13,
             "home_team": "PIT",
             "kickoff": "2026-12-20T18:00:00+00:00",
             "log_loss": null,
@@ -64181,7 +64181,7 @@
             "saved_at": "2026-12-15T10:52:08.798700+00:00",
             "season": 2026,
             "snapshot_id": "6434821c9a40812bf8d06703c39ef78b07e8062bd8ce194fc04f794e36abe337",
-            "status": "pending",
+            "status": "final",
             "training_cutoff": "2026 W5",
             "week": 15
           },
@@ -64244,21 +64244,21 @@
             "week": 15
           },
           {
-            "away_score": null,
+            "away_score": 23,
             "away_team": "DAL",
-            "brier": null,
+            "brier": 0.11924782486299114,
             "eligibility": "verified",
             "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
             "game_date": "2026-12-20",
             "game_id": "2026_15_DAL_LA",
-            "grade": "pending",
-            "home_score": null,
+            "grade": "correct",
+            "home_score": 30,
             "home_team": "LA",
             "kickoff": "2026-12-20T21:25:00+00:00",
-            "log_loss": null,
+            "log_loss": 0.42361296417902977,
             "model": "v4_a",
             "model_version": "ac161c2fa5d3",
-            "outcome": null,
+            "outcome": 1,
             "pick": "LA",
             "probability": 0.6546772164148575,
             "provenance": {
@@ -64268,7 +64268,7 @@
             "saved_at": "2026-12-15T10:52:08.798700+00:00",
             "season": 2026,
             "snapshot_id": "6434821c9a40812bf8d06703c39ef78b07e8062bd8ce194fc04f794e36abe337",
-            "status": "pending",
+            "status": "final",
             "training_cutoff": "2026 W5",
             "week": 15
           },
@@ -64447,21 +64447,21 @@
             "week": 15
           },
           {
-            "away_score": null,
+            "away_score": 35,
             "away_team": "NYJ",
-            "brier": null,
+            "brier": 0.24274494133747035,
             "eligibility": "verified",
             "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
             "game_date": "2026-12-20",
             "game_id": "2026_15_NYJ_ARI",
-            "grade": "pending",
-            "home_score": null,
+            "grade": "correct",
+            "home_score": 14,
             "home_team": "ARI",
             "kickoff": "2026-12-20T21:05:00+00:00",
-            "log_loss": null,
+            "log_loss": 0.6786360335203387,
             "model": "v4_a",
             "model_version": "ac161c2fa5d3",
-            "outcome": null,
+            "outcome": 0,
             "pick": "NYJ",
             "probability": 0.49269152756818374,
             "provenance": {
@@ -64471,7 +64471,7 @@
             "saved_at": "2026-12-15T10:52:08.798700+00:00",
             "season": 2026,
             "snapshot_id": "6434821c9a40812bf8d06703c39ef78b07e8062bd8ce194fc04f794e36abe337",
-            "status": "pending",
+            "status": "final",
             "training_cutoff": "2026 W5",
             "week": 15
           },
@@ -64506,15 +64506,15 @@
           }
         ],
         "summary": {
-          "accuracy": 0.6546762589928058,
-          "brier": 0.2162584250246588,
+          "accuracy": 0.6595744680851063,
+          "brier": 0.2157582542172201,
           "cancelled": 0,
-          "correct": 91,
-          "games": 139,
+          "correct": 93,
+          "games": 141,
           "incorrect": 48,
-          "log_loss": 0.6205882684643257,
-          "pending": 6,
-          "ties": 0
+          "log_loss": 0.6196029667676641,
+          "pending": 3,
+          "ties": 1
         },
         "trend": [
           {
@@ -66045,6 +66045,28 @@
             "game_number": 139,
             "label": "NO @ TB",
             "log_loss": 0.6205882684643257
+          },
+          {
+            "accuracy": 0.6571428571428571,
+            "brier": 0.21644761442689317,
+            "correct": true,
+            "date": "2026-12-20",
+            "game_brier": 0.24274494133747035,
+            "game_id": "2026_15_NYJ_ARI",
+            "game_number": 140,
+            "label": "NYJ @ ARI",
+            "log_loss": 0.6210028953575829
+          },
+          {
+            "accuracy": 0.6595744680851063,
+            "brier": 0.2157582542172201,
+            "correct": true,
+            "date": "2026-12-20",
+            "game_brier": 0.11924782486299114,
+            "game_id": "2026_15_DAL_LA",
+            "game_number": 141,
+            "label": "DAL @ LA",
+            "log_loss": 0.6196029667676641
           }
         ],
         "weekly": [
@@ -66166,16 +66188,16 @@
             "week": 14
           },
           {
-            "accuracy": 0.6,
-            "brier": 0.19812981008161315,
+            "accuracy": 0.6666666666666666,
+            "brier": 0.1952742389180494,
             "cancelled": 0,
-            "correct": 6,
-            "games": 10,
+            "correct": 8,
+            "games": 12,
             "incorrect": 4,
-            "log_loss": 0.5791657338903387,
-            "pending": 6,
+            "log_loss": 0.5744921947168963,
+            "pending": 3,
             "season": 2026,
-            "ties": 0,
+            "ties": 1,
             "week": 15
           }
         ]
@@ -66200,11 +66222,11 @@
           },
           {
             "bin": "30\u201340%",
-            "games": 19,
-            "lower": 0.19149272376273843,
-            "observed": 0.3684210526315789,
-            "predicted": 0.3568356225904264,
-            "upper": 0.5896084250184328
+            "games": 20,
+            "lower": 0.18118954786794464,
+            "observed": 0.35,
+            "predicted": 0.3557385305768125,
+            "upper": 0.5671494897805354
           },
           {
             "bin": "40\u201350%",
@@ -66224,11 +66246,11 @@
           },
           {
             "bin": "60\u201370%",
-            "games": 25,
-            "lower": 0.334982179531473,
-            "observed": 0.52,
-            "predicted": 0.6523067677465018,
-            "upper": 0.6996899607103998
+            "games": 26,
+            "lower": 0.3545763620443012,
+            "observed": 0.5384615384615384,
+            "predicted": 0.6522601493332516,
+            "upper": 0.712444173047651
           },
           {
             "bin": "70\u201380%",
@@ -70120,15 +70142,15 @@
             "week": 15
           },
           {
-            "away_score": null,
+            "away_score": 13,
             "away_team": "BAL",
             "brier": null,
             "eligibility": "verified",
             "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
             "game_date": "2026-12-20",
             "game_id": "2026_15_BAL_PIT",
-            "grade": "pending",
-            "home_score": null,
+            "grade": "tie",
+            "home_score": 13,
             "home_team": "PIT",
             "kickoff": "2026-12-20T18:00:00+00:00",
             "log_loss": null,
@@ -70144,7 +70166,7 @@
             "saved_at": "2026-12-15T10:52:08.798700+00:00",
             "season": 2026,
             "snapshot_id": "6434821c9a40812bf8d06703c39ef78b07e8062bd8ce194fc04f794e36abe337",
-            "status": "pending",
+            "status": "final",
             "training_cutoff": "2026 W5",
             "week": 15
           },
@@ -70207,21 +70229,21 @@
             "week": 15
           },
           {
-            "away_score": null,
+            "away_score": 23,
             "away_team": "DAL",
-            "brier": null,
+            "brier": 0.12173491604261477,
             "eligibility": "verified",
             "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
             "game_date": "2026-12-20",
             "game_id": "2026_15_DAL_LA",
-            "grade": "pending",
-            "home_score": null,
+            "grade": "correct",
+            "home_score": 30,
             "home_team": "LA",
             "kickoff": "2026-12-20T21:25:00+00:00",
-            "log_loss": null,
+            "log_loss": 0.4291001957346611,
             "model": "v4_qb_plus",
             "model_version": "ac161c2fa5d3",
-            "outcome": null,
+            "outcome": 1,
             "pick": "LA",
             "probability": 0.6510946890019947,
             "provenance": {
@@ -70231,7 +70253,7 @@
             "saved_at": "2026-12-15T10:52:08.798700+00:00",
             "season": 2026,
             "snapshot_id": "6434821c9a40812bf8d06703c39ef78b07e8062bd8ce194fc04f794e36abe337",
-            "status": "pending",
+            "status": "final",
             "training_cutoff": "2026 W5",
             "week": 15
           },
@@ -70410,21 +70432,21 @@
             "week": 15
           },
           {
-            "away_score": null,
+            "away_score": 35,
             "away_team": "NYJ",
-            "brier": null,
+            "brier": 0.1121538454353559,
             "eligibility": "verified",
             "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
             "game_date": "2026-12-20",
             "game_id": "2026_15_NYJ_ARI",
-            "grade": "pending",
-            "home_score": null,
+            "grade": "correct",
+            "home_score": 14,
             "home_team": "ARI",
             "kickoff": "2026-12-20T21:05:00+00:00",
-            "log_loss": null,
+            "log_loss": 0.4078085252437268,
             "model": "v4_qb_plus",
             "model_version": "ac161c2fa5d3",
-            "outcome": null,
+            "outcome": 0,
             "pick": "NYJ",
             "probability": 0.3348937823181492,
             "provenance": {
@@ -70434,7 +70456,7 @@
             "saved_at": "2026-12-15T10:52:08.798700+00:00",
             "season": 2026,
             "snapshot_id": "6434821c9a40812bf8d06703c39ef78b07e8062bd8ce194fc04f794e36abe337",
-            "status": "pending",
+            "status": "final",
             "training_cutoff": "2026 W5",
             "week": 15
           },
@@ -70469,15 +70491,15 @@
           }
         ],
         "summary": {
-          "accuracy": 0.6690647482014388,
-          "brier": 0.21459276660834625,
+          "accuracy": 0.6737588652482269,
+          "brier": 0.21320768312083757,
           "cancelled": 0,
-          "correct": 93,
-          "games": 139,
+          "correct": 95,
+          "games": 141,
           "incorrect": 46,
-          "log_loss": 0.6163178232568496,
-          "pending": 6,
-          "ties": 0
+          "log_loss": 0.6135112493168828,
+          "pending": 3,
+          "ties": 1
         },
         "trend": [
           {
@@ -72008,6 +72030,28 @@
             "game_number": 139,
             "label": "NO @ TB",
             "log_loss": 0.6163178232568496
+          },
+          {
+            "accuracy": 0.6714285714285714,
+            "brier": 0.21386106002853916,
+            "correct": true,
+            "date": "2026-12-20",
+            "game_brier": 0.1121538454353559,
+            "game_id": "2026_15_NYJ_ARI",
+            "game_number": 140,
+            "label": "NYJ @ ARI",
+            "log_loss": 0.6148284711281844
+          },
+          {
+            "accuracy": 0.6737588652482269,
+            "brier": 0.21320768312083757,
+            "correct": true,
+            "date": "2026-12-20",
+            "game_brier": 0.12173491604261477,
+            "game_id": "2026_15_DAL_LA",
+            "game_number": 141,
+            "label": "DAL @ LA",
+            "log_loss": 0.6135112493168828
           }
         ],
         "weekly": [
@@ -72129,16 +72173,16 @@
             "week": 14
           },
           {
-            "accuracy": 0.7,
-            "brier": 0.20667108906284776,
+            "accuracy": 0.75,
+            "brier": 0.19171663767553734,
             "cancelled": 0,
-            "correct": 7,
-            "games": 10,
+            "correct": 9,
+            "games": 12,
             "incorrect": 3,
-            "log_loss": 0.5970084798263604,
-            "pending": 6,
+            "log_loss": 0.5672494599368327,
+            "pending": 3,
             "season": 2026,
-            "ties": 0,
+            "ties": 1,
             "week": 15
           }
         ]
@@ -72163,19 +72207,19 @@
           },
           {
             "bin": "40\u201350%",
-            "games": 25,
-            "lower": 0.334982179531473,
-            "observed": 0.52,
-            "predicted": 0.4478764275284204,
-            "upper": 0.6996899607103998
+            "games": 26,
+            "lower": 0.32060306315002074,
+            "observed": 0.5,
+            "predicted": 0.4477173345644087,
+            "upper": 0.6793969368499793
           },
           {
             "bin": "50\u201360%",
-            "games": 23,
-            "lower": 0.4078517960374599,
-            "observed": 0.6086956521739131,
-            "predicted": 0.5449077391779216,
-            "upper": 0.7784262201761787
+            "games": 24,
+            "lower": 0.42709619037907065,
+            "observed": 0.625,
+            "predicted": 0.545127521872627,
+            "upper": 0.7884086656636855
           },
           {
             "bin": "60\u201370%",
@@ -75655,15 +75699,15 @@
             "week": 15
           },
           {
-            "away_score": null,
+            "away_score": 13,
             "away_team": "BAL",
             "brier": null,
             "eligibility": "verified",
             "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
             "game_date": "2026-12-20",
             "game_id": "2026_15_BAL_PIT",
-            "grade": "pending",
-            "home_score": null,
+            "grade": "tie",
+            "home_score": 13,
             "home_team": "PIT",
             "kickoff": "2026-12-20T18:00:00+00:00",
             "log_loss": null,
@@ -75679,7 +75723,7 @@
             "saved_at": "2026-12-15T10:52:08.798700+00:00",
             "season": 2026,
             "snapshot_id": "6434821c9a40812bf8d06703c39ef78b07e8062bd8ce194fc04f794e36abe337",
-            "status": "pending",
+            "status": "final",
             "training_cutoff": "2026 W6",
             "week": 15
           },
@@ -75742,21 +75786,21 @@
             "week": 15
           },
           {
-            "away_score": null,
+            "away_score": 23,
             "away_team": "DAL",
-            "brier": null,
+            "brier": 0.20233576184918764,
             "eligibility": "verified",
             "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
             "game_date": "2026-12-20",
             "game_id": "2026_15_DAL_LA",
-            "grade": "pending",
-            "home_score": null,
+            "grade": "correct",
+            "home_score": 30,
             "home_team": "LA",
             "kickoff": "2026-12-20T21:25:00+00:00",
-            "log_loss": null,
+            "log_loss": 0.5975051942624767,
             "model": "v5_boosted",
             "model_version": "ac161c2fa5d3",
-            "outcome": null,
+            "outcome": 1,
             "pick": "LA",
             "probability": 0.5501825238508539,
             "provenance": {
@@ -75766,7 +75810,7 @@
             "saved_at": "2026-12-15T10:52:08.798700+00:00",
             "season": 2026,
             "snapshot_id": "6434821c9a40812bf8d06703c39ef78b07e8062bd8ce194fc04f794e36abe337",
-            "status": "pending",
+            "status": "final",
             "training_cutoff": "2026 W6",
             "week": 15
           },
@@ -75945,21 +75989,21 @@
             "week": 15
           },
           {
-            "away_score": null,
+            "away_score": 35,
             "away_team": "NYJ",
-            "brier": null,
+            "brier": 0.19690519688669456,
             "eligibility": "verified",
             "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
             "game_date": "2026-12-20",
             "game_id": "2026_15_NYJ_ARI",
-            "grade": "pending",
-            "home_score": null,
+            "grade": "correct",
+            "home_score": 14,
             "home_team": "ARI",
             "kickoff": "2026-12-20T21:05:00+00:00",
-            "log_loss": null,
+            "log_loss": 0.5865194869467486,
             "model": "v5_boosted",
             "model_version": "ac161c2fa5d3",
-            "outcome": null,
+            "outcome": 0,
             "pick": "NYJ",
             "probability": 0.4437400104641169,
             "provenance": {
@@ -75969,7 +76013,7 @@
             "saved_at": "2026-12-15T10:52:08.798700+00:00",
             "season": 2026,
             "snapshot_id": "6434821c9a40812bf8d06703c39ef78b07e8062bd8ce194fc04f794e36abe337",
-            "status": "pending",
+            "status": "final",
             "training_cutoff": "2026 W6",
             "week": 15
           },
@@ -76004,15 +76048,15 @@
           }
         ],
         "summary": {
-          "accuracy": 0.664,
-          "brier": 0.20931458164839017,
+          "accuracy": 0.6692913385826772,
+          "brier": 0.20916191862035163,
           "cancelled": 0,
-          "correct": 83,
-          "games": 125,
+          "correct": 85,
+          "games": 127,
           "incorrect": 42,
-          "log_loss": 0.604981449094768,
-          "pending": 6,
-          "ties": 0
+          "log_loss": 0.6047772111657893,
+          "pending": 3,
+          "ties": 1
         },
         "trend": [
           {
@@ -77389,6 +77433,28 @@
             "game_number": 125,
             "label": "NO @ TB",
             "log_loss": 0.604981449094768
+          },
+          {
+            "accuracy": 0.6666666666666666,
+            "brier": 0.2092160944677418,
+            "correct": true,
+            "date": "2026-12-20",
+            "game_brier": 0.19690519688669456,
+            "game_id": "2026_15_NYJ_ARI",
+            "game_number": 126,
+            "label": "NYJ @ ARI",
+            "log_loss": 0.6048349255856568
+          },
+          {
+            "accuracy": 0.6692913385826772,
+            "brier": 0.20916191862035163,
+            "correct": true,
+            "date": "2026-12-20",
+            "game_brier": 0.20233576184918764,
+            "game_id": "2026_15_DAL_LA",
+            "game_number": 127,
+            "label": "DAL @ LA",
+            "log_loss": 0.6047772111657893
           }
         ],
         "weekly": [
@@ -77497,16 +77563,16 @@
             "week": 14
           },
           {
-            "accuracy": 0.7,
-            "brier": 0.20557423510096898,
+            "accuracy": 0.75,
+            "brier": 0.20458194247879766,
             "cancelled": 0,
-            "correct": 7,
-            "games": 10,
+            "correct": 9,
+            "games": 12,
             "incorrect": 3,
-            "log_loss": 0.5971319726920714,
-            "pending": 6,
+            "log_loss": 0.596278700677495,
+            "pending": 3,
             "season": 2026,
-            "ties": 0,
+            "ties": 1,
             "week": 15
           }
         ]
@@ -77531,11 +77597,11 @@
           },
           {
             "bin": "30\u201340%",
-            "games": 17,
-            "lower": 0.17309486143904904,
-            "observed": 0.35294117647058826,
-            "predicted": 0.34998765054370296,
-            "upper": 0.5870003327878818
+            "games": 18,
+            "lower": 0.1627855436366286,
+            "observed": 0.3333333333333333,
+            "predicted": 0.3498736757261509,
+            "upper": 0.5625093065574964
           },
           {
             "bin": "40\u201350%",
@@ -77555,11 +77621,11 @@
           },
           {
             "bin": "60\u201370%",
-            "games": 25,
-            "lower": 0.30031003928960015,
-            "observed": 0.48,
-            "predicted": 0.6471276237200003,
-            "upper": 0.6650178204685269
+            "games": 26,
+            "lower": 0.32060306315002074,
+            "observed": 0.5,
+            "predicted": 0.6475196430513193,
+            "upper": 0.6793969368499793
           },
           {
             "bin": "70\u201380%",
@@ -81031,15 +81097,15 @@
             "week": 15
           },
           {
-            "away_score": null,
+            "away_score": 13,
             "away_team": "BAL",
             "brier": null,
             "eligibility": "verified",
             "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
             "game_date": "2026-12-20",
             "game_id": "2026_15_BAL_PIT",
-            "grade": "pending",
-            "home_score": null,
+            "grade": "tie",
+            "home_score": 13,
             "home_team": "PIT",
             "kickoff": "2026-12-20T18:00:00+00:00",
             "log_loss": null,
@@ -81055,7 +81121,7 @@
             "saved_at": "2026-12-15T10:52:08.798700+00:00",
             "season": 2026,
             "snapshot_id": "6434821c9a40812bf8d06703c39ef78b07e8062bd8ce194fc04f794e36abe337",
-            "status": "pending",
+            "status": "final",
             "training_cutoff": "2026 W6",
             "week": 15
           },
@@ -81118,21 +81184,21 @@
             "week": 15
           },
           {
-            "away_score": null,
+            "away_score": 23,
             "away_team": "DAL",
-            "brier": null,
+            "brier": 0.1174294958155461,
             "eligibility": "verified",
             "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
             "game_date": "2026-12-20",
             "game_id": "2026_15_DAL_LA",
-            "grade": "pending",
-            "home_score": null,
+            "grade": "correct",
+            "home_score": 30,
             "home_team": "LA",
             "kickoff": "2026-12-20T21:25:00+00:00",
-            "log_loss": null,
+            "log_loss": 0.41958412447304116,
             "model": "v5_qb_plus",
             "model_version": "ac161c2fa5d3",
-            "outcome": null,
+            "outcome": 1,
             "pick": "LA",
             "probability": 0.6573201263342913,
             "provenance": {
@@ -81142,7 +81208,7 @@
             "saved_at": "2026-12-15T10:52:08.798700+00:00",
             "season": 2026,
             "snapshot_id": "6434821c9a40812bf8d06703c39ef78b07e8062bd8ce194fc04f794e36abe337",
-            "status": "pending",
+            "status": "final",
             "training_cutoff": "2026 W6",
             "week": 15
           },
@@ -81321,21 +81387,21 @@
             "week": 15
           },
           {
-            "away_score": null,
+            "away_score": 35,
             "away_team": "NYJ",
-            "brier": null,
+            "brier": 0.12105953234684629,
             "eligibility": "verified",
             "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
             "game_date": "2026-12-20",
             "game_id": "2026_15_NYJ_ARI",
-            "grade": "pending",
-            "home_score": null,
+            "grade": "correct",
+            "home_score": 14,
             "home_team": "ARI",
             "kickoff": "2026-12-20T21:05:00+00:00",
-            "log_loss": null,
+            "log_loss": 0.4276127215930343,
             "model": "v5_qb_plus",
             "model_version": "ac161c2fa5d3",
-            "outcome": null,
+            "outcome": 0,
             "pick": "NYJ",
             "probability": 0.34793610382776646,
             "provenance": {
@@ -81345,7 +81411,7 @@
             "saved_at": "2026-12-15T10:52:08.798700+00:00",
             "season": 2026,
             "snapshot_id": "6434821c9a40812bf8d06703c39ef78b07e8062bd8ce194fc04f794e36abe337",
-            "status": "pending",
+            "status": "final",
             "training_cutoff": "2026 W6",
             "week": 15
           },
@@ -81380,15 +81446,15 @@
           }
         ],
         "summary": {
-          "accuracy": 0.688,
-          "brier": 0.20555527698695128,
+          "accuracy": 0.6929133858267716,
+          "brier": 0.2041960523742622,
           "cancelled": 0,
-          "correct": 86,
-          "games": 125,
+          "correct": 88,
+          "games": 127,
           "incorrect": 39,
-          "log_loss": 0.5969401076608486,
-          "pending": 6,
-          "ties": 0
+          "log_loss": 0.5942103173517493,
+          "pending": 3,
+          "ties": 1
         },
         "trend": [
           {
@@ -82765,6 +82831,28 @@
             "game_number": 125,
             "label": "NO @ TB",
             "log_loss": 0.5969401076608486
+          },
+          {
+            "accuracy": 0.6904761904761905,
+            "brier": 0.2048846758390139,
+            "correct": true,
+            "date": "2026-12-20",
+            "game_brier": 0.12105953234684629,
+            "game_id": "2026_15_NYJ_ARI",
+            "game_number": 126,
+            "label": "NYJ @ ARI",
+            "log_loss": 0.5955962395174533
+          },
+          {
+            "accuracy": 0.6929133858267716,
+            "brier": 0.2041960523742622,
+            "correct": true,
+            "date": "2026-12-20",
+            "game_brier": 0.1174294958155461,
+            "game_id": "2026_15_DAL_LA",
+            "game_number": 127,
+            "label": "DAL @ LA",
+            "log_loss": 0.5942103173517493
           }
         ],
         "weekly": [
@@ -82873,16 +82961,16 @@
             "week": 14
           },
           {
-            "accuracy": 0.6,
-            "brier": 0.20957219304980707,
+            "accuracy": 0.6666666666666666,
+            "brier": 0.19451757988837193,
             "cancelled": 0,
-            "correct": 6,
-            "games": 10,
+            "correct": 8,
+            "games": 12,
             "incorrect": 4,
-            "log_loss": 0.6022707227770357,
-            "pending": 6,
+            "log_loss": 0.5724920061530362,
+            "pending": 3,
             "season": 2026,
-            "ties": 0,
+            "ties": 1,
             "week": 15
           }
         ]
@@ -82893,5 +82981,5 @@
   "schema_version": 1,
   "snapshot_count": 114,
   "source": "nflverse schedules / repository forecast archive",
-  "updated_at": "2026-12-20T21:29:35.875080+00:00"
+  "updated_at": "2026-12-21T00:30:11.182784+00:00"
 }

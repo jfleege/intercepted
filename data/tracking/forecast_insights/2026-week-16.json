@@ -1,5 +1,132 @@
 {
-  "events": [],
+  "events": [
+    {
+      "after": "Injured Reserve",
+      "before": "unknown",
+      "delta": null,
+      "field": "00-0038440:availability",
+      "game_id": "2026_16_GB_CHI",
+      "id": "c03d5d07363b1d37c2643e5b",
+      "label": "Zavier Scott game status",
+      "matchup": "GB @ CHI",
+      "observed_at": "2026-12-22T20:32:08.671804+00:00",
+      "player_id": "00-0038440",
+      "previous_observed_at": "2026-12-22T19:57:46.651645+00:00",
+      "reasons": [
+        "Source-backed availability/depth evidence changed; no causal adjustment to yardage is assumed."
+      ],
+      "season": 2026,
+      "source": "https://www.espn.com/nfl/injuries",
+      "source_at": "2026-12-22T20:32:08.656017+00:00",
+      "unit": "status",
+      "week": 16
+    },
+    {
+      "after": "unknown",
+      "before": "Questionable",
+      "delta": null,
+      "field": "00-0040238:availability",
+      "game_id": "2026_16_JAX_DAL",
+      "id": "ca24a398438a789ecd6d1aa0",
+      "label": "LeQuint Allen Jr. game status",
+      "matchup": "JAX @ DAL",
+      "observed_at": "2026-12-22T20:32:08.671804+00:00",
+      "player_id": "00-0040238",
+      "previous_observed_at": "2026-12-22T19:57:46.651645+00:00",
+      "reasons": [
+        "Source-backed availability/depth evidence changed; no causal adjustment to yardage is assumed."
+      ],
+      "season": 2026,
+      "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+      "source_at": null,
+      "unit": "status",
+      "week": 16
+    },
+    {
+      "after": "unavailable",
+      "before": "unconfirmed_proxy",
+      "delta": null,
+      "field": "home_qb_status",
+      "game_id": "2026_16_CAR_PIT",
+      "id": "e671fc0b75310aac1b5f8c1b",
+      "label": "PIT QB confirmation",
+      "matchup": "CAR @ PIT",
+      "observed_at": "2026-12-22T20:32:13.832887+00:00",
+      "player_id": null,
+      "previous_observed_at": "2026-12-22T20:32:08.671804+00:00",
+      "reasons": [
+        "Saved value changed; no cause was provided by the source."
+      ],
+      "season": 2026,
+      "source": "https://www.espn.com/nfl/injuries",
+      "source_at": "2026-12-21T20:14Z",
+      "unit": "status",
+      "week": 16
+    },
+    {
+      "after": 0.4531484769904273,
+      "before": 0.4785379294140485,
+      "delta": -0.025389452423621173,
+      "field": "home_win_prob_v4_qb_plus",
+      "game_id": "2026_16_CAR_PIT",
+      "id": "dc5d9f50c24107a8029b43fa",
+      "label": "v4_qb_plus home win",
+      "matchup": "CAR @ PIT",
+      "observed_at": "2026-12-22T20:32:13.832887+00:00",
+      "player_id": null,
+      "previous_observed_at": "2026-12-22T20:32:08.671804+00:00",
+      "reasons": [
+        "Saved value changed; no cause was provided by the source."
+      ],
+      "season": 2026,
+      "source": null,
+      "source_at": "2026-12-22T20:32:13.099388+00:00",
+      "unit": "probability",
+      "week": 16
+    },
+    {
+      "after": 0.49827146126882665,
+      "before": 0.5187722403830368,
+      "delta": -0.020500779114210166,
+      "field": "home_win_prob_v5_boosted",
+      "game_id": "2026_16_CAR_PIT",
+      "id": "88e8625ba6df476ee6575cc4",
+      "label": "v5_boosted home win",
+      "matchup": "CAR @ PIT",
+      "observed_at": "2026-12-22T20:32:13.832887+00:00",
+      "player_id": null,
+      "previous_observed_at": "2026-12-22T20:32:08.671804+00:00",
+      "reasons": [
+        "Saved value changed; no cause was provided by the source."
+      ],
+      "season": 2026,
+      "source": null,
+      "source_at": "2026-12-22T20:32:13.099388+00:00",
+      "unit": "probability",
+      "week": 16
+    },
+    {
+      "after": 0.4401928819678942,
+      "before": 0.49171706094239653,
+      "delta": -0.051524178974502344,
+      "field": "home_win_prob_v5_qb_plus",
+      "game_id": "2026_16_CAR_PIT",
+      "id": "77f1a2b447305a7b058b74c8",
+      "label": "v5_qb_plus home win",
+      "matchup": "CAR @ PIT",
+      "observed_at": "2026-12-22T20:32:13.832887+00:00",
+      "player_id": null,
+      "previous_observed_at": "2026-12-22T20:32:08.671804+00:00",
+      "reasons": [
+        "Saved value changed; no cause was provided by the source."
+      ],
+      "season": 2026,
+      "source": null,
+      "source_at": "2026-12-22T20:32:13.099388+00:00",
+      "unit": "probability",
+      "week": 16
+    }
+  ],
   "games": {
     "2026_16_ARI_NO": {
       "away_team": "ARI",
@@ -7,7 +134,7 @@
       "home_team": "NO",
       "input_fingerprint": "63e866216230af83f9416e7ecf68e2209afd81832b7c9bfa3897eb479f05f727",
       "kickoff": "2026-12-27T18:00:00+00:00",
-      "observed_at": "2026-12-22T19:57:46.651645+00:00",
+      "observed_at": "2026-12-22T20:32:13.832887+00:00",
       "qb_ids": [
         "00-0041561",
         "00-0039376"
@@ -739,7 +866,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0037277:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Teagan Quitoriano game status",
           "player_id": "00-0037277",
           "source": "https://www.espn.com/nfl/injuries",
@@ -755,7 +882,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0037277:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Teagan Quitoriano practice",
           "player_id": "00-0037277",
           "unit": "status",
@@ -1293,7 +1420,7 @@
           "value": "unknown"
         },
         "00-0039577:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Kedon Slovis game status",
           "player_id": "00-0039577",
           "source": "https://www.espn.com/nfl/injuries",
@@ -1301,7 +1428,7 @@
           "value": "Questionable"
         },
         "00-0039577:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Kedon Slovis practice",
           "player_id": "00-0039577",
           "unit": "status",
@@ -1362,7 +1489,7 @@
           "value": "listed_reserve"
         },
         "00-0040743:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Tyler Shough game status",
           "player_id": "00-0040743",
           "source": "https://www.espn.com/nfl/injuries",
@@ -1370,7 +1497,7 @@
           "value": "Out"
         },
         "00-0040743:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Tyler Shough practice",
           "player_id": "00-0040743",
           "unit": "status",
@@ -1400,7 +1527,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0041027:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Jeremiyah Love game status",
           "player_id": "00-0041027",
           "source": "https://www.espn.com/nfl/injuries",
@@ -1416,7 +1543,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0041027:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Jeremiyah Love practice",
           "player_id": "00-0041027",
           "unit": "status",
@@ -1630,7 +1757,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0041099:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Barion Brown game status",
           "player_id": "00-0041099",
           "source": "https://www.espn.com/nfl/injuries",
@@ -1646,7 +1773,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0041099:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Barion Brown practice",
           "player_id": "00-0041099",
           "unit": "status",
@@ -1827,25 +1954,25 @@
           "value": "unconfirmed_proxy"
         },
         "home_win_prob_v4_a": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v4_a home win",
           "unit": "probability",
           "value": 0.5468033129324515
         },
         "home_win_prob_v4_qb_plus": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v4_qb_plus home win",
           "unit": "probability",
           "value": 0.6529870102635218
         },
         "home_win_prob_v5_boosted": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v5_boosted home win",
           "unit": "probability",
           "value": 0.667006137268747
         },
         "home_win_prob_v5_qb_plus": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v5_qb_plus home win",
           "unit": "probability",
           "value": 0.6527184491065652
@@ -1865,7 +1992,7 @@
       "home_team": "DEN",
       "input_fingerprint": "63e866216230af83f9416e7ecf68e2209afd81832b7c9bfa3897eb479f05f727",
       "kickoff": "2026-12-25T21:30:00+00:00",
-      "observed_at": "2026-12-22T19:57:46.651645+00:00",
+      "observed_at": "2026-12-22T20:32:13.832887+00:00",
       "qb_ids": [
         "00-0034857",
         "00-0039732"
@@ -3163,7 +3290,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0040363:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Keleki Latu game status",
           "player_id": "00-0040363",
           "source": "https://www.espn.com/nfl/injuries",
@@ -3179,7 +3306,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0040363:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Keleki Latu practice",
           "player_id": "00-0040363",
           "unit": "status",
@@ -3406,25 +3533,25 @@
           "value": "unconfirmed_proxy"
         },
         "home_win_prob_v4_a": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v4_a home win",
           "unit": "probability",
           "value": 0.4073827578574782
         },
         "home_win_prob_v4_qb_plus": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v4_qb_plus home win",
           "unit": "probability",
           "value": 0.4397212388476031
         },
         "home_win_prob_v5_boosted": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v5_boosted home win",
           "unit": "probability",
           "value": 0.4249191528987902
         },
         "home_win_prob_v5_qb_plus": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v5_qb_plus home win",
           "unit": "probability",
           "value": 0.42478982733532905
@@ -3444,7 +3571,7 @@
       "home_team": "PIT",
       "input_fingerprint": "63e866216230af83f9416e7ecf68e2209afd81832b7c9bfa3897eb479f05f727",
       "kickoff": "2026-12-27T18:00:00+00:00",
-      "observed_at": "2026-12-22T19:57:46.651645+00:00",
+      "observed_at": "2026-12-22T20:32:13.832887+00:00",
       "qb_ids": [
         "00-0039150",
         "00-0034771"
@@ -3491,7 +3618,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0031610:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Darren Waller game status",
           "player_id": "00-0031610",
           "source": "https://www.espn.com/nfl/injuries",
@@ -3507,7 +3634,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0031610:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Darren Waller practice",
           "player_id": "00-0031610",
           "unit": "status",
@@ -3629,7 +3756,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0034771:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Mason Rudolph game status",
           "player_id": "00-0034771",
           "source": "https://www.espn.com/nfl/injuries",
@@ -3653,7 +3780,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0034771:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Mason Rudolph practice",
           "player_id": "00-0034771",
           "unit": "status",
@@ -5125,7 +5252,7 @@
           "version": "edf84a3a2a56b593"
         },
         "away_qb": {
-          "at": "2026-12-22T19:57:09.602703+00:00",
+          "at": "2026-12-22T20:32:12.977047+00:00",
           "display": "Bryce Young",
           "label": "CAR projected QB",
           "source": "Latest prior-week primary passer; not a starter announcement",
@@ -5133,7 +5260,7 @@
           "value": "00-0039150"
         },
         "away_qb_status": {
-          "at": "2026-12-22T19:57:09.602703+00:00",
+          "at": "2026-12-22T20:32:12.977047+00:00",
           "label": "CAR QB confirmation",
           "source": "Latest prior-week primary passer; not a starter announcement",
           "unit": "status",
@@ -5147,43 +5274,43 @@
           "version": "edf84a3a2a56b593"
         },
         "home_qb": {
-          "at": "2026-12-22T19:57:09.602703+00:00",
+          "at": "2026-12-21T20:14Z",
           "display": "Mason Rudolph",
           "label": "PIT projected QB",
-          "source": "Latest prior-week primary passer; not a starter announcement",
+          "source": "https://www.espn.com/nfl/injuries",
           "unit": "identity",
           "value": "00-0034771"
         },
         "home_qb_status": {
-          "at": "2026-12-22T19:57:09.602703+00:00",
+          "at": "2026-12-21T20:14Z",
           "label": "PIT QB confirmation",
-          "source": "Latest prior-week primary passer; not a starter announcement",
+          "source": "https://www.espn.com/nfl/injuries",
           "unit": "status",
-          "value": "unconfirmed_proxy"
+          "value": "unavailable"
         },
         "home_win_prob_v4_a": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v4_a home win",
           "unit": "probability",
           "value": 0.4710584943207023
         },
         "home_win_prob_v4_qb_plus": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v4_qb_plus home win",
           "unit": "probability",
-          "value": 0.4785379294140485
+          "value": 0.4531484769904273
         },
         "home_win_prob_v5_boosted": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v5_boosted home win",
           "unit": "probability",
-          "value": 0.5187722403830368
+          "value": 0.49827146126882665
         },
         "home_win_prob_v5_qb_plus": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v5_qb_plus home win",
           "unit": "probability",
-          "value": 0.49171706094239653
+          "value": 0.4401928819678942
         },
         "research_model_version": {
           "at": "2026-12-22T19:57:31.674454+00:00",
@@ -5200,7 +5327,7 @@
       "home_team": "IND",
       "input_fingerprint": "63e866216230af83f9416e7ecf68e2209afd81832b7c9bfa3897eb479f05f727",
       "kickoff": "2026-12-26T21:30:00+00:00",
-      "observed_at": "2026-12-22T19:57:46.651645+00:00",
+      "observed_at": "2026-12-22T20:32:13.832887+00:00",
       "qb_ids": [
         "00-0036442",
         "00-0039164"
@@ -5822,7 +5949,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0036442:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Joe Burrow game status",
           "player_id": "00-0036442",
           "source": "https://www.espn.com/nfl/injuries",
@@ -5846,7 +5973,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0036442:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Joe Burrow practice",
           "player_id": "00-0036442",
           "unit": "status",
@@ -5968,7 +6095,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0037664:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Alec Pierce game status",
           "player_id": "00-0037664",
           "source": "https://www.espn.com/nfl/injuries",
@@ -5984,7 +6111,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0037664:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Alec Pierce practice",
           "player_id": "00-0037664",
           "unit": "status",
@@ -6046,7 +6173,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0038597:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Chase Brown game status",
           "player_id": "00-0038597",
           "source": "https://www.espn.com/nfl/injuries",
@@ -6062,7 +6189,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0038597:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Chase Brown practice",
           "player_id": "00-0038597",
           "unit": "status",
@@ -6720,7 +6847,7 @@
           "version": "edf84a3a2a56b593"
         },
         "away_qb": {
-          "at": "2026-12-22T19:57:09.602703+00:00",
+          "at": "2026-12-22T20:32:12.977047+00:00",
           "display": "Joe Burrow",
           "label": "CIN projected QB",
           "source": "Latest prior-week primary passer; not a starter announcement",
@@ -6728,7 +6855,7 @@
           "value": "00-0036442"
         },
         "away_qb_status": {
-          "at": "2026-12-22T19:57:09.602703+00:00",
+          "at": "2026-12-22T20:32:12.977047+00:00",
           "label": "CIN QB confirmation",
           "source": "Latest prior-week primary passer; not a starter announcement",
           "unit": "status",
@@ -6742,7 +6869,7 @@
           "version": "edf84a3a2a56b593"
         },
         "home_qb": {
-          "at": "2026-12-22T19:57:09.602703+00:00",
+          "at": "2026-12-22T20:32:12.977047+00:00",
           "display": "Anthony Richardson",
           "label": "IND projected QB",
           "source": "Latest prior-week primary passer; not a starter announcement",
@@ -6750,32 +6877,32 @@
           "value": "00-0039164"
         },
         "home_qb_status": {
-          "at": "2026-12-22T19:57:09.602703+00:00",
+          "at": "2026-12-22T20:32:12.977047+00:00",
           "label": "IND QB confirmation",
           "source": "Latest prior-week primary passer; not a starter announcement",
           "unit": "status",
           "value": "unconfirmed_proxy"
         },
         "home_win_prob_v4_a": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v4_a home win",
           "unit": "probability",
           "value": 0.3868843956049863
         },
         "home_win_prob_v4_qb_plus": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v4_qb_plus home win",
           "unit": "probability",
           "value": 0.37680640307795504
         },
         "home_win_prob_v5_boosted": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v5_boosted home win",
           "unit": "probability",
           "value": 0.36500152885041676
         },
         "home_win_prob_v5_qb_plus": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v5_qb_plus home win",
           "unit": "probability",
           "value": 0.36490120828820843
@@ -6795,7 +6922,7 @@
       "home_team": "BAL",
       "input_fingerprint": "63e866216230af83f9416e7ecf68e2209afd81832b7c9bfa3897eb479f05f727",
       "kickoff": "2026-12-27T18:00:00+00:00",
-      "observed_at": "2026-12-22T19:57:46.651645+00:00",
+      "observed_at": "2026-12-22T20:32:13.832887+00:00",
       "qb_ids": [
         "00-0040668",
         "00-0033119"
@@ -7271,7 +7398,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0036550:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Rashod Bateman game status",
           "player_id": "00-0036550",
           "source": "https://www.espn.com/nfl/injuries",
@@ -7287,7 +7414,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0036550:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Rashod Bateman practice",
           "player_id": "00-0036550",
           "unit": "status",
@@ -7547,7 +7674,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0039792:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Devontez Walker game status",
           "player_id": "00-0039792",
           "source": "https://www.espn.com/nfl/injuries",
@@ -7563,7 +7690,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0039792:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Devontez Walker practice",
           "player_id": "00-0039792",
           "unit": "status",
@@ -8008,7 +8135,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0040784:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Quinshon Judkins game status",
           "player_id": "00-0040784",
           "source": "https://www.espn.com/nfl/injuries",
@@ -8024,7 +8151,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0040784:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Quinshon Judkins practice",
           "player_id": "00-0040784",
           "unit": "status",
@@ -8412,25 +8539,25 @@
           "value": "unconfirmed_proxy"
         },
         "home_win_prob_v4_a": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v4_a home win",
           "unit": "probability",
           "value": 0.5718971718166918
         },
         "home_win_prob_v4_qb_plus": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v4_qb_plus home win",
           "unit": "probability",
           "value": 0.5761256961836988
         },
         "home_win_prob_v5_boosted": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v5_boosted home win",
           "unit": "probability",
           "value": 0.6392747701383905
         },
         "home_win_prob_v5_qb_plus": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v5_qb_plus home win",
           "unit": "probability",
           "value": 0.5796941597129466
@@ -8450,7 +8577,7 @@
       "home_team": "CHI",
       "input_fingerprint": "63e866216230af83f9416e7ecf68e2209afd81832b7c9bfa3897eb479f05f727",
       "kickoff": "2026-12-25T18:00:00+00:00",
-      "observed_at": "2026-12-22T19:57:46.651645+00:00",
+      "observed_at": "2026-12-22T20:32:13.832887+00:00",
       "qb_ids": [
         "00-0036264",
         "00-0039918"
@@ -8658,7 +8785,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0035700:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Josh Jacobs game status",
           "player_id": "00-0035700",
           "source": "https://www.espn.com/nfl/injuries",
@@ -8674,7 +8801,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0035700:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Josh Jacobs practice",
           "player_id": "00-0035700",
           "unit": "status",
@@ -9149,12 +9276,12 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0038440:availability": {
-          "at": null,
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Zavier Scott game status",
           "player_id": "00-0038440",
-          "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+          "source": "https://www.espn.com/nfl/injuries",
           "unit": "status",
-          "value": "unknown"
+          "value": "Injured Reserve"
         },
         "00-0038440:expected_yards": {
           "at": "2026-12-22T19:57:31.674454+00:00",
@@ -9165,7 +9292,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0038440:practice": {
-          "at": null,
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Zavier Scott practice",
           "player_id": "00-0038440",
           "unit": "status",
@@ -9587,7 +9714,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0040126:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Colston Loveland game status",
           "player_id": "00-0040126",
           "source": "https://www.espn.com/nfl/injuries",
@@ -9603,7 +9730,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0040126:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Colston Loveland practice",
           "player_id": "00-0040126",
           "unit": "status",
@@ -10152,25 +10279,25 @@
           "value": "unconfirmed_proxy"
         },
         "home_win_prob_v4_a": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v4_a home win",
           "unit": "probability",
           "value": 0.5674577851548075
         },
         "home_win_prob_v4_qb_plus": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v4_qb_plus home win",
           "unit": "probability",
           "value": 0.6106181467381915
         },
         "home_win_prob_v5_boosted": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v5_boosted home win",
           "unit": "probability",
           "value": 0.5528425812407581
         },
         "home_win_prob_v5_qb_plus": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v5_qb_plus home win",
           "unit": "probability",
           "value": 0.6286778143730253
@@ -10190,7 +10317,7 @@
       "home_team": "PHI",
       "input_fingerprint": "63e866216230af83f9416e7ecf68e2209afd81832b7c9bfa3897eb479f05f727",
       "kickoff": "2026-12-25T01:15:00+00:00",
-      "observed_at": "2026-12-22T19:57:46.651645+00:00",
+      "observed_at": "2026-12-22T20:32:13.832887+00:00",
       "qb_ids": [
         "00-0039163",
         "00-0039398"
@@ -10345,7 +10472,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0034351:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Dallas Goedert game status",
           "player_id": "00-0034351",
           "source": "https://www.espn.com/nfl/injuries",
@@ -10361,7 +10488,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0034351:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Dallas Goedert practice",
           "player_id": "00-0034351",
           "unit": "status",
@@ -10437,7 +10564,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0034844:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Saquon Barkley game status",
           "player_id": "00-0034844",
           "source": "https://www.espn.com/nfl/injuries",
@@ -10453,7 +10580,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0034844:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Saquon Barkley practice",
           "player_id": "00-0034844",
           "unit": "status",
@@ -10851,7 +10978,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0036912:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "DeVonta Smith game status",
           "player_id": "00-0036912",
           "source": "https://www.espn.com/nfl/injuries",
@@ -10867,7 +10994,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0036912:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "DeVonta Smith practice",
           "player_id": "00-0036912",
           "unit": "status",
@@ -11341,7 +11468,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0038618:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Xavier Hutchinson game status",
           "player_id": "00-0038618",
           "source": "https://www.espn.com/nfl/injuries",
@@ -11357,7 +11484,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0038618:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Xavier Hutchinson practice",
           "player_id": "00-0038618",
           "unit": "status",
@@ -11433,7 +11560,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0038977:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Tank Dell game status",
           "player_id": "00-0038977",
           "source": "https://www.espn.com/nfl/injuries",
@@ -11449,7 +11576,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0038977:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Tank Dell practice",
           "player_id": "00-0038977",
           "unit": "status",
@@ -11618,7 +11745,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0039398:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Joe Milton III game status",
           "player_id": "00-0039398",
           "source": "https://www.espn.com/nfl/injuries",
@@ -11642,7 +11769,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0039398:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Joe Milton III practice",
           "player_id": "00-0039398",
           "unit": "status",
@@ -11757,7 +11884,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0039746:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Will Shipley game status",
           "player_id": "00-0039746",
           "source": "https://www.espn.com/nfl/injuries",
@@ -11773,7 +11900,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0039746:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Will Shipley practice",
           "player_id": "00-0039746",
           "unit": "status",
@@ -11849,7 +11976,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0040024:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Darius Cooper game status",
           "player_id": "00-0040024",
           "source": "https://www.espn.com/nfl/injuries",
@@ -11865,7 +11992,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0040024:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Darius Cooper practice",
           "player_id": "00-0040024",
           "unit": "status",
@@ -12125,7 +12252,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0041472:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Marlin Klein game status",
           "player_id": "00-0041472",
           "source": "https://www.espn.com/nfl/injuries",
@@ -12141,7 +12268,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0041472:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Marlin Klein practice",
           "player_id": "00-0041472",
           "unit": "status",
@@ -12171,7 +12298,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0041483:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Eli Stowers game status",
           "player_id": "00-0041483",
           "source": "https://www.espn.com/nfl/injuries",
@@ -12187,7 +12314,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0041483:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Eli Stowers practice",
           "player_id": "00-0041483",
           "unit": "status",
@@ -12216,7 +12343,7 @@
           "version": "edf84a3a2a56b593"
         },
         "away_qb": {
-          "at": "2026-12-22T19:57:09.602703+00:00",
+          "at": "2026-12-22T20:32:12.977047+00:00",
           "display": "C.J. Stroud",
           "label": "HOU projected QB",
           "source": "Latest prior-week primary passer; not a starter announcement",
@@ -12224,7 +12351,7 @@
           "value": "00-0039163"
         },
         "away_qb_status": {
-          "at": "2026-12-22T19:57:09.602703+00:00",
+          "at": "2026-12-22T20:32:12.977047+00:00",
           "label": "HOU QB confirmation",
           "source": "Latest prior-week primary passer; not a starter announcement",
           "unit": "status",
@@ -12238,7 +12365,7 @@
           "version": "edf84a3a2a56b593"
         },
         "home_qb": {
-          "at": "2026-12-22T19:57:09.602703+00:00",
+          "at": "2026-12-22T20:32:12.977047+00:00",
           "display": "Joe Milton III",
           "label": "PHI projected QB",
           "source": "Latest prior-week primary passer; not a starter announcement",
@@ -12246,32 +12373,32 @@
           "value": "00-0039398"
         },
         "home_qb_status": {
-          "at": "2026-12-22T19:57:09.602703+00:00",
+          "at": "2026-12-22T20:32:12.977047+00:00",
           "label": "PHI QB confirmation",
           "source": "Latest prior-week primary passer; not a starter announcement",
           "unit": "status",
           "value": "unconfirmed_proxy"
         },
         "home_win_prob_v4_a": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v4_a home win",
           "unit": "probability",
           "value": 0.393092405918229
         },
         "home_win_prob_v4_qb_plus": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v4_qb_plus home win",
           "unit": "probability",
           "value": 0.33927023908274767
         },
         "home_win_prob_v5_boosted": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v5_boosted home win",
           "unit": "probability",
           "value": 0.30449059632266595
         },
         "home_win_prob_v5_qb_plus": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v5_qb_plus home win",
           "unit": "probability",
           "value": 0.36022033909897405
@@ -12291,7 +12418,7 @@
       "home_team": "DAL",
       "input_fingerprint": "63e866216230af83f9416e7ecf68e2209afd81832b7c9bfa3897eb479f05f727",
       "kickoff": "2026-12-28T01:20:00+00:00",
-      "observed_at": "2026-12-22T19:57:46.651645+00:00",
+      "observed_at": "2026-12-22T20:32:13.832887+00:00",
       "qb_ids": [
         "00-0040234",
         "00-0033077"
@@ -12639,7 +12766,7 @@
           "value": "unknown"
         },
         "00-0036971:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Trevor Lawrence game status",
           "player_id": "00-0036971",
           "source": "https://www.espn.com/nfl/injuries",
@@ -12647,7 +12774,7 @@
           "value": "Questionable"
         },
         "00-0036971:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Trevor Lawrence practice",
           "player_id": "00-0036971",
           "unit": "status",
@@ -12969,7 +13096,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0038041:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Jake Ferguson game status",
           "player_id": "00-0038041",
           "source": "https://www.espn.com/nfl/injuries",
@@ -12985,7 +13112,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0038041:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Jake Ferguson practice",
           "player_id": "00-0038041",
           "unit": "status",
@@ -13554,12 +13681,12 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0040238:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": null,
           "label": "LeQuint Allen Jr. game status",
           "player_id": "00-0040238",
-          "source": "https://www.espn.com/nfl/injuries",
+          "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
           "unit": "status",
-          "value": "Questionable"
+          "value": "unknown"
         },
         "00-0040238:expected_yards": {
           "at": "2026-12-22T19:57:31.674454+00:00",
@@ -13570,7 +13697,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0040238:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": null,
           "label": "LeQuint Allen Jr. practice",
           "player_id": "00-0040238",
           "unit": "status",
@@ -13875,7 +14002,7 @@
           "version": "edf84a3a2a56b593"
         },
         "away_qb": {
-          "at": "2026-12-22T19:57:09.602703+00:00",
+          "at": "2026-12-22T20:32:12.977047+00:00",
           "display": "Quinn Ewers",
           "label": "JAX projected QB",
           "source": "Latest prior-week primary passer; not a starter announcement",
@@ -13883,7 +14010,7 @@
           "value": "00-0040234"
         },
         "away_qb_status": {
-          "at": "2026-12-22T19:57:09.602703+00:00",
+          "at": "2026-12-22T20:32:12.977047+00:00",
           "label": "JAX QB confirmation",
           "source": "Latest prior-week primary passer; not a starter announcement",
           "unit": "status",
@@ -13897,7 +14024,7 @@
           "version": "edf84a3a2a56b593"
         },
         "home_qb": {
-          "at": "2026-12-22T19:57:09.602703+00:00",
+          "at": "2026-12-22T20:32:12.977047+00:00",
           "display": "Dak Prescott",
           "label": "DAL projected QB",
           "source": "Latest prior-week primary passer; not a starter announcement",
@@ -13905,32 +14032,32 @@
           "value": "00-0033077"
         },
         "home_qb_status": {
-          "at": "2026-12-22T19:57:09.602703+00:00",
+          "at": "2026-12-22T20:32:12.977047+00:00",
           "label": "DAL QB confirmation",
           "source": "Latest prior-week primary passer; not a starter announcement",
           "unit": "status",
           "value": "unconfirmed_proxy"
         },
         "home_win_prob_v4_a": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v4_a home win",
           "unit": "probability",
           "value": 0.44240604629371805
         },
         "home_win_prob_v4_qb_plus": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v4_qb_plus home win",
           "unit": "probability",
           "value": 0.5274896174025753
         },
         "home_win_prob_v5_boosted": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v5_boosted home win",
           "unit": "probability",
           "value": 0.4707458764599872
         },
         "home_win_prob_v5_qb_plus": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v5_qb_plus home win",
           "unit": "probability",
           "value": 0.5378646004334561
@@ -13950,7 +14077,7 @@
       "home_team": "MIA",
       "input_fingerprint": "63e866216230af83f9416e7ecf68e2209afd81832b7c9bfa3897eb479f05f727",
       "kickoff": "2026-12-27T18:00:00+00:00",
-      "observed_at": "2026-12-22T19:57:46.651645+00:00",
+      "observed_at": "2026-12-22T20:32:13.832887+00:00",
       "qb_ids": [
         "00-0036355",
         "00-0038128"
@@ -14113,7 +14240,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0036387:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Jalen Reagor game status",
           "player_id": "00-0036387",
           "source": "https://www.espn.com/nfl/injuries",
@@ -14129,7 +14256,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0036387:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Jalen Reagor practice",
           "player_id": "00-0036387",
           "unit": "status",
@@ -14712,7 +14839,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0039391:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Kimani Vidal game status",
           "player_id": "00-0039391",
           "source": "https://www.espn.com/nfl/injuries",
@@ -14728,7 +14855,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0039391:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Kimani Vidal practice",
           "player_id": "00-0039391",
           "unit": "status",
@@ -14804,7 +14931,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0039874:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Jaylen Wright game status",
           "player_id": "00-0039874",
           "source": "https://www.espn.com/nfl/injuries",
@@ -14820,7 +14947,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0039874:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Jaylen Wright practice",
           "player_id": "00-0039874",
           "unit": "status",
@@ -15103,7 +15230,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0040198:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Ollie Gordon II game status",
           "player_id": "00-0040198",
           "source": "https://www.espn.com/nfl/injuries",
@@ -15119,7 +15246,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0040198:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Ollie Gordon II practice",
           "player_id": "00-0040198",
           "unit": "status",
@@ -15287,7 +15414,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0040727:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Tre Harris game status",
           "player_id": "00-0040727",
           "source": "https://www.espn.com/nfl/injuries",
@@ -15303,7 +15430,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0040727:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Tre Harris practice",
           "player_id": "00-0040727",
           "unit": "status",
@@ -15714,25 +15841,25 @@
           "value": "unconfirmed_proxy"
         },
         "home_win_prob_v4_a": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v4_a home win",
           "unit": "probability",
           "value": 0.4583763228265142
         },
         "home_win_prob_v4_qb_plus": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v4_qb_plus home win",
           "unit": "probability",
           "value": 0.4316349269885239
         },
         "home_win_prob_v5_boosted": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v5_boosted home win",
           "unit": "probability",
           "value": 0.33699237790350584
         },
         "home_win_prob_v5_qb_plus": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v5_qb_plus home win",
           "unit": "probability",
           "value": 0.4400396518879226
@@ -15752,7 +15879,7 @@
       "home_team": "SEA",
       "input_fingerprint": "63e866216230af83f9416e7ecf68e2209afd81832b7c9bfa3897eb479f05f727",
       "kickoff": "2026-12-26T01:15:00+00:00",
-      "observed_at": "2026-12-22T19:57:46.651645+00:00",
+      "observed_at": "2026-12-22T20:32:13.832887+00:00",
       "qb_ids": [
         "00-0026498",
         "00-0034869"
@@ -15823,7 +15950,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0031381:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Davante Adams game status",
           "player_id": "00-0031381",
           "source": "https://www.espn.com/nfl/injuries",
@@ -15839,7 +15966,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0031381:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Davante Adams practice",
           "player_id": "00-0031381",
           "unit": "status",
@@ -16843,7 +16970,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0039299:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "George Holani game status",
           "player_id": "00-0039299",
           "source": "https://www.espn.com/nfl/injuries",
@@ -16859,7 +16986,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0039299:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "George Holani practice",
           "player_id": "00-0039299",
           "unit": "status",
@@ -17539,25 +17666,25 @@
           "value": "unconfirmed_proxy"
         },
         "home_win_prob_v4_a": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v4_a home win",
           "unit": "probability",
           "value": 0.46704168769344123
         },
         "home_win_prob_v4_qb_plus": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v4_qb_plus home win",
           "unit": "probability",
           "value": 0.47657735255775285
         },
         "home_win_prob_v5_boosted": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v5_boosted home win",
           "unit": "probability",
           "value": 0.4169265421343905
         },
         "home_win_prob_v5_qb_plus": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v5_qb_plus home win",
           "unit": "probability",
           "value": 0.4691673691654727
@@ -17577,7 +17704,7 @@
       "home_team": "NYJ",
       "input_fingerprint": "63e866216230af83f9416e7ecf68e2209afd81832b7c9bfa3897eb479f05f727",
       "kickoff": "2026-12-27T18:00:00+00:00",
-      "observed_at": "2026-12-22T19:57:46.651645+00:00",
+      "observed_at": "2026-12-22T20:32:13.832887+00:00",
       "qb_ids": [
         "00-0038476",
         "00-0030565"
@@ -18522,7 +18649,7 @@
           "version": "recent-opportunities-mean-v1"
         },
         "00-0039851:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Drake Maye game status",
           "player_id": "00-0039851",
           "source": "https://www.espn.com/nfl/injuries",
@@ -18530,7 +18657,7 @@
           "value": "Out"
         },
         "00-0039851:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Drake Maye practice",
           "player_id": "00-0039851",
           "unit": "status",
@@ -18852,7 +18979,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0040734:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "TreVeyon Henderson game status",
           "player_id": "00-0040734",
           "source": "https://www.espn.com/nfl/injuries",
@@ -18868,7 +18995,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0040734:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "TreVeyon Henderson practice",
           "player_id": "00-0040734",
           "unit": "status",
@@ -19233,25 +19360,25 @@
           "value": "unconfirmed_proxy"
         },
         "home_win_prob_v4_a": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v4_a home win",
           "unit": "probability",
           "value": 0.4320943191594492
         },
         "home_win_prob_v4_qb_plus": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v4_qb_plus home win",
           "unit": "probability",
           "value": 0.5276361849815783
         },
         "home_win_prob_v5_boosted": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v5_boosted home win",
           "unit": "probability",
           "value": 0.4929284036992586
         },
         "home_win_prob_v5_qb_plus": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v5_qb_plus home win",
           "unit": "probability",
           "value": 0.5194263159217637
@@ -19271,7 +19398,7 @@
       "home_team": "DET",
       "input_fingerprint": "63e866216230af83f9416e7ecf68e2209afd81832b7c9bfa3897eb479f05f727",
       "kickoff": "2026-12-29T01:15:00+00:00",
-      "observed_at": "2026-12-22T19:57:46.651645+00:00",
+      "observed_at": "2026-12-22T20:32:13.832887+00:00",
       "qb_ids": [
         "00-0039923",
         "00-0033106"
@@ -19403,7 +19530,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0031763:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "DeAndre Carter game status",
           "player_id": "00-0031763",
           "source": "https://www.espn.com/nfl/injuries",
@@ -19419,7 +19546,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0031763:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "DeAndre Carter practice",
           "player_id": "00-0031763",
           "unit": "status",
@@ -19795,7 +19922,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0036309:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Darnell Mooney game status",
           "player_id": "00-0036309",
           "source": "https://www.espn.com/nfl/injuries",
@@ -19811,7 +19938,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0036309:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Darnell Mooney practice",
           "player_id": "00-0036309",
           "unit": "status",
@@ -19933,7 +20060,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0036963:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Amon-Ra St. Brown game status",
           "player_id": "00-0036963",
           "source": "https://www.espn.com/nfl/injuries",
@@ -19949,7 +20076,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0036963:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Amon-Ra St. Brown practice",
           "player_id": "00-0036963",
           "unit": "status",
@@ -19979,7 +20106,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0037197:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Isiah Pacheco game status",
           "player_id": "00-0037197",
           "source": "https://www.espn.com/nfl/injuries",
@@ -19995,7 +20122,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0037197:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Isiah Pacheco practice",
           "player_id": "00-0037197",
           "unit": "status",
@@ -21106,25 +21233,25 @@
           "value": "unconfirmed_proxy"
         },
         "home_win_prob_v4_a": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v4_a home win",
           "unit": "probability",
           "value": 0.6971217240548622
         },
         "home_win_prob_v4_qb_plus": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v4_qb_plus home win",
           "unit": "probability",
           "value": 0.7660697161525132
         },
         "home_win_prob_v5_boosted": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v5_boosted home win",
           "unit": "probability",
           "value": 0.756613658371815
         },
         "home_win_prob_v5_qb_plus": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v5_qb_plus home win",
           "unit": "probability",
           "value": 0.757543618488383
@@ -21144,7 +21271,7 @@
       "home_team": "KC",
       "input_fingerprint": "63e866216230af83f9416e7ecf68e2209afd81832b7c9bfa3897eb479f05f727",
       "kickoff": "2026-12-27T21:25:00+00:00",
-      "observed_at": "2026-12-22T19:57:46.651645+00:00",
+      "observed_at": "2026-12-22T20:32:13.832887+00:00",
       "qb_ids": [
         "00-0037834",
         "00-0033873"
@@ -22793,25 +22920,25 @@
           "value": "unconfirmed_proxy"
         },
         "home_win_prob_v4_a": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v4_a home win",
           "unit": "probability",
           "value": 0.44010827929772844
         },
         "home_win_prob_v4_qb_plus": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v4_qb_plus home win",
           "unit": "probability",
           "value": 0.45776196615928316
         },
         "home_win_prob_v5_boosted": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v5_boosted home win",
           "unit": "probability",
           "value": 0.5133931567804496
         },
         "home_win_prob_v5_qb_plus": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v5_qb_plus home win",
           "unit": "probability",
           "value": 0.4465776587086386
@@ -22831,7 +22958,7 @@
       "home_team": "ATL",
       "input_fingerprint": "63e866216230af83f9416e7ecf68e2209afd81832b7c9bfa3897eb479f05f727",
       "kickoff": "2026-12-27T18:00:00+00:00",
-      "observed_at": "2026-12-22T19:57:46.651645+00:00",
+      "observed_at": "2026-12-22T20:32:13.832887+00:00",
       "qb_ids": [
         "00-0034855",
         "00-0027973"
@@ -23409,7 +23536,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0037238:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Drake London game status",
           "player_id": "00-0037238",
           "source": "https://www.espn.com/nfl/injuries",
@@ -23425,7 +23552,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0037238:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Drake London practice",
           "player_id": "00-0037238",
           "unit": "status",
@@ -23685,7 +23812,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0038542:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Bijan Robinson game status",
           "player_id": "00-0038542",
           "source": "https://www.espn.com/nfl/injuries",
@@ -23701,7 +23828,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0038542:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Bijan Robinson practice",
           "player_id": "00-0038542",
           "unit": "status",
@@ -23823,7 +23950,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0039361:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Bucky Irving game status",
           "player_id": "00-0039361",
           "source": "https://www.espn.com/nfl/injuries",
@@ -23839,7 +23966,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0039361:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Bucky Irving practice",
           "player_id": "00-0039361",
           "unit": "status",
@@ -23869,7 +23996,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0039589:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Kameron Johnson game status",
           "player_id": "00-0039589",
           "source": "https://www.espn.com/nfl/injuries",
@@ -23885,7 +24012,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0039589:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Kameron Johnson practice",
           "player_id": "00-0039589",
           "unit": "status",
@@ -24425,25 +24552,25 @@
           "value": "unconfirmed_proxy"
         },
         "home_win_prob_v4_a": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v4_a home win",
           "unit": "probability",
           "value": 0.47621631581308815
         },
         "home_win_prob_v4_qb_plus": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v4_qb_plus home win",
           "unit": "probability",
           "value": 0.4148150105969796
         },
         "home_win_prob_v5_boosted": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v5_boosted home win",
           "unit": "probability",
           "value": 0.432255455180434
         },
         "home_win_prob_v5_qb_plus": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v5_qb_plus home win",
           "unit": "probability",
           "value": 0.4202794632839167
@@ -24463,7 +24590,7 @@
       "home_team": "LV",
       "input_fingerprint": "63e866216230af83f9416e7ecf68e2209afd81832b7c9bfa3897eb479f05f727",
       "kickoff": "2026-12-27T21:05:00+00:00",
-      "observed_at": "2026-12-22T19:57:46.651645+00:00",
+      "observed_at": "2026-12-22T20:32:13.832887+00:00",
       "qb_ids": [
         "00-0040676",
         "00-0041562"
@@ -25672,7 +25799,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0040729:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Jack Bech game status",
           "player_id": "00-0040729",
           "source": "https://www.espn.com/nfl/injuries",
@@ -25688,7 +25815,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0040729:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Jack Bech practice",
           "player_id": "00-0040729",
           "unit": "status",
@@ -25856,7 +25983,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0041438:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Carnell Tate game status",
           "player_id": "00-0041438",
           "source": "https://www.espn.com/nfl/injuries",
@@ -25872,7 +25999,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0041438:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Carnell Tate practice",
           "player_id": "00-0041438",
           "unit": "status",
@@ -25992,25 +26119,25 @@
           "value": "unconfirmed_proxy"
         },
         "home_win_prob_v4_a": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v4_a home win",
           "unit": "probability",
           "value": 0.4686691415963658
         },
         "home_win_prob_v4_qb_plus": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v4_qb_plus home win",
           "unit": "probability",
           "value": 0.4186352228016765
         },
         "home_win_prob_v5_boosted": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v5_boosted home win",
           "unit": "probability",
           "value": 0.4686611804156241
         },
         "home_win_prob_v5_qb_plus": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v5_qb_plus home win",
           "unit": "probability",
           "value": 0.4421114313235224
@@ -26030,7 +26157,7 @@
       "home_team": "MIN",
       "input_fingerprint": "63e866216230af83f9416e7ecf68e2209afd81832b7c9bfa3897eb479f05f727",
       "kickoff": "2026-12-27T01:00:00+00:00",
-      "observed_at": "2026-12-22T19:57:46.651645+00:00",
+      "observed_at": "2026-12-22T20:32:13.832887+00:00",
       "qb_ids": [
         "00-0039910",
         "00-0029604"
@@ -26169,7 +26296,7 @@
           "version": "recent-opportunities-mean-v1"
         },
         "00-0032950:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Carson Wentz game status",
           "player_id": "00-0032950",
           "source": "https://www.espn.com/nfl/injuries",
@@ -26177,7 +26304,7 @@
           "value": "Questionable"
         },
         "00-0032950:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Carson Wentz practice",
           "player_id": "00-0032950",
           "unit": "status",
@@ -26959,7 +27086,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0037742:availability": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Treylon Burks game status",
           "player_id": "00-0037742",
           "source": "https://www.espn.com/nfl/injuries",
@@ -26975,7 +27102,7 @@
           "version": "edf84a3a2a56b593"
         },
         "00-0037742:practice": {
-          "at": "2026-12-22T19:57:46.640507+00:00",
+          "at": "2026-12-22T20:32:08.656017+00:00",
           "label": "Treylon Burks practice",
           "player_id": "00-0037742",
           "unit": "status",
@@ -27900,25 +28027,25 @@
           "value": "unconfirmed_proxy"
         },
         "home_win_prob_v4_a": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v4_a home win",
           "unit": "probability",
           "value": 0.5486038583834228
         },
         "home_win_prob_v4_qb_plus": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v4_qb_plus home win",
           "unit": "probability",
           "value": 0.6160199409955694
         },
         "home_win_prob_v5_boosted": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v5_boosted home win",
           "unit": "probability",
           "value": 0.5793328489012105
         },
         "home_win_prob_v5_qb_plus": {
-          "at": "2026-12-22T19:57:09.713411+00:00",
+          "at": "2026-12-22T20:32:13.099388+00:00",
           "label": "v5_qb_plus home win",
           "unit": "probability",
           "value": 0.6102742280390441
@@ -27933,7 +28060,7 @@
       "week": 16
     }
   },
-  "last_observed_at": "2026-12-22T19:57:46.651645+00:00",
+  "last_observed_at": "2026-12-22T20:32:13.832887+00:00",
   "schema_version": 1,
   "tracking_started_at": "2026-12-22T19:57:46.651645+00:00"
 }

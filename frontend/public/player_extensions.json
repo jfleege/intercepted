@@ -1,2723 +1,6 @@
 {
-  "generated_at": "2026-12-25T19:22:10.393223+00:00",
+  "generated_at": "2026-12-25T22:00:46.354490+00:00",
   "players": [
-    {
-      "attempt_thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.909777,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.757756,
-          "threshold": 25
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.607167,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.379284,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.162287,
-          "threshold": 40
-        }
-      ],
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 35.333333333333336,
-      "game_id": "2026_16_BUF_DEN",
-      "kickoff": "2026-12-25T21:30:00+00:00",
-      "kind": "passing",
-      "opponent": "BUF",
-      "player_id": "00-0039732",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 1,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_first_unit",
-        "updated_at": "2026-12-25T17:01:07Z"
-      },
-      "role_rank": 1,
-      "team": "DEN",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.830324,
-          "threshold": 150
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.806023,
-          "threshold": 175
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.688937,
-          "threshold": 200
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.524327,
-          "threshold": 225
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.404443,
-          "threshold": 250
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.329534,
-          "threshold": 275
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.161993,
-          "threshold": 300
-        }
-      ],
-      "usage": 35.5,
-      "usage_field": "attempts",
-      "usage_status": "role_aware_conditional"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 14.0,
-      "game_id": "2026_16_BUF_DEN",
-      "kickoff": "2026-12-25T21:30:00+00:00",
-      "kind": "rushing",
-      "opponent": "BUF",
-      "player_id": "00-0041496",
-      "receiving_thresholds": [
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.612748,
-          "threshold": 10
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.47642,
-          "threshold": 15
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.393944,
-          "threshold": 20
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.305913,
-          "threshold": 25
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.203033,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.132842,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.094646,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.075547,
-          "threshold": 50
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.055063,
-          "threshold": 60
-        }
-      ],
-      "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
-      "role_evidence": {
-        "rank": 1,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_first_unit",
-        "updated_at": "2026-12-25T17:01:07Z"
-      },
-      "role_rank": 1,
-      "team": "DEN",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.88189,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.871549,
-          "threshold": 25
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.674408,
-          "threshold": 35
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.600311,
-          "threshold": 50
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.499942,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.252926,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.188959,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.138198,
-          "threshold": 100
-        }
-      ],
-      "usage": 13.0,
-      "usage_field": "carries",
-      "usage_status": "conditional_model"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 4.0,
-      "game_id": "2026_16_BUF_DEN",
-      "kickoff": "2026-12-25T21:30:00+00:00",
-      "kind": "rushing",
-      "opponent": "BUF",
-      "player_id": "00-0040730",
-      "receiving_thresholds": [
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.807728,
-          "threshold": 10
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.706768,
-          "threshold": 15
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.648841,
-          "threshold": 20
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.544598,
-          "threshold": 25
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.469404,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.355129,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.30283,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.150336,
-          "threshold": 50
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.116508,
-          "threshold": 60
-        }
-      ],
-      "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
-      "role_evidence": {
-        "rank": 2,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
-        "updated_at": "2026-12-25T17:01:07Z"
-      },
-      "role_rank": 2,
-      "team": "DEN",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.395703,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.349318,
-          "threshold": 25
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.152646,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.152646,
-          "threshold": 50
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.115523,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.035315,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.022881,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.01567,
-          "threshold": 100
-        }
-      ],
-      "usage": 4.4,
-      "usage_field": "carries",
-      "usage_status": "conditional_model"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 2.6666666666666665,
-      "game_id": "2026_16_BUF_DEN",
-      "kickoff": "2026-12-25T21:30:00+00:00",
-      "kind": "rushing",
-      "opponent": "BUF",
-      "player_id": "00-0039703",
-      "receiving_thresholds": [
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.080124,
-          "threshold": 10
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.050755,
-          "threshold": 15
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.033705,
-          "threshold": 20
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.029398,
-          "threshold": 25
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.022198,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.015199,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.010549,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.008678,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.003808,
-          "threshold": 60
-        }
-      ],
-      "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
-      "role_evidence": null,
-      "role_rank": null,
-      "team": "DEN",
-      "thresholds": [
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.180383,
-          "threshold": 20
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.153206,
-          "threshold": 25
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.082446,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.041201,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.030096,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.023519,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.017587,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.012931,
-          "threshold": 100
-        }
-      ],
-      "usage": 3.0,
-      "usage_field": "carries",
-      "usage_status": "conditional_model"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 2.6666666666666665,
-      "game_id": "2026_16_BUF_DEN",
-      "kickoff": "2026-12-25T21:30:00+00:00",
-      "kind": "rushing",
-      "opponent": "BUF",
-      "player_id": "00-0037085",
-      "receiving_thresholds": [
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.159212,
-          "threshold": 10
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.10727,
-          "threshold": 15
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.072996,
-          "threshold": 20
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.060547,
-          "threshold": 25
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.048116,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.030338,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.020156,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.015019,
-          "threshold": 50
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.005673,
-          "threshold": 60
-        }
-      ],
-      "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
-      "role_evidence": {
-        "rank": 3,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
-        "updated_at": "2026-12-25T17:01:07Z"
-      },
-      "role_rank": 3,
-      "team": "DEN",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.182796,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.139879,
-          "threshold": 25
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.086934,
-          "threshold": 35
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.053664,
-          "threshold": 50
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.037351,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.021397,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.012268,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.008505,
-          "threshold": 100
-        }
-      ],
-      "usage": 2.5,
-      "usage_field": "carries",
-      "usage_status": "conditional_model"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 7.666666666666667,
-      "game_id": "2026_16_BUF_DEN",
-      "kickoff": "2026-12-25T21:30:00+00:00",
-      "kind": "receiving",
-      "opponent": "BUF",
-      "player_id": "00-0040134",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 1,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_first_unit",
-        "updated_at": "2026-12-25T17:01:07Z"
-      },
-      "role_rank": 1,
-      "team": "DEN",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.83584,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.811915,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.767827,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.684653,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.672438,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.580137,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.427932,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.317404,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.207685,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.131581,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.083201,
-          "threshold": 100
-        }
-      ],
-      "usage": 6.2,
-      "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 5.666666666666667,
-      "game_id": "2026_16_BUF_DEN",
-      "kickoff": "2026-12-25T21:30:00+00:00",
-      "kind": "receiving",
-      "opponent": "BUF",
-      "player_id": "00-0036613",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 2,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
-        "updated_at": "2026-12-25T17:01:07Z"
-      },
-      "role_rank": 2,
-      "team": "DEN",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.804961,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.731163,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.673392,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.593671,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.561967,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.48339,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.378844,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.271307,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.146899,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.092323,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.055682,
-          "threshold": 100
-        }
-      ],
-      "usage": 5.5,
-      "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 3.0,
-      "game_id": "2026_16_BUF_DEN",
-      "kickoff": "2026-12-25T21:30:00+00:00",
-      "kind": "receiving",
-      "opponent": "BUF",
-      "player_id": "00-0039868",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 4,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
-        "updated_at": "2026-12-25T17:01:07Z"
-      },
-      "role_rank": 4,
-      "team": "DEN",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.440967,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.376082,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.306817,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.269933,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.232035,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.190585,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.127147,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.084343,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.046881,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.028327,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.017823,
-          "threshold": 100
-        }
-      ],
-      "usage": 2.2,
-      "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 5.0,
-      "game_id": "2026_16_BUF_DEN",
-      "kickoff": "2026-12-25T21:30:00+00:00",
-      "kind": "receiving",
-      "opponent": "BUF",
-      "player_id": "00-0034348",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 3,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
-        "updated_at": "2026-12-25T17:01:07Z"
-      },
-      "role_rank": 3,
-      "team": "DEN",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.66492,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.548926,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.456688,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.364928,
-          "threshold": 30
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.364928,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.31982,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.239153,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.156021,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.087112,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.053868,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.032339,
-          "threshold": 100
-        }
-      ],
-      "usage": 3.9,
-      "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 1.0,
-      "game_id": "2026_16_BUF_DEN",
-      "kickoff": "2026-12-25T21:30:00+00:00",
-      "kind": "receiving",
-      "opponent": "BUF",
-      "player_id": "00-0038976",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 5,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
-        "updated_at": "2026-12-25T17:01:07Z"
-      },
-      "role_rank": 5,
-      "team": "DEN",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.362061,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.285965,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.226651,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.205731,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.184917,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.157784,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.112027,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.075001,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.040006,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.023316,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.014621,
-          "threshold": 100
-        }
-      ],
-      "usage": 2.0,
-      "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 1.3333333333333333,
-      "game_id": "2026_16_BUF_DEN",
-      "kickoff": "2026-12-25T21:30:00+00:00",
-      "kind": "receiving",
-      "opponent": "BUF",
-      "player_id": "00-0035406",
-      "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
-      "role_evidence": null,
-      "role_rank": null,
-      "team": "DEN",
-      "thresholds": [
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.220582,
-          "threshold": 15
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.160223,
-          "threshold": 20
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.142341,
-          "threshold": 25
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.116802,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.096412,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.079092,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.05354,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.033233,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.021872,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.012962,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.007821,
-          "threshold": 100
-        }
-      ],
-      "usage": 1.7,
-      "usage_field": "targets",
-      "usage_status": "conditional_model"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 2.3333333333333335,
-      "game_id": "2026_16_BUF_DEN",
-      "kickoff": "2026-12-25T21:30:00+00:00",
-      "kind": "receiving",
-      "opponent": "BUF",
-      "player_id": "00-0036422",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 2,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
-        "updated_at": "2026-12-25T17:01:07Z"
-      },
-      "role_rank": 2,
-      "team": "DEN",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.486245,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.388843,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.283034,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.214652,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.160486,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.132229,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.079827,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.046273,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.024038,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.012672,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.007991,
-          "threshold": 100
-        }
-      ],
-      "usage": 2.1,
-      "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 1.6666666666666667,
-      "game_id": "2026_16_BUF_DEN",
-      "kickoff": "2026-12-25T21:30:00+00:00",
-      "kind": "receiving",
-      "opponent": "BUF",
-      "player_id": "00-0033881",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 1,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_first_unit",
-        "updated_at": "2026-12-25T17:01:07Z"
-      },
-      "role_rank": 1,
-      "team": "DEN",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.656242,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.5505,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.452313,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.388362,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.247844,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.1985,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.131949,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.081264,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.036561,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.021043,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.013207,
-          "threshold": 100
-        }
-      ],
-      "usage": 3.8,
-      "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 1.6666666666666667,
-      "game_id": "2026_16_BUF_DEN",
-      "kickoff": "2026-12-25T21:30:00+00:00",
-      "kind": "receiving",
-      "opponent": "BUF",
-      "player_id": "00-0038783",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 3,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
-        "updated_at": "2026-12-25T17:01:07Z"
-      },
-      "role_rank": 3,
-      "team": "DEN",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.319632,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.235966,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.151297,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.111197,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.09806,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.079029,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.046216,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.026618,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.017041,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.00978,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.006516,
-          "threshold": 100
-        }
-      ],
-      "usage": 1.5,
-      "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
-    },
-    {
-      "attempt_thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.927554,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.765412,
-          "threshold": 25
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.577676,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.323324,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.134534,
-          "threshold": 40
-        }
-      ],
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 31.0,
-      "game_id": "2026_16_BUF_DEN",
-      "kickoff": "2026-12-25T21:30:00+00:00",
-      "kind": "passing",
-      "opponent": "DEN",
-      "player_id": "00-0034857",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 1,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_first_unit",
-        "updated_at": "2026-12-25T17:01:07Z"
-      },
-      "role_rank": 1,
-      "team": "BUF",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.857496,
-          "threshold": 150
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.774728,
-          "threshold": 175
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.66538,
-          "threshold": 200
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.5153,
-          "threshold": 225
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.403329,
-          "threshold": 250
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.283586,
-          "threshold": 275
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.165342,
-          "threshold": 300
-        }
-      ],
-      "usage": 34.7,
-      "usage_field": "attempts",
-      "usage_status": "role_aware_conditional"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 16.333333333333332,
-      "game_id": "2026_16_BUF_DEN",
-      "kickoff": "2026-12-25T21:30:00+00:00",
-      "kind": "rushing",
-      "opponent": "DEN",
-      "player_id": "00-0037248",
-      "receiving_thresholds": [
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.482688,
-          "threshold": 10
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.349843,
-          "threshold": 15
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.248179,
-          "threshold": 20
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.21273,
-          "threshold": 25
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.148308,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.107717,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.061445,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.039926,
-          "threshold": 50
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.02516,
-          "threshold": 60
-        }
-      ],
-      "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
-      "role_evidence": {
-        "rank": 1,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_first_unit",
-        "updated_at": "2026-12-25T17:01:07Z"
-      },
-      "role_rank": 1,
-      "team": "BUF",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.977535,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.967122,
-          "threshold": 25
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.940535,
-          "threshold": 35
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.815454,
-          "threshold": 50
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.745701,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.616746,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.498372,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.419365,
-          "threshold": 100
-        }
-      ],
-      "usage": 17.4,
-      "usage_field": "carries",
-      "usage_status": "conditional_model"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 1.0,
-      "game_id": "2026_16_BUF_DEN",
-      "kickoff": "2026-12-25T21:30:00+00:00",
-      "kind": "rushing",
-      "opponent": "DEN",
-      "player_id": "00-0035537",
-      "receiving_thresholds": [
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.472055,
-          "threshold": 10
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.38852,
-          "threshold": 15
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.266946,
-          "threshold": 20
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.189053,
-          "threshold": 25
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.153468,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.107739,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.065826,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.032723,
-          "threshold": 50
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.022397,
-          "threshold": 60
-        }
-      ],
-      "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
-      "role_evidence": {
-        "rank": 2,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
-        "updated_at": "2026-12-25T17:01:07Z"
-      },
-      "role_rank": 2,
-      "team": "BUF",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.316289,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.261135,
-          "threshold": 25
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.070662,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.070662,
-          "threshold": 50
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.06173,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.012834,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.006119,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.00424,
-          "threshold": 100
-        }
-      ],
-      "usage": 1.9,
-      "usage_field": "carries",
-      "usage_status": "conditional_model"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 0.6666666666666666,
-      "game_id": "2026_16_BUF_DEN",
-      "kickoff": "2026-12-25T21:30:00+00:00",
-      "kind": "rushing",
-      "opponent": "DEN",
-      "player_id": "00-0039875",
-      "receiving_thresholds": [
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.157123,
-          "threshold": 10
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.114326,
-          "threshold": 15
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.077479,
-          "threshold": 20
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.063819,
-          "threshold": 25
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.050852,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.036244,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.01898,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.012509,
-          "threshold": 50
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.003497,
-          "threshold": 60
-        }
-      ],
-      "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
-      "role_evidence": {
-        "rank": 3,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
-        "updated_at": "2026-12-25T17:01:07Z"
-      },
-      "role_rank": 3,
-      "team": "BUF",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.19505,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.171411,
-          "threshold": 25
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.087094,
-          "threshold": 35
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.058494,
-          "threshold": 50
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.0377,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.019105,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.009316,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.006539,
-          "threshold": 100
-        }
-      ],
-      "usage": 1.6,
-      "usage_field": "carries",
-      "usage_status": "conditional_model"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 7.0,
-      "game_id": "2026_16_BUF_DEN",
-      "kickoff": "2026-12-25T21:30:00+00:00",
-      "kind": "receiving",
-      "opponent": "DEN",
-      "player_id": "00-0037261",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 2,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
-        "updated_at": "2026-12-25T17:01:07Z"
-      },
-      "role_rank": 2,
-      "team": "BUF",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.860096,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.840357,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.817366,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.756038,
-          "threshold": 30
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.756038,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.706687,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.59116,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.489033,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.297845,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.199063,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.131449,
-          "threshold": 100
-        }
-      ],
-      "usage": 6.7,
-      "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 7.0,
-      "game_id": "2026_16_BUF_DEN",
-      "kickoff": "2026-12-25T21:30:00+00:00",
-      "kind": "receiving",
-      "opponent": "DEN",
-      "player_id": "00-0034827",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 1,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_first_unit",
-        "updated_at": "2026-12-25T17:01:07Z"
-      },
-      "role_rank": 1,
-      "team": "BUF",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.888918,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.854503,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.808744,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.721882,
-          "threshold": 30
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.721882,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.675417,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.562884,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.446801,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.280112,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.181739,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.117432,
-          "threshold": 100
-        }
-      ],
-      "usage": 6.1,
-      "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 2.3333333333333335,
-      "game_id": "2026_16_BUF_DEN",
-      "kickoff": "2026-12-25T21:30:00+00:00",
-      "kind": "receiving",
-      "opponent": "DEN",
-      "player_id": "00-0036988",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 7,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
-        "updated_at": "2026-12-25T17:01:07Z"
-      },
-      "role_rank": 7,
-      "team": "BUF",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.188305,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.136245,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.094976,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.066834,
-          "threshold": 30
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.066834,
-          "threshold": 35
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.066834,
-          "threshold": 40
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.066834,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.050054,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.03179,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.018412,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.011508,
-          "threshold": 100
-        }
-      ],
-      "usage": 2.5,
-      "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 3.6666666666666665,
-      "game_id": "2026_16_BUF_DEN",
-      "kickoff": "2026-12-25T21:30:00+00:00",
-      "kind": "receiving",
-      "opponent": "DEN",
-      "player_id": "00-0039901",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 3,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
-        "updated_at": "2026-12-25T17:01:07Z"
-      },
-      "role_rank": 3,
-      "team": "BUF",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.607461,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.509718,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.398653,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.336599,
-          "threshold": 30
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.336599,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.275038,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.20115,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.140062,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.084972,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.054848,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.036785,
-          "threshold": 100
-        }
-      ],
-      "usage": 3.5,
-      "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 1.3333333333333333,
-      "game_id": "2026_16_BUF_DEN",
-      "kickoff": "2026-12-25T21:30:00+00:00",
-      "kind": "receiving",
-      "opponent": "DEN",
-      "player_id": "00-0038679",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 4,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
-        "updated_at": "2026-12-25T17:01:07Z"
-      },
-      "role_rank": 4,
-      "team": "BUF",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.285686,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.214633,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.148424,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.127434,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.123346,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.095631,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.066583,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.045298,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.02871,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.017847,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.011629,
-          "threshold": 100
-        }
-      ],
-      "usage": 1.6,
-      "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 1.0,
-      "game_id": "2026_16_BUF_DEN",
-      "kickoff": "2026-12-25T21:30:00+00:00",
-      "kind": "receiving",
-      "opponent": "DEN",
-      "player_id": "00-0034487",
-      "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
-      "role_evidence": null,
-      "role_rank": null,
-      "team": "BUF",
-      "thresholds": [
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.116306,
-          "threshold": 15
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.076596,
-          "threshold": 20
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.068575,
-          "threshold": 25
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.058027,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.050743,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.040895,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.027654,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.016577,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.010848,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.006332,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.003853,
-          "threshold": 100
-        }
-      ],
-      "usage": 1.1,
-      "usage_field": "targets",
-      "usage_status": "conditional_model"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 0.0,
-      "game_id": "2026_16_BUF_DEN",
-      "kickoff": "2026-12-25T21:30:00+00:00",
-      "kind": "receiving",
-      "opponent": "DEN",
-      "player_id": "00-0035500",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 6,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
-        "updated_at": "2026-12-25T17:01:07Z"
-      },
-      "role_rank": 6,
-      "team": "BUF",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.165353,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.12132,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.085441,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.074458,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.0711,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.058175,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.040717,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.026124,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.015414,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.010238,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.00668,
-          "threshold": 100
-        }
-      ],
-      "usage": 0.2,
-      "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 5.333333333333333,
-      "game_id": "2026_16_BUF_DEN",
-      "kickoff": "2026-12-25T21:30:00+00:00",
-      "kind": "receiving",
-      "opponent": "DEN",
-      "player_id": "00-0038933",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 1,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_first_unit",
-        "updated_at": "2026-12-25T17:01:07Z"
-      },
-      "role_rank": 1,
-      "team": "BUF",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.722878,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.648221,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.542293,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.440249,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.378053,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.294883,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.190056,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.118294,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.059284,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.033064,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.022074,
-          "threshold": 100
-        }
-      ],
-      "usage": 6.4,
-      "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
-    },
-    {
-      "availability_evidence": {
-        "blocked": true,
-        "injury": "Thumb",
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
-        "official_report": true,
-        "practice": "Did Not Participate In Practice",
-        "reason": "Official weekly practice and game designation report.",
-        "report_updated_at": null,
-        "source": "https://www.nfl.com/injuries/league/2026/REG16",
-        "status": "Out"
-      },
-      "baseline_usage": 1.3333333333333333,
-      "game_id": "2026_16_BUF_DEN",
-      "kickoff": "2026-12-25T21:30:00+00:00",
-      "kind": "receiving",
-      "opponent": "DEN",
-      "player_id": "00-0040363",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 4,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
-        "updated_at": "2026-12-25T17:01:07Z"
-      },
-      "role_rank": 4,
-      "team": "BUF",
-      "thresholds": [],
-      "usage": 0,
-      "usage_field": "targets",
-      "usage_status": "reported_out"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 2.0,
-      "game_id": "2026_16_BUF_DEN",
-      "kickoff": "2026-12-25T21:30:00+00:00",
-      "kind": "receiving",
-      "opponent": "DEN",
-      "player_id": "00-0035689",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 2,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
-        "updated_at": "2026-12-25T17:01:07Z"
-      },
-      "role_rank": 2,
-      "team": "BUF",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.475073,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.370064,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.265002,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.211601,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.142995,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.113456,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.072693,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.043623,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.02038,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.011596,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.007634,
-          "threshold": 100
-        }
-      ],
-      "usage": 1.7,
-      "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 0.6666666666666666,
-      "game_id": "2026_16_BUF_DEN",
-      "kickoff": "2026-12-25T21:30:00+00:00",
-      "kind": "receiving",
-      "opponent": "DEN",
-      "player_id": "00-0040194",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 3,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
-        "updated_at": "2026-12-25T17:01:07Z"
-      },
-      "role_rank": 3,
-      "team": "BUF",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.226497,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.164637,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.10265,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.083717,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.055365,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.042866,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.025469,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.015586,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.00904,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.00513,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.003495,
-          "threshold": 100
-        }
-      ],
-      "usage": 0.9,
-      "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
-    },
     {
       "attempt_thresholds": [
         {
@@ -2817,7 +100,7 @@
       "availability_evidence": {
         "blocked": true,
         "injury": "Concussion",
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -3797,7 +1080,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": "Ribs",
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -4265,7 +1548,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -4870,7 +2153,7 @@
       "availability_evidence": {
         "blocked": true,
         "injury": "Hamstring",
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -5425,7 +2708,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -5873,7 +3156,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -6234,7 +3517,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -6587,7 +3870,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -6758,7 +4041,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -7206,7 +4489,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -8207,14 +5490,14 @@
     },
     {
       "availability_evidence": {
-        "blocked": true,
-        "injury": "Ankle",
-        "observed_at": "2026-12-25T19:21:45.882082+00:00",
+        "blocked": false,
+        "injury": null,
+        "observed_at": null,
         "practice": null,
-        "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-23T19:39Z",
-        "source": "https://www.espn.com/nfl/injuries",
-        "status": "Injured Reserve"
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "report_updated_at": null,
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
       },
       "baseline_usage": 0.0,
       "game_id": "2026_16_TB_ATL",
@@ -9966,7 +7249,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -10358,7 +7641,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -10713,7 +7996,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -11066,7 +8349,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -12050,7 +9333,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -13013,7 +10296,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -13129,7 +10412,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -13198,7 +10481,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": "Ankle",
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -13319,7 +10602,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -13824,7 +11107,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": "Ribs",
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -14556,7 +11839,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -14625,7 +11908,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -14986,7 +12269,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -15825,7 +13108,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -16393,7 +13676,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -16810,7 +14093,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -17239,7 +14522,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -17681,7 +14964,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -18798,7 +16081,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -18887,7 +16170,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -19064,7 +16347,7 @@
       "availability_evidence": {
         "blocked": true,
         "injury": "Biceps",
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -19212,7 +16495,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -19875,7 +17158,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -20052,7 +17335,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -20141,7 +17424,7 @@
       "availability_evidence": {
         "blocked": true,
         "injury": "Quadricep",
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -21655,7 +18938,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -22172,7 +19455,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -22645,7 +19928,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -23812,7 +21095,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -25784,7 +23067,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -25988,7 +23271,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -26057,7 +23340,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -26178,7 +23461,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -26539,7 +23822,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": "Wrist",
-        "observed_at": "2026-12-25T19:21:44.936225+00:00",
+        "observed_at": "2026-12-25T22:00:02.534725+00:00",
         "practice": "Did Not Participate In Practice",
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": null,
@@ -26653,7 +23936,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -27473,7 +24756,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -28374,7 +25657,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -28721,7 +26004,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -28810,7 +26093,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -29014,7 +26297,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -29083,7 +26366,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -29652,7 +26935,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -30257,7 +27540,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -31065,7 +28348,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -31412,7 +28695,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -31589,7 +28872,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -31678,7 +28961,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -32038,7 +29321,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -32747,7 +30030,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -33743,7 +31026,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -34696,7 +31979,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -35578,7 +32861,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -35939,7 +33222,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -36028,7 +33311,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -36117,7 +33400,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -37119,7 +34402,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -38136,7 +35419,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -38604,7 +35887,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -38673,7 +35956,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -39034,7 +36317,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -39155,7 +36438,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -39276,7 +36559,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -40278,7 +37561,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -40399,7 +37682,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -40728,7 +38011,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -41604,7 +38887,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -42395,7 +39678,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -43346,7 +40629,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-25T19:21:44.816768+00:00",
+        "observed_at": "2026-12-25T22:00:02.293574+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -43459,7 +40742,7 @@
     },
     {
       "baseline_brier": 0.20500222991962624,
-      "brier": 0.15186247807588396,
+      "brier": 0.15186247807588457,
       "kind": "passing",
       "promoted": true,
       "samples": 622,
@@ -43470,14 +40753,14 @@
       "brier": 0.14669067506497457,
       "kind": "passing",
       "promoted": true,
-      "regular_brier": 0.15771482597090994,
+      "regular_brier": 0.15771482597091,
       "role_blind_brier": 0.17205492871069966,
       "samples": 509,
       "target": "role_threshold_150"
     },
     {
       "baseline_brier": 0.23589233224346132,
-      "brier": 0.1932255941665315,
+      "brier": 0.19322559416653146,
       "kind": "passing",
       "promoted": true,
       "samples": 622,
@@ -43488,14 +40771,14 @@
       "brier": 0.17488249732203986,
       "kind": "passing",
       "promoted": true,
-      "regular_brier": 0.1899937812790667,
+      "regular_brier": 0.18999378127906666,
       "role_blind_brier": 0.19411446714344943,
       "samples": 509,
       "target": "role_threshold_175"
     },
     {
       "baseline_brier": 0.2497961418479442,
-      "brier": 0.21556142038524956,
+      "brier": 0.21556142038524997,
       "kind": "passing",
       "promoted": true,
       "samples": 622,
@@ -43506,7 +40789,7 @@
       "brier": 0.21179646202343108,
       "kind": "passing",
       "promoted": true,
-      "regular_brier": 0.21832741154137905,
+      "regular_brier": 0.21832741154137883,
       "role_blind_brier": 0.22426095507406418,
       "samples": 509,
       "target": "role_threshold_200"
@@ -43521,7 +40804,7 @@
     },
     {
       "baseline_brier": 0.2507600788278323,
-      "brier": 0.22561445470584365,
+      "brier": 0.22561445470584368,
       "kind": "passing",
       "promoted": false,
       "regular_brier": 0.22421162516458093,
@@ -43549,7 +40832,7 @@
     },
     {
       "baseline_brier": 0.15992434744087392,
-      "brier": 0.15280584213046136,
+      "brier": 0.1528058421304614,
       "kind": "passing",
       "promoted": true,
       "samples": 622,
@@ -43560,7 +40843,7 @@
       "brier": 0.1748692067605196,
       "kind": "passing",
       "promoted": false,
-      "regular_brier": 0.16315039133931106,
+      "regular_brier": 0.16315039133931103,
       "role_blind_brier": 0.17536677640033468,
       "samples": 509,
       "target": "role_threshold_275"
@@ -43585,7 +40868,7 @@
     },
     {
       "baseline_brier": 0.16474435066889961,
-      "brier": 0.11534260545822303,
+      "brier": 0.11534260545822306,
       "kind": "passing_attempts",
       "promoted": true,
       "samples": 622,
@@ -43603,7 +40886,7 @@
     },
     {
       "baseline_brier": 0.22426507248240388,
-      "brier": 0.17802634385136162,
+      "brier": 0.17802634385136143,
       "kind": "passing_attempts",
       "promoted": true,
       "samples": 622,
@@ -43614,14 +40897,14 @@
       "brier": 0.14991711283297662,
       "kind": "passing_attempts",
       "promoted": true,
-      "regular_brier": 0.15975371073350547,
+      "regular_brier": 0.15975371073350508,
       "role_blind_brier": 0.16872613483033594,
       "samples": 509,
       "target": "role_threshold_25"
     },
     {
       "baseline_brier": 0.24993674793075027,
-      "brier": 0.2257056930864609,
+      "brier": 0.22570569308646088,
       "kind": "passing_attempts",
       "promoted": true,
       "samples": 622,
@@ -43632,7 +40915,7 @@
       "brier": 0.2324599393478464,
       "kind": "passing_attempts",
       "promoted": false,
-      "regular_brier": 0.22571969989616444,
+      "regular_brier": 0.22571969989616447,
       "role_blind_brier": 0.23747233078852523,
       "samples": 509,
       "target": "role_threshold_30"
@@ -43647,17 +40930,17 @@
     },
     {
       "baseline_brier": 0.20212480042300043,
-      "brier": 0.19002572632298942,
+      "brier": 0.19002572632298684,
       "kind": "passing_attempts",
       "promoted": false,
       "regular_brier": 0.18717356715035338,
-      "role_blind_brier": 0.19127600596090855,
+      "role_blind_brier": 0.1912760059609085,
       "samples": 509,
       "target": "role_threshold_35"
     },
     {
       "baseline_brier": 0.12309775582262444,
-      "brier": 0.1202274399285574,
+      "brier": 0.12022743992855738,
       "kind": "passing_attempts",
       "promoted": true,
       "samples": 622,
@@ -43668,7 +40951,7 @@
       "brier": 0.12468953604335131,
       "kind": "passing_attempts",
       "promoted": false,
-      "regular_brier": 0.12167110719582683,
+      "regular_brier": 0.12167110719582681,
       "role_blind_brier": 0.1251044184341614,
       "samples": 509,
       "target": "role_threshold_40"
@@ -43696,7 +40979,7 @@
     },
     {
       "baseline_brier": 0.24917214112097114,
-      "brier": 0.13938553616702204,
+      "brier": 0.139385536167022,
       "kind": "rushing",
       "promoted": true,
       "samples": 1476,
@@ -43704,10 +40987,10 @@
     },
     {
       "baseline_brier": 0.24882003928007176,
-      "brier": 0.14548051065197076,
+      "brier": 0.1454805106519708,
       "kind": "rushing",
       "promoted": true,
-      "regular_brier": 0.14794387715997573,
+      "regular_brier": 0.14794387715997578,
       "role_blind_brier": 0.1501873501416701,
       "samples": 1167,
       "target": "role_threshold_20"
@@ -43740,11 +41023,11 @@
     },
     {
       "baseline_brier": 0.24096981725226943,
-      "brier": 0.15350080911206976,
+      "brier": 0.15350080911206954,
       "kind": "rushing",
       "promoted": false,
       "regular_brier": 0.15054816175533256,
-      "role_blind_brier": 0.15962069811057542,
+      "role_blind_brier": 0.1596206981105754,
       "samples": 1167,
       "target": "role_threshold_35"
     },
@@ -43786,7 +41069,7 @@
     },
     {
       "baseline_brier": 0.11788431373734377,
-      "brier": 0.10065128045441213,
+      "brier": 0.10065128045441084,
       "kind": "rushing",
       "promoted": true,
       "samples": 1476,
@@ -43797,14 +41080,14 @@
       "brier": 0.10231755103773835,
       "kind": "rushing",
       "promoted": false,
-      "regular_brier": 0.10166855823446479,
+      "regular_brier": 0.10166855823446366,
       "role_blind_brier": 0.10339974001798295,
       "samples": 1167,
       "target": "role_threshold_75"
     },
     {
       "baseline_brier": 0.07693034188600185,
-      "brier": 0.07196705952373929,
+      "brier": 0.0719670595237393,
       "kind": "rushing",
       "promoted": true,
       "samples": 1476,
@@ -43816,13 +41099,13 @@
       "kind": "rushing",
       "promoted": false,
       "regular_brier": 0.07197564920702176,
-      "role_blind_brier": 0.0747143225264606,
+      "role_blind_brier": 0.07471432252646057,
       "samples": 1167,
       "target": "role_threshold_90"
     },
     {
       "baseline_brier": 0.05982664566877521,
-      "brier": 0.057202874273952334,
+      "brier": 0.05720287427395235,
       "kind": "rushing",
       "promoted": true,
       "samples": 1476,
@@ -43830,10 +41113,10 @@
     },
     {
       "baseline_brier": 0.06831563836811134,
-      "brier": 0.06121161665317891,
+      "brier": 0.061211616653178834,
       "kind": "rushing",
       "promoted": false,
-      "regular_brier": 0.05888153925312406,
+      "regular_brier": 0.058881539253124046,
       "role_blind_brier": 0.06108362266799156,
       "samples": 1167,
       "target": "role_threshold_100"
@@ -43872,7 +41155,7 @@
       "brier": 0.17094145071456548,
       "kind": "receiving",
       "promoted": true,
-      "regular_brier": 0.17234151534362135,
+      "regular_brier": 0.1723415153436213,
       "role_blind_brier": 0.17553246237580794,
       "samples": 2991,
       "target": "role_threshold_15"
@@ -43905,7 +41188,7 @@
     },
     {
       "baseline_brier": 0.24394201167344445,
-      "brier": 0.1663783580389997,
+      "brier": 0.16637835803899967,
       "kind": "receiving",
       "promoted": true,
       "regular_brier": 0.1684239821125801,
@@ -43923,17 +41206,17 @@
     },
     {
       "baseline_brier": 0.2354127848965591,
-      "brier": 0.16517541534031463,
+      "brier": 0.16517541534031466,
       "kind": "receiving",
       "promoted": true,
       "regular_brier": 0.16557060204105928,
-      "role_blind_brier": 0.16851473754174617,
+      "role_blind_brier": 0.1685147375417462,
       "samples": 2991,
       "target": "role_threshold_30"
     },
     {
       "baseline_brier": 0.21853414924468284,
-      "brier": 0.15885555920104277,
+      "brier": 0.1588555592010428,
       "kind": "receiving",
       "promoted": true,
       "samples": 3588,
@@ -43941,17 +41224,17 @@
     },
     {
       "baseline_brier": 0.22180386537564517,
-      "brier": 0.1606120638893177,
+      "brier": 0.1606120638893173,
       "kind": "receiving",
       "promoted": false,
       "regular_brier": 0.15972091370857464,
-      "role_blind_brier": 0.1640985764536722,
+      "role_blind_brier": 0.16409857645367223,
       "samples": 2991,
       "target": "role_threshold_35"
     },
     {
       "baseline_brier": 0.20112293157187572,
-      "brier": 0.1484479254722839,
+      "brier": 0.14844792547228391,
       "kind": "receiving",
       "promoted": true,
       "samples": 3588,
@@ -43959,10 +41242,10 @@
     },
     {
       "baseline_brier": 0.20614908290394707,
-      "brier": 0.15326484035888285,
+      "brier": 0.1532648403588836,
       "kind": "receiving",
       "promoted": false,
-      "regular_brier": 0.1506979810613615,
+      "regular_brier": 0.15069798106136156,
       "role_blind_brier": 0.15645435295308696,
       "samples": 2991,
       "target": "role_threshold_40"
@@ -43977,7 +41260,7 @@
     },
     {
       "baseline_brier": 0.17307001214572879,
-      "brier": 0.13178466074399892,
+      "brier": 0.131784660743999,
       "kind": "receiving",
       "promoted": false,
       "regular_brier": 0.1288406196961106,
@@ -43987,7 +41270,7 @@
     },
     {
       "baseline_brier": 0.1291842325385742,
-      "brier": 0.10449801426483987,
+      "brier": 0.10449801426483986,
       "kind": "receiving",
       "promoted": true,
       "samples": 3588,
@@ -43998,8 +41281,8 @@
       "brier": 0.10811337279616075,
       "kind": "receiving",
       "promoted": false,
-      "regular_brier": 0.10706569226335337,
-      "role_blind_brier": 0.10948597959024788,
+      "regular_brier": 0.1070656922633534,
+      "role_blind_brier": 0.10948597959024794,
       "samples": 2991,
       "target": "role_threshold_60"
     },
@@ -44023,7 +41306,7 @@
     },
     {
       "baseline_brier": 0.05740201058092247,
-      "brier": 0.05016089768663384,
+      "brier": 0.05016089768663386,
       "kind": "receiving",
       "promoted": true,
       "samples": 3588,
@@ -44041,7 +41324,7 @@
     },
     {
       "baseline_brier": 0.03884607426654325,
-      "brier": 0.03500280073976826,
+      "brier": 0.03500280073976827,
       "kind": "receiving",
       "promoted": true,
       "samples": 3588,
@@ -44052,8 +41335,8 @@
       "brier": 0.03613221645676787,
       "kind": "receiving",
       "promoted": false,
-      "regular_brier": 0.035996344403629234,
-      "role_blind_brier": 0.03638491364308965,
+      "regular_brier": 0.03599634440362925,
+      "role_blind_brier": 0.03638491364308964,
       "samples": 2991,
       "target": "role_threshold_100"
     },
@@ -44067,17 +41350,17 @@
     },
     {
       "baseline_brier": 0.23711954229595117,
-      "brier": 0.19436941672745262,
+      "brier": 0.19436941672745264,
       "kind": "rb_receiving",
       "promoted": false,
       "regular_brier": 0.1940021415931041,
-      "role_blind_brier": 0.19509592774097184,
+      "role_blind_brier": 0.19509592774097187,
       "samples": 1167,
       "target": "role_threshold_10"
     },
     {
       "baseline_brier": 0.19682722232166988,
-      "brier": 0.16194757598985315,
+      "brier": 0.16194757598985318,
       "kind": "rb_receiving",
       "promoted": true,
       "samples": 1476,
@@ -44088,8 +41371,8 @@
       "brier": 0.1717047617986586,
       "kind": "rb_receiving",
       "promoted": false,
-      "regular_brier": 0.16992361645694895,
-      "role_blind_brier": 0.1734664942352149,
+      "regular_brier": 0.16992361645694862,
+      "role_blind_brier": 0.17346649423521454,
       "samples": 1167,
       "target": "role_threshold_15"
     },
@@ -44113,7 +41396,7 @@
     },
     {
       "baseline_brier": 0.13107321244896497,
-      "brier": 0.10853438929766657,
+      "brier": 0.10853438929766612,
       "kind": "rb_receiving",
       "promoted": true,
       "samples": 1476,
@@ -44121,11 +41404,11 @@
     },
     {
       "baseline_brier": 0.13771492533941196,
-      "brier": 0.12073797670615086,
+      "brier": 0.12073797670615084,
       "kind": "rb_receiving",
       "promoted": false,
-      "regular_brier": 0.11895963497519647,
-      "role_blind_brier": 0.12169766436431324,
+      "regular_brier": 0.11895963497519663,
+      "role_blind_brier": 0.12169766436431328,
       "samples": 1167,
       "target": "role_threshold_25"
     },
@@ -44139,7 +41422,7 @@
     },
     {
       "baseline_brier": 0.1148280721499354,
-      "brier": 0.10202709021802182,
+      "brier": 0.10202709021802181,
       "kind": "rb_receiving",
       "promoted": false,
       "regular_brier": 0.09948374283700936,
@@ -44149,7 +41432,7 @@
     },
     {
       "baseline_brier": 0.08166127041940163,
-      "brier": 0.07092365995079954,
+      "brier": 0.07092365995079952,
       "kind": "rb_receiving",
       "promoted": true,
       "samples": 1476,
@@ -44157,7 +41440,7 @@
     },
     {
       "baseline_brier": 0.08845379787729454,
-      "brier": 0.08074272648756184,
+      "brier": 0.08074272648756181,
       "kind": "rb_receiving",
       "promoted": false,
       "regular_brier": 0.07733602105025893,
@@ -44167,7 +41450,7 @@
     },
     {
       "baseline_brier": 0.06495650957939966,
-      "brier": 0.05652420892581861,
+      "brier": 0.05652420892581862,
       "kind": "rb_receiving",
       "promoted": true,
       "samples": 1476,
@@ -44178,14 +41461,14 @@
       "brier": 0.06542897669719439,
       "kind": "rb_receiving",
       "promoted": false,
-      "regular_brier": 0.06175681582474218,
-      "role_blind_brier": 0.06576432209453938,
+      "regular_brier": 0.061756815824742226,
+      "role_blind_brier": 0.06576432209453936,
       "samples": 1167,
       "target": "role_threshold_40"
     },
     {
       "baseline_brier": 0.04210043372360146,
-      "brier": 0.03719297041158051,
+      "brier": 0.03719297041158052,
       "kind": "rb_receiving",
       "promoted": true,
       "samples": 1476,
@@ -44220,6 +41503,6 @@
       "target": "role_threshold_60"
     }
   ],
-  "version": "player-extensions:6fbad89a63f53cba",
+  "version": "player-extensions:eebff1a8135e47cd",
   "week": 16
 }

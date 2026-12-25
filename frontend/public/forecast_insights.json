@@ -6217,51 +6217,9 @@
       "week": 16
     }
   ],
-  "exported_at": "2026-12-25T00:43:13.624732+00:00",
+  "exported_at": "2026-12-25T07:37:09.034566+00:00",
   "monitoring": {
     "alerts": [
-      {
-        "game_id": "2026_16_HOU_PHI",
-        "id": "reported_out:2026_16_HOU_PHI:00-0034844",
-        "message": "Saquon Barkley is reported out. Saved projections remain conditional; current recommendations exclude this player.",
-        "severity": "watch"
-      },
-      {
-        "game_id": "2026_16_HOU_PHI",
-        "id": "reported_out:2026_16_HOU_PHI:00-0037086",
-        "message": "Grant Calcaterra is reported out. Saved projections remain conditional; current recommendations exclude this player.",
-        "severity": "watch"
-      },
-      {
-        "game_id": "2026_16_HOU_PHI",
-        "id": "availability_watch:2026_16_HOU_PHI:00-0038977",
-        "message": "Tank Dell: Questionable (Abdomen). Forecasts remain conditional on the displayed starters; review backup scenarios where available.",
-        "severity": "watch"
-      },
-      {
-        "game_id": "2026_16_HOU_PHI",
-        "id": "reported_out:2026_16_HOU_PHI:00-0039398",
-        "message": "Joe Milton III is reported out. Saved projections remain conditional; current recommendations exclude this player.",
-        "severity": "watch"
-      },
-      {
-        "game_id": "2026_16_HOU_PHI",
-        "id": "reported_out:2026_16_HOU_PHI:00-0039746",
-        "message": "Will Shipley is reported out. Saved projections remain conditional; current recommendations exclude this player.",
-        "severity": "watch"
-      },
-      {
-        "game_id": "2026_16_HOU_PHI",
-        "id": "reported_out:2026_16_HOU_PHI:00-0040024",
-        "message": "Darius Cooper is reported out. Saved projections remain conditional; current recommendations exclude this player.",
-        "severity": "watch"
-      },
-      {
-        "game_id": "2026_16_HOU_PHI",
-        "id": "reported_out:2026_16_HOU_PHI:00-0041472",
-        "message": "Marlin Klein is reported out. Saved projections remain conditional; current recommendations exclude this player.",
-        "severity": "watch"
-      },
       {
         "game_id": "2026_16_GB_CHI",
         "id": "availability_watch:2026_16_GB_CHI:00-0038440",
@@ -6354,13 +6312,13 @@
       },
       {
         "id": "availability_coverage",
-        "message": "105 of 611 tracked player/game identities have a unique current-week pregame injury/practice row. Missing rows do not mean healthy.",
+        "message": "93 of 611 tracked player/game identities have a unique current-week pregame injury/practice row. Missing rows do not mean healthy.",
         "severity": "info"
       }
     ],
     "automatic_retraining": false,
     "availability_coverage": {
-      "reported": 105,
+      "reported": 93,
       "tracked": 611
     },
     "calibration": [
@@ -6452,6 +6410,15 @@
         "status": "sample_building",
         "target": "any_td",
         "version": "d9dc5fc3d2b9c070",
+        "windows": []
+      },
+      {
+        "family": "touchdowns",
+        "minimum": 500,
+        "samples": 21,
+        "status": "sample_building",
+        "target": "any_td",
+        "version": "edf84a3a2a56b593",
         "windows": []
       },
       {
@@ -6556,6 +6523,15 @@
       {
         "family": "touchdowns",
         "minimum": 500,
+        "samples": 2,
+        "status": "sample_building",
+        "target": "pass_td",
+        "version": "edf84a3a2a56b593",
+        "windows": []
+      },
+      {
+        "family": "touchdowns",
+        "minimum": 500,
         "samples": 29,
         "status": "sample_building",
         "target": "pass_td",
@@ -6565,17 +6541,17 @@
       {
         "family": "winners",
         "minimum": 100,
-        "samples": 130,
+        "samples": 131,
         "status": "sample_building",
         "target": "winner:v4_a",
         "version": "ac161c2fa5d3",
         "windows": [
           {
-            "ece": 0.07191117209987337,
-            "end": "2026-12-21",
-            "gap": -0.00732082718023519,
-            "observed": 0.53,
-            "predicted": 0.5226791728197648,
+            "ece": 0.07110331037241381,
+            "end": "2026-12-24",
+            "gap": 0.0013488826655889685,
+            "observed": 0.52,
+            "predicted": 0.521348882665589,
             "samples": 100,
             "start": "2026-11-08"
           }
@@ -6593,17 +6569,17 @@
       {
         "family": "winners",
         "minimum": 100,
-        "samples": 130,
+        "samples": 131,
         "status": "sample_building",
         "target": "winner:v4_qb_plus",
         "version": "ac161c2fa5d3",
         "windows": [
           {
-            "ece": 0.10510218888108798,
-            "end": "2026-12-21",
-            "gap": -0.00592683397766014,
-            "observed": 0.53,
-            "predicted": 0.5240731660223399,
+            "ece": 0.11373590594898607,
+            "end": "2026-12-24",
+            "gap": 0.0027068830902380325,
+            "observed": 0.52,
+            "predicted": 0.522706883090238,
             "samples": 100,
             "start": "2026-11-08"
           }
@@ -6621,17 +6597,17 @@
       {
         "family": "winners",
         "minimum": 100,
-        "samples": 130,
+        "samples": 131,
         "status": "sample_building",
         "target": "winner:v5_boosted",
         "version": "ac161c2fa5d3",
         "windows": [
           {
-            "ece": 0.10268434227237586,
-            "end": "2026-12-21",
-            "gap": -0.006484068181310865,
-            "observed": 0.53,
-            "predicted": 0.5235159318186892,
+            "ece": 0.10004753005286109,
+            "end": "2026-12-24",
+            "gap": 0.002242555964657167,
+            "observed": 0.52,
+            "predicted": 0.5222425559646572,
             "samples": 100,
             "start": "2026-11-08"
           }
@@ -6640,24 +6616,24 @@
       {
         "family": "winners",
         "minimum": 100,
-        "samples": 130,
+        "samples": 131,
         "status": "sample_building",
         "target": "winner:v5_qb_plus",
         "version": "ac161c2fa5d3",
         "windows": [
           {
-            "ece": 0.12644466634886065,
-            "end": "2026-12-21",
-            "gap": -0.0029834772783470243,
-            "observed": 0.53,
-            "predicted": 0.527016522721653,
+            "ece": 0.12498264069064499,
+            "end": "2026-12-24",
+            "gap": 0.0056829551618481355,
+            "observed": 0.52,
+            "predicted": 0.5256829551618482,
             "samples": 100,
             "start": "2026-11-08"
           }
         ]
       }
     ],
-    "checked_at": "2026-12-25T00:43:13.624732+00:00",
+    "checked_at": "2026-12-25T07:37:09.034566+00:00",
     "policy": {
       "automatic_retraining": false,
       "calibration_gap": 0.1,

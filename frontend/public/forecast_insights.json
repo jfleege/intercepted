@@ -8023,7 +8023,7 @@
       "week": 16
     }
   ],
-  "exported_at": "2026-12-27T00:55:44.495542+00:00",
+  "exported_at": "2026-12-27T09:24:00.882537+00:00",
   "monitoring": {
     "alerts": [
       {
@@ -8066,42 +8066,6 @@
         "game_id": "2026_16_LAC_MIA",
         "id": "reported_out:2026_16_LAC_MIA:00-0040727",
         "message": "Tre Harris is reported out. Saved projections remain conditional; current recommendations exclude this player.",
-        "severity": "watch"
-      },
-      {
-        "game_id": "2026_16_WAS_MIN",
-        "id": "reported_out:2026_16_WAS_MIN:00-0035249",
-        "message": "Josh Oliver is reported out. Saved projections remain conditional; current recommendations exclude this player.",
-        "severity": "watch"
-      },
-      {
-        "game_id": "2026_16_WAS_MIN",
-        "id": "reported_out:2026_16_WAS_MIN:00-0037742",
-        "message": "Treylon Burks is reported out. Saved projections remain conditional; current recommendations exclude this player.",
-        "severity": "watch"
-      },
-      {
-        "game_id": "2026_16_WAS_MIN",
-        "id": "reported_out:2026_16_WAS_MIN:00-0039710",
-        "message": "Jeshaun Jones is reported out. Saved projections remain conditional; current recommendations exclude this player.",
-        "severity": "watch"
-      },
-      {
-        "game_id": "2026_16_WAS_MIN",
-        "id": "reported_out:2026_16_WAS_MIN:00-0040494",
-        "message": "Max Brosmer is reported out. Saved projections remain conditional; current recommendations exclude this player.",
-        "severity": "watch"
-      },
-      {
-        "game_id": "2026_16_WAS_MIN",
-        "id": "reported_out:2026_16_WAS_MIN:00-0041117",
-        "message": "Athan Kaliakmanis is reported out. Saved projections remain conditional; current recommendations exclude this player.",
-        "severity": "watch"
-      },
-      {
-        "game_id": "2026_16_WAS_MIN",
-        "id": "reported_out:2026_16_WAS_MIN:00-0041178",
-        "message": "Robert Henry Jr. is reported out. Saved projections remain conditional; current recommendations exclude this player.",
         "severity": "watch"
       },
       {
@@ -8262,13 +8226,13 @@
       },
       {
         "id": "availability_coverage",
-        "message": "77 of 611 tracked player/game identities have a unique current-week pregame injury/practice row. Missing rows do not mean healthy.",
+        "message": "64 of 611 tracked player/game identities have a unique current-week pregame injury/practice row. Missing rows do not mean healthy.",
         "severity": "info"
       }
     ],
     "automatic_retraining": false,
     "availability_coverage": {
-      "reported": 77,
+      "reported": 64,
       "tracked": 611
     },
     "calibration": [
@@ -8365,7 +8329,7 @@
       {
         "family": "touchdowns",
         "minimum": 500,
-        "samples": 82,
+        "samples": 123,
         "status": "sample_building",
         "target": "any_td",
         "version": "edf84a3a2a56b593",
@@ -8473,7 +8437,7 @@
       {
         "family": "touchdowns",
         "minimum": 500,
-        "samples": 8,
+        "samples": 12,
         "status": "sample_building",
         "target": "pass_td",
         "version": "edf84a3a2a56b593",
@@ -8491,17 +8455,17 @@
       {
         "family": "winners",
         "minimum": 100,
-        "samples": 135,
+        "samples": 136,
         "status": "sample_building",
         "target": "winner:v4_a",
         "version": "ac161c2fa5d3",
         "windows": [
           {
-            "ece": 0.08441557028214648,
+            "ece": 0.07495657315990113,
             "end": "2026-12-26",
-            "gap": -0.015387815573493557,
+            "gap": -0.013874735528070503,
             "observed": 0.54,
-            "predicted": 0.5246121844265065,
+            "predicted": 0.5261252644719295,
             "samples": 100,
             "start": "2026-11-08"
           }
@@ -8519,17 +8483,17 @@
       {
         "family": "winners",
         "minimum": 100,
-        "samples": 135,
+        "samples": 136,
         "status": "sample_building",
         "target": "winner:v4_qb_plus",
         "version": "ac161c2fa5d3",
         "windows": [
           {
-            "ece": 0.10426790908294759,
+            "ece": 0.10649572778367122,
             "end": "2026-12-26",
-            "gap": -0.012912607590992775,
+            "gap": -0.010684788890269137,
             "observed": 0.54,
-            "predicted": 0.5270873924090073,
+            "predicted": 0.5293152111097309,
             "samples": 100,
             "start": "2026-11-08"
           }
@@ -8547,17 +8511,17 @@
       {
         "family": "winners",
         "minimum": 100,
-        "samples": 135,
+        "samples": 136,
         "status": "sample_building",
         "target": "winner:v5_boosted",
         "version": "ac161c2fa5d3",
         "windows": [
           {
-            "ece": 0.11430323345561805,
+            "ece": 0.10454749490883461,
             "end": "2026-12-26",
-            "gap": -0.015821242154588244,
+            "gap": -0.01399032372334752,
             "observed": 0.54,
-            "predicted": 0.5241787578454118,
+            "predicted": 0.5260096762766525,
             "samples": 100,
             "start": "2026-11-08"
           }
@@ -8566,24 +8530,24 @@
       {
         "family": "winners",
         "minimum": 100,
-        "samples": 135,
+        "samples": 136,
         "status": "sample_building",
         "target": "winner:v5_qb_plus",
         "version": "ac161c2fa5d3",
         "windows": [
           {
-            "ece": 0.13044691683610365,
+            "ece": 0.13258488660891501,
             "end": "2026-12-26",
-            "gap": -0.009944951408082492,
+            "gap": -0.00780698163527116,
             "observed": 0.54,
-            "predicted": 0.5300550485919175,
+            "predicted": 0.5321930183647289,
             "samples": 100,
             "start": "2026-11-08"
           }
         ]
       }
     ],
-    "checked_at": "2026-12-27T00:55:44.495542+00:00",
+    "checked_at": "2026-12-27T09:24:00.882537+00:00",
     "policy": {
       "automatic_retraining": false,
       "calibration_gap": 0.1,

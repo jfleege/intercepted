@@ -5735,26 +5735,26 @@
       "groups": [
         {
           "accuracy": null,
-          "baseline_error": 7.9,
-          "baseline_samples": 240,
-          "bias": 0.42014925373134326,
+          "baseline_error": 7.924793388429752,
+          "baseline_samples": 242,
+          "bias": 0.47814814814814816,
           "calibration": [],
           "counts": {
             "cancelled": 0,
             "missing_stats": 0,
-            "pending": 24,
+            "pending": 22,
             "tie": 0,
             "unavailable": 0
           },
-          "coverage": 0.7985074626865671,
+          "coverage": 0.7962962962962963,
           "descriptive_trend": [],
-          "error": 7.764179104477612,
+          "error": 7.767777777777778,
           "family": "scoring",
-          "games": 134,
+          "games": 135,
           "health": {
             "minimum": 100,
             "reason": "Choose one model version for health assessment.",
-            "samples": 134,
+            "samples": 135,
             "status": "version_required",
             "unit": "games",
             "windows": []
@@ -5768,11 +5768,11 @@
             16
           ],
           "log_loss": null,
-          "paired_error": 7.742916666666667,
-          "range_samples": 268,
-          "range_width": 24.02089552238806,
-          "rmse": 9.40457176852055,
-          "samples": 268,
+          "paired_error": 7.747107438016529,
+          "range_samples": 270,
+          "range_width": 24.02148148148148,
+          "rmse": 9.416669616518712,
+          "samples": 270,
           "target": "team_points",
           "trend": [
             {
@@ -7918,6 +7918,22 @@
               "loss": 7.7641791044776145,
               "n": 268,
               "prediction": 25.3
+            },
+            {
+              "actual": 41,
+              "date": "2026-12-26",
+              "label": "CIN points",
+              "loss": 7.7925650557620845,
+              "n": 269,
+              "prediction": 25.6
+            },
+            {
+              "actual": 23,
+              "date": "2026-12-26",
+              "label": "IND points",
+              "loss": 7.767777777777781,
+              "n": 270,
+              "prediction": 21.9
             }
           ],
           "version": "all",
@@ -8223,26 +8239,26 @@
         },
         {
           "accuracy": null,
-          "baseline_error": 11.141666666666666,
-          "baseline_samples": 120,
-          "bias": 0.8402985074626866,
+          "baseline_error": 11.229752066115703,
+          "baseline_samples": 121,
+          "bias": 0.9562962962962963,
           "calibration": [],
           "counts": {
             "cancelled": 0,
             "missing_stats": 0,
-            "pending": 12,
+            "pending": 11,
             "tie": 0,
             "unavailable": 0
           },
-          "coverage": 0.8059701492537313,
+          "coverage": 0.8074074074074075,
           "descriptive_trend": [],
-          "error": 10.997014925373135,
+          "error": 11.037777777777778,
           "family": "scoring",
-          "games": 134,
+          "games": 135,
           "health": {
             "minimum": 100,
             "reason": "Choose one model version for health assessment.",
-            "samples": 134,
+            "samples": 135,
             "status": "version_required",
             "unit": "games",
             "windows": []
@@ -8256,11 +8272,11 @@
             16
           ],
           "log_loss": null,
-          "paired_error": 11.0225,
-          "range_samples": 134,
-          "range_width": 34.84626865671642,
-          "rmse": 13.950081581102062,
-          "samples": 134,
+          "paired_error": 11.067768595041322,
+          "range_samples": 135,
+          "range_width": 34.83851851851852,
+          "rmse": 13.970680939951565,
+          "samples": 135,
           "target": "total",
           "trend": [
             {
@@ -9334,6 +9350,14 @@
               "loss": 10.997014925373138,
               "n": 134,
               "prediction": 46.7
+            },
+            {
+              "actual": 64,
+              "date": "2026-12-26",
+              "label": "CIN @ IND total",
+              "loss": 11.037777777777782,
+              "n": 135,
+              "prediction": 47.5
             }
           ],
           "version": "all",
@@ -9527,26 +9551,26 @@
         },
         {
           "accuracy": null,
-          "baseline_error": 10.31,
-          "baseline_samples": 120,
-          "bias": 0.24925373134328355,
+          "baseline_error": 10.3900826446281,
+          "baseline_samples": 121,
+          "bias": 0.14148148148148143,
           "calibration": [],
           "counts": {
             "cancelled": 0,
             "missing_stats": 0,
-            "pending": 12,
+            "pending": 11,
             "tie": 0,
             "unavailable": 0
           },
-          "coverage": 0.8059701492537313,
+          "coverage": 0.8074074074074075,
           "descriptive_trend": [],
-          "error": 10.013432835820895,
+          "error": 10.045185185185185,
           "family": "scoring",
-          "games": 134,
+          "games": 135,
           "health": {
             "minimum": 100,
             "reason": "Choose one model version for health assessment.",
-            "samples": 134,
+            "samples": 135,
             "status": "version_required",
             "unit": "games",
             "windows": []
@@ -9560,11 +9584,11 @@
             16
           ],
           "log_loss": null,
-          "paired_error": 9.840833333333334,
-          "range_samples": 134,
+          "paired_error": 9.877685950413223,
+          "range_samples": 135,
           "range_width": 33.6,
-          "rmse": 12.616620168555917,
-          "samples": 134,
+          "rmse": 12.62991451834654,
+          "samples": 135,
           "target": "margin",
           "trend": [
             {
@@ -10638,6 +10662,14 @@
               "loss": 10.0134328358209,
               "n": 134,
               "prediction": 3.9
+            },
+            {
+              "actual": -18,
+              "date": "2026-12-26",
+              "label": "IND margin",
+              "loss": 10.04518518518519,
+              "n": 135,
+              "prediction": -3.7
             }
           ],
           "version": "all",
@@ -10837,8 +10869,8 @@
           "calibration": [],
           "counts": {
             "cancelled": 0,
-            "missing_stats": 21,
-            "pending": 23,
+            "missing_stats": 23,
+            "pending": 21,
             "tie": 0,
             "unavailable": 9
           },
@@ -13232,8 +13264,8 @@
           ],
           "counts": {
             "cancelled": 0,
-            "missing_stats": 1186,
-            "pending": 397,
+            "missing_stats": 1217,
+            "pending": 366,
             "tie": 0,
             "unavailable": 236
           },
@@ -33748,8 +33780,8 @@
           ],
           "counts": {
             "cancelled": 0,
-            "missing_stats": 21,
-            "pending": 23,
+            "missing_stats": 23,
+            "pending": 21,
             "tie": 0,
             "unavailable": 9
           },
@@ -36111,8 +36143,8 @@
           "calibration": [],
           "counts": {
             "cancelled": 0,
-            "missing_stats": 993,
-            "pending": 374,
+            "missing_stats": 1022,
+            "pending": 345,
             "tie": 0,
             "unavailable": 161
           },
@@ -51353,8 +51385,8 @@
           "calibration": [],
           "counts": {
             "cancelled": 0,
-            "missing_stats": 347,
-            "pending": 107,
+            "missing_stats": 353,
+            "pending": 101,
             "tie": 0,
             "unavailable": 66
           },
@@ -77090,8 +77122,8 @@
           "calibration": [],
           "counts": {
             "cancelled": 0,
-            "missing_stats": 863,
-            "pending": 374,
+            "missing_stats": 892,
+            "pending": 345,
             "tie": 0,
             "unavailable": 0
           },
@@ -129047,41 +129079,41 @@
         },
         {
           "accuracy": null,
-          "baseline_error": 4.525,
-          "baseline_samples": 8,
-          "bias": -5.4125,
+          "baseline_error": 5.8,
+          "baseline_samples": 10,
+          "bias": -2.68,
           "calibration": [],
           "counts": {
             "cancelled": 0,
             "missing_stats": 0,
-            "pending": 24,
+            "pending": 22,
             "tie": 0,
             "unavailable": 0
           },
-          "coverage": 1,
+          "coverage": 0.9,
           "descriptive_trend": [
+            {
+              "error": 8.25,
+              "games": 1,
+              "partial": true,
+              "period": "2026-12-26",
+              "samples": 2
+            },
             {
               "error": 4.95,
               "games": 3,
               "partial": false,
               "period": "2026-12-25",
               "samples": 6
-            },
-            {
-              "error": 6.800000000000001,
-              "games": 1,
-              "partial": false,
-              "period": "2026-12-24",
-              "samples": 2
             }
           ],
-          "error": 5.4125,
+          "error": 5.98,
           "family": "scoring",
-          "games": 4,
+          "games": 5,
           "health": {
             "minimum": 100,
             "reason": "Need 100 graded games per non-overlapping window.",
-            "samples": 4,
+            "samples": 5,
             "status": "sample_building",
             "unit": "games",
             "windows": []
@@ -129095,11 +129127,11 @@
             16
           ],
           "log_loss": null,
-          "paired_error": 5.4125,
-          "range_samples": 8,
+          "paired_error": 5.98,
+          "range_samples": 10,
           "range_width": 24.1,
-          "rmse": 6.00635080560568,
-          "samples": 8,
+          "rmse": 7.259338812867188,
+          "samples": 10,
           "target": "team_points",
           "trend": [
             {
@@ -129165,6 +129197,22 @@
               "loss": 5.4125,
               "n": 8,
               "prediction": 25.3
+            },
+            {
+              "actual": 41,
+              "date": "2026-12-26",
+              "label": "CIN points",
+              "loss": 6.522222222222222,
+              "n": 9,
+              "prediction": 25.6
+            },
+            {
+              "actual": 23,
+              "date": "2026-12-26",
+              "label": "IND points",
+              "loss": 5.9799999999999995,
+              "n": 10,
+              "prediction": 21.9
             }
           ],
           "version": "edf84a3a2a56b593",
@@ -129174,41 +129222,41 @@
         },
         {
           "accuracy": null,
-          "baseline_error": 9.05,
-          "baseline_samples": 4,
-          "bias": -10.825000000000001,
+          "baseline_error": 11.6,
+          "baseline_samples": 5,
+          "bias": -5.360000000000001,
           "calibration": [],
           "counts": {
             "cancelled": 0,
             "missing_stats": 0,
-            "pending": 12,
+            "pending": 11,
             "tie": 0,
             "unavailable": 0
           },
           "coverage": 1,
           "descriptive_trend": [
             {
+              "error": 16.5,
+              "games": 1,
+              "partial": true,
+              "period": "2026-12-26",
+              "samples": 1
+            },
+            {
               "error": 9.9,
               "games": 3,
               "partial": false,
               "period": "2026-12-25",
               "samples": 3
-            },
-            {
-              "error": 13.600000000000001,
-              "games": 1,
-              "partial": false,
-              "period": "2026-12-24",
-              "samples": 1
             }
           ],
-          "error": 10.825000000000001,
+          "error": 11.96,
           "family": "scoring",
-          "games": 4,
+          "games": 5,
           "health": {
             "minimum": 100,
             "reason": "Need 100 graded games per non-overlapping window.",
-            "samples": 4,
+            "samples": 5,
             "status": "sample_building",
             "unit": "games",
             "windows": []
@@ -129222,11 +129270,11 @@
             16
           ],
           "log_loss": null,
-          "paired_error": 10.825000000000001,
-          "range_samples": 4,
-          "range_width": 33.8,
-          "rmse": 11.38694427842694,
-          "samples": 4,
+          "paired_error": 11.96,
+          "range_samples": 5,
+          "range_width": 33.800000000000004,
+          "rmse": 12.576963067449949,
+          "samples": 5,
           "target": "total",
           "trend": [
             {
@@ -129260,6 +129308,14 @@
               "loss": 10.825000000000001,
               "n": 4,
               "prediction": 46.7
+            },
+            {
+              "actual": 64,
+              "date": "2026-12-26",
+              "label": "CIN @ IND total",
+              "loss": 11.96,
+              "n": 5,
+              "prediction": 47.5
             }
           ],
           "version": "edf84a3a2a56b593",
@@ -129269,41 +129325,41 @@
         },
         {
           "accuracy": null,
-          "baseline_error": 2.1499999999999995,
-          "baseline_samples": 4,
-          "bias": -0.6250000000000002,
+          "baseline_error": 5.72,
+          "baseline_samples": 5,
+          "bias": -3.3600000000000003,
           "calibration": [],
           "counts": {
             "cancelled": 0,
             "missing_stats": 0,
-            "pending": 12,
+            "pending": 11,
             "tie": 0,
             "unavailable": 0
           },
           "coverage": 1,
           "descriptive_trend": [
             {
+              "error": 14.3,
+              "games": 1,
+              "partial": true,
+              "period": "2026-12-26",
+              "samples": 1
+            },
+            {
               "error": 3.4333333333333336,
               "games": 3,
               "partial": false,
               "period": "2026-12-25",
               "samples": 3
-            },
-            {
-              "error": 1.5999999999999996,
-              "games": 1,
-              "partial": false,
-              "period": "2026-12-24",
-              "samples": 1
             }
           ],
-          "error": 2.975,
+          "error": 5.24,
           "family": "scoring",
-          "games": 4,
+          "games": 5,
           "health": {
             "minimum": 100,
             "reason": "Need 100 graded games per non-overlapping window.",
-            "samples": 4,
+            "samples": 5,
             "status": "sample_building",
             "unit": "games",
             "windows": []
@@ -129317,11 +129373,11 @@
             16
           ],
           "log_loss": null,
-          "paired_error": 2.975,
-          "range_samples": 4,
-          "range_width": 33.599999999999994,
-          "rmse": 3.8265519727294968,
-          "samples": 4,
+          "paired_error": 5.24,
+          "range_samples": 5,
+          "range_width": 33.6,
+          "rmse": 7.253412989758683,
+          "samples": 5,
           "target": "margin",
           "trend": [
             {
@@ -129355,6 +129411,14 @@
               "loss": 2.975,
               "n": 4,
               "prediction": 3.9
+            },
+            {
+              "actual": -18,
+              "date": "2026-12-26",
+              "label": "IND margin",
+              "loss": 5.24,
+              "n": 5,
+              "prediction": -3.7
             }
           ],
           "version": "edf84a3a2a56b593",
@@ -129370,8 +129434,8 @@
           "calibration": [],
           "counts": {
             "cancelled": 0,
-            "missing_stats": 1,
-            "pending": 23,
+            "missing_stats": 3,
+            "pending": 21,
             "tie": 0,
             "unavailable": 1
           },
@@ -129562,8 +129626,8 @@
           ],
           "counts": {
             "cancelled": 0,
-            "missing_stats": 58,
-            "pending": 397,
+            "missing_stats": 89,
+            "pending": 366,
             "tie": 0,
             "unavailable": 28
           },
@@ -130306,8 +130370,8 @@
           ],
           "counts": {
             "cancelled": 0,
-            "missing_stats": 1,
-            "pending": 23,
+            "missing_stats": 3,
+            "pending": 21,
             "tie": 0,
             "unavailable": 1
           },
@@ -130433,8 +130497,8 @@
           "calibration": [],
           "counts": {
             "cancelled": 0,
-            "missing_stats": 19,
-            "pending": 107,
+            "missing_stats": 25,
+            "pending": 101,
             "tie": 0,
             "unavailable": 7
           },
@@ -130672,8 +130736,8 @@
           "calibration": [],
           "counts": {
             "cancelled": 0,
-            "missing_stats": 57,
-            "pending": 374,
+            "missing_stats": 86,
+            "pending": 345,
             "tie": 0,
             "unavailable": 20
           },
@@ -131327,8 +131391,8 @@
           "calibration": [],
           "counts": {
             "cancelled": 0,
-            "missing_stats": 57,
-            "pending": 374,
+            "missing_stats": 86,
+            "pending": 345,
             "tie": 0,
             "unavailable": 0
           },
@@ -131975,10 +132039,10 @@
           ]
         },
         {
-          "accuracy": 0.6621621621621622,
+          "accuracy": 0.6644295302013423,
           "baseline_error": 0.25,
-          "baseline_samples": 148,
-          "bias": -0.014149004028426237,
+          "baseline_samples": 149,
+          "bias": -0.016650583837664892,
           "calibration": [
             {
               "bin": "10\u201320%",
@@ -131998,11 +132062,11 @@
             },
             {
               "bin": "30\u201340%",
-              "lower": 0.1428367383738157,
-              "observed": 0.28,
-              "predicted": 0.356308823642424,
-              "samples": 25,
-              "upper": 0.47576971896558296
+              "lower": 0.13704275525067386,
+              "observed": 0.2692307692307692,
+              "predicted": 0.3574848071794456,
+              "samples": 26,
+              "upper": 0.46083403419761304
             },
             {
               "bin": "40\u201350%",
@@ -132048,19 +132112,19 @@
           "counts": {
             "cancelled": 0,
             "missing_stats": 0,
-            "pending": 12,
+            "pending": 11,
             "tie": 1,
             "unavailable": 0
           },
           "coverage": null,
           "descriptive_trend": [],
-          "error": 0.2156232411498904,
+          "error": 0.2151806659446068,
           "family": "winners",
-          "games": 148,
+          "games": 149,
           "health": {
             "minimum": 100,
             "reason": "Choose one model version for health assessment.",
-            "samples": 148,
+            "samples": 149,
             "status": "version_required",
             "unit": "games",
             "windows": []
@@ -132073,12 +132137,12 @@
             2026,
             16
           ],
-          "log_loss": 0.6195515969886233,
-          "paired_error": 0.2156232411498904,
+          "log_loss": 0.6186767659545137,
+          "paired_error": 0.2151806659446068,
           "range_samples": 0,
           "range_width": null,
-          "rmse": 0.4643524966551708,
-          "samples": 148,
+          "rmse": 0.4638757009637461,
+          "samples": 149,
           "target": "winner:v4_a",
           "trend": [
             {
@@ -133264,6 +133328,14 @@
               "loss": 0.21562324114989032,
               "n": 148,
               "prediction": 0.46704168769344123
+            },
+            {
+              "actual": 0,
+              "date": "2026-12-26",
+              "label": "CIN @ IND",
+              "loss": 0.21518066594460672,
+              "n": 149,
+              "prediction": 0.3868843956049863
             }
           ],
           "version": "all",
@@ -133505,10 +133577,10 @@
           ]
         },
         {
-          "accuracy": 0.6865671641791045,
+          "accuracy": 0.6888888888888889,
           "baseline_error": 0.25,
-          "baseline_samples": 134,
-          "bias": -0.002014933140220348,
+          "baseline_samples": 135,
+          "bias": -0.0048658180473667625,
           "calibration": [
             {
               "bin": "10\u201320%",
@@ -133528,11 +133600,11 @@
             },
             {
               "bin": "30\u201340%",
-              "lower": 0.1254844588924897,
-              "observed": 0.2608695652173913,
-              "predicted": 0.35637436707416675,
-              "samples": 23,
-              "upper": 0.4647039054375056
+              "lower": 0.1199920347934233,
+              "observed": 0.25,
+              "predicted": 0.35764561826295094,
+              "samples": 24,
+              "upper": 0.4489982531210644
             },
             {
               "bin": "40\u201350%",
@@ -133578,18 +133650,18 @@
           "counts": {
             "cancelled": 0,
             "missing_stats": 0,
-            "pending": 12,
+            "pending": 11,
             "tie": 1,
             "unavailable": 0
           },
           "coverage": null,
           "descriptive_trend": [
             {
-              "error": 0.19790492031749662,
-              "games": 4,
+              "error": 0.1882598433665244,
+              "games": 5,
               "partial": true,
               "period": "2026 week 16",
-              "samples": 4
+              "samples": 5
             },
             {
               "error": 0.20279980208682327,
@@ -133599,21 +133671,21 @@
               "samples": 15
             }
           ],
-          "error": 0.20811759563442295,
+          "error": 0.20768472111537264,
           "family": "winners",
-          "games": 134,
+          "games": 135,
           "health": {
             "minimum": 100,
             "reason": "First window is complete; waiting for a second non-overlapping window.",
-            "samples": 134,
+            "samples": 135,
             "status": "sample_building",
             "unit": "games",
             "windows": [
               {
                 "baseline_error": 0.25,
-                "end": "2026-12-25",
-                "model_error": 0.20057463874677867,
-                "relative_error": -0.19770144501288534,
+                "end": "2026-12-26",
+                "model_error": 0.2013159430303977,
+                "relative_error": -0.19473622787840916,
                 "samples": 100,
                 "start": "2026-11-08"
               }
@@ -133627,12 +133699,12 @@
             2026,
             16
           ],
-          "log_loss": 0.6035332212469748,
-          "paired_error": 0.20811759563442295,
+          "log_loss": 0.6026863216296365,
+          "paired_error": 0.20768472111537264,
           "range_samples": 0,
           "range_width": null,
-          "rmse": 0.45619907456550474,
-          "samples": 134,
+          "rmse": 0.4557243916177547,
+          "samples": 135,
           "target": "winner:v4_a",
           "trend": [
             {
@@ -134706,6 +134778,14 @@
               "loss": 0.20811759563442292,
               "n": 134,
               "prediction": 0.46704168769344123
+            },
+            {
+              "actual": 0,
+              "date": "2026-12-26",
+              "label": "CIN @ IND",
+              "loss": 0.20768472111537267,
+              "n": 135,
+              "prediction": 0.3868843956049863
             }
           ],
           "version": "ac161c2fa5d3",
@@ -134714,10 +134794,10 @@
           ]
         },
         {
-          "accuracy": 0.6756756756756757,
+          "accuracy": 0.6778523489932886,
           "baseline_error": 0.25,
-          "baseline_samples": 148,
-          "bias": -0.01544815191721905,
+          "baseline_samples": 149,
+          "bias": -0.01787337507937164,
           "calibration": [
             {
               "bin": "10\u201320%",
@@ -134737,11 +134817,11 @@
             },
             {
               "bin": "30\u201340%",
-              "lower": 0.1636038735469248,
-              "observed": 0.3181818181818182,
-              "predicted": 0.35683423626438737,
-              "samples": 22,
-              "upper": 0.5268177721716065
+              "lower": 0.15603828020972454,
+              "observed": 0.30434782608695654,
+              "predicted": 0.3577025913432382,
+              "samples": 23,
+              "upper": 0.5086612906057261
             },
             {
               "bin": "40\u201350%",
@@ -134787,19 +134867,19 @@
           "counts": {
             "cancelled": 0,
             "missing_stats": 0,
-            "pending": 12,
+            "pending": 11,
             "tie": 1,
             "unavailable": 0
           },
           "coverage": null,
           "descriptive_trend": [],
-          "error": 0.21314621449265803,
+          "error": 0.2126686094651942,
           "family": "winners",
-          "games": 148,
+          "games": 149,
           "health": {
             "minimum": 100,
             "reason": "Choose one model version for health assessment.",
-            "samples": 148,
+            "samples": 149,
             "status": "version_required",
             "unit": "games",
             "windows": []
@@ -134812,12 +134892,12 @@
             2026,
             16
           ],
-          "log_loss": 0.6137035152735685,
-          "paired_error": 0.21314621449265803,
+          "log_loss": 0.6127585122112875,
+          "paired_error": 0.2126686094651942,
           "range_samples": 0,
           "range_width": null,
-          "rmse": 0.46167760882747827,
-          "samples": 148,
+          "rmse": 0.46116006924406866,
+          "samples": 149,
           "target": "winner:v4_qb_plus",
           "trend": [
             {
@@ -136003,6 +136083,14 @@
               "loss": 0.21314621449265808,
               "n": 148,
               "prediction": 0.47657735255775285
+            },
+            {
+              "actual": 0,
+              "date": "2026-12-26",
+              "label": "CIN @ IND",
+              "loss": 0.21266860946519422,
+              "n": 149,
+              "prediction": 0.37680640307795504
             }
           ],
           "version": "all",
@@ -136244,10 +136332,10 @@
           ]
         },
         {
-          "accuracy": 0.7089552238805971,
+          "accuracy": 0.7111111111111111,
           "baseline_error": 0.25,
-          "baseline_samples": 134,
-          "bias": -0.0028400338453313054,
+          "baseline_samples": 135,
+          "bias": -0.005610155098906296,
           "calibration": [
             {
               "bin": "10\u201320%",
@@ -136267,11 +136355,11 @@
             },
             {
               "bin": "30\u201340%",
-              "lower": 0.14547527396899385,
-              "observed": 0.3,
-              "predicted": 0.3572057065204954,
-              "samples": 20,
-              "upper": 0.5189767762289793
+              "lower": 0.13813675745628204,
+              "observed": 0.2857142857142857,
+              "predicted": 0.35813907302323156,
+              "samples": 21,
+              "upper": 0.49956773822837586
             },
             {
               "bin": "40\u201350%",
@@ -136317,18 +136405,18 @@
           "counts": {
             "cancelled": 0,
             "missing_stats": 0,
-            "pending": 12,
+            "pending": 11,
             "tie": 1,
             "unavailable": 0
           },
           "coverage": null,
           "descriptive_trend": [
             {
-              "error": 0.1835121396314968,
-              "games": 4,
+              "error": 0.1752063247853067,
+              "games": 5,
               "partial": true,
               "period": "2026 week 16",
-              "samples": 4
+              "samples": 5
             },
             {
               "error": 0.20332716789705002,
@@ -136338,21 +136426,21 @@
               "samples": 15
             }
           ],
-          "error": 0.20456138994290182,
+          "error": 0.20409784679814363,
           "family": "winners",
-          "games": 134,
+          "games": 135,
           "health": {
             "minimum": 100,
             "reason": "First window is complete; waiting for a second non-overlapping window.",
-            "samples": 134,
+            "samples": 135,
             "status": "sample_building",
             "unit": "games",
             "windows": [
               {
                 "baseline_error": 0.25,
-                "end": "2026-12-25",
-                "model_error": 0.19800293443752812,
-                "relative_error": -0.20798826224988753,
+                "end": "2026-12-26",
+                "model_error": 0.19884987022009007,
+                "relative_error": -0.20460051911963972,
                 "samples": 100,
                 "start": "2026-11-08"
               }
@@ -136366,12 +136454,12 @@
             2026,
             16
           ],
-          "log_loss": 0.5955488580393963,
-          "paired_error": 0.20456138994290182,
+          "log_loss": 0.5946403336020208,
+          "paired_error": 0.20409784679814363,
           "range_samples": 0,
           "range_width": null,
-          "rmse": 0.4522846337682741,
-          "samples": 134,
+          "rmse": 0.4517718968662655,
+          "samples": 135,
           "target": "winner:v4_qb_plus",
           "trend": [
             {
@@ -137445,6 +137533,14 @@
               "loss": 0.20456138994290177,
               "n": 134,
               "prediction": 0.47657735255775285
+            },
+            {
+              "actual": 0,
+              "date": "2026-12-26",
+              "label": "CIN @ IND",
+              "loss": 0.20409784679814358,
+              "n": 135,
+              "prediction": 0.37680640307795504
             }
           ],
           "version": "ac161c2fa5d3",
@@ -137453,10 +137549,10 @@
           ]
         },
         {
-          "accuracy": 0.6716417910447762,
+          "accuracy": 0.674074074074074,
           "baseline_error": 0.25,
-          "baseline_samples": 134,
-          "bias": -0.0018903823497511485,
+          "baseline_samples": 135,
+          "bias": -0.004580094546052375,
           "calibration": [
             {
               "bin": "20\u201330%",
@@ -137468,11 +137564,11 @@
             },
             {
               "bin": "30\u201340%",
-              "lower": 0.14547527396899385,
-              "observed": 0.3,
-              "predicted": 0.3410767260091975,
-              "samples": 20,
-              "upper": 0.5189767762289793
+              "lower": 0.13813675745628204,
+              "observed": 0.2857142857142857,
+              "predicted": 0.34221600233496985,
+              "samples": 21,
+              "upper": 0.49956773822837586
             },
             {
               "bin": "40\u201350%",
@@ -137518,27 +137614,27 @@
           "counts": {
             "cancelled": 0,
             "missing_stats": 0,
-            "pending": 12,
+            "pending": 11,
             "tie": 1,
             "unavailable": 0
           },
           "coverage": null,
           "descriptive_trend": [],
-          "error": 0.2098271137120003,
+          "error": 0.20925969891460136,
           "family": "winners",
-          "games": 134,
+          "games": 135,
           "health": {
             "minimum": 100,
             "reason": "First window is complete; waiting for a second non-overlapping window.",
-            "samples": 134,
+            "samples": 135,
             "status": "sample_building",
             "unit": "games",
             "windows": [
               {
                 "baseline_error": 0.25,
-                "end": "2026-12-25",
-                "model_error": 0.20091291973407657,
-                "relative_error": -0.1963483210636937,
+                "end": "2026-12-26",
+                "model_error": 0.20155861936295172,
+                "relative_error": -0.19376552254819313,
                 "samples": 100,
                 "start": "2026-11-08"
               }
@@ -137552,12 +137648,12 @@
             2026,
             16
           ],
-          "log_loss": 0.6063945053730456,
-          "paired_error": 0.2098271137120003,
+          "log_loss": 0.6052666400571771,
+          "paired_error": 0.20925969891460136,
           "range_samples": 0,
           "range_width": null,
-          "rmse": 0.45806889625033514,
-          "samples": 134,
+          "rmse": 0.4574491216677559,
+          "samples": 135,
           "target": "winner:v5_boosted",
           "trend": [
             {
@@ -138631,6 +138727,14 @@
               "loss": 0.20982711371200025,
               "n": 134,
               "prediction": 0.4169265421343905
+            },
+            {
+              "actual": 0,
+              "date": "2026-12-26",
+              "label": "CIN @ IND",
+              "loss": 0.2092596989146013,
+              "n": 135,
+              "prediction": 0.36500152885041676
             }
           ],
           "version": "all",
@@ -138639,10 +138743,10 @@
           ]
         },
         {
-          "accuracy": 0.6716417910447762,
+          "accuracy": 0.674074074074074,
           "baseline_error": 0.25,
-          "baseline_samples": 134,
-          "bias": -0.0018903823497511485,
+          "baseline_samples": 135,
+          "bias": -0.004580094546052375,
           "calibration": [
             {
               "bin": "20\u201330%",
@@ -138654,11 +138758,11 @@
             },
             {
               "bin": "30\u201340%",
-              "lower": 0.14547527396899385,
-              "observed": 0.3,
-              "predicted": 0.3410767260091975,
-              "samples": 20,
-              "upper": 0.5189767762289793
+              "lower": 0.13813675745628204,
+              "observed": 0.2857142857142857,
+              "predicted": 0.34221600233496985,
+              "samples": 21,
+              "upper": 0.49956773822837586
             },
             {
               "bin": "40\u201350%",
@@ -138704,18 +138808,18 @@
           "counts": {
             "cancelled": 0,
             "missing_stats": 0,
-            "pending": 12,
+            "pending": 11,
             "tie": 1,
             "unavailable": 0
           },
           "coverage": null,
           "descriptive_trend": [
             {
-              "error": 0.20329880604198622,
-              "games": 4,
+              "error": 0.18928426804621729,
+              "games": 5,
               "partial": true,
               "period": "2026 week 16",
-              "samples": 4
+              "samples": 5
             },
             {
               "error": 0.21300384388006754,
@@ -138725,21 +138829,21 @@
               "samples": 15
             }
           ],
-          "error": 0.2098271137120003,
+          "error": 0.20925969891460136,
           "family": "winners",
-          "games": 134,
+          "games": 135,
           "health": {
             "minimum": 100,
             "reason": "First window is complete; waiting for a second non-overlapping window.",
-            "samples": 134,
+            "samples": 135,
             "status": "sample_building",
             "unit": "games",
             "windows": [
               {
                 "baseline_error": 0.25,
-                "end": "2026-12-25",
-                "model_error": 0.20091291973407657,
-                "relative_error": -0.1963483210636937,
+                "end": "2026-12-26",
+                "model_error": 0.20155861936295172,
+                "relative_error": -0.19376552254819313,
                 "samples": 100,
                 "start": "2026-11-08"
               }
@@ -138753,12 +138857,12 @@
             2026,
             16
           ],
-          "log_loss": 0.6063945053730456,
-          "paired_error": 0.2098271137120003,
+          "log_loss": 0.6052666400571771,
+          "paired_error": 0.20925969891460136,
           "range_samples": 0,
           "range_width": null,
-          "rmse": 0.45806889625033514,
-          "samples": 134,
+          "rmse": 0.4574491216677559,
+          "samples": 135,
           "target": "winner:v5_boosted",
           "trend": [
             {
@@ -139832,6 +139936,14 @@
               "loss": 0.20982711371200025,
               "n": 134,
               "prediction": 0.4169265421343905
+            },
+            {
+              "actual": 0,
+              "date": "2026-12-26",
+              "label": "CIN @ IND",
+              "loss": 0.2092596989146013,
+              "n": 135,
+              "prediction": 0.36500152885041676
             }
           ],
           "version": "ac161c2fa5d3",
@@ -139840,10 +139952,10 @@
           ]
         },
         {
-          "accuracy": 0.6940298507462687,
+          "accuracy": 0.6962962962962963,
           "baseline_error": 0.25,
-          "baseline_samples": 134,
-          "bias": -0.0061195717275241285,
+          "baseline_samples": 135,
+          "bias": -0.008777213479825493,
           "calibration": [
             {
               "bin": "10\u201320%",
@@ -139863,11 +139975,11 @@
             },
             {
               "bin": "30\u201340%",
-              "lower": 0.13813675745628204,
-              "observed": 0.2857142857142857,
-              "predicted": 0.35077697259708124,
-              "samples": 21,
-              "upper": 0.49956773822837586
+              "lower": 0.1315058201581444,
+              "observed": 0.2727272727272727,
+              "predicted": 0.3514189833103143,
+              "samples": 22,
+              "upper": 0.4815212369900198
             },
             {
               "bin": "40\u201350%",
@@ -139913,27 +140025,27 @@
           "counts": {
             "cancelled": 0,
             "missing_stats": 0,
-            "pending": 12,
+            "pending": 11,
             "tie": 1,
             "unavailable": 0
           },
           "coverage": null,
           "descriptive_trend": [],
-          "error": 0.2045905049151607,
+          "error": 0.20406133741067947,
           "family": "winners",
-          "games": 134,
+          "games": 135,
           "health": {
             "minimum": 100,
             "reason": "First window is complete; waiting for a second non-overlapping window.",
-            "samples": 134,
+            "samples": 135,
             "status": "sample_building",
             "unit": "games",
             "windows": [
               {
                 "baseline_error": 0.25,
-                "end": "2026-12-25",
-                "model_error": 0.19823483810878326,
-                "relative_error": -0.20706064756486697,
+                "end": "2026-12-26",
+                "model_error": 0.19895661332507028,
+                "relative_error": -0.20417354669971888,
                 "samples": 100,
                 "start": "2026-11-08"
               }
@@ -139947,12 +140059,12 @@
             2026,
             16
           ],
-          "log_loss": 0.59542227891177,
-          "paired_error": 0.2045905049151607,
+          "log_loss": 0.594374519176805,
+          "paired_error": 0.20406133741067947,
           "range_samples": 0,
           "range_width": null,
-          "rmse": 0.4523168191822638,
-          "samples": 134,
+          "rmse": 0.45173148817708014,
+          "samples": 135,
           "target": "winner:v5_qb_plus",
           "trend": [
             {
@@ -141026,6 +141138,14 @@
               "loss": 0.20459050491516073,
               "n": 134,
               "prediction": 0.4691673691654727
+            },
+            {
+              "actual": 0,
+              "date": "2026-12-26",
+              "label": "CIN @ IND",
+              "loss": 0.2040613374106795,
+              "n": 135,
+              "prediction": 0.36490120828820843
             }
           ],
           "version": "all",
@@ -141034,10 +141154,10 @@
           ]
         },
         {
-          "accuracy": 0.6940298507462687,
+          "accuracy": 0.6962962962962963,
           "baseline_error": 0.25,
-          "baseline_samples": 134,
-          "bias": -0.0061195717275241285,
+          "baseline_samples": 135,
+          "bias": -0.008777213479825493,
           "calibration": [
             {
               "bin": "10\u201320%",
@@ -141057,11 +141177,11 @@
             },
             {
               "bin": "30\u201340%",
-              "lower": 0.13813675745628204,
-              "observed": 0.2857142857142857,
-              "predicted": 0.35077697259708124,
-              "samples": 21,
-              "upper": 0.49956773822837586
+              "lower": 0.1315058201581444,
+              "observed": 0.2727272727272727,
+              "predicted": 0.3514189833103143,
+              "samples": 22,
+              "upper": 0.4815212369900198
             },
             {
               "bin": "40\u201350%",
@@ -141108,46 +141228,46 @@
             "comparisons": [
               {
                 "model": {
-                  "accuracy": 0.6940298507462687,
-                  "brier": 0.2045905049151607,
-                  "games": 134,
-                  "log_loss": 0.59542227891177
+                  "accuracy": 0.6962962962962963,
+                  "brier": 0.20406133741067947,
+                  "games": 135,
+                  "log_loss": 0.594374519176805
                 },
                 "reference": {
-                  "accuracy": 0.6865671641791045,
-                  "brier": 0.20811759563442295,
-                  "games": 134,
-                  "log_loss": 0.6035332212469748
+                  "accuracy": 0.6888888888888889,
+                  "brier": 0.20768472111537264,
+                  "games": 135,
+                  "log_loss": 0.6026863216296365
                 },
                 "target": "winner:v4_a"
               },
               {
                 "model": {
-                  "accuracy": 0.6940298507462687,
-                  "brier": 0.2045905049151607,
-                  "games": 134,
-                  "log_loss": 0.59542227891177
+                  "accuracy": 0.6962962962962963,
+                  "brier": 0.20406133741067947,
+                  "games": 135,
+                  "log_loss": 0.594374519176805
                 },
                 "reference": {
-                  "accuracy": 0.7089552238805971,
-                  "brier": 0.20456138994290182,
-                  "games": 134,
-                  "log_loss": 0.5955488580393963
+                  "accuracy": 0.7111111111111111,
+                  "brier": 0.20409784679814363,
+                  "games": 135,
+                  "log_loss": 0.5946403336020208
                 },
                 "target": "winner:v4_qb_plus"
               },
               {
                 "model": {
-                  "accuracy": 0.6940298507462687,
-                  "brier": 0.2045905049151607,
-                  "games": 134,
-                  "log_loss": 0.59542227891177
+                  "accuracy": 0.6962962962962963,
+                  "brier": 0.20406133741067947,
+                  "games": 135,
+                  "log_loss": 0.594374519176805
                 },
                 "reference": {
-                  "accuracy": 0.6716417910447762,
-                  "brier": 0.2098271137120003,
-                  "games": 134,
-                  "log_loss": 0.6063945053730456
+                  "accuracy": 0.674074074074074,
+                  "brier": 0.20925969891460136,
+                  "games": 135,
+                  "log_loss": 0.6052666400571771
                 },
                 "target": "winner:v5_boosted"
               }
@@ -141178,18 +141298,18 @@
           "counts": {
             "cancelled": 0,
             "missing_stats": 0,
-            "pending": 12,
+            "pending": 11,
             "tie": 1,
             "unavailable": 0
           },
           "coverage": null,
           "descriptive_trend": [
             {
-              "error": 0.18246713440141438,
-              "games": 4,
+              "error": 0.1726042858831704,
+              "games": 5,
               "partial": true,
               "period": "2026 week 16",
-              "samples": 4
+              "samples": 5
             },
             {
               "error": 0.20577142854366934,
@@ -141199,21 +141319,21 @@
               "samples": 15
             }
           ],
-          "error": 0.2045905049151607,
+          "error": 0.20406133741067947,
           "family": "winners",
-          "games": 134,
+          "games": 135,
           "health": {
             "minimum": 100,
             "reason": "First window is complete; waiting for a second non-overlapping window.",
-            "samples": 134,
+            "samples": 135,
             "status": "sample_building",
             "unit": "games",
             "windows": [
               {
                 "baseline_error": 0.25,
-                "end": "2026-12-25",
-                "model_error": 0.19823483810878326,
-                "relative_error": -0.20706064756486697,
+                "end": "2026-12-26",
+                "model_error": 0.19895661332507028,
+                "relative_error": -0.20417354669971888,
                 "samples": 100,
                 "start": "2026-11-08"
               }
@@ -141227,12 +141347,12 @@
             2026,
             16
           ],
-          "log_loss": 0.59542227891177,
-          "paired_error": 0.2045905049151607,
+          "log_loss": 0.594374519176805,
+          "paired_error": 0.20406133741067947,
           "range_samples": 0,
           "range_width": null,
-          "rmse": 0.4523168191822638,
-          "samples": 134,
+          "rmse": 0.45173148817708014,
+          "samples": 135,
           "target": "winner:v5_qb_plus",
           "trend": [
             {
@@ -142306,6 +142426,14 @@
               "loss": 0.20459050491516073,
               "n": 134,
               "prediction": 0.4691673691654727
+            },
+            {
+              "actual": 0,
+              "date": "2026-12-26",
+              "label": "CIN @ IND",
+              "loss": 0.2040613374106795,
+              "n": 135,
+              "prediction": 0.36490120828820843
             }
           ],
           "version": "ac161c2fa5d3",
@@ -546630,7 +546758,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0032951",
           "target": "any_td",
           "team": "IND",
@@ -546662,7 +546790,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0033217",
           "target": "any_td",
           "team": "IND",
@@ -546694,7 +546822,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0033439",
           "target": "any_td",
           "team": "IND",
@@ -546726,7 +546854,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0033526",
           "target": "any_td",
           "team": "CIN",
@@ -546758,7 +546886,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0034613",
           "target": "any_td",
           "team": "CIN",
@@ -546790,7 +546918,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0034829",
           "target": "any_td",
           "team": "CIN",
@@ -546822,7 +546950,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0035021",
           "target": "any_td",
           "team": "IND",
@@ -546854,7 +546982,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0035631",
           "target": "any_td",
           "team": "CIN",
@@ -546886,7 +547014,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0036182",
           "target": "any_td",
           "team": "IND",
@@ -546918,7 +547046,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0036223",
           "target": "any_td",
           "team": "IND",
@@ -546950,7 +547078,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0036271",
           "target": "any_td",
           "team": "IND",
@@ -546982,7 +547110,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0036410",
           "target": "any_td",
           "team": "CIN",
@@ -547014,7 +547142,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0036442",
           "target": "any_td",
           "team": "CIN",
@@ -547046,7 +547174,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0036900",
           "target": "any_td",
           "team": "CIN",
@@ -547078,7 +547206,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0037292",
           "target": "any_td",
           "team": "IND",
@@ -547110,7 +547238,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0037664",
           "target": "any_td",
           "team": "IND",
@@ -547142,7 +547270,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0038394",
           "target": "any_td",
           "team": "IND",
@@ -547174,7 +547302,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0038597",
           "target": "any_td",
           "team": "CIN",
@@ -547206,7 +547334,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0038619",
           "target": "any_td",
           "team": "CIN",
@@ -547238,7 +547366,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0038839",
           "target": "any_td",
           "team": "CIN",
@@ -547270,7 +547398,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0039164",
           "target": "any_td",
           "team": "IND",
@@ -547302,7 +547430,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0039814",
           "target": "any_td",
           "team": "CIN",
@@ -547334,7 +547462,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0039816",
           "target": "any_td",
           "team": "IND",
@@ -547366,7 +547494,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0040128",
           "target": "any_td",
           "team": "IND",
@@ -547398,7 +547526,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0040179",
           "target": "any_td",
           "team": "IND",
@@ -547430,7 +547558,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0040208",
           "target": "any_td",
           "team": "CIN",
@@ -547462,7 +547590,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0040785",
           "target": "any_td",
           "team": "CIN",
@@ -547494,7 +547622,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0041069",
           "target": "any_td",
           "team": "CIN",
@@ -547526,7 +547654,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0041116",
           "target": "any_td",
           "team": "CIN",
@@ -547558,7 +547686,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0041125",
           "target": "any_td",
           "team": "IND",
@@ -547590,7 +547718,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0041132",
           "target": "any_td",
           "team": "IND",
@@ -547630,22 +547758,22 @@
           "week": 16
         },
         {
-          "actual": null,
+          "actual": -18,
           "away_team": "CIN",
           "baseline": 2.0,
-          "baseline_loss": null,
+          "baseline_loss": 20.0,
           "date": "2026-12-26",
           "eligibility": "verified",
           "eligibility_reason": "Pregame evidence and model cutoffs verified",
-          "error": null,
+          "error": -14.3,
           "family": "scoring",
           "game_id": "2026_16_CIN_IND",
           "generated_at": "2026-12-22T19:57:31.674454+00:00",
           "home_team": "IND",
-          "inside_range": null,
+          "inside_range": true,
           "kickoff": "2026-12-26T21:30:00+00:00",
           "label": "IND margin",
-          "loss": null,
+          "loss": 14.3,
           "prediction": -3.7,
           "range": [
             -20.5,
@@ -547654,7 +547782,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "graded",
           "subject": "game",
           "target": "margin",
           "version": "edf84a3a2a56b593",
@@ -547685,7 +547813,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0036442",
           "target": "pass_td",
           "team": "CIN",
@@ -547717,7 +547845,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0039164",
           "target": "pass_td",
           "team": "IND",
@@ -547752,7 +547880,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0036442",
           "target": "passing",
           "team": "CIN",
@@ -547787,7 +547915,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0039164",
           "target": "passing",
           "team": "IND",
@@ -547822,7 +547950,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0032951",
           "target": "receiving",
           "team": "IND",
@@ -547857,7 +547985,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0033217",
           "target": "receiving",
           "team": "IND",
@@ -547892,7 +548020,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0033439",
           "target": "receiving",
           "team": "IND",
@@ -547927,7 +548055,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0033526",
           "target": "receiving",
           "team": "CIN",
@@ -547962,7 +548090,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0034613",
           "target": "receiving",
           "team": "CIN",
@@ -547997,7 +548125,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0034829",
           "target": "receiving",
           "team": "CIN",
@@ -548032,7 +548160,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0035021",
           "target": "receiving",
           "team": "IND",
@@ -548067,7 +548195,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0035631",
           "target": "receiving",
           "team": "CIN",
@@ -548102,7 +548230,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0036182",
           "target": "receiving",
           "team": "IND",
@@ -548137,7 +548265,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0036223",
           "target": "receiving",
           "team": "IND",
@@ -548172,7 +548300,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0036271",
           "target": "receiving",
           "team": "IND",
@@ -548207,7 +548335,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0036410",
           "target": "receiving",
           "team": "CIN",
@@ -548242,7 +548370,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0036900",
           "target": "receiving",
           "team": "CIN",
@@ -548277,7 +548405,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0037292",
           "target": "receiving",
           "team": "IND",
@@ -548312,7 +548440,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0037664",
           "target": "receiving",
           "team": "IND",
@@ -548347,7 +548475,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0038394",
           "target": "receiving",
           "team": "IND",
@@ -548382,7 +548510,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0038597",
           "target": "receiving",
           "team": "CIN",
@@ -548417,7 +548545,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0038619",
           "target": "receiving",
           "team": "CIN",
@@ -548452,7 +548580,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0038839",
           "target": "receiving",
           "team": "CIN",
@@ -548487,7 +548615,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0039814",
           "target": "receiving",
           "team": "CIN",
@@ -548522,7 +548650,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0039816",
           "target": "receiving",
           "team": "IND",
@@ -548557,7 +548685,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0040128",
           "target": "receiving",
           "team": "IND",
@@ -548592,7 +548720,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0040179",
           "target": "receiving",
           "team": "IND",
@@ -548627,7 +548755,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0040208",
           "target": "receiving",
           "team": "CIN",
@@ -548662,7 +548790,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0040785",
           "target": "receiving",
           "team": "CIN",
@@ -548697,7 +548825,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0041069",
           "target": "receiving",
           "team": "CIN",
@@ -548732,7 +548860,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0041116",
           "target": "receiving",
           "team": "CIN",
@@ -548767,7 +548895,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0041125",
           "target": "receiving",
           "team": "IND",
@@ -548802,7 +548930,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0041132",
           "target": "receiving",
           "team": "IND",
@@ -548837,7 +548965,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0032951",
           "target": "receptions",
           "team": "IND",
@@ -548872,7 +549000,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0033217",
           "target": "receptions",
           "team": "IND",
@@ -548907,7 +549035,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0033439",
           "target": "receptions",
           "team": "IND",
@@ -548942,7 +549070,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0033526",
           "target": "receptions",
           "team": "CIN",
@@ -548977,7 +549105,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0034613",
           "target": "receptions",
           "team": "CIN",
@@ -549012,7 +549140,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0034829",
           "target": "receptions",
           "team": "CIN",
@@ -549047,7 +549175,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0035021",
           "target": "receptions",
           "team": "IND",
@@ -549082,7 +549210,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0035631",
           "target": "receptions",
           "team": "CIN",
@@ -549117,7 +549245,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0036182",
           "target": "receptions",
           "team": "IND",
@@ -549152,7 +549280,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0036223",
           "target": "receptions",
           "team": "IND",
@@ -549187,7 +549315,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0036271",
           "target": "receptions",
           "team": "IND",
@@ -549222,7 +549350,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0036410",
           "target": "receptions",
           "team": "CIN",
@@ -549257,7 +549385,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0036900",
           "target": "receptions",
           "team": "CIN",
@@ -549292,7 +549420,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0037292",
           "target": "receptions",
           "team": "IND",
@@ -549327,7 +549455,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0037664",
           "target": "receptions",
           "team": "IND",
@@ -549362,7 +549490,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0038394",
           "target": "receptions",
           "team": "IND",
@@ -549397,7 +549525,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0038597",
           "target": "receptions",
           "team": "CIN",
@@ -549432,7 +549560,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0038619",
           "target": "receptions",
           "team": "CIN",
@@ -549467,7 +549595,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0038839",
           "target": "receptions",
           "team": "CIN",
@@ -549502,7 +549630,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0039814",
           "target": "receptions",
           "team": "CIN",
@@ -549537,7 +549665,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0039816",
           "target": "receptions",
           "team": "IND",
@@ -549572,7 +549700,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0040128",
           "target": "receptions",
           "team": "IND",
@@ -549607,7 +549735,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0040179",
           "target": "receptions",
           "team": "IND",
@@ -549642,7 +549770,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0040208",
           "target": "receptions",
           "team": "CIN",
@@ -549677,7 +549805,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0040785",
           "target": "receptions",
           "team": "CIN",
@@ -549712,7 +549840,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0041069",
           "target": "receptions",
           "team": "CIN",
@@ -549747,7 +549875,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0041116",
           "target": "receptions",
           "team": "CIN",
@@ -549782,7 +549910,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0041125",
           "target": "receptions",
           "team": "IND",
@@ -549817,7 +549945,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0041132",
           "target": "receptions",
           "team": "IND",
@@ -549852,7 +549980,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0033526",
           "target": "rushing",
           "team": "CIN",
@@ -549887,7 +550015,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0036223",
           "target": "rushing",
           "team": "IND",
@@ -549922,7 +550050,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0038597",
           "target": "rushing",
           "team": "CIN",
@@ -549957,7 +550085,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0040179",
           "target": "rushing",
           "team": "IND",
@@ -549992,7 +550120,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0040208",
           "target": "rushing",
           "team": "CIN",
@@ -550027,7 +550155,7 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "missing_stats",
           "subject": "00-0041125",
           "target": "rushing",
           "team": "IND",
@@ -550067,22 +550195,22 @@
           "week": 16
         },
         {
-          "actual": null,
+          "actual": 41,
           "away_team": "CIN",
           "baseline": 20.1,
-          "baseline_loss": null,
+          "baseline_loss": 20.9,
           "date": "2026-12-26",
           "eligibility": "verified",
           "eligibility_reason": "Pregame evidence and model cutoffs verified",
-          "error": null,
+          "error": 15.399999999999999,
           "family": "scoring",
           "game_id": "2026_16_CIN_IND",
           "generated_at": "2026-12-22T19:57:31.674454+00:00",
           "home_team": "IND",
-          "inside_range": null,
+          "inside_range": false,
           "kickoff": "2026-12-26T21:30:00+00:00",
           "label": "CIN points",
-          "loss": null,
+          "loss": 15.399999999999999,
           "prediction": 25.6,
           "range": [
             13.5,
@@ -550091,29 +550219,29 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "graded",
           "subject": "away",
           "target": "team_points",
           "version": "edf84a3a2a56b593",
           "week": 16
         },
         {
-          "actual": null,
+          "actual": 23,
           "away_team": "CIN",
           "baseline": 22.1,
-          "baseline_loss": null,
+          "baseline_loss": 0.8999999999999986,
           "date": "2026-12-26",
           "eligibility": "verified",
           "eligibility_reason": "Pregame evidence and model cutoffs verified",
-          "error": null,
+          "error": 1.1000000000000014,
           "family": "scoring",
           "game_id": "2026_16_CIN_IND",
           "generated_at": "2026-12-22T19:57:31.674454+00:00",
           "home_team": "IND",
-          "inside_range": null,
+          "inside_range": true,
           "kickoff": "2026-12-26T21:30:00+00:00",
           "label": "IND points",
-          "loss": null,
+          "loss": 1.1000000000000014,
           "prediction": 21.9,
           "range": [
             9.8,
@@ -550122,29 +550250,29 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "graded",
           "subject": "home",
           "target": "team_points",
           "version": "edf84a3a2a56b593",
           "week": 16
         },
         {
-          "actual": null,
+          "actual": 64,
           "away_team": "CIN",
           "baseline": 42.2,
-          "baseline_loss": null,
+          "baseline_loss": 21.799999999999997,
           "date": "2026-12-26",
           "eligibility": "verified",
           "eligibility_reason": "Pregame evidence and model cutoffs verified",
-          "error": null,
+          "error": 16.5,
           "family": "scoring",
           "game_id": "2026_16_CIN_IND",
           "generated_at": "2026-12-22T19:57:31.674454+00:00",
           "home_team": "IND",
-          "inside_range": null,
+          "inside_range": true,
           "kickoff": "2026-12-26T21:30:00+00:00",
           "label": "CIN @ IND total",
-          "loss": null,
+          "loss": 16.5,
           "prediction": 47.5,
           "range": [
             30.6,
@@ -550153,37 +550281,37 @@
           "saved_at": "2026-12-22T19:57:38.100123+00:00",
           "season": 2026,
           "snapshot_id": "0d1331136be0293e3ff58c4437dfc7a30c0cbec7784b43cff4c7732e5df50d77",
-          "status": "pending",
+          "status": "graded",
           "subject": "game",
           "target": "total",
           "version": "edf84a3a2a56b593",
           "week": 16
         },
         {
-          "actual": null,
-          "away_score": null,
+          "actual": 0,
+          "away_score": 41,
           "away_team": "CIN",
           "baseline": 0.5,
-          "baseline_loss": null,
-          "brier": null,
+          "baseline_loss": 0.25,
+          "brier": 0.14967953556263552,
           "date": "2026-12-26",
           "eligibility": "verified",
           "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
-          "error": null,
+          "error": -0.3868843956049863,
           "family": "winners",
           "game_date": "2026-12-26",
           "game_id": "2026_16_CIN_IND",
-          "grade": "pending",
-          "home_score": null,
+          "grade": "correct",
+          "home_score": 23,
           "home_team": "IND",
           "inside_range": null,
           "kickoff": "2026-12-26T21:30:00+00:00",
           "label": "CIN @ IND",
-          "log_loss": null,
-          "loss": null,
+          "log_loss": 0.4892017729063045,
+          "loss": 0.14967953556263552,
           "model": "v4_a",
           "model_version": "ac161c2fa5d3",
-          "outcome": null,
+          "outcome": 0,
           "pick": "CIN",
           "prediction": 0.3868843956049863,
           "probability": 0.3868843956049863,
@@ -550195,7 +550323,7 @@
           "saved_at": "2026-12-22T19:57:09.713411+00:00",
           "season": 2026,
           "snapshot_id": "d0c3153ca8c9a7dc123974dec38927ea1346c5805d4c5aebeafc4962f097f325",
-          "status": "pending",
+          "status": "graded",
           "subject": "game",
           "target": "winner:v4_a",
           "training_cutoff": "2026 W5",
@@ -550203,30 +550331,30 @@
           "week": 16
         },
         {
-          "actual": null,
-          "away_score": null,
+          "actual": 0,
+          "away_score": 41,
           "away_team": "CIN",
           "baseline": 0.5,
-          "baseline_loss": null,
-          "brier": null,
+          "baseline_loss": 0.25,
+          "brier": 0.14198306540054634,
           "date": "2026-12-26",
           "eligibility": "verified",
           "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
-          "error": null,
+          "error": -0.37680640307795504,
           "family": "winners",
           "game_date": "2026-12-26",
           "game_id": "2026_16_CIN_IND",
-          "grade": "pending",
-          "home_score": null,
+          "grade": "correct",
+          "home_score": 23,
           "home_team": "IND",
           "inside_range": null,
           "kickoff": "2026-12-26T21:30:00+00:00",
           "label": "CIN @ IND",
-          "log_loss": null,
-          "loss": null,
+          "log_loss": 0.4728980589937139,
+          "loss": 0.14198306540054634,
           "model": "v4_qb_plus",
           "model_version": "ac161c2fa5d3",
-          "outcome": null,
+          "outcome": 0,
           "pick": "CIN",
           "prediction": 0.37680640307795504,
           "probability": 0.37680640307795504,
@@ -550238,7 +550366,7 @@
           "saved_at": "2026-12-22T19:57:09.713411+00:00",
           "season": 2026,
           "snapshot_id": "d0c3153ca8c9a7dc123974dec38927ea1346c5805d4c5aebeafc4962f097f325",
-          "status": "pending",
+          "status": "graded",
           "subject": "game",
           "target": "winner:v4_qb_plus",
           "training_cutoff": "2026 W5",
@@ -550246,30 +550374,30 @@
           "week": 16
         },
         {
-          "actual": null,
-          "away_score": null,
+          "actual": 0,
+          "away_score": 41,
           "away_team": "CIN",
           "baseline": 0.5,
-          "baseline_loss": null,
-          "brier": null,
+          "baseline_loss": 0.25,
+          "brier": 0.1332261160631416,
           "date": "2026-12-26",
           "eligibility": "verified",
           "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
-          "error": null,
+          "error": -0.36500152885041676,
           "family": "winners",
           "game_date": "2026-12-26",
           "game_id": "2026_16_CIN_IND",
-          "grade": "pending",
-          "home_score": null,
+          "grade": "correct",
+          "home_score": 23,
           "home_team": "IND",
           "inside_range": null,
           "kickoff": "2026-12-26T21:30:00+00:00",
           "label": "CIN @ IND",
-          "log_loss": null,
-          "loss": null,
+          "log_loss": 0.4541326877307953,
+          "loss": 0.1332261160631416,
           "model": "v5_boosted",
           "model_version": "ac161c2fa5d3",
-          "outcome": null,
+          "outcome": 0,
           "pick": "CIN",
           "prediction": 0.36500152885041676,
           "probability": 0.36500152885041676,
@@ -550281,7 +550409,7 @@
           "saved_at": "2026-12-22T19:57:09.713411+00:00",
           "season": 2026,
           "snapshot_id": "d0c3153ca8c9a7dc123974dec38927ea1346c5805d4c5aebeafc4962f097f325",
-          "status": "pending",
+          "status": "graded",
           "subject": "game",
           "target": "winner:v5_boosted",
           "training_cutoff": "2026 W6",
@@ -550289,30 +550417,30 @@
           "week": 16
         },
         {
-          "actual": null,
-          "away_score": null,
+          "actual": 0,
+          "away_score": 41,
           "away_team": "CIN",
           "baseline": 0.5,
-          "baseline_loss": null,
-          "brier": null,
+          "baseline_loss": 0.25,
+          "brier": 0.13315289181019446,
           "date": "2026-12-26",
           "eligibility": "verified",
           "eligibility_reason": "Saved before kickoff with an earlier training cutoff",
-          "error": null,
+          "error": -0.36490120828820843,
           "family": "winners",
           "game_date": "2026-12-26",
           "game_id": "2026_16_CIN_IND",
-          "grade": "pending",
-          "home_score": null,
+          "grade": "correct",
+          "home_score": 23,
           "home_team": "IND",
           "inside_range": null,
           "kickoff": "2026-12-26T21:30:00+00:00",
           "label": "CIN @ IND",
-          "log_loss": null,
-          "loss": null,
+          "log_loss": 0.453974714691485,
+          "loss": 0.13315289181019446,
           "model": "v5_qb_plus",
           "model_version": "ac161c2fa5d3",
-          "outcome": null,
+          "outcome": 0,
           "pick": "CIN",
           "prediction": 0.36490120828820843,
           "probability": 0.36490120828820843,
@@ -550324,7 +550452,7 @@
           "saved_at": "2026-12-22T19:57:09.713411+00:00",
           "season": 2026,
           "snapshot_id": "d0c3153ca8c9a7dc123974dec38927ea1346c5805d4c5aebeafc4962f097f325",
-          "status": "pending",
+          "status": "graded",
           "subject": "game",
           "target": "winner:v5_qb_plus",
           "training_cutoff": "2026 W6",
@@ -595657,8 +595785,8 @@
     "windows": 2
   },
   "research_retained": false,
-  "research_updated_at": "2026-12-26T20:58:14.114909+00:00",
+  "research_updated_at": "2026-12-27T00:55:34.252528+00:00",
   "schema_version": 1,
-  "updated_at": "2026-12-26T20:58:14.114909+00:00",
-  "winner_updated_at": "2026-12-26T20:58:06.749507+00:00"
+  "updated_at": "2026-12-27T00:55:34.252528+00:00",
+  "winner_updated_at": "2026-12-27T00:55:05.172490+00:00"
 }

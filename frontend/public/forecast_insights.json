@@ -8170,33 +8170,9 @@
       "week": 16
     }
   ],
-  "exported_at": "2026-12-28T00:57:19.012342+00:00",
+  "exported_at": "2026-12-28T07:59:30.195711+00:00",
   "monitoring": {
     "alerts": [
-      {
-        "game_id": "2026_16_JAX_DAL",
-        "id": "qb_depth:2026_16_JAX_DAL:JAX",
-        "message": "JAX: published QB Quinn Ewers differs from first-unit depth listing Trevor Lawrence. A depth chart is not a game-day confirmation; review before revising.",
-        "severity": "watch"
-      },
-      {
-        "game_id": "2026_16_JAX_DAL",
-        "id": "availability_watch:2026_16_JAX_DAL:00-0037120",
-        "message": "Tyler Goodson: Questionable (Knee). Forecasts remain conditional on the displayed starters; review backup scenarios where available.",
-        "severity": "watch"
-      },
-      {
-        "game_id": "2026_16_JAX_DAL",
-        "id": "reported_out:2026_16_JAX_DAL:00-0040238",
-        "message": "LeQuint Allen Jr. is reported out. Saved projections remain conditional; current recommendations exclude this player.",
-        "severity": "watch"
-      },
-      {
-        "game_id": "2026_16_JAX_DAL",
-        "id": "reported_out:2026_16_JAX_DAL:00-0040930",
-        "message": "Camden Brown is reported out. Saved projections remain conditional; current recommendations exclude this player.",
-        "severity": "watch"
-      },
       {
         "game_id": "2026_16_NYG_DET",
         "id": "reported_out:2026_16_NYG_DET:00-0036309",
@@ -8217,13 +8193,13 @@
       },
       {
         "id": "availability_coverage",
-        "message": "14 of 611 tracked player/game identities have a unique current-week pregame injury/practice row. Missing rows do not mean healthy.",
+        "message": "6 of 611 tracked player/game identities have a unique current-week pregame injury/practice row. Missing rows do not mean healthy.",
         "severity": "info"
       }
     ],
     "automatic_retraining": false,
     "availability_coverage": {
-      "reported": 14,
+      "reported": 6,
       "tracked": 611
     },
     "calibration": [
@@ -8320,7 +8296,7 @@
       {
         "family": "touchdowns",
         "minimum": 500,
-        "samples": 243,
+        "samples": 307,
         "status": "sample_building",
         "target": "any_td",
         "version": "edf84a3a2a56b593",
@@ -8428,7 +8404,7 @@
       {
         "family": "touchdowns",
         "minimum": 500,
-        "samples": 21,
+        "samples": 26,
         "status": "sample_building",
         "target": "pass_td",
         "version": "edf84a3a2a56b593",
@@ -8446,17 +8422,17 @@
       {
         "family": "winners",
         "minimum": 100,
-        "samples": 144,
+        "samples": 145,
         "status": "sample_building",
         "target": "winner:v4_a",
         "version": "ac161c2fa5d3",
         "windows": [
           {
-            "ece": 0.08034352441103515,
+            "ece": 0.07151113897427655,
             "end": "2026-12-27",
-            "gap": -0.03253563342308352,
-            "observed": 0.55,
-            "predicted": 0.5174643665769165,
+            "gap": -0.02370324798632495,
+            "observed": 0.54,
+            "predicted": 0.5162967520136751,
             "samples": 100,
             "start": "2026-11-15"
           }
@@ -8474,17 +8450,17 @@
       {
         "family": "winners",
         "minimum": 100,
-        "samples": 144,
+        "samples": 145,
         "status": "sample_building",
         "target": "winner:v4_qb_plus",
         "version": "ac161c2fa5d3",
         "windows": [
           {
-            "ece": 0.10757745737687019,
+            "ece": 0.09808010895744419,
             "end": "2026-12-27",
-            "gap": -0.02912957376077885,
-            "observed": 0.55,
-            "predicted": 0.5208704262392212,
+            "gap": -0.019632225341352894,
+            "observed": 0.54,
+            "predicted": 0.5203677746586471,
             "samples": 100,
             "start": "2026-11-15"
           }
@@ -8502,17 +8478,17 @@
       {
         "family": "winners",
         "minimum": 100,
-        "samples": 144,
+        "samples": 145,
         "status": "sample_building",
         "target": "winner:v5_boosted",
         "version": "ac161c2fa5d3",
         "windows": [
           {
-            "ece": 0.1226317526765995,
+            "ece": 0.12165273882667058,
             "end": "2026-12-27",
-            "gap": -0.03144399949746268,
-            "observed": 0.55,
-            "predicted": 0.5185560005025374,
+            "gap": -0.023008095818191854,
+            "observed": 0.54,
+            "predicted": 0.5169919041818082,
             "samples": 100,
             "start": "2026-11-15"
           }
@@ -8521,24 +8497,24 @@
       {
         "family": "winners",
         "minimum": 100,
-        "samples": 144,
+        "samples": 145,
         "status": "sample_building",
         "target": "winner:v5_qb_plus",
         "version": "ac161c2fa5d3",
         "windows": [
           {
-            "ece": 0.13311102061427446,
+            "ece": 0.12348654408784251,
             "end": "2026-12-27",
-            "gap": -0.02614501067284547,
-            "observed": 0.55,
-            "predicted": 0.5238549893271546,
+            "gap": -0.016520534146413524,
+            "observed": 0.54,
+            "predicted": 0.5234794658535865,
             "samples": 100,
             "start": "2026-11-15"
           }
         ]
       }
     ],
-    "checked_at": "2026-12-28T00:57:19.012342+00:00",
+    "checked_at": "2026-12-28T07:59:30.195711+00:00",
     "policy": {
       "automatic_retraining": false,
       "calibration_gap": 0.1,

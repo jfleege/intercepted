@@ -2,7 +2,7 @@
   "games": {
     "2026_17_BAL_CIN": {
       "eligible_for_validation": true,
-      "forecast_at": "2026-12-30T15:36:16.665144+00:00",
+      "forecast_at": "2026-12-30T20:18:08.764770+00:00",
       "kickoff": "2027-01-01T01:15:00+00:00",
       "market_options": {
         "10": {
@@ -8721,12 +8721,12 @@
           "team": "BAL"
         }
       ],
-      "saved_at": "2026-12-30T19:26:38.648105+00:00",
+      "saved_at": "2026-12-30T20:19:11.933997+00:00",
       "signal": "limited"
     },
     "2026_17_BUF_MIA": {
       "eligible_for_validation": false,
-      "forecast_at": "2026-12-30T15:36:16.665144+00:00",
+      "forecast_at": "2026-12-30T20:18:08.764770+00:00",
       "kickoff": "2027-01-03T18:00:00+00:00",
       "market_options": {
         "10": {
@@ -17353,12 +17353,12 @@
           "team": "BUF"
         }
       ],
-      "saved_at": "2026-12-30T19:26:38.648105+00:00",
+      "saved_at": "2026-12-30T20:19:11.933997+00:00",
       "signal": "limited"
     },
     "2026_17_DEN_NE": {
       "eligible_for_validation": false,
-      "forecast_at": "2026-12-30T15:36:16.665144+00:00",
+      "forecast_at": "2026-12-30T20:18:08.764770+00:00",
       "kickoff": "2027-01-04T01:20:00+00:00",
       "market_options": {
         "10": {
@@ -17372,16 +17372,6 @@
                 "role_verified": false,
                 "stat": "attempts",
                 "team": "DEN",
-                "threshold": 20
-              },
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
                 "threshold": 20
               },
               {
@@ -17463,24 +17453,24 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 3
+              },
+              {
+                "label": "2+ receptions",
+                "name": "Eli Raridon",
+                "player_id": "00-0041395",
+                "probability": 0.693799,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
               }
             ],
             "lower": 0,
             "result": "pending",
-            "upper": 0.720765
+            "upper": 0.693799
           },
           "passing_tds": {
             "legs": [
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
               {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
@@ -17570,24 +17560,24 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 3
+              },
+              {
+                "label": "2+ receptions",
+                "name": "Eli Raridon",
+                "player_id": "00-0041395",
+                "probability": 0.693799,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
               }
             ],
             "lower": 0,
             "result": "pending",
-            "upper": 0.720765
+            "upper": 0.693799
           },
           "passing_yards": {
             "legs": [
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
               {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
@@ -17677,11 +17667,21 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 3
+              },
+              {
+                "label": "2+ receptions",
+                "name": "Eli Raridon",
+                "player_id": "00-0041395",
+                "probability": 0.693799,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
               }
             ],
             "lower": 0,
             "result": "pending",
-            "upper": 0.720765
+            "upper": 0.693799
           },
           "receiving_tds": {
             "legs": [
@@ -17693,16 +17693,6 @@
                 "role_verified": false,
                 "stat": "attempts",
                 "team": "DEN",
-                "threshold": 20
-              },
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
                 "threshold": 20
               },
               {
@@ -17734,6 +17724,16 @@
                 "stat": "receptions",
                 "team": "NE",
                 "threshold": 2
+              },
+              {
+                "label": "3+ receptions",
+                "name": "Pat Bryant",
+                "player_id": "00-0040134",
+                "probability": 0.831337,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 3
               },
               {
                 "label": "1+ receptions",
@@ -17777,18 +17777,18 @@
               },
               {
                 "label": "1+ receiving TD",
-                "name": "Pat Bryant",
-                "player_id": "00-0040134",
-                "probability": 0.342,
-                "role_verified": true,
+                "name": "Eli Raridon",
+                "player_id": "00-0041395",
+                "probability": 0.2304,
+                "role_verified": false,
                 "stat": "receiving_tds",
-                "team": "DEN",
+                "team": "NE",
                 "threshold": 1
               }
             ],
             "lower": 0,
             "result": "pending",
-            "upper": 0.342
+            "upper": 0.2304
           },
           "receiving_yards": {
             "legs": [
@@ -17800,16 +17800,6 @@
                 "role_verified": false,
                 "stat": "attempts",
                 "team": "DEN",
-                "threshold": 20
-              },
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
                 "threshold": 20
               },
               {
@@ -17877,6 +17867,16 @@
                 "name": "DeMario Douglas",
                 "player_id": "00-0038621",
                 "probability": 0.74278,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
+              },
+              {
+                "label": "2+ receptions",
+                "name": "Eli Raridon",
+                "player_id": "00-0041395",
+                "probability": 0.693799,
                 "role_verified": false,
                 "stat": "receptions",
                 "team": "NE",
@@ -17910,16 +17910,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -17998,11 +17988,21 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 3
+              },
+              {
+                "label": "2+ receptions",
+                "name": "Eli Raridon",
+                "player_id": "00-0041395",
+                "probability": 0.693799,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
               }
             ],
             "lower": 0,
             "result": "pending",
-            "upper": 0.720765
+            "upper": 0.693799
           },
           "rushing_tds": {
             "legs": [
@@ -18014,16 +18014,6 @@
                 "role_verified": false,
                 "stat": "attempts",
                 "team": "DEN",
-                "threshold": 20
-              },
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
                 "threshold": 20
               },
               {
@@ -18095,6 +18085,16 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 3
+              },
+              {
+                "label": "2+ receptions",
+                "name": "Eli Raridon",
+                "player_id": "00-0041395",
+                "probability": 0.693799,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
               },
               {
                 "label": "1+ rushing TD",
@@ -18124,16 +18124,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -18144,14 +18134,14 @@
                 "threshold": 1
               },
               {
-                "label": "1+ receptions",
+                "label": "20+ rushing yards",
                 "name": "Jonah Coleman",
                 "player_id": "00-0041496",
-                "probability": 0.870711,
+                "probability": 0.838574,
                 "role_verified": true,
-                "stat": "receptions",
+                "stat": "rushing_yards",
                 "team": "DEN",
-                "threshold": 1
+                "threshold": 20
               },
               {
                 "label": "2+ receptions",
@@ -18212,11 +18202,21 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 3
+              },
+              {
+                "label": "2+ receptions",
+                "name": "Eli Raridon",
+                "player_id": "00-0041395",
+                "probability": 0.693799,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
               }
             ],
             "lower": 0,
             "result": "pending",
-            "upper": 0.720765
+            "upper": 0.693799
           },
           "scoring_tds": {
             "legs": [
@@ -18231,16 +18231,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -18309,6 +18299,16 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 3
+              },
+              {
+                "label": "2+ receptions",
+                "name": "Eli Raridon",
+                "player_id": "00-0041395",
+                "probability": 0.693799,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
               },
               {
                 "label": "Anytime TD (rush/receiving)",
@@ -18338,16 +18338,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -18416,6 +18406,16 @@
                 "stat": "receptions",
                 "team": "NE",
                 "threshold": 2
+              },
+              {
+                "label": "3+ receptions",
+                "name": "Jaylen Waddle",
+                "player_id": "00-0036613",
+                "probability": 0.720765,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 3
               },
               {
                 "label": "To win",
@@ -18447,31 +18447,31 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
+                "label": "1+ receptions",
+                "name": "Evan Engram",
+                "player_id": "00-0033881",
+                "probability": 0.880805,
                 "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
               }
             ],
-            "lower": 0.852086,
+            "lower": 0.820543,
             "result": "pending",
-            "upper": 0.912348
+            "upper": 0.880805
           },
           "passing_tds": {
             "legs": [
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
+                "label": "1+ receptions",
+                "name": "Evan Engram",
+                "player_id": "00-0033881",
+                "probability": 0.880805,
                 "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
               },
               {
                 "label": "1+ passing TD",
@@ -18484,21 +18484,21 @@
                 "threshold": 1
               }
             ],
-            "lower": 0.732148,
+            "lower": 0.700605,
             "result": "pending",
             "upper": 0.8198
           },
           "passing_yards": {
             "legs": [
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
+                "label": "1+ receptions",
+                "name": "Evan Engram",
+                "player_id": "00-0033881",
+                "probability": 0.880805,
                 "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
               },
               {
                 "label": "150+ passing yards",
@@ -18511,7 +18511,7 @@
                 "threshold": 150
               }
             ],
-            "lower": 0.786284,
+            "lower": 0.754741,
             "result": "pending",
             "upper": 0.873936
           },
@@ -18637,18 +18637,18 @@
               },
               {
                 "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
+                "name": "Jonah Coleman",
+                "player_id": "00-0041496",
+                "probability": 0.838574,
                 "role_verified": true,
                 "stat": "rushing_yards",
-                "team": "NE",
+                "team": "DEN",
                 "threshold": 20
               }
             ],
-            "lower": 0.852086,
+            "lower": 0.778312,
             "result": "pending",
-            "upper": 0.912348
+            "upper": 0.838574
           },
           "scoring_tds": {
             "legs": [
@@ -18719,15 +18719,32 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
+                "label": "1+ receptions",
+                "name": "Evan Engram",
+                "player_id": "00-0033881",
+                "probability": 0.880805,
                 "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
               },
+              {
+                "label": "1+ receptions",
+                "name": "Jonah Coleman",
+                "player_id": "00-0041496",
+                "probability": 0.870711,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
+              }
+            ],
+            "lower": 0.691254,
+            "result": "pending",
+            "upper": 0.870711
+          },
+          "passing_tds": {
+            "legs": [
               {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
@@ -18737,29 +18754,12 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 1
-              }
-            ],
-            "lower": 0.732891,
-            "result": "pending",
-            "upper": 0.880805
-          },
-          "passing_tds": {
-            "legs": [
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
               },
               {
                 "label": "1+ receptions",
-                "name": "Evan Engram",
-                "player_id": "00-0033881",
-                "probability": 0.880805,
+                "name": "Jonah Coleman",
+                "player_id": "00-0041496",
+                "probability": 0.870711,
                 "role_verified": true,
                 "stat": "receptions",
                 "team": "DEN",
@@ -18776,22 +18776,12 @@
                 "threshold": 1
               }
             ],
-            "lower": 0.612953,
+            "lower": 0.571316,
             "result": "pending",
             "upper": 0.8198
           },
           "passing_yards": {
             "legs": [
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
               {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
@@ -18811,11 +18801,21 @@
                 "stat": "passing_yards",
                 "team": "DEN",
                 "threshold": 150
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Jonah Coleman",
+                "player_id": "00-0041496",
+                "probability": 0.870711,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
               }
             ],
-            "lower": 0.667089,
+            "lower": 0.625452,
             "result": "pending",
-            "upper": 0.873936
+            "upper": 0.870711
           },
           "receiving_tds": {
             "legs": [
@@ -18830,14 +18830,14 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
+                "label": "1+ receptions",
+                "name": "Evan Engram",
+                "player_id": "00-0033881",
+                "probability": 0.880805,
                 "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
               },
               {
                 "label": "1+ receiving TD",
@@ -18850,7 +18850,7 @@
                 "threshold": 1
               }
             ],
-            "lower": 0.194086,
+            "lower": 0.162543,
             "result": "pending",
             "upper": 0.342
           },
@@ -18867,14 +18867,14 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
+                "label": "1+ receptions",
+                "name": "Evan Engram",
+                "player_id": "00-0033881",
+                "probability": 0.880805,
                 "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
               },
               {
                 "label": "25+ receiving yards",
@@ -18887,7 +18887,7 @@
                 "threshold": 25
               }
             ],
-            "lower": 0.534919,
+            "lower": 0.503376,
             "result": "pending",
             "upper": 0.682833
           },
@@ -18904,16 +18904,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -18922,11 +18912,21 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 1
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Jonah Coleman",
+                "player_id": "00-0041496",
+                "probability": 0.870711,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
               }
             ],
-            "lower": 0.732891,
+            "lower": 0.691254,
             "result": "pending",
-            "upper": 0.880805
+            "upper": 0.870711
           },
           "rushing_tds": {
             "legs": [
@@ -18941,14 +18941,14 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
+                "label": "1+ receptions",
+                "name": "Evan Engram",
+                "player_id": "00-0033881",
+                "probability": 0.880805,
                 "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
               },
               {
                 "label": "1+ rushing TD",
@@ -18961,7 +18961,7 @@
                 "threshold": 1
               }
             ],
-            "lower": 0.278886,
+            "lower": 0.247343,
             "result": "pending",
             "upper": 0.4268
           },
@@ -18978,16 +18978,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -18996,11 +18986,21 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 1
+              },
+              {
+                "label": "20+ rushing yards",
+                "name": "Jonah Coleman",
+                "player_id": "00-0041496",
+                "probability": 0.838574,
+                "role_verified": true,
+                "stat": "rushing_yards",
+                "team": "DEN",
+                "threshold": 20
               }
             ],
-            "lower": 0.732891,
+            "lower": 0.659117,
             "result": "pending",
-            "upper": 0.880805
+            "upper": 0.838574
           },
           "scoring_tds": {
             "legs": [
@@ -19015,14 +19015,14 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
+                "label": "1+ receptions",
+                "name": "Evan Engram",
+                "player_id": "00-0033881",
+                "probability": 0.880805,
                 "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
               },
               {
                 "label": "Anytime TD (rush/receiving)",
@@ -19035,7 +19035,7 @@
                 "threshold": 1
               }
             ],
-            "lower": 0.333986,
+            "lower": 0.302443,
             "result": "pending",
             "upper": 0.4819
           },
@@ -19052,14 +19052,14 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
+                "label": "1+ receptions",
+                "name": "Evan Engram",
+                "player_id": "00-0033881",
+                "probability": 0.880805,
                 "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
               },
               {
                 "label": "To win",
@@ -19072,7 +19072,7 @@
                 "threshold": 1
               }
             ],
-            "lower": 0.360333,
+            "lower": 0.32879,
             "result": "pending",
             "upper": 0.508247
           }
@@ -19091,16 +19091,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -19119,25 +19109,25 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 1
+              },
+              {
+                "label": "2+ receptions",
+                "name": "Hunter Henry",
+                "player_id": "00-0033090",
+                "probability": 0.838129,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
               }
             ],
-            "lower": 0.603602,
+            "lower": 0.529383,
             "result": "pending",
-            "upper": 0.870711
+            "upper": 0.838129
           },
           "passing_tds": {
             "legs": [
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -19156,6 +19146,16 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 1
+              },
+              {
+                "label": "2+ receptions",
+                "name": "Hunter Henry",
+                "player_id": "00-0033090",
+                "probability": 0.838129,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
               },
               {
                 "label": "1+ passing TD",
@@ -19168,22 +19168,12 @@
                 "threshold": 1
               }
             ],
-            "lower": 0.483664,
+            "lower": 0.409445,
             "result": "pending",
             "upper": 0.8198
           },
           "passing_yards": {
             "legs": [
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
               {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
@@ -19213,11 +19203,21 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 1
+              },
+              {
+                "label": "2+ receptions",
+                "name": "Hunter Henry",
+                "player_id": "00-0033090",
+                "probability": 0.838129,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
               }
             ],
-            "lower": 0.5378,
+            "lower": 0.463581,
             "result": "pending",
-            "upper": 0.870711
+            "upper": 0.838129
           },
           "receiving_tds": {
             "legs": [
@@ -19232,20 +19232,20 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
                 "probability": 0.880805,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Jonah Coleman",
+                "player_id": "00-0041496",
+                "probability": 0.870711,
                 "role_verified": true,
                 "stat": "receptions",
                 "team": "DEN",
@@ -19262,7 +19262,7 @@
                 "threshold": 1
               }
             ],
-            "lower": 0.074891,
+            "lower": 0.033254,
             "result": "pending",
             "upper": 0.342
           },
@@ -19279,20 +19279,20 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
                 "probability": 0.880805,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Jonah Coleman",
+                "player_id": "00-0041496",
+                "probability": 0.870711,
                 "role_verified": true,
                 "stat": "receptions",
                 "team": "DEN",
@@ -19309,7 +19309,7 @@
                 "threshold": 25
               }
             ],
-            "lower": 0.415724,
+            "lower": 0.374087,
             "result": "pending",
             "upper": 0.682833
           },
@@ -19326,16 +19326,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -19354,11 +19344,21 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 1
+              },
+              {
+                "label": "2+ receptions",
+                "name": "Hunter Henry",
+                "player_id": "00-0033090",
+                "probability": 0.838129,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
               }
             ],
-            "lower": 0.603602,
+            "lower": 0.529383,
             "result": "pending",
-            "upper": 0.870711
+            "upper": 0.838129
           },
           "rushing_tds": {
             "legs": [
@@ -19373,16 +19373,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -19391,6 +19381,16 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 1
+              },
+              {
+                "label": "2+ receptions",
+                "name": "Hunter Henry",
+                "player_id": "00-0033090",
+                "probability": 0.838129,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
               },
               {
                 "label": "1+ rushing TD",
@@ -19403,7 +19403,7 @@
                 "threshold": 1
               }
             ],
-            "lower": 0.159691,
+            "lower": 0.085472,
             "result": "pending",
             "upper": 0.4268
           },
@@ -19420,13 +19420,97 @@
                 "threshold": 20
               },
               {
+                "label": "1+ receptions",
+                "name": "Evan Engram",
+                "player_id": "00-0033881",
+                "probability": 0.880805,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
+              },
+              {
                 "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
+                "name": "Jonah Coleman",
+                "player_id": "00-0041496",
+                "probability": 0.838574,
                 "role_verified": true,
                 "stat": "rushing_yards",
+                "team": "DEN",
+                "threshold": 20
+              },
+              {
+                "label": "2+ receptions",
+                "name": "Hunter Henry",
+                "player_id": "00-0033090",
+                "probability": 0.838129,
+                "role_verified": true,
+                "stat": "receptions",
                 "team": "NE",
+                "threshold": 2
+              }
+            ],
+            "lower": 0.497246,
+            "result": "pending",
+            "upper": 0.838129
+          },
+          "scoring_tds": {
+            "legs": [
+              {
+                "label": "20+ passing attempts",
+                "name": "Bo Nix",
+                "player_id": "00-0039732",
+                "probability": 0.939738,
+                "role_verified": false,
+                "stat": "attempts",
+                "team": "DEN",
+                "threshold": 20
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Evan Engram",
+                "player_id": "00-0033881",
+                "probability": 0.880805,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
+              },
+              {
+                "label": "2+ receptions",
+                "name": "Hunter Henry",
+                "player_id": "00-0033090",
+                "probability": 0.838129,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
+              },
+              {
+                "label": "Anytime TD (rush/receiving)",
+                "name": "Jonah Coleman",
+                "player_id": "00-0041496",
+                "probability": 0.4819,
+                "role_verified": true,
+                "stat": "scoring_tds",
+                "team": "DEN",
+                "threshold": 1
+              }
+            ],
+            "lower": 0.140572,
+            "result": "pending",
+            "upper": 0.4819
+          },
+          "team_win": {
+            "legs": [
+              {
+                "label": "20+ passing attempts",
+                "name": "Bo Nix",
+                "player_id": "00-0039732",
+                "probability": 0.939738,
+                "role_verified": false,
+                "stat": "attempts",
+                "team": "DEN",
                 "threshold": 20
               },
               {
@@ -19448,90 +19532,6 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 1
-              }
-            ],
-            "lower": 0.603602,
-            "result": "pending",
-            "upper": 0.870711
-          },
-          "scoring_tds": {
-            "legs": [
-              {
-                "label": "20+ passing attempts",
-                "name": "Bo Nix",
-                "player_id": "00-0039732",
-                "probability": 0.939738,
-                "role_verified": false,
-                "stat": "attempts",
-                "team": "DEN",
-                "threshold": 20
-              },
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
-                "label": "1+ receptions",
-                "name": "Evan Engram",
-                "player_id": "00-0033881",
-                "probability": 0.880805,
-                "role_verified": true,
-                "stat": "receptions",
-                "team": "DEN",
-                "threshold": 1
-              },
-              {
-                "label": "Anytime TD (rush/receiving)",
-                "name": "Jonah Coleman",
-                "player_id": "00-0041496",
-                "probability": 0.4819,
-                "role_verified": true,
-                "stat": "scoring_tds",
-                "team": "DEN",
-                "threshold": 1
-              }
-            ],
-            "lower": 0.214791,
-            "result": "pending",
-            "upper": 0.4819
-          },
-          "team_win": {
-            "legs": [
-              {
-                "label": "20+ passing attempts",
-                "name": "Bo Nix",
-                "player_id": "00-0039732",
-                "probability": 0.939738,
-                "role_verified": false,
-                "stat": "attempts",
-                "team": "DEN",
-                "threshold": 20
-              },
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
-                "label": "1+ receptions",
-                "name": "Evan Engram",
-                "player_id": "00-0033881",
-                "probability": 0.880805,
-                "role_verified": true,
-                "stat": "receptions",
-                "team": "DEN",
-                "threshold": 1
               },
               {
                 "label": "To win",
@@ -19544,7 +19544,7 @@
                 "threshold": 1
               }
             ],
-            "lower": 0.241138,
+            "lower": 0.199501,
             "result": "pending",
             "upper": 0.508247
           }
@@ -19563,16 +19563,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -19601,25 +19591,25 @@
                 "stat": "receptions",
                 "team": "NE",
                 "threshold": 2
+              },
+              {
+                "label": "3+ receptions",
+                "name": "Pat Bryant",
+                "player_id": "00-0040134",
+                "probability": 0.831337,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 3
               }
             ],
-            "lower": 0.441731,
+            "lower": 0.36072,
             "result": "pending",
-            "upper": 0.838129
+            "upper": 0.831337
           },
           "passing_tds": {
             "legs": [
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -19648,6 +19638,16 @@
                 "stat": "receptions",
                 "team": "NE",
                 "threshold": 2
+              },
+              {
+                "label": "3+ receptions",
+                "name": "Pat Bryant",
+                "player_id": "00-0040134",
+                "probability": 0.831337,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 3
               },
               {
                 "label": "1+ passing TD",
@@ -19660,22 +19660,12 @@
                 "threshold": 1
               }
             ],
-            "lower": 0.321793,
+            "lower": 0.240782,
             "result": "pending",
             "upper": 0.8198
           },
           "passing_yards": {
             "legs": [
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
               {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
@@ -19715,11 +19705,21 @@
                 "stat": "receptions",
                 "team": "NE",
                 "threshold": 2
+              },
+              {
+                "label": "3+ receptions",
+                "name": "Pat Bryant",
+                "player_id": "00-0040134",
+                "probability": 0.831337,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 3
               }
             ],
-            "lower": 0.375929,
+            "lower": 0.294918,
             "result": "pending",
-            "upper": 0.838129
+            "upper": 0.831337
           },
           "receiving_tds": {
             "legs": [
@@ -19731,16 +19731,6 @@
                 "role_verified": false,
                 "stat": "attempts",
                 "team": "DEN",
-                "threshold": 20
-              },
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
                 "threshold": 20
               },
               {
@@ -19762,6 +19752,16 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 1
+              },
+              {
+                "label": "2+ receptions",
+                "name": "Hunter Henry",
+                "player_id": "00-0033090",
+                "probability": 0.838129,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
               },
               {
                 "label": "1+ receiving TD",
@@ -19791,16 +19791,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -19821,6 +19811,16 @@
                 "threshold": 1
               },
               {
+                "label": "2+ receptions",
+                "name": "Hunter Henry",
+                "player_id": "00-0033090",
+                "probability": 0.838129,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
+              },
+              {
                 "label": "25+ receiving yards",
                 "name": "Jaylen Waddle",
                 "player_id": "00-0036613",
@@ -19831,7 +19831,7 @@
                 "threshold": 25
               }
             ],
-            "lower": 0.286435,
+            "lower": 0.212216,
             "result": "pending",
             "upper": 0.682833
           },
@@ -19848,16 +19848,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -19886,11 +19876,21 @@
                 "stat": "receptions",
                 "team": "NE",
                 "threshold": 2
+              },
+              {
+                "label": "3+ receptions",
+                "name": "Pat Bryant",
+                "player_id": "00-0040134",
+                "probability": 0.831337,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 3
               }
             ],
-            "lower": 0.441731,
+            "lower": 0.36072,
             "result": "pending",
-            "upper": 0.838129
+            "upper": 0.831337
           },
           "rushing_tds": {
             "legs": [
@@ -19902,16 +19902,6 @@
                 "role_verified": false,
                 "stat": "attempts",
                 "team": "DEN",
-                "threshold": 20
-              },
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
                 "threshold": 20
               },
               {
@@ -19933,6 +19923,16 @@
                 "stat": "receptions",
                 "team": "NE",
                 "threshold": 2
+              },
+              {
+                "label": "3+ receptions",
+                "name": "Pat Bryant",
+                "player_id": "00-0040134",
+                "probability": 0.831337,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 3
               },
               {
                 "label": "1+ rushing TD",
@@ -19962,16 +19962,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -19982,14 +19972,14 @@
                 "threshold": 1
               },
               {
-                "label": "1+ receptions",
+                "label": "20+ rushing yards",
                 "name": "Jonah Coleman",
                 "player_id": "00-0041496",
-                "probability": 0.870711,
+                "probability": 0.838574,
                 "role_verified": true,
-                "stat": "receptions",
+                "stat": "rushing_yards",
                 "team": "DEN",
-                "threshold": 1
+                "threshold": 20
               },
               {
                 "label": "2+ receptions",
@@ -20000,11 +19990,21 @@
                 "stat": "receptions",
                 "team": "NE",
                 "threshold": 2
+              },
+              {
+                "label": "3+ receptions",
+                "name": "Pat Bryant",
+                "player_id": "00-0040134",
+                "probability": 0.831337,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 3
               }
             ],
-            "lower": 0.441731,
+            "lower": 0.328583,
             "result": "pending",
-            "upper": 0.838129
+            "upper": 0.831337
           },
           "scoring_tds": {
             "legs": [
@@ -20019,16 +20019,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -20049,6 +20039,16 @@
                 "threshold": 2
               },
               {
+                "label": "3+ receptions",
+                "name": "Pat Bryant",
+                "player_id": "00-0040134",
+                "probability": 0.831337,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 3
+              },
+              {
                 "label": "Anytime TD (rush/receiving)",
                 "name": "Jonah Coleman",
                 "player_id": "00-0041496",
@@ -20059,7 +20059,7 @@
                 "threshold": 1
               }
             ],
-            "lower": 0.05292,
+            "lower": 0,
             "result": "pending",
             "upper": 0.4819
           },
@@ -20076,16 +20076,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -20106,6 +20096,16 @@
                 "threshold": 1
               },
               {
+                "label": "2+ receptions",
+                "name": "Hunter Henry",
+                "player_id": "00-0033090",
+                "probability": 0.838129,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
+              },
+              {
                 "label": "To win",
                 "name": "DEN",
                 "player_id": "team:DEN",
@@ -20116,7 +20116,7 @@
                 "threshold": 1
               }
             ],
-            "lower": 0.111849,
+            "lower": 0.03763,
             "result": "pending",
             "upper": 0.508247
           }
@@ -20135,16 +20135,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -20183,24 +20173,24 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 3
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Adam Trautman",
+                "player_id": "00-0036422",
+                "probability": 0.813565,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
               }
             ],
-            "lower": 0.273068,
+            "lower": 0.174285,
             "result": "pending",
-            "upper": 0.831337
+            "upper": 0.813565
           },
           "passing_tds": {
             "legs": [
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
               {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
@@ -20250,24 +20240,24 @@
                 "stat": "passing_tds",
                 "team": "DEN",
                 "threshold": 1
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Adam Trautman",
+                "player_id": "00-0036422",
+                "probability": 0.813565,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
               }
             ],
-            "lower": 0.15313,
+            "lower": 0.054347,
             "result": "pending",
-            "upper": 0.8198
+            "upper": 0.813565
           },
           "passing_yards": {
             "legs": [
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
               {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
@@ -20317,11 +20307,21 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 3
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Adam Trautman",
+                "player_id": "00-0036422",
+                "probability": 0.813565,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
               }
             ],
-            "lower": 0.207266,
+            "lower": 0.108483,
             "result": "pending",
-            "upper": 0.831337
+            "upper": 0.813565
           },
           "receiving_tds": {
             "legs": [
@@ -20333,16 +20333,6 @@
                 "role_verified": false,
                 "stat": "attempts",
                 "team": "DEN",
-                "threshold": 20
-              },
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
                 "threshold": 20
               },
               {
@@ -20374,6 +20364,16 @@
                 "stat": "receptions",
                 "team": "NE",
                 "threshold": 2
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Adam Trautman",
+                "player_id": "00-0036422",
+                "probability": 0.813565,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
               },
               {
                 "label": "1+ receiving TD",
@@ -20403,16 +20403,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -20443,6 +20433,16 @@
                 "threshold": 2
               },
               {
+                "label": "3+ receptions",
+                "name": "Pat Bryant",
+                "player_id": "00-0040134",
+                "probability": 0.831337,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 3
+              },
+              {
                 "label": "25+ receiving yards",
                 "name": "Jaylen Waddle",
                 "player_id": "00-0036613",
@@ -20453,7 +20453,7 @@
                 "threshold": 25
               }
             ],
-            "lower": 0.124564,
+            "lower": 0.043553,
             "result": "pending",
             "upper": 0.682833
           },
@@ -20470,16 +20470,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -20518,11 +20508,21 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 3
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Adam Trautman",
+                "player_id": "00-0036422",
+                "probability": 0.813565,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
               }
             ],
-            "lower": 0.273068,
+            "lower": 0.174285,
             "result": "pending",
-            "upper": 0.831337
+            "upper": 0.813565
           },
           "rushing_tds": {
             "legs": [
@@ -20534,16 +20534,6 @@
                 "role_verified": false,
                 "stat": "attempts",
                 "team": "DEN",
-                "threshold": 20
-              },
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
                 "threshold": 20
               },
               {
@@ -20575,6 +20565,16 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 3
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Adam Trautman",
+                "player_id": "00-0036422",
+                "probability": 0.813565,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
               },
               {
                 "label": "1+ rushing TD",
@@ -20604,16 +20604,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -20624,14 +20614,14 @@
                 "threshold": 1
               },
               {
-                "label": "1+ receptions",
+                "label": "20+ rushing yards",
                 "name": "Jonah Coleman",
                 "player_id": "00-0041496",
-                "probability": 0.870711,
+                "probability": 0.838574,
                 "role_verified": true,
-                "stat": "receptions",
+                "stat": "rushing_yards",
                 "team": "DEN",
-                "threshold": 1
+                "threshold": 20
               },
               {
                 "label": "2+ receptions",
@@ -20652,11 +20642,21 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 3
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Adam Trautman",
+                "player_id": "00-0036422",
+                "probability": 0.813565,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
               }
             ],
-            "lower": 0.273068,
+            "lower": 0.142148,
             "result": "pending",
-            "upper": 0.831337
+            "upper": 0.813565
           },
           "scoring_tds": {
             "legs": [
@@ -20671,16 +20671,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -20709,6 +20699,16 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 3
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Adam Trautman",
+                "player_id": "00-0036422",
+                "probability": 0.813565,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
               },
               {
                 "label": "Anytime TD (rush/receiving)",
@@ -20738,16 +20738,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -20776,6 +20766,16 @@
                 "stat": "receptions",
                 "team": "NE",
                 "threshold": 2
+              },
+              {
+                "label": "3+ receptions",
+                "name": "Pat Bryant",
+                "player_id": "00-0040134",
+                "probability": 0.831337,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 3
               },
               {
                 "label": "To win",
@@ -20807,16 +20807,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -20865,24 +20855,24 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 1
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Troy Franklin",
+                "player_id": "00-0039868",
+                "probability": 0.743538,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
               }
             ],
-            "lower": 0.086633,
+            "lower": 0,
             "result": "pending",
-            "upper": 0.813565
+            "upper": 0.743538
           },
           "passing_tds": {
             "legs": [
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
               {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
@@ -20942,24 +20932,24 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 1
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Troy Franklin",
+                "player_id": "00-0039868",
+                "probability": 0.743538,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
               }
             ],
             "lower": 0,
             "result": "pending",
-            "upper": 0.813565
+            "upper": 0.743538
           },
           "passing_yards": {
             "legs": [
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
               {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
@@ -21019,11 +21009,21 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 1
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Troy Franklin",
+                "player_id": "00-0039868",
+                "probability": 0.743538,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
               }
             ],
-            "lower": 0.020831,
+            "lower": 0,
             "result": "pending",
-            "upper": 0.813565
+            "upper": 0.743538
           },
           "receiving_tds": {
             "legs": [
@@ -21035,16 +21035,6 @@
                 "role_verified": false,
                 "stat": "attempts",
                 "team": "DEN",
-                "threshold": 20
-              },
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
                 "threshold": 20
               },
               {
@@ -21082,6 +21072,16 @@
                 "name": "Adam Trautman",
                 "player_id": "00-0036422",
                 "probability": 0.813565,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Troy Franklin",
+                "player_id": "00-0039868",
+                "probability": 0.743538,
                 "role_verified": false,
                 "stat": "receptions",
                 "team": "DEN",
@@ -21115,16 +21115,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -21163,6 +21153,16 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 3
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Adam Trautman",
+                "player_id": "00-0036422",
+                "probability": 0.813565,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
               },
               {
                 "label": "25+ receiving yards",
@@ -21192,16 +21192,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -21250,11 +21240,21 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 1
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Troy Franklin",
+                "player_id": "00-0039868",
+                "probability": 0.743538,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
               }
             ],
-            "lower": 0.086633,
+            "lower": 0,
             "result": "pending",
-            "upper": 0.813565
+            "upper": 0.743538
           },
           "rushing_tds": {
             "legs": [
@@ -21266,16 +21266,6 @@
                 "role_verified": false,
                 "stat": "attempts",
                 "team": "DEN",
-                "threshold": 20
-              },
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
                 "threshold": 20
               },
               {
@@ -21313,6 +21303,16 @@
                 "name": "Adam Trautman",
                 "player_id": "00-0036422",
                 "probability": 0.813565,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Troy Franklin",
+                "player_id": "00-0039868",
+                "probability": 0.743538,
                 "role_verified": false,
                 "stat": "receptions",
                 "team": "DEN",
@@ -21346,16 +21346,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -21366,14 +21356,14 @@
                 "threshold": 1
               },
               {
-                "label": "1+ receptions",
+                "label": "20+ rushing yards",
                 "name": "Jonah Coleman",
                 "player_id": "00-0041496",
-                "probability": 0.870711,
+                "probability": 0.838574,
                 "role_verified": true,
-                "stat": "receptions",
+                "stat": "rushing_yards",
                 "team": "DEN",
-                "threshold": 1
+                "threshold": 20
               },
               {
                 "label": "2+ receptions",
@@ -21404,11 +21394,21 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 1
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Troy Franklin",
+                "player_id": "00-0039868",
+                "probability": 0.743538,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
               }
             ],
-            "lower": 0.086633,
+            "lower": 0,
             "result": "pending",
-            "upper": 0.813565
+            "upper": 0.743538
           },
           "scoring_tds": {
             "legs": [
@@ -21423,16 +21423,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -21467,6 +21457,16 @@
                 "name": "Adam Trautman",
                 "player_id": "00-0036422",
                 "probability": 0.813565,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Troy Franklin",
+                "player_id": "00-0039868",
+                "probability": 0.743538,
                 "role_verified": false,
                 "stat": "receptions",
                 "team": "DEN",
@@ -21500,16 +21500,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -21548,6 +21538,16 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 3
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Adam Trautman",
+                "player_id": "00-0036422",
+                "probability": 0.813565,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
               },
               {
                 "label": "To win",
@@ -21579,16 +21579,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -21647,24 +21637,24 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 1
+              },
+              {
+                "label": "2+ receptions",
+                "name": "DeMario Douglas",
+                "player_id": "00-0038621",
+                "probability": 0.74278,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
               }
             ],
             "lower": 0,
             "result": "pending",
-            "upper": 0.743538
+            "upper": 0.74278
           },
           "passing_tds": {
             "legs": [
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
               {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
@@ -21734,24 +21724,24 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 1
+              },
+              {
+                "label": "2+ receptions",
+                "name": "DeMario Douglas",
+                "player_id": "00-0038621",
+                "probability": 0.74278,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
               }
             ],
             "lower": 0,
             "result": "pending",
-            "upper": 0.743538
+            "upper": 0.74278
           },
           "passing_yards": {
             "legs": [
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
               {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
@@ -21821,11 +21811,21 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 1
+              },
+              {
+                "label": "2+ receptions",
+                "name": "DeMario Douglas",
+                "player_id": "00-0038621",
+                "probability": 0.74278,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
               }
             ],
             "lower": 0,
             "result": "pending",
-            "upper": 0.743538
+            "upper": 0.74278
           },
           "receiving_tds": {
             "legs": [
@@ -21837,16 +21837,6 @@
                 "role_verified": false,
                 "stat": "attempts",
                 "team": "DEN",
-                "threshold": 20
-              },
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
                 "threshold": 20
               },
               {
@@ -21900,6 +21890,16 @@
                 "threshold": 1
               },
               {
+                "label": "2+ receptions",
+                "name": "DeMario Douglas",
+                "player_id": "00-0038621",
+                "probability": 0.74278,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
+              },
+              {
                 "label": "1+ receiving TD",
                 "name": "Pat Bryant",
                 "player_id": "00-0040134",
@@ -21924,16 +21924,6 @@
                 "role_verified": false,
                 "stat": "attempts",
                 "team": "DEN",
-                "threshold": 20
-              },
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
                 "threshold": 20
               },
               {
@@ -21981,6 +21971,16 @@
                 "name": "Adam Trautman",
                 "player_id": "00-0036422",
                 "probability": 0.813565,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Troy Franklin",
+                "player_id": "00-0039868",
+                "probability": 0.743538,
                 "role_verified": false,
                 "stat": "receptions",
                 "team": "DEN",
@@ -22014,16 +22014,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -22082,11 +22072,21 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 1
+              },
+              {
+                "label": "2+ receptions",
+                "name": "DeMario Douglas",
+                "player_id": "00-0038621",
+                "probability": 0.74278,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
               }
             ],
             "lower": 0,
             "result": "pending",
-            "upper": 0.743538
+            "upper": 0.74278
           },
           "rushing_tds": {
             "legs": [
@@ -22098,16 +22098,6 @@
                 "role_verified": false,
                 "stat": "attempts",
                 "team": "DEN",
-                "threshold": 20
-              },
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
                 "threshold": 20
               },
               {
@@ -22159,6 +22149,16 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 1
+              },
+              {
+                "label": "2+ receptions",
+                "name": "DeMario Douglas",
+                "player_id": "00-0038621",
+                "probability": 0.74278,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
               },
               {
                 "label": "1+ rushing TD",
@@ -22188,16 +22188,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -22208,14 +22198,14 @@
                 "threshold": 1
               },
               {
-                "label": "1+ receptions",
+                "label": "20+ rushing yards",
                 "name": "Jonah Coleman",
                 "player_id": "00-0041496",
-                "probability": 0.870711,
+                "probability": 0.838574,
                 "role_verified": true,
-                "stat": "receptions",
+                "stat": "rushing_yards",
                 "team": "DEN",
-                "threshold": 1
+                "threshold": 20
               },
               {
                 "label": "2+ receptions",
@@ -22256,11 +22246,21 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 1
+              },
+              {
+                "label": "2+ receptions",
+                "name": "DeMario Douglas",
+                "player_id": "00-0038621",
+                "probability": 0.74278,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
               }
             ],
             "lower": 0,
             "result": "pending",
-            "upper": 0.743538
+            "upper": 0.74278
           },
           "scoring_tds": {
             "legs": [
@@ -22275,16 +22275,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -22333,6 +22323,16 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 1
+              },
+              {
+                "label": "2+ receptions",
+                "name": "DeMario Douglas",
+                "player_id": "00-0038621",
+                "probability": 0.74278,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
               },
               {
                 "label": "Anytime TD (rush/receiving)",
@@ -22362,16 +22362,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -22416,6 +22406,16 @@
                 "name": "Adam Trautman",
                 "player_id": "00-0036422",
                 "probability": 0.813565,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Troy Franklin",
+                "player_id": "00-0039868",
+                "probability": 0.743538,
                 "role_verified": false,
                 "stat": "receptions",
                 "team": "DEN",
@@ -22451,16 +22451,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -22529,24 +22519,24 @@
                 "stat": "receptions",
                 "team": "NE",
                 "threshold": 2
+              },
+              {
+                "label": "3+ receptions",
+                "name": "Jaylen Waddle",
+                "player_id": "00-0036613",
+                "probability": 0.720765,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 3
               }
             ],
             "lower": 0,
             "result": "pending",
-            "upper": 0.74278
+            "upper": 0.720765
           },
           "passing_tds": {
             "legs": [
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
               {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
@@ -22626,24 +22616,24 @@
                 "stat": "receptions",
                 "team": "NE",
                 "threshold": 2
+              },
+              {
+                "label": "3+ receptions",
+                "name": "Jaylen Waddle",
+                "player_id": "00-0036613",
+                "probability": 0.720765,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 3
               }
             ],
             "lower": 0,
             "result": "pending",
-            "upper": 0.74278
+            "upper": 0.720765
           },
           "passing_yards": {
             "legs": [
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
               {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
@@ -22723,11 +22713,21 @@
                 "stat": "receptions",
                 "team": "NE",
                 "threshold": 2
+              },
+              {
+                "label": "3+ receptions",
+                "name": "Jaylen Waddle",
+                "player_id": "00-0036613",
+                "probability": 0.720765,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 3
               }
             ],
             "lower": 0,
             "result": "pending",
-            "upper": 0.74278
+            "upper": 0.720765
           },
           "receiving_tds": {
             "legs": [
@@ -22739,16 +22739,6 @@
                 "role_verified": false,
                 "stat": "attempts",
                 "team": "DEN",
-                "threshold": 20
-              },
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
                 "threshold": 20
               },
               {
@@ -22810,6 +22800,16 @@
                 "stat": "receptions",
                 "team": "NE",
                 "threshold": 2
+              },
+              {
+                "label": "3+ receptions",
+                "name": "Jaylen Waddle",
+                "player_id": "00-0036613",
+                "probability": 0.720765,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 3
               },
               {
                 "label": "1+ receiving TD",
@@ -22839,16 +22839,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -22907,6 +22897,16 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 1
+              },
+              {
+                "label": "2+ receptions",
+                "name": "DeMario Douglas",
+                "player_id": "00-0038621",
+                "probability": 0.74278,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
               },
               {
                 "label": "25+ receiving yards",
@@ -22936,16 +22936,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -23014,11 +23004,21 @@
                 "stat": "receptions",
                 "team": "NE",
                 "threshold": 2
+              },
+              {
+                "label": "3+ receptions",
+                "name": "Jaylen Waddle",
+                "player_id": "00-0036613",
+                "probability": 0.720765,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 3
               }
             ],
             "lower": 0,
             "result": "pending",
-            "upper": 0.74278
+            "upper": 0.720765
           },
           "rushing_tds": {
             "legs": [
@@ -23030,16 +23030,6 @@
                 "role_verified": false,
                 "stat": "attempts",
                 "team": "DEN",
-                "threshold": 20
-              },
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
                 "threshold": 20
               },
               {
@@ -23101,6 +23091,16 @@
                 "stat": "receptions",
                 "team": "NE",
                 "threshold": 2
+              },
+              {
+                "label": "3+ receptions",
+                "name": "Jaylen Waddle",
+                "player_id": "00-0036613",
+                "probability": 0.720765,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 3
               },
               {
                 "label": "1+ rushing TD",
@@ -23130,16 +23130,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -23150,14 +23140,14 @@
                 "threshold": 1
               },
               {
-                "label": "1+ receptions",
+                "label": "20+ rushing yards",
                 "name": "Jonah Coleman",
                 "player_id": "00-0041496",
-                "probability": 0.870711,
+                "probability": 0.838574,
                 "role_verified": true,
-                "stat": "receptions",
+                "stat": "rushing_yards",
                 "team": "DEN",
-                "threshold": 1
+                "threshold": 20
               },
               {
                 "label": "2+ receptions",
@@ -23208,11 +23198,21 @@
                 "stat": "receptions",
                 "team": "NE",
                 "threshold": 2
+              },
+              {
+                "label": "3+ receptions",
+                "name": "Jaylen Waddle",
+                "player_id": "00-0036613",
+                "probability": 0.720765,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 3
               }
             ],
             "lower": 0,
             "result": "pending",
-            "upper": 0.74278
+            "upper": 0.720765
           },
           "scoring_tds": {
             "legs": [
@@ -23227,16 +23227,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -23295,6 +23285,16 @@
                 "stat": "receptions",
                 "team": "NE",
                 "threshold": 2
+              },
+              {
+                "label": "3+ receptions",
+                "name": "Jaylen Waddle",
+                "player_id": "00-0036613",
+                "probability": 0.720765,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 3
               },
               {
                 "label": "Anytime TD (rush/receiving)",
@@ -23324,16 +23324,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -23392,6 +23382,16 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 1
+              },
+              {
+                "label": "2+ receptions",
+                "name": "DeMario Douglas",
+                "player_id": "00-0038621",
+                "probability": 0.74278,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
               },
               {
                 "label": "To win",
@@ -23425,16 +23425,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -23513,11 +23503,21 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 3
+              },
+              {
+                "label": "2+ receptions",
+                "name": "Eli Raridon",
+                "player_id": "00-0041395",
+                "probability": 0.693799,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
               }
             ],
             "lower": 0,
             "result": "pending",
-            "upper": 0.720765
+            "upper": 0.693799
           },
           {
             "legs": [
@@ -23532,13 +23532,110 @@
                 "threshold": 20
               },
               {
+                "label": "1+ receptions",
+                "name": "Evan Engram",
+                "player_id": "00-0033881",
+                "probability": 0.880805,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
+              },
+              {
                 "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
+                "name": "Jonah Coleman",
+                "player_id": "00-0041496",
+                "probability": 0.838574,
                 "role_verified": true,
                 "stat": "rushing_yards",
+                "team": "DEN",
+                "threshold": 20
+              },
+              {
+                "label": "2+ receptions",
+                "name": "Hunter Henry",
+                "player_id": "00-0033090",
+                "probability": 0.838129,
+                "role_verified": true,
+                "stat": "receptions",
                 "team": "NE",
+                "threshold": 2
+              },
+              {
+                "label": "3+ receptions",
+                "name": "Pat Bryant",
+                "player_id": "00-0040134",
+                "probability": 0.831337,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 3
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Adam Trautman",
+                "player_id": "00-0036422",
+                "probability": 0.813565,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Troy Franklin",
+                "player_id": "00-0039868",
+                "probability": 0.743538,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
+              },
+              {
+                "label": "2+ receptions",
+                "name": "DeMario Douglas",
+                "player_id": "00-0038621",
+                "probability": 0.74278,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
+              },
+              {
+                "label": "3+ receptions",
+                "name": "Jaylen Waddle",
+                "player_id": "00-0036613",
+                "probability": 0.720765,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 3
+              },
+              {
+                "label": "2+ receptions",
+                "name": "Eli Raridon",
+                "player_id": "00-0041395",
+                "probability": 0.693799,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
+              }
+            ],
+            "lower": 0,
+            "result": "pending",
+            "upper": 0.693799
+          },
+          {
+            "legs": [
+              {
+                "label": "20+ passing attempts",
+                "name": "Bo Nix",
+                "player_id": "00-0039732",
+                "probability": 0.939738,
+                "role_verified": false,
+                "stat": "attempts",
+                "team": "DEN",
                 "threshold": 20
               },
               {
@@ -23606,6 +23703,16 @@
                 "name": "DeMario Douglas",
                 "player_id": "00-0038621",
                 "probability": 0.74278,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
+              },
+              {
+                "label": "2+ receptions",
+                "name": "Eli Raridon",
+                "player_id": "00-0041395",
+                "probability": 0.693799,
                 "role_verified": false,
                 "stat": "receptions",
                 "team": "NE",
@@ -23625,143 +23732,9 @@
             "lower": 0,
             "result": "pending",
             "upper": 0.682833
-          },
-          {
-            "legs": [
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
-                "label": "1+ receptions",
-                "name": "Evan Engram",
-                "player_id": "00-0033881",
-                "probability": 0.880805,
-                "role_verified": true,
-                "stat": "receptions",
-                "team": "DEN",
-                "threshold": 1
-              },
-              {
-                "label": "150+ passing yards",
-                "name": "Bo Nix",
-                "player_id": "00-0039732",
-                "probability": 0.873936,
-                "role_verified": false,
-                "stat": "passing_yards",
-                "team": "DEN",
-                "threshold": 150
-              },
-              {
-                "label": "1+ receptions",
-                "name": "Jonah Coleman",
-                "player_id": "00-0041496",
-                "probability": 0.870711,
-                "role_verified": true,
-                "stat": "receptions",
-                "team": "DEN",
-                "threshold": 1
-              },
-              {
-                "label": "2+ receptions",
-                "name": "Hunter Henry",
-                "player_id": "00-0033090",
-                "probability": 0.838129,
-                "role_verified": true,
-                "stat": "receptions",
-                "team": "NE",
-                "threshold": 2
-              },
-              {
-                "label": "3+ receptions",
-                "name": "Pat Bryant",
-                "player_id": "00-0040134",
-                "probability": 0.831337,
-                "role_verified": true,
-                "stat": "receptions",
-                "team": "DEN",
-                "threshold": 3
-              },
-              {
-                "label": "1+ receptions",
-                "name": "Adam Trautman",
-                "player_id": "00-0036422",
-                "probability": 0.813565,
-                "role_verified": false,
-                "stat": "receptions",
-                "team": "DEN",
-                "threshold": 1
-              },
-              {
-                "label": "1+ receptions",
-                "name": "Troy Franklin",
-                "player_id": "00-0039868",
-                "probability": 0.743538,
-                "role_verified": false,
-                "stat": "receptions",
-                "team": "DEN",
-                "threshold": 1
-              },
-              {
-                "label": "2+ receptions",
-                "name": "DeMario Douglas",
-                "player_id": "00-0038621",
-                "probability": 0.74278,
-                "role_verified": false,
-                "stat": "receptions",
-                "team": "NE",
-                "threshold": 2
-              },
-              {
-                "label": "3+ receptions",
-                "name": "Jaylen Waddle",
-                "player_id": "00-0036613",
-                "probability": 0.720765,
-                "role_verified": false,
-                "stat": "receptions",
-                "team": "DEN",
-                "threshold": 3
-              }
-            ],
-            "lower": 0,
-            "result": "pending",
-            "upper": 0.720765
           }
         ],
         "2": [
-          {
-            "legs": [
-              {
-                "label": "20+ passing attempts",
-                "name": "Bo Nix",
-                "player_id": "00-0039732",
-                "probability": 0.939738,
-                "role_verified": false,
-                "stat": "attempts",
-                "team": "DEN",
-                "threshold": 20
-              },
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              }
-            ],
-            "lower": 0.852086,
-            "result": "pending",
-            "upper": 0.912348
-          },
           {
             "legs": [
               {
@@ -23792,14 +23765,41 @@
           {
             "legs": [
               {
+                "label": "20+ passing attempts",
+                "name": "Bo Nix",
+                "player_id": "00-0039732",
+                "probability": 0.939738,
+                "role_verified": false,
+                "stat": "attempts",
+                "team": "DEN",
+                "threshold": 20
+              },
+              {
                 "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
+                "name": "Jonah Coleman",
+                "player_id": "00-0041496",
+                "probability": 0.838574,
                 "role_verified": true,
                 "stat": "rushing_yards",
-                "team": "NE",
+                "team": "DEN",
                 "threshold": 20
+              }
+            ],
+            "lower": 0.778312,
+            "result": "pending",
+            "upper": 0.838574
+          },
+          {
+            "legs": [
+              {
+                "label": "1+ receptions",
+                "name": "Evan Engram",
+                "player_id": "00-0033881",
+                "probability": 0.880805,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
               },
               {
                 "label": "150+ passing yards",
@@ -23812,7 +23812,7 @@
                 "threshold": 150
               }
             ],
-            "lower": 0.786284,
+            "lower": 0.754741,
             "result": "pending",
             "upper": 0.873936
           }
@@ -23831,13 +23831,40 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
+                "label": "1+ receptions",
+                "name": "Evan Engram",
+                "player_id": "00-0033881",
+                "probability": 0.880805,
                 "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Jonah Coleman",
+                "player_id": "00-0041496",
+                "probability": 0.870711,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
+              }
+            ],
+            "lower": 0.691254,
+            "result": "pending",
+            "upper": 0.870711
+          },
+          {
+            "legs": [
+              {
+                "label": "20+ passing attempts",
+                "name": "Bo Nix",
+                "player_id": "00-0039732",
+                "probability": 0.939738,
+                "role_verified": false,
+                "stat": "attempts",
+                "team": "DEN",
                 "threshold": 20
               },
               {
@@ -23849,24 +23876,24 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 1
+              },
+              {
+                "label": "20+ rushing yards",
+                "name": "Jonah Coleman",
+                "player_id": "00-0041496",
+                "probability": 0.838574,
+                "role_verified": true,
+                "stat": "rushing_yards",
+                "team": "DEN",
+                "threshold": 20
               }
             ],
-            "lower": 0.732891,
+            "lower": 0.659117,
             "result": "pending",
-            "upper": 0.880805
+            "upper": 0.838574
           },
           {
             "legs": [
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
               {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
@@ -23886,48 +23913,21 @@
                 "stat": "passing_yards",
                 "team": "DEN",
                 "threshold": 150
-              }
-            ],
-            "lower": 0.667089,
-            "result": "pending",
-            "upper": 0.873936
-          },
-          {
-            "legs": [
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
               },
               {
                 "label": "1+ receptions",
-                "name": "Evan Engram",
-                "player_id": "00-0033881",
-                "probability": 0.880805,
+                "name": "Jonah Coleman",
+                "player_id": "00-0041496",
+                "probability": 0.870711,
                 "role_verified": true,
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 1
-              },
-              {
-                "label": "1+ passing TD",
-                "name": "Bo Nix",
-                "player_id": "00-0039732",
-                "probability": 0.8198,
-                "role_verified": false,
-                "stat": "passing_tds",
-                "team": "DEN",
-                "threshold": 1
               }
             ],
-            "lower": 0.612953,
+            "lower": 0.625452,
             "result": "pending",
-            "upper": 0.8198
+            "upper": 0.870711
           }
         ],
         "4": [
@@ -23944,16 +23944,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -23972,24 +23962,71 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 1
+              },
+              {
+                "label": "2+ receptions",
+                "name": "Hunter Henry",
+                "player_id": "00-0033090",
+                "probability": 0.838129,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
               }
             ],
-            "lower": 0.603602,
+            "lower": 0.529383,
             "result": "pending",
-            "upper": 0.870711
+            "upper": 0.838129
           },
           {
             "legs": [
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
+                "label": "20+ passing attempts",
+                "name": "Bo Nix",
+                "player_id": "00-0039732",
+                "probability": 0.939738,
+                "role_verified": false,
+                "stat": "attempts",
+                "team": "DEN",
                 "threshold": 20
               },
+              {
+                "label": "1+ receptions",
+                "name": "Evan Engram",
+                "player_id": "00-0033881",
+                "probability": 0.880805,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
+              },
+              {
+                "label": "20+ rushing yards",
+                "name": "Jonah Coleman",
+                "player_id": "00-0041496",
+                "probability": 0.838574,
+                "role_verified": true,
+                "stat": "rushing_yards",
+                "team": "DEN",
+                "threshold": 20
+              },
+              {
+                "label": "2+ receptions",
+                "name": "Hunter Henry",
+                "player_id": "00-0033090",
+                "probability": 0.838129,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
+              }
+            ],
+            "lower": 0.497246,
+            "result": "pending",
+            "upper": 0.838129
+          },
+          {
+            "legs": [
               {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
@@ -24019,58 +24056,21 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 1
-              }
-            ],
-            "lower": 0.5378,
-            "result": "pending",
-            "upper": 0.870711
-          },
-          {
-            "legs": [
+              },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
+                "label": "2+ receptions",
+                "name": "Hunter Henry",
+                "player_id": "00-0033090",
+                "probability": 0.838129,
                 "role_verified": true,
-                "stat": "rushing_yards",
+                "stat": "receptions",
                 "team": "NE",
-                "threshold": 20
-              },
-              {
-                "label": "1+ receptions",
-                "name": "Evan Engram",
-                "player_id": "00-0033881",
-                "probability": 0.880805,
-                "role_verified": true,
-                "stat": "receptions",
-                "team": "DEN",
-                "threshold": 1
-              },
-              {
-                "label": "1+ receptions",
-                "name": "Jonah Coleman",
-                "player_id": "00-0041496",
-                "probability": 0.870711,
-                "role_verified": true,
-                "stat": "receptions",
-                "team": "DEN",
-                "threshold": 1
-              },
-              {
-                "label": "1+ passing TD",
-                "name": "Bo Nix",
-                "player_id": "00-0039732",
-                "probability": 0.8198,
-                "role_verified": false,
-                "stat": "passing_tds",
-                "team": "DEN",
-                "threshold": 1
+                "threshold": 2
               }
             ],
-            "lower": 0.483664,
+            "lower": 0.463581,
             "result": "pending",
-            "upper": 0.8198
+            "upper": 0.838129
           }
         ],
         "5": [
@@ -24087,16 +24087,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -24125,24 +24115,81 @@
                 "stat": "receptions",
                 "team": "NE",
                 "threshold": 2
+              },
+              {
+                "label": "3+ receptions",
+                "name": "Pat Bryant",
+                "player_id": "00-0040134",
+                "probability": 0.831337,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 3
               }
             ],
-            "lower": 0.441731,
+            "lower": 0.36072,
             "result": "pending",
-            "upper": 0.838129
+            "upper": 0.831337
           },
           {
             "legs": [
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
+                "label": "20+ passing attempts",
+                "name": "Bo Nix",
+                "player_id": "00-0039732",
+                "probability": 0.939738,
+                "role_verified": false,
+                "stat": "attempts",
+                "team": "DEN",
                 "threshold": 20
               },
+              {
+                "label": "1+ receptions",
+                "name": "Evan Engram",
+                "player_id": "00-0033881",
+                "probability": 0.880805,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
+              },
+              {
+                "label": "20+ rushing yards",
+                "name": "Jonah Coleman",
+                "player_id": "00-0041496",
+                "probability": 0.838574,
+                "role_verified": true,
+                "stat": "rushing_yards",
+                "team": "DEN",
+                "threshold": 20
+              },
+              {
+                "label": "2+ receptions",
+                "name": "Hunter Henry",
+                "player_id": "00-0033090",
+                "probability": 0.838129,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
+              },
+              {
+                "label": "3+ receptions",
+                "name": "Pat Bryant",
+                "player_id": "00-0040134",
+                "probability": 0.831337,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 3
+              }
+            ],
+            "lower": 0.328583,
+            "result": "pending",
+            "upper": 0.831337
+          },
+          {
+            "legs": [
               {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
@@ -24182,68 +24229,21 @@
                 "stat": "receptions",
                 "team": "NE",
                 "threshold": 2
+              },
+              {
+                "label": "3+ receptions",
+                "name": "Pat Bryant",
+                "player_id": "00-0040134",
+                "probability": 0.831337,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 3
               }
             ],
-            "lower": 0.375929,
+            "lower": 0.294918,
             "result": "pending",
-            "upper": 0.838129
-          },
-          {
-            "legs": [
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
-                "label": "1+ receptions",
-                "name": "Evan Engram",
-                "player_id": "00-0033881",
-                "probability": 0.880805,
-                "role_verified": true,
-                "stat": "receptions",
-                "team": "DEN",
-                "threshold": 1
-              },
-              {
-                "label": "1+ receptions",
-                "name": "Jonah Coleman",
-                "player_id": "00-0041496",
-                "probability": 0.870711,
-                "role_verified": true,
-                "stat": "receptions",
-                "team": "DEN",
-                "threshold": 1
-              },
-              {
-                "label": "2+ receptions",
-                "name": "Hunter Henry",
-                "player_id": "00-0033090",
-                "probability": 0.838129,
-                "role_verified": true,
-                "stat": "receptions",
-                "team": "NE",
-                "threshold": 2
-              },
-              {
-                "label": "1+ passing TD",
-                "name": "Bo Nix",
-                "player_id": "00-0039732",
-                "probability": 0.8198,
-                "role_verified": false,
-                "stat": "passing_tds",
-                "team": "DEN",
-                "threshold": 1
-              }
-            ],
-            "lower": 0.321793,
-            "result": "pending",
-            "upper": 0.8198
+            "upper": 0.831337
           }
         ],
         "6": [
@@ -24260,16 +24260,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -24308,24 +24298,91 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 3
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Adam Trautman",
+                "player_id": "00-0036422",
+                "probability": 0.813565,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
               }
             ],
-            "lower": 0.273068,
+            "lower": 0.174285,
             "result": "pending",
-            "upper": 0.831337
+            "upper": 0.813565
           },
           {
             "legs": [
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
+                "label": "20+ passing attempts",
+                "name": "Bo Nix",
+                "player_id": "00-0039732",
+                "probability": 0.939738,
+                "role_verified": false,
+                "stat": "attempts",
+                "team": "DEN",
                 "threshold": 20
               },
+              {
+                "label": "1+ receptions",
+                "name": "Evan Engram",
+                "player_id": "00-0033881",
+                "probability": 0.880805,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
+              },
+              {
+                "label": "20+ rushing yards",
+                "name": "Jonah Coleman",
+                "player_id": "00-0041496",
+                "probability": 0.838574,
+                "role_verified": true,
+                "stat": "rushing_yards",
+                "team": "DEN",
+                "threshold": 20
+              },
+              {
+                "label": "2+ receptions",
+                "name": "Hunter Henry",
+                "player_id": "00-0033090",
+                "probability": 0.838129,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
+              },
+              {
+                "label": "3+ receptions",
+                "name": "Pat Bryant",
+                "player_id": "00-0040134",
+                "probability": 0.831337,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 3
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Adam Trautman",
+                "player_id": "00-0036422",
+                "probability": 0.813565,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
+              }
+            ],
+            "lower": 0.142148,
+            "result": "pending",
+            "upper": 0.813565
+          },
+          {
+            "legs": [
               {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
@@ -24375,78 +24432,21 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 3
-              }
-            ],
-            "lower": 0.207266,
-            "result": "pending",
-            "upper": 0.831337
-          },
-          {
-            "legs": [
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
               },
               {
                 "label": "1+ receptions",
-                "name": "Evan Engram",
-                "player_id": "00-0033881",
-                "probability": 0.880805,
-                "role_verified": true,
-                "stat": "receptions",
-                "team": "DEN",
-                "threshold": 1
-              },
-              {
-                "label": "1+ receptions",
-                "name": "Jonah Coleman",
-                "player_id": "00-0041496",
-                "probability": 0.870711,
-                "role_verified": true,
-                "stat": "receptions",
-                "team": "DEN",
-                "threshold": 1
-              },
-              {
-                "label": "2+ receptions",
-                "name": "Hunter Henry",
-                "player_id": "00-0033090",
-                "probability": 0.838129,
-                "role_verified": true,
-                "stat": "receptions",
-                "team": "NE",
-                "threshold": 2
-              },
-              {
-                "label": "3+ receptions",
-                "name": "Pat Bryant",
-                "player_id": "00-0040134",
-                "probability": 0.831337,
-                "role_verified": true,
-                "stat": "receptions",
-                "team": "DEN",
-                "threshold": 3
-              },
-              {
-                "label": "1+ passing TD",
-                "name": "Bo Nix",
-                "player_id": "00-0039732",
-                "probability": 0.8198,
+                "name": "Adam Trautman",
+                "player_id": "00-0036422",
+                "probability": 0.813565,
                 "role_verified": false,
-                "stat": "passing_tds",
+                "stat": "receptions",
                 "team": "DEN",
                 "threshold": 1
               }
             ],
-            "lower": 0.15313,
+            "lower": 0.108483,
             "result": "pending",
-            "upper": 0.8198
+            "upper": 0.813565
           }
         ],
         "7": [
@@ -24463,16 +24463,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -24521,156 +24511,12 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 1
-              }
-            ],
-            "lower": 0.086633,
-            "result": "pending",
-            "upper": 0.813565
-          },
-          {
-            "legs": [
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
               },
               {
                 "label": "1+ receptions",
-                "name": "Evan Engram",
-                "player_id": "00-0033881",
-                "probability": 0.880805,
-                "role_verified": true,
-                "stat": "receptions",
-                "team": "DEN",
-                "threshold": 1
-              },
-              {
-                "label": "150+ passing yards",
-                "name": "Bo Nix",
-                "player_id": "00-0039732",
-                "probability": 0.873936,
-                "role_verified": false,
-                "stat": "passing_yards",
-                "team": "DEN",
-                "threshold": 150
-              },
-              {
-                "label": "1+ receptions",
-                "name": "Jonah Coleman",
-                "player_id": "00-0041496",
-                "probability": 0.870711,
-                "role_verified": true,
-                "stat": "receptions",
-                "team": "DEN",
-                "threshold": 1
-              },
-              {
-                "label": "2+ receptions",
-                "name": "Hunter Henry",
-                "player_id": "00-0033090",
-                "probability": 0.838129,
-                "role_verified": true,
-                "stat": "receptions",
-                "team": "NE",
-                "threshold": 2
-              },
-              {
-                "label": "3+ receptions",
-                "name": "Pat Bryant",
-                "player_id": "00-0040134",
-                "probability": 0.831337,
-                "role_verified": true,
-                "stat": "receptions",
-                "team": "DEN",
-                "threshold": 3
-              },
-              {
-                "label": "1+ receptions",
-                "name": "Adam Trautman",
-                "player_id": "00-0036422",
-                "probability": 0.813565,
-                "role_verified": false,
-                "stat": "receptions",
-                "team": "DEN",
-                "threshold": 1
-              }
-            ],
-            "lower": 0.020831,
-            "result": "pending",
-            "upper": 0.813565
-          },
-          {
-            "legs": [
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
-                "label": "1+ receptions",
-                "name": "Evan Engram",
-                "player_id": "00-0033881",
-                "probability": 0.880805,
-                "role_verified": true,
-                "stat": "receptions",
-                "team": "DEN",
-                "threshold": 1
-              },
-              {
-                "label": "1+ receptions",
-                "name": "Jonah Coleman",
-                "player_id": "00-0041496",
-                "probability": 0.870711,
-                "role_verified": true,
-                "stat": "receptions",
-                "team": "DEN",
-                "threshold": 1
-              },
-              {
-                "label": "2+ receptions",
-                "name": "Hunter Henry",
-                "player_id": "00-0033090",
-                "probability": 0.838129,
-                "role_verified": true,
-                "stat": "receptions",
-                "team": "NE",
-                "threshold": 2
-              },
-              {
-                "label": "3+ receptions",
-                "name": "Pat Bryant",
-                "player_id": "00-0040134",
-                "probability": 0.831337,
-                "role_verified": true,
-                "stat": "receptions",
-                "team": "DEN",
-                "threshold": 3
-              },
-              {
-                "label": "1+ passing TD",
-                "name": "Bo Nix",
-                "player_id": "00-0039732",
-                "probability": 0.8198,
-                "role_verified": false,
-                "stat": "passing_tds",
-                "team": "DEN",
-                "threshold": 1
-              },
-              {
-                "label": "1+ receptions",
-                "name": "Adam Trautman",
-                "player_id": "00-0036422",
-                "probability": 0.813565,
+                "name": "Troy Franklin",
+                "player_id": "00-0039868",
+                "probability": 0.743538,
                 "role_verified": false,
                 "stat": "receptions",
                 "team": "DEN",
@@ -24679,7 +24525,161 @@
             ],
             "lower": 0,
             "result": "pending",
-            "upper": 0.813565
+            "upper": 0.743538
+          },
+          {
+            "legs": [
+              {
+                "label": "20+ passing attempts",
+                "name": "Bo Nix",
+                "player_id": "00-0039732",
+                "probability": 0.939738,
+                "role_verified": false,
+                "stat": "attempts",
+                "team": "DEN",
+                "threshold": 20
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Evan Engram",
+                "player_id": "00-0033881",
+                "probability": 0.880805,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
+              },
+              {
+                "label": "20+ rushing yards",
+                "name": "Jonah Coleman",
+                "player_id": "00-0041496",
+                "probability": 0.838574,
+                "role_verified": true,
+                "stat": "rushing_yards",
+                "team": "DEN",
+                "threshold": 20
+              },
+              {
+                "label": "2+ receptions",
+                "name": "Hunter Henry",
+                "player_id": "00-0033090",
+                "probability": 0.838129,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
+              },
+              {
+                "label": "3+ receptions",
+                "name": "Pat Bryant",
+                "player_id": "00-0040134",
+                "probability": 0.831337,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 3
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Adam Trautman",
+                "player_id": "00-0036422",
+                "probability": 0.813565,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Troy Franklin",
+                "player_id": "00-0039868",
+                "probability": 0.743538,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
+              }
+            ],
+            "lower": 0,
+            "result": "pending",
+            "upper": 0.743538
+          },
+          {
+            "legs": [
+              {
+                "label": "20+ passing attempts",
+                "name": "Bo Nix",
+                "player_id": "00-0039732",
+                "probability": 0.939738,
+                "role_verified": false,
+                "stat": "attempts",
+                "team": "DEN",
+                "threshold": 20
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Evan Engram",
+                "player_id": "00-0033881",
+                "probability": 0.880805,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Jonah Coleman",
+                "player_id": "00-0041496",
+                "probability": 0.870711,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
+              },
+              {
+                "label": "2+ receptions",
+                "name": "Hunter Henry",
+                "player_id": "00-0033090",
+                "probability": 0.838129,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
+              },
+              {
+                "label": "3+ receptions",
+                "name": "Pat Bryant",
+                "player_id": "00-0040134",
+                "probability": 0.831337,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 3
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Adam Trautman",
+                "player_id": "00-0036422",
+                "probability": 0.813565,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
+              },
+              {
+                "label": "25+ receiving yards",
+                "name": "Jaylen Waddle",
+                "player_id": "00-0036613",
+                "probability": 0.682833,
+                "role_verified": false,
+                "stat": "receiving_yards",
+                "team": "DEN",
+                "threshold": 25
+              }
+            ],
+            "lower": 0,
+            "result": "pending",
+            "upper": 0.682833
           }
         ],
         "8": [
@@ -24696,16 +24696,6 @@
                 "threshold": 20
               },
               {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
                 "label": "1+ receptions",
                 "name": "Evan Engram",
                 "player_id": "00-0033881",
@@ -24764,11 +24754,21 @@
                 "stat": "receptions",
                 "team": "DEN",
                 "threshold": 1
+              },
+              {
+                "label": "2+ receptions",
+                "name": "DeMario Douglas",
+                "player_id": "00-0038621",
+                "probability": 0.74278,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
               }
             ],
             "lower": 0,
             "result": "pending",
-            "upper": 0.743538
+            "upper": 0.74278
           },
           {
             "legs": [
@@ -24783,13 +24783,90 @@
                 "threshold": 20
               },
               {
+                "label": "1+ receptions",
+                "name": "Evan Engram",
+                "player_id": "00-0033881",
+                "probability": 0.880805,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
+              },
+              {
                 "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
+                "name": "Jonah Coleman",
+                "player_id": "00-0041496",
+                "probability": 0.838574,
                 "role_verified": true,
                 "stat": "rushing_yards",
+                "team": "DEN",
+                "threshold": 20
+              },
+              {
+                "label": "2+ receptions",
+                "name": "Hunter Henry",
+                "player_id": "00-0033090",
+                "probability": 0.838129,
+                "role_verified": true,
+                "stat": "receptions",
                 "team": "NE",
+                "threshold": 2
+              },
+              {
+                "label": "3+ receptions",
+                "name": "Pat Bryant",
+                "player_id": "00-0040134",
+                "probability": 0.831337,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 3
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Adam Trautman",
+                "player_id": "00-0036422",
+                "probability": 0.813565,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Troy Franklin",
+                "player_id": "00-0039868",
+                "probability": 0.743538,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
+              },
+              {
+                "label": "2+ receptions",
+                "name": "DeMario Douglas",
+                "player_id": "00-0038621",
+                "probability": 0.74278,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
+              }
+            ],
+            "lower": 0,
+            "result": "pending",
+            "upper": 0.74278
+          },
+          {
+            "legs": [
+              {
+                "label": "20+ passing attempts",
+                "name": "Bo Nix",
+                "player_id": "00-0039732",
+                "probability": 0.939738,
+                "role_verified": false,
+                "stat": "attempts",
+                "team": "DEN",
                 "threshold": 20
               },
               {
@@ -24837,6 +24914,16 @@
                 "name": "Adam Trautman",
                 "player_id": "00-0036422",
                 "probability": 0.813565,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Troy Franklin",
+                "player_id": "00-0039868",
+                "probability": 0.743538,
                 "role_verified": false,
                 "stat": "receptions",
                 "team": "DEN",
@@ -24856,93 +24943,6 @@
             "lower": 0,
             "result": "pending",
             "upper": 0.682833
-          },
-          {
-            "legs": [
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
-                "label": "1+ receptions",
-                "name": "Evan Engram",
-                "player_id": "00-0033881",
-                "probability": 0.880805,
-                "role_verified": true,
-                "stat": "receptions",
-                "team": "DEN",
-                "threshold": 1
-              },
-              {
-                "label": "150+ passing yards",
-                "name": "Bo Nix",
-                "player_id": "00-0039732",
-                "probability": 0.873936,
-                "role_verified": false,
-                "stat": "passing_yards",
-                "team": "DEN",
-                "threshold": 150
-              },
-              {
-                "label": "1+ receptions",
-                "name": "Jonah Coleman",
-                "player_id": "00-0041496",
-                "probability": 0.870711,
-                "role_verified": true,
-                "stat": "receptions",
-                "team": "DEN",
-                "threshold": 1
-              },
-              {
-                "label": "2+ receptions",
-                "name": "Hunter Henry",
-                "player_id": "00-0033090",
-                "probability": 0.838129,
-                "role_verified": true,
-                "stat": "receptions",
-                "team": "NE",
-                "threshold": 2
-              },
-              {
-                "label": "3+ receptions",
-                "name": "Pat Bryant",
-                "player_id": "00-0040134",
-                "probability": 0.831337,
-                "role_verified": true,
-                "stat": "receptions",
-                "team": "DEN",
-                "threshold": 3
-              },
-              {
-                "label": "1+ receptions",
-                "name": "Adam Trautman",
-                "player_id": "00-0036422",
-                "probability": 0.813565,
-                "role_verified": false,
-                "stat": "receptions",
-                "team": "DEN",
-                "threshold": 1
-              },
-              {
-                "label": "1+ receptions",
-                "name": "Troy Franklin",
-                "player_id": "00-0039868",
-                "probability": 0.743538,
-                "role_verified": false,
-                "stat": "receptions",
-                "team": "DEN",
-                "threshold": 1
-              }
-            ],
-            "lower": 0,
-            "result": "pending",
-            "upper": 0.743538
           }
         ],
         "9": [
@@ -24959,13 +24959,197 @@
                 "threshold": 20
               },
               {
+                "label": "1+ receptions",
+                "name": "Evan Engram",
+                "player_id": "00-0033881",
+                "probability": 0.880805,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Jonah Coleman",
+                "player_id": "00-0041496",
+                "probability": 0.870711,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
+              },
+              {
+                "label": "2+ receptions",
+                "name": "Hunter Henry",
+                "player_id": "00-0033090",
+                "probability": 0.838129,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
+              },
+              {
+                "label": "3+ receptions",
+                "name": "Pat Bryant",
+                "player_id": "00-0040134",
+                "probability": 0.831337,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 3
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Adam Trautman",
+                "player_id": "00-0036422",
+                "probability": 0.813565,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Troy Franklin",
+                "player_id": "00-0039868",
+                "probability": 0.743538,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
+              },
+              {
+                "label": "2+ receptions",
+                "name": "DeMario Douglas",
+                "player_id": "00-0038621",
+                "probability": 0.74278,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
+              },
+              {
+                "label": "3+ receptions",
+                "name": "Jaylen Waddle",
+                "player_id": "00-0036613",
+                "probability": 0.720765,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 3
+              }
+            ],
+            "lower": 0,
+            "result": "pending",
+            "upper": 0.720765
+          },
+          {
+            "legs": [
+              {
+                "label": "20+ passing attempts",
+                "name": "Bo Nix",
+                "player_id": "00-0039732",
+                "probability": 0.939738,
+                "role_verified": false,
+                "stat": "attempts",
+                "team": "DEN",
+                "threshold": 20
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Evan Engram",
+                "player_id": "00-0033881",
+                "probability": 0.880805,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
+              },
+              {
                 "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
+                "name": "Jonah Coleman",
+                "player_id": "00-0041496",
+                "probability": 0.838574,
                 "role_verified": true,
                 "stat": "rushing_yards",
+                "team": "DEN",
+                "threshold": 20
+              },
+              {
+                "label": "2+ receptions",
+                "name": "Hunter Henry",
+                "player_id": "00-0033090",
+                "probability": 0.838129,
+                "role_verified": true,
+                "stat": "receptions",
                 "team": "NE",
+                "threshold": 2
+              },
+              {
+                "label": "3+ receptions",
+                "name": "Pat Bryant",
+                "player_id": "00-0040134",
+                "probability": 0.831337,
+                "role_verified": true,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 3
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Adam Trautman",
+                "player_id": "00-0036422",
+                "probability": 0.813565,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
+              },
+              {
+                "label": "1+ receptions",
+                "name": "Troy Franklin",
+                "player_id": "00-0039868",
+                "probability": 0.743538,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 1
+              },
+              {
+                "label": "2+ receptions",
+                "name": "DeMario Douglas",
+                "player_id": "00-0038621",
+                "probability": 0.74278,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "NE",
+                "threshold": 2
+              },
+              {
+                "label": "3+ receptions",
+                "name": "Jaylen Waddle",
+                "player_id": "00-0036613",
+                "probability": 0.720765,
+                "role_verified": false,
+                "stat": "receptions",
+                "team": "DEN",
+                "threshold": 3
+              }
+            ],
+            "lower": 0,
+            "result": "pending",
+            "upper": 0.720765
+          },
+          {
+            "legs": [
+              {
+                "label": "20+ passing attempts",
+                "name": "Bo Nix",
+                "player_id": "00-0039732",
+                "probability": 0.939738,
+                "role_verified": false,
+                "stat": "attempts",
+                "team": "DEN",
                 "threshold": 20
               },
               {
@@ -25037,93 +25221,6 @@
                 "stat": "receptions",
                 "team": "NE",
                 "threshold": 2
-              }
-            ],
-            "lower": 0,
-            "result": "pending",
-            "upper": 0.74278
-          },
-          {
-            "legs": [
-              {
-                "label": "20+ passing attempts",
-                "name": "Bo Nix",
-                "player_id": "00-0039732",
-                "probability": 0.939738,
-                "role_verified": false,
-                "stat": "attempts",
-                "team": "DEN",
-                "threshold": 20
-              },
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
-                "label": "1+ receptions",
-                "name": "Evan Engram",
-                "player_id": "00-0033881",
-                "probability": 0.880805,
-                "role_verified": true,
-                "stat": "receptions",
-                "team": "DEN",
-                "threshold": 1
-              },
-              {
-                "label": "1+ receptions",
-                "name": "Jonah Coleman",
-                "player_id": "00-0041496",
-                "probability": 0.870711,
-                "role_verified": true,
-                "stat": "receptions",
-                "team": "DEN",
-                "threshold": 1
-              },
-              {
-                "label": "2+ receptions",
-                "name": "Hunter Henry",
-                "player_id": "00-0033090",
-                "probability": 0.838129,
-                "role_verified": true,
-                "stat": "receptions",
-                "team": "NE",
-                "threshold": 2
-              },
-              {
-                "label": "3+ receptions",
-                "name": "Pat Bryant",
-                "player_id": "00-0040134",
-                "probability": 0.831337,
-                "role_verified": true,
-                "stat": "receptions",
-                "team": "DEN",
-                "threshold": 3
-              },
-              {
-                "label": "1+ receptions",
-                "name": "Adam Trautman",
-                "player_id": "00-0036422",
-                "probability": 0.813565,
-                "role_verified": false,
-                "stat": "receptions",
-                "team": "DEN",
-                "threshold": 1
-              },
-              {
-                "label": "1+ receptions",
-                "name": "Troy Franklin",
-                "player_id": "00-0039868",
-                "probability": 0.743538,
-                "role_verified": false,
-                "stat": "receptions",
-                "team": "DEN",
-                "threshold": 1
               },
               {
                 "label": "25+ receiving yards",
@@ -25139,103 +25236,6 @@
             "lower": 0,
             "result": "pending",
             "upper": 0.682833
-          },
-          {
-            "legs": [
-              {
-                "label": "20+ rushing yards",
-                "name": "Rhamondre Stevenson",
-                "player_id": "00-0036875",
-                "probability": 0.912348,
-                "role_verified": true,
-                "stat": "rushing_yards",
-                "team": "NE",
-                "threshold": 20
-              },
-              {
-                "label": "1+ receptions",
-                "name": "Evan Engram",
-                "player_id": "00-0033881",
-                "probability": 0.880805,
-                "role_verified": true,
-                "stat": "receptions",
-                "team": "DEN",
-                "threshold": 1
-              },
-              {
-                "label": "150+ passing yards",
-                "name": "Bo Nix",
-                "player_id": "00-0039732",
-                "probability": 0.873936,
-                "role_verified": false,
-                "stat": "passing_yards",
-                "team": "DEN",
-                "threshold": 150
-              },
-              {
-                "label": "1+ receptions",
-                "name": "Jonah Coleman",
-                "player_id": "00-0041496",
-                "probability": 0.870711,
-                "role_verified": true,
-                "stat": "receptions",
-                "team": "DEN",
-                "threshold": 1
-              },
-              {
-                "label": "2+ receptions",
-                "name": "Hunter Henry",
-                "player_id": "00-0033090",
-                "probability": 0.838129,
-                "role_verified": true,
-                "stat": "receptions",
-                "team": "NE",
-                "threshold": 2
-              },
-              {
-                "label": "3+ receptions",
-                "name": "Pat Bryant",
-                "player_id": "00-0040134",
-                "probability": 0.831337,
-                "role_verified": true,
-                "stat": "receptions",
-                "team": "DEN",
-                "threshold": 3
-              },
-              {
-                "label": "1+ receptions",
-                "name": "Adam Trautman",
-                "player_id": "00-0036422",
-                "probability": 0.813565,
-                "role_verified": false,
-                "stat": "receptions",
-                "team": "DEN",
-                "threshold": 1
-              },
-              {
-                "label": "1+ receptions",
-                "name": "Troy Franklin",
-                "player_id": "00-0039868",
-                "probability": 0.743538,
-                "role_verified": false,
-                "stat": "receptions",
-                "team": "DEN",
-                "threshold": 1
-              },
-              {
-                "label": "2+ receptions",
-                "name": "DeMario Douglas",
-                "player_id": "00-0038621",
-                "probability": 0.74278,
-                "role_verified": false,
-                "stat": "receptions",
-                "team": "NE",
-                "threshold": 2
-              }
-            ],
-            "lower": 0,
-            "result": "pending",
-            "upper": 0.74278
           }
         ]
       },
@@ -25365,30 +25365,6 @@
             75,
             90,
             100
-          ],
-          "receptions": [
-            2,
-            3,
-            4,
-            5,
-            6,
-            7,
-            8
-          ],
-          "team": "NE"
-        },
-        {
-          "name": "Rhamondre Stevenson",
-          "player_id": "00-0036875",
-          "receiving_yards": [
-            15,
-            20,
-            25,
-            30,
-            35,
-            40,
-            50,
-            60
           ],
           "receptions": [
             2,
@@ -25911,12 +25887,12 @@
           "team": "NE"
         }
       ],
-      "saved_at": "2026-12-30T19:26:38.648105+00:00",
+      "saved_at": "2026-12-30T20:19:11.933997+00:00",
       "signal": "limited"
     },
     "2026_17_DET_CHI": {
       "eligible_for_validation": false,
-      "forecast_at": "2026-12-30T15:36:16.665144+00:00",
+      "forecast_at": "2026-12-30T20:18:08.764770+00:00",
       "kickoff": "2027-01-03T21:25:00+00:00",
       "market_options": {
         "10": {
@@ -34479,12 +34455,12 @@
           "team": "CHI"
         }
       ],
-      "saved_at": "2026-12-30T19:26:38.648105+00:00",
+      "saved_at": "2026-12-30T20:19:11.933997+00:00",
       "signal": "limited"
     },
     "2026_17_HOU_GB": {
       "eligible_for_validation": false,
-      "forecast_at": "2026-12-30T15:36:16.665144+00:00",
+      "forecast_at": "2026-12-30T20:18:08.764770+00:00",
       "kickoff": "2027-01-05T01:15:00+00:00",
       "market_options": {
         "10": {
@@ -43200,12 +43176,12 @@
           "team": "HOU"
         }
       ],
-      "saved_at": "2026-12-30T19:26:38.648105+00:00",
+      "saved_at": "2026-12-30T20:19:11.933997+00:00",
       "signal": "limited"
     },
     "2026_17_IND_CLE": {
       "eligible_for_validation": true,
-      "forecast_at": "2026-12-30T15:36:16.665144+00:00",
+      "forecast_at": "2026-12-30T20:18:08.764770+00:00",
       "kickoff": "2027-01-03T18:00:00+00:00",
       "market_options": {
         "10": {
@@ -51855,12 +51831,12 @@
           "team": "CLE"
         }
       ],
-      "saved_at": "2026-12-30T19:26:38.648105+00:00",
+      "saved_at": "2026-12-30T20:19:11.933997+00:00",
       "signal": "limited"
     },
     "2026_17_KC_LAC": {
       "eligible_for_validation": true,
-      "forecast_at": "2026-12-30T15:36:16.665144+00:00",
+      "forecast_at": "2026-12-30T20:18:08.764770+00:00",
       "kickoff": "2027-01-03T01:00:00+00:00",
       "market_options": {
         "10": {
@@ -60574,12 +60550,12 @@
           "team": "LAC"
         }
       ],
-      "saved_at": "2026-12-30T19:26:38.648105+00:00",
+      "saved_at": "2026-12-30T20:19:11.933997+00:00",
       "signal": "limited"
     },
     "2026_17_LA_TB": {
       "eligible_for_validation": false,
-      "forecast_at": "2026-12-30T15:36:16.665144+00:00",
+      "forecast_at": "2026-12-30T20:18:08.764770+00:00",
       "kickoff": "2027-01-03T18:00:00+00:00",
       "market_options": {
         "10": {
@@ -68653,7 +68629,16 @@
         {
           "name": "Bucky Irving",
           "player_id": "00-0039361",
-          "receiving_yards": [],
+          "receiving_yards": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            50,
+            60
+          ],
           "receptions": [
             1,
             2,
@@ -69314,12 +69299,12 @@
           "team": "TB"
         }
       ],
-      "saved_at": "2026-12-30T19:26:38.648105+00:00",
+      "saved_at": "2026-12-30T20:19:11.933997+00:00",
       "signal": "limited"
     },
     "2026_17_LV_ARI": {
       "eligible_for_validation": false,
-      "forecast_at": "2026-12-30T15:36:16.665144+00:00",
+      "forecast_at": "2026-12-30T20:18:08.764770+00:00",
       "kickoff": "2027-01-03T21:05:00+00:00",
       "market_options": {
         "10": {
@@ -78004,12 +77989,12 @@
           "team": "ARI"
         }
       ],
-      "saved_at": "2026-12-30T19:26:38.648105+00:00",
+      "saved_at": "2026-12-30T20:19:11.933997+00:00",
       "signal": "limited"
     },
     "2026_17_MIN_NYJ": {
       "eligible_for_validation": false,
-      "forecast_at": "2026-12-30T15:36:16.665144+00:00",
+      "forecast_at": "2026-12-30T20:18:08.764770+00:00",
       "kickoff": "2027-01-03T18:00:00+00:00",
       "market_options": {
         "10": {
@@ -86761,12 +86746,12 @@
           "team": "NYJ"
         }
       ],
-      "saved_at": "2026-12-30T19:26:38.648105+00:00",
+      "saved_at": "2026-12-30T20:19:11.933997+00:00",
       "signal": "limited"
     },
     "2026_17_NO_ATL": {
       "eligible_for_validation": true,
-      "forecast_at": "2026-12-30T15:36:16.665144+00:00",
+      "forecast_at": "2026-12-30T20:18:08.764770+00:00",
       "kickoff": "2027-01-03T18:00:00+00:00",
       "market_options": {
         "10": {
@@ -95353,12 +95338,12 @@
           "team": "NO"
         }
       ],
-      "saved_at": "2026-12-30T19:26:38.648105+00:00",
+      "saved_at": "2026-12-30T20:19:11.933997+00:00",
       "signal": "limited"
     },
     "2026_17_NYG_DAL": {
       "eligible_for_validation": true,
-      "forecast_at": "2026-12-30T15:36:16.665144+00:00",
+      "forecast_at": "2026-12-30T20:18:08.764770+00:00",
       "kickoff": "2027-01-03T18:00:00+00:00",
       "market_options": {
         "10": {
@@ -104057,12 +104042,12 @@
           "team": "NYG"
         }
       ],
-      "saved_at": "2026-12-30T19:26:38.648105+00:00",
+      "saved_at": "2026-12-30T20:19:11.933997+00:00",
       "signal": "limited"
     },
     "2026_17_PHI_SF": {
       "eligible_for_validation": false,
-      "forecast_at": "2026-12-30T15:36:16.665144+00:00",
+      "forecast_at": "2026-12-30T20:18:08.764770+00:00",
       "kickoff": "2027-01-03T21:25:00+00:00",
       "market_options": {
         "10": {
@@ -112790,12 +112775,12 @@
           "team": "SF"
         }
       ],
-      "saved_at": "2026-12-30T19:26:38.648105+00:00",
+      "saved_at": "2026-12-30T20:19:11.933997+00:00",
       "signal": "limited"
     },
     "2026_17_PIT_TEN": {
       "eligible_for_validation": false,
-      "forecast_at": "2026-12-30T15:36:16.665144+00:00",
+      "forecast_at": "2026-12-30T20:18:08.764770+00:00",
       "kickoff": "2027-01-03T18:00:00+00:00",
       "market_options": {
         "10": {
@@ -121483,12 +121468,12 @@
           "team": "TEN"
         }
       ],
-      "saved_at": "2026-12-30T19:26:38.648105+00:00",
+      "saved_at": "2026-12-30T20:19:11.933997+00:00",
       "signal": "limited"
     },
     "2026_17_SEA_CAR": {
       "eligible_for_validation": false,
-      "forecast_at": "2026-12-30T15:36:16.665144+00:00",
+      "forecast_at": "2026-12-30T20:18:08.764770+00:00",
       "kickoff": "2027-01-03T18:00:00+00:00",
       "market_options": {
         "10": {
@@ -130164,12 +130149,12 @@
           "team": "CAR"
         }
       ],
-      "saved_at": "2026-12-30T19:26:38.648105+00:00",
+      "saved_at": "2026-12-30T20:19:11.933997+00:00",
       "signal": "limited"
     },
     "2026_17_WAS_JAX": {
       "eligible_for_validation": true,
-      "forecast_at": "2026-12-30T15:36:16.665144+00:00",
+      "forecast_at": "2026-12-30T20:18:08.764770+00:00",
       "kickoff": "2027-01-02T21:30:00+00:00",
       "market_options": {
         "10": {
@@ -138857,7 +138842,7 @@
           "team": "JAX"
         }
       ],
-      "saved_at": "2026-12-30T19:26:38.648105+00:00",
+      "saved_at": "2026-12-30T20:19:11.933997+00:00",
       "signal": "limited"
     }
   },

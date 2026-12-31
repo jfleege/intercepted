@@ -4,6 +4,27 @@
       "after": "Questionable",
       "before": "unknown",
       "delta": null,
+      "field": "00-0040131:availability",
+      "game_id": "2026_17_DEN_NE",
+      "id": "9150ab419a0de733a1e20bd9",
+      "label": "Kyle Williams game status",
+      "matchup": "DEN @ NE",
+      "observed_at": "2026-12-31T22:42:59.920147+00:00",
+      "player_id": "00-0040131",
+      "previous_observed_at": "2026-12-31T22:09:01.473545+00:00",
+      "reasons": [
+        "Source-backed availability/depth evidence changed; no causal adjustment to yardage is assumed."
+      ],
+      "season": 2026,
+      "source": "https://www.espn.com/nfl/injuries",
+      "source_at": "2026-12-31T22:42:59.905497+00:00",
+      "unit": "status",
+      "week": 17
+    },
+    {
+      "after": "Questionable",
+      "before": "unknown",
+      "delta": null,
       "field": "00-0035700:availability",
       "game_id": "2026_17_HOU_GB",
       "id": "96a93d79cba35f928488cea1",
@@ -8842,7 +8863,7 @@
       "week": 17
     }
   ],
-  "exported_at": "2026-12-31T22:09:01.473545+00:00",
+  "exported_at": "2026-12-31T22:43:40.383977+00:00",
   "monitoring": {
     "alerts": [
       {
@@ -8894,6 +8915,12 @@
         "severity": "watch"
       },
       {
+        "game_id": "2026_17_DEN_NE",
+        "id": "availability_watch:2026_17_DEN_NE:00-0040131",
+        "message": "Kyle Williams: Questionable (Knee). Forecasts remain conditional on the displayed starters; review backup scenarios where available.",
+        "severity": "watch"
+      },
+      {
         "game_id": "2026_17_MIN_NYJ",
         "id": "qb_depth:2026_17_MIN_NYJ:NYJ",
         "message": "NYJ: published QB Cade Klubnik differs from first-unit depth listing Geno Smith. A depth chart is not a game-day confirmation; review before revising.",
@@ -8937,13 +8964,13 @@
       },
       {
         "id": "availability_coverage",
-        "message": "99 of 623 tracked player/game identities have a unique current-week pregame injury/practice row. Missing rows do not mean healthy.",
+        "message": "100 of 623 tracked player/game identities have a unique current-week pregame injury/practice row. Missing rows do not mean healthy.",
         "severity": "info"
       }
     ],
     "automatic_retraining": false,
     "availability_coverage": {
-      "reported": 99,
+      "reported": 100,
       "tracked": 623
     },
     "calibration": [
@@ -9258,7 +9285,7 @@
         ]
       }
     ],
-    "checked_at": "2026-12-31T22:09:01.473545+00:00",
+    "checked_at": "2026-12-31T22:43:40.383977+00:00",
     "policy": {
       "automatic_retraining": false,
       "calibration_gap": 0.1,
@@ -9477,7 +9504,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -9921,7 +9948,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -10045,7 +10072,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -10760,7 +10787,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -10917,7 +10944,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -11082,7 +11109,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -11124,7 +11151,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -11371,7 +11398,7 @@
       "availability": {
         "blocked": true,
         "injury": "Abdomen",
-        "observed_at": "2026-12-31T22:08:59.376893+00:00",
+        "observed_at": "2026-12-31T22:43:40.372589+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-30T16:54Z",
@@ -11568,7 +11595,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -11930,7 +11957,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -12005,7 +12032,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -12777,7 +12804,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -12901,7 +12928,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -13189,7 +13216,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -13271,13 +13298,13 @@
     {
       "availability": {
         "blocked": false,
-        "injury": null,
-        "observed_at": null,
+        "injury": "Knee",
+        "observed_at": "2026-12-31T22:43:40.372589+00:00",
         "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
+        "reason": "Current-week source row; observation time is not the report update time.",
+        "report_updated_at": "2026-12-31T22:24Z",
+        "source": "https://www.espn.com/nfl/injuries",
+        "status": "Questionable"
       },
       "game_id": "2026_17_DEN_NE",
       "kickoff": "2027-01-04T01:20:00+00:00",
@@ -13518,7 +13545,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -14250,7 +14277,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -14292,7 +14319,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -14482,7 +14509,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -14647,10 +14674,10 @@
       "availability": {
         "blocked": false,
         "injury": "Ankle",
-        "observed_at": "2026-12-31T22:08:59.376893+00:00",
+        "observed_at": "2026-12-31T22:43:40.372589+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-31T22:04Z",
+        "report_updated_at": "2026-12-31T22:10Z",
         "source": "https://www.espn.com/nfl/injuries",
         "status": "Questionable"
       },
@@ -14688,7 +14715,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -14919,7 +14946,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -15224,7 +15251,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -15512,10 +15539,10 @@
       "availability": {
         "blocked": false,
         "injury": "Quadriceps",
-        "observed_at": "2026-12-31T22:08:59.376893+00:00",
+        "observed_at": "2026-12-31T22:43:40.372589+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-31T22:05Z",
+        "report_updated_at": "2026-12-31T22:15Z",
         "source": "https://www.espn.com/nfl/injuries",
         "status": "Questionable"
       },
@@ -16628,7 +16655,7 @@
       "availability": {
         "blocked": false,
         "injury": "Ankle",
-        "observed_at": "2026-12-31T22:08:59.376893+00:00",
+        "observed_at": "2026-12-31T22:43:40.372589+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-31T19:18Z",
@@ -17276,7 +17303,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -17548,7 +17575,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -17992,7 +18019,7 @@
       "availability": {
         "blocked": false,
         "injury": "Hamstring",
-        "observed_at": "2026-12-31T22:08:59.376893+00:00",
+        "observed_at": "2026-12-31T22:43:40.372589+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-31T20:48Z",
@@ -18271,7 +18298,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -18313,7 +18340,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -18511,7 +18538,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -18594,7 +18621,7 @@
       "availability": {
         "blocked": true,
         "injury": "Ankle",
-        "observed_at": "2026-12-31T22:08:59.376893+00:00",
+        "observed_at": "2026-12-31T22:43:40.372589+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-30T15:27Z",
@@ -18914,7 +18941,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -19038,7 +19065,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -19614,7 +19641,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -19656,7 +19683,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -19813,7 +19840,7 @@
       "availability": {
         "blocked": true,
         "injury": "Hamstring",
-        "observed_at": "2026-12-31T22:08:59.376893+00:00",
+        "observed_at": "2026-12-31T22:43:40.372589+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-30T15:46Z",
@@ -19846,7 +19873,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -19888,7 +19915,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -19971,7 +19998,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -20161,7 +20188,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -20720,7 +20747,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -21008,7 +21035,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -21567,7 +21594,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -21946,7 +21973,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -22029,7 +22056,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -22309,7 +22336,7 @@
       "availability": {
         "blocked": true,
         "injury": "Knee",
-        "observed_at": "2026-12-31T22:08:59.376893+00:00",
+        "observed_at": "2026-12-31T22:43:40.372589+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-30T00:02Z",
@@ -22432,7 +22459,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -22630,7 +22657,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -22959,7 +22986,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -23247,7 +23274,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -23412,7 +23439,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -23823,7 +23850,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -24645,7 +24672,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -24999,7 +25026,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -25115,7 +25142,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -25362,7 +25389,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -25478,7 +25505,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -25635,7 +25662,7 @@
       "availability": {
         "blocked": true,
         "injury": "Shoulder - AC Joint",
-        "observed_at": "2026-12-31T22:08:59.376893+00:00",
+        "observed_at": "2026-12-31T22:43:40.372589+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-30T17:21Z",
@@ -25750,7 +25777,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -25956,7 +25983,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -26146,7 +26173,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -26393,7 +26420,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -26435,7 +26462,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -26592,7 +26619,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -26954,7 +26981,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -27152,7 +27179,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -27399,7 +27426,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -27548,7 +27575,7 @@
       "availability": {
         "blocked": true,
         "injury": "Knee - Meniscus",
-        "observed_at": "2026-12-31T22:08:59.376893+00:00",
+        "observed_at": "2026-12-31T22:43:40.372589+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-30T22:45Z",
@@ -27819,7 +27846,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -27902,7 +27929,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -28026,7 +28053,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -28273,7 +28300,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -28471,7 +28498,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -29120,7 +29147,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -29162,7 +29189,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -29491,7 +29518,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -29533,7 +29560,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -29575,7 +29602,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -29978,7 +30005,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -30291,7 +30318,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -30374,7 +30401,7 @@
       "availability": {
         "blocked": true,
         "injury": "Thumb",
-        "observed_at": "2026-12-31T22:08:59.376893+00:00",
+        "observed_at": "2026-12-31T22:43:40.372589+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-30T20:00Z",
@@ -30842,7 +30869,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -30991,7 +31018,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -31271,7 +31298,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -31395,7 +31422,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -31642,7 +31669,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -31684,7 +31711,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -31767,7 +31794,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -31809,7 +31836,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -31851,7 +31878,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -32542,7 +32569,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -33175,7 +33202,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -33258,7 +33285,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -33300,7 +33327,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -33465,7 +33492,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -33507,7 +33534,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -33664,7 +33691,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -33870,7 +33897,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -34085,7 +34112,7 @@
       "availability": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:08:58.198902+00:00",
+        "observed_at": "2026-12-31T22:43:39.419551+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -34130,24 +34157,24 @@
   "sources": {
     "depth_charts": {
       "latest_report_at": "2026-12-31T17:01:04Z",
-      "observed_at": "2026-12-31T22:08:58.361180+00:00",
+      "observed_at": "2026-12-31T22:43:39.581178+00:00",
       "rows": 2478,
       "status": "available"
     },
     "espn_injuries": {
-      "observed_at": "2026-12-31T22:08:59.376893+00:00",
-      "rows": 56,
+      "observed_at": "2026-12-31T22:43:40.372589+00:00",
+      "rows": 57,
       "source": "https://www.espn.com/nfl/injuries",
       "status": "available"
     },
     "injuries": {
       "latest_report_at": null,
-      "observed_at": "2026-12-31T22:08:58.361180+00:00",
+      "observed_at": "2026-12-31T22:43:39.581178+00:00",
       "rows": 5538,
       "status": "available"
     },
     "nfl_weekly_injuries": {
-      "observed_at": "2026-12-31T22:08:58.198902+00:00",
+      "observed_at": "2026-12-31T22:43:39.419551+00:00",
       "rows": 330,
       "source": "https://www.nfl.com/injuries/league/2026/REG17",
       "status": "available"

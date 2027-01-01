@@ -1,3096 +1,6 @@
 {
-  "generated_at": "2026-12-31T22:44:17.588913+00:00",
+  "generated_at": "2027-01-01T16:07:39.048596+00:00",
   "players": [
-    {
-      "attempt_thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.913772,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.743787,
-          "threshold": 25
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.606191,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.349346,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.159949,
-          "threshold": 40
-        }
-      ],
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
-        "official_report": true,
-        "practice": "Full Participation in Practice",
-        "reason": "Official weekly practice and game designation report.",
-        "report_updated_at": null,
-        "source": "https://www.nfl.com/injuries/league/2026/REG17",
-        "status": "unknown"
-      },
-      "baseline_usage": 30.333333333333332,
-      "game_id": "2026_17_BAL_CIN",
-      "kickoff": "2027-01-01T01:15:00+00:00",
-      "kind": "passing",
-      "opponent": "BAL",
-      "player_id": "00-0036442",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 1,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_first_unit",
-        "updated_at": "2026-12-31T17:01:04Z"
-      },
-      "role_rank": 1,
-      "team": "CIN",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.825488,
-          "threshold": 150
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.796706,
-          "threshold": 175
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.747757,
-          "threshold": 200
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.554982,
-          "threshold": 225
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.394655,
-          "threshold": 250
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.29761,
-          "threshold": 275
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.201487,
-          "threshold": 300
-        }
-      ],
-      "usage": 30.7,
-      "usage_field": "attempts",
-      "usage_status": "role_aware_conditional"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
-        "official_report": true,
-        "practice": "Full Participation in Practice",
-        "reason": "Official weekly practice and game designation report.",
-        "report_updated_at": null,
-        "source": "https://www.nfl.com/injuries/league/2026/REG17",
-        "status": "unknown"
-      },
-      "baseline_usage": 11.333333333333334,
-      "game_id": "2026_17_BAL_CIN",
-      "kickoff": "2027-01-01T01:15:00+00:00",
-      "kind": "rushing",
-      "opponent": "BAL",
-      "player_id": "00-0038597",
-      "receiving_thresholds": [
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.792323,
-          "threshold": 10
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.707105,
-          "threshold": 15
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.591794,
-          "threshold": 20
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.464321,
-          "threshold": 25
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.385206,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.277888,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.197326,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.099429,
-          "threshold": 50
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.087488,
-          "threshold": 60
-        }
-      ],
-      "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
-      "role_evidence": {
-        "rank": 1,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_first_unit",
-        "updated_at": "2026-12-31T17:01:04Z"
-      },
-      "role_rank": 1,
-      "team": "CIN",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.918049,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.867444,
-          "threshold": 25
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.590783,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.590783,
-          "threshold": 50
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.441084,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.164658,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.090501,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.067525,
-          "threshold": 100
-        }
-      ],
-      "usage": 9.1,
-      "usage_field": "carries",
-      "usage_status": "conditional_model"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
-        "official_report": true,
-        "practice": "Full Participation in Practice",
-        "reason": "Official weekly practice and game designation report.",
-        "report_updated_at": null,
-        "source": "https://www.nfl.com/injuries/league/2026/REG17",
-        "status": "unknown"
-      },
-      "baseline_usage": 9.666666666666666,
-      "game_id": "2026_17_BAL_CIN",
-      "kickoff": "2027-01-01T01:15:00+00:00",
-      "kind": "rushing",
-      "opponent": "BAL",
-      "player_id": "00-0033526",
-      "receiving_thresholds": [
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.490562,
-          "threshold": 10
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.367223,
-          "threshold": 15
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.231514,
-          "threshold": 20
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.182517,
-          "threshold": 25
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.152809,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.107088,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.068614,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.040057,
-          "threshold": 50
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.021928,
-          "threshold": 60
-        }
-      ],
-      "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
-      "role_evidence": {
-        "rank": 2,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
-        "updated_at": "2026-12-31T17:01:04Z"
-      },
-      "role_rank": 2,
-      "team": "CIN",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.737208,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.610218,
-          "threshold": 25
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.394126,
-          "threshold": 35
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.289295,
-          "threshold": 50
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.214302,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.075143,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.044389,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.033112,
-          "threshold": 100
-        }
-      ],
-      "usage": 7.3,
-      "usage_field": "carries",
-      "usage_status": "conditional_model"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 2.0,
-      "game_id": "2026_17_BAL_CIN",
-      "kickoff": "2027-01-01T01:15:00+00:00",
-      "kind": "rushing",
-      "opponent": "BAL",
-      "player_id": "00-0040208",
-      "receiving_thresholds": [
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.166127,
-          "threshold": 10
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.113806,
-          "threshold": 15
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.06752,
-          "threshold": 20
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.054748,
-          "threshold": 25
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.041839,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.027486,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.016246,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.011645,
-          "threshold": 50
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.004819,
-          "threshold": 60
-        }
-      ],
-      "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
-      "role_evidence": {
-        "rank": 3,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
-        "updated_at": "2026-12-31T17:01:04Z"
-      },
-      "role_rank": 3,
-      "team": "CIN",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.234537,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.175765,
-          "threshold": 25
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.09702,
-          "threshold": 35
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.071853,
-          "threshold": 50
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.049515,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.020997,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.011254,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.008079,
-          "threshold": 100
-        }
-      ],
-      "usage": 3.2,
-      "usage_field": "carries",
-      "usage_status": "conditional_model"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 9.666666666666666,
-      "game_id": "2026_17_BAL_CIN",
-      "kickoff": "2027-01-01T01:15:00+00:00",
-      "kind": "receiving",
-      "opponent": "BAL",
-      "player_id": "00-0036900",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 1,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_first_unit",
-        "updated_at": "2026-12-31T17:01:04Z"
-      },
-      "role_rank": 1,
-      "team": "CIN",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.973652,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.963187,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.963187,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.937608,
-          "threshold": 30
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.937608,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.935006,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.906823,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.859059,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.706045,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.596782,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.446976,
-          "threshold": 100
-        }
-      ],
-      "usage": 9.4,
-      "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 5.333333333333333,
-      "game_id": "2026_17_BAL_CIN",
-      "kickoff": "2027-01-01T01:15:00+00:00",
-      "kind": "receiving",
-      "opponent": "BAL",
-      "player_id": "00-0036410",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 2,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
-        "updated_at": "2026-12-31T17:01:04Z"
-      },
-      "role_rank": 2,
-      "team": "CIN",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.901998,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.861276,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.839009,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.759314,
-          "threshold": 30
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.759314,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.733212,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.654874,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.533926,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.364872,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.275223,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.178821,
-          "threshold": 100
-        }
-      ],
-      "usage": 7.3,
-      "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 3.6666666666666665,
-      "game_id": "2026_17_BAL_CIN",
-      "kickoff": "2027-01-01T01:15:00+00:00",
-      "kind": "receiving",
-      "opponent": "BAL",
-      "player_id": "00-0038619",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 3,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
-        "updated_at": "2026-12-31T17:01:04Z"
-      },
-      "role_rank": 3,
-      "team": "CIN",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.498013,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.413837,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.327912,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.25641,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.208691,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.168884,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.1116,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.071369,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.041295,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.023348,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.013645,
-          "threshold": 100
-        }
-      ],
-      "usage": 2.9,
-      "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
-        "official_report": true,
-        "practice": "Full Participation in Practice",
-        "reason": "Official weekly practice and game designation report.",
-        "report_updated_at": null,
-        "source": "https://www.nfl.com/injuries/league/2026/REG17",
-        "status": "unknown"
-      },
-      "baseline_usage": 1.6666666666666667,
-      "game_id": "2026_17_BAL_CIN",
-      "kickoff": "2027-01-01T01:15:00+00:00",
-      "kind": "receiving",
-      "opponent": "BAL",
-      "player_id": "00-0041069",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 4,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
-        "updated_at": "2026-12-31T17:01:04Z"
-      },
-      "role_rank": 4,
-      "team": "CIN",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.349576,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.267305,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.185054,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.138763,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.117357,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.097003,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.06414,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.04003,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.027557,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.017023,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.011326,
-          "threshold": 100
-        }
-      ],
-      "usage": 1.8,
-      "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 1.0,
-      "game_id": "2026_17_BAL_CIN",
-      "kickoff": "2027-01-01T01:15:00+00:00",
-      "kind": "receiving",
-      "opponent": "BAL",
-      "player_id": "00-0040785",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 5,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
-        "updated_at": "2026-12-31T17:01:04Z"
-      },
-      "role_rank": 5,
-      "team": "CIN",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.376829,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.304847,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.245601,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.223612,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.18269,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.148786,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.104276,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.071589,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.041726,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.027465,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.017743,
-          "threshold": 100
-        }
-      ],
-      "usage": 2.6,
-      "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 1.3333333333333333,
-      "game_id": "2026_17_BAL_CIN",
-      "kickoff": "2027-01-01T01:15:00+00:00",
-      "kind": "receiving",
-      "opponent": "BAL",
-      "player_id": "00-0038839",
-      "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
-      "role_evidence": null,
-      "role_rank": null,
-      "team": "CIN",
-      "thresholds": [
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.268085,
-          "threshold": 15
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.201299,
-          "threshold": 20
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.176206,
-          "threshold": 25
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.142856,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.116906,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.092087,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.063079,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.041253,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.026757,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.016806,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.010203,
-          "threshold": 100
-        }
-      ],
-      "usage": 2.1,
-      "usage_field": "targets",
-      "usage_status": "conditional_model"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 3.0,
-      "game_id": "2026_17_BAL_CIN",
-      "kickoff": "2027-01-01T01:15:00+00:00",
-      "kind": "receiving",
-      "opponent": "BAL",
-      "player_id": "00-0039814",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 5,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
-        "updated_at": "2026-12-31T17:01:04Z"
-      },
-      "role_rank": 5,
-      "team": "CIN",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.237045,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.1841,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.138678,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.097461,
-          "threshold": 30
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.097461,
-          "threshold": 35
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.097461,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.057321,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.0342,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.018948,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.009977,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.006146,
-          "threshold": 100
-        }
-      ],
-      "usage": 2.8,
-      "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 3.0,
-      "game_id": "2026_17_BAL_CIN",
-      "kickoff": "2027-01-01T01:15:00+00:00",
-      "kind": "receiving",
-      "opponent": "BAL",
-      "player_id": "00-0034829",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 1,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_first_unit",
-        "updated_at": "2026-12-31T17:01:04Z"
-      },
-      "role_rank": 1,
-      "team": "CIN",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.677119,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.579806,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.476621,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.366237,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.275747,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.212901,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.139283,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.080783,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.041918,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.026546,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.01662,
-          "threshold": 100
-        }
-      ],
-      "usage": 4.0,
-      "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 2.6666666666666665,
-      "game_id": "2026_17_BAL_CIN",
-      "kickoff": "2027-01-01T01:15:00+00:00",
-      "kind": "receiving",
-      "opponent": "BAL",
-      "player_id": "00-0035631",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 2,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
-        "updated_at": "2026-12-31T17:01:04Z"
-      },
-      "role_rank": 2,
-      "team": "CIN",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.470851,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.371606,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.26588,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.18641,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.146548,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.115739,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.07018,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.039618,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.022102,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.012865,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.00806,
-          "threshold": 100
-        }
-      ],
-      "usage": 2.3,
-      "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 2.0,
-      "game_id": "2026_17_BAL_CIN",
-      "kickoff": "2027-01-01T01:15:00+00:00",
-      "kind": "receiving",
-      "opponent": "BAL",
-      "player_id": "00-0034613",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 6,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
-        "updated_at": "2026-12-31T17:01:04Z"
-      },
-      "role_rank": 6,
-      "team": "CIN",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.147591,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.110792,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.081718,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.053485,
-          "threshold": 30
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.053485,
-          "threshold": 35
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.053485,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.042532,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.024047,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.014282,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.008472,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.005222,
-          "threshold": 100
-        }
-      ],
-      "usage": 1.7,
-      "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 1.6666666666666667,
-      "game_id": "2026_17_BAL_CIN",
-      "kickoff": "2027-01-01T01:15:00+00:00",
-      "kind": "receiving",
-      "opponent": "BAL",
-      "player_id": "00-0041116",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 3,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
-        "updated_at": "2026-12-31T17:01:04Z"
-      },
-      "role_rank": 3,
-      "team": "CIN",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.36684,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.288233,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.207684,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.159705,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.118234,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.092214,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.054945,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.033023,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.018819,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.01079,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.007132,
-          "threshold": 100
-        }
-      ],
-      "usage": 2.0,
-      "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 0.6666666666666666,
-      "game_id": "2026_17_BAL_CIN",
-      "kickoff": "2027-01-01T01:15:00+00:00",
-      "kind": "receiving",
-      "opponent": "BAL",
-      "player_id": "00-0039631",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 4,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
-        "updated_at": "2026-12-31T17:01:04Z"
-      },
-      "role_rank": 4,
-      "team": "CIN",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.160324,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.114127,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.074995,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.050222,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.041185,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.031734,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.018468,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.010161,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.006651,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.003804,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.002513,
-          "threshold": 100
-        }
-      ],
-      "usage": 0.6,
-      "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
-    },
-    {
-      "attempt_thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.895111,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.79104,
-          "threshold": 25
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.629507,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.341256,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.147725,
-          "threshold": 40
-        }
-      ],
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 32.666666666666664,
-      "game_id": "2026_17_BAL_CIN",
-      "kickoff": "2027-01-01T01:15:00+00:00",
-      "kind": "passing",
-      "opponent": "CIN",
-      "player_id": "00-0033119",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 1,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_first_unit",
-        "updated_at": "2026-12-31T17:01:04Z"
-      },
-      "role_rank": 1,
-      "team": "BAL",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.820025,
-          "threshold": 150
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.768159,
-          "threshold": 175
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.737087,
-          "threshold": 200
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.55907,
-          "threshold": 225
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.417805,
-          "threshold": 250
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.292411,
-          "threshold": 275
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.158012,
-          "threshold": 300
-        }
-      ],
-      "usage": 30.8,
-      "usage_field": "attempts",
-      "usage_status": "role_aware_conditional"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 9.0,
-      "game_id": "2026_17_BAL_CIN",
-      "kickoff": "2027-01-01T01:15:00+00:00",
-      "kind": "rushing",
-      "opponent": "CIN",
-      "player_id": "00-0034975",
-      "receiving_thresholds": [
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.697714,
-          "threshold": 10
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.573271,
-          "threshold": 15
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.453923,
-          "threshold": 20
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.352818,
-          "threshold": 25
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.275562,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.212934,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.142077,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.077181,
-          "threshold": 50
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.02444,
-          "threshold": 60
-        }
-      ],
-      "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
-      "role_evidence": {
-        "rank": 2,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
-        "updated_at": "2026-12-31T17:01:04Z"
-      },
-      "role_rank": 2,
-      "team": "BAL",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.725986,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.609388,
-          "threshold": 25
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.469635,
-          "threshold": 35
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.269814,
-          "threshold": 50
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.201529,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.117981,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.07623,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.058881,
-          "threshold": 100
-        }
-      ],
-      "usage": 10.1,
-      "usage_field": "carries",
-      "usage_status": "conditional_model"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 14.0,
-      "game_id": "2026_17_BAL_CIN",
-      "kickoff": "2027-01-01T01:15:00+00:00",
-      "kind": "rushing",
-      "opponent": "CIN",
-      "player_id": "00-0032764",
-      "receiving_thresholds": [
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.410334,
-          "threshold": 10
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.291469,
-          "threshold": 15
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.193939,
-          "threshold": 20
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.148439,
-          "threshold": 25
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.105264,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.083151,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.046057,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.034341,
-          "threshold": 50
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.014161,
-          "threshold": 60
-        }
-      ],
-      "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
-      "role_evidence": {
-        "rank": 1,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_first_unit",
-        "updated_at": "2026-12-31T17:01:04Z"
-      },
-      "role_rank": 1,
-      "team": "BAL",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.922494,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.901488,
-          "threshold": 25
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.774204,
-          "threshold": 35
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.597439,
-          "threshold": 50
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.464827,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.308914,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.18409,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.116526,
-          "threshold": 100
-        }
-      ],
-      "usage": 15.9,
-      "usage_field": "carries",
-      "usage_status": "conditional_model"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 0.0,
-      "game_id": "2026_17_BAL_CIN",
-      "kickoff": "2027-01-01T01:15:00+00:00",
-      "kind": "rushing",
-      "opponent": "CIN",
-      "player_id": "00-0039796",
-      "receiving_thresholds": [
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.110977,
-          "threshold": 10
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.074716,
-          "threshold": 15
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.050418,
-          "threshold": 20
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.042473,
-          "threshold": 25
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.03113,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.022629,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.013364,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.010579,
-          "threshold": 50
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.00253,
-          "threshold": 60
-        }
-      ],
-      "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
-      "role_evidence": {
-        "rank": 3,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
-        "updated_at": "2026-12-31T17:01:04Z"
-      },
-      "role_rank": 3,
-      "team": "BAL",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.145343,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.121323,
-          "threshold": 25
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.070471,
-          "threshold": 35
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.039427,
-          "threshold": 50
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.028757,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.020111,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.011644,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.008064,
-          "threshold": 100
-        }
-      ],
-      "usage": 1.4,
-      "usage_field": "carries",
-      "usage_status": "conditional_model"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 6.0,
-      "game_id": "2026_17_BAL_CIN",
-      "kickoff": "2027-01-01T01:15:00+00:00",
-      "kind": "receiving",
-      "opponent": "CIN",
-      "player_id": "00-0040870",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 2,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
-        "updated_at": "2026-12-31T17:01:04Z"
-      },
-      "role_rank": 2,
-      "team": "BAL",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.743692,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.694722,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.6092,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.556091,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.462276,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.398519,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.281025,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.207081,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.116977,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.054285,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.035005,
-          "threshold": 100
-        }
-      ],
-      "usage": 6.4,
-      "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 9.666666666666666,
-      "game_id": "2026_17_BAL_CIN",
-      "kickoff": "2027-01-01T01:15:00+00:00",
-      "kind": "receiving",
-      "opponent": "CIN",
-      "player_id": "00-0039064",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 1,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_first_unit",
-        "updated_at": "2026-12-31T17:01:04Z"
-      },
-      "role_rank": 1,
-      "team": "BAL",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.938107,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.91698,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.894339,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.846412,
-          "threshold": 30
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.846412,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.805073,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.719856,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.610553,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.417112,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.255252,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.170162,
-          "threshold": 100
-        }
-      ],
-      "usage": 10.2,
-      "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 1.6666666666666667,
-      "game_id": "2026_17_BAL_CIN",
-      "kickoff": "2027-01-01T01:15:00+00:00",
-      "kind": "receiving",
-      "opponent": "CIN",
-      "player_id": "00-0039792",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 6,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
-        "updated_at": "2026-12-31T17:01:04Z"
-      },
-      "role_rank": 6,
-      "team": "BAL",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.306363,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.258246,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.184337,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.166501,
-          "threshold": 30
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.166501,
-          "threshold": 35
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.166501,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.132394,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.092809,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.05613,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.026218,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.017665,
-          "threshold": 100
-        }
-      ],
-      "usage": 2.4,
-      "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 3.0,
-      "game_id": "2026_17_BAL_CIN",
-      "kickoff": "2027-01-01T01:15:00+00:00",
-      "kind": "receiving",
-      "opponent": "CIN",
-      "player_id": "00-0036550",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 5,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
-        "updated_at": "2026-12-31T17:01:04Z"
-      },
-      "role_rank": 5,
-      "team": "BAL",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.453926,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.37423,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.308932,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.274147,
-          "threshold": 30
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.274147,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.246715,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.183561,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.124,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.066724,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.03724,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.023607,
-          "threshold": 100
-        }
-      ],
-      "usage": 3.4,
-      "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 0.3333333333333333,
-      "game_id": "2026_17_BAL_CIN",
-      "kickoff": "2027-01-01T01:15:00+00:00",
-      "kind": "receiving",
-      "opponent": "CIN",
-      "player_id": "00-0040075",
-      "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
-      "role_evidence": null,
-      "role_rank": null,
-      "team": "BAL",
-      "thresholds": [
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.236106,
-          "threshold": 15
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.180925,
-          "threshold": 20
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.157065,
-          "threshold": 25
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.140291,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.110653,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.093089,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.064747,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.043972,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.02528,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.012849,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.008702,
-          "threshold": 100
-        }
-      ],
-      "usage": 1.0,
-      "usage_field": "targets",
-      "usage_status": "conditional_model"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 1.6666666666666667,
-      "game_id": "2026_17_BAL_CIN",
-      "kickoff": "2027-01-01T01:15:00+00:00",
-      "kind": "receiving",
-      "opponent": "CIN",
-      "player_id": "00-0032398",
-      "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
-      "role_evidence": null,
-      "role_rank": null,
-      "team": "BAL",
-      "thresholds": [
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.298311,
-          "threshold": 15
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.210204,
-          "threshold": 20
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.179326,
-          "threshold": 25
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.145234,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.120558,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.091074,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.065896,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.040098,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.026559,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.015244,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.009322,
-          "threshold": 100
-        }
-      ],
-      "usage": 2.4,
-      "usage_field": "targets",
-      "usage_status": "conditional_model"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 0.3333333333333333,
-      "game_id": "2026_17_BAL_CIN",
-      "kickoff": "2027-01-01T01:15:00+00:00",
-      "kind": "receiving",
-      "opponent": "CIN",
-      "player_id": "00-0040259",
-      "role_adjustment": "Role candidate not promoted or fresh unambiguous role evidence unavailable; base estimate retained",
-      "role_evidence": null,
-      "role_rank": null,
-      "team": "BAL",
-      "thresholds": [
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.136228,
-          "threshold": 15
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.093191,
-          "threshold": 20
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.082331,
-          "threshold": 25
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.070416,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.057995,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.046787,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.031733,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.020542,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.013971,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.007198,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.004636,
-          "threshold": 100
-        }
-      ],
-      "usage": 1.0,
-      "usage_field": "targets",
-      "usage_status": "conditional_model"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 0.0,
-      "game_id": "2026_17_BAL_CIN",
-      "kickoff": "2027-01-01T01:15:00+00:00",
-      "kind": "receiving",
-      "opponent": "CIN",
-      "player_id": "00-0036331",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 4,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
-        "updated_at": "2026-12-31T17:01:04Z"
-      },
-      "role_rank": 4,
-      "team": "BAL",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.293471,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.211448,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.145344,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.132889,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.0849,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.068907,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.050402,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.031521,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.018777,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.011255,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.007175,
-          "threshold": 100
-        }
-      ],
-      "usage": 0.8,
-      "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 4.0,
-      "game_id": "2026_17_BAL_CIN",
-      "kickoff": "2027-01-01T01:15:00+00:00",
-      "kind": "receiving",
-      "opponent": "CIN",
-      "player_id": "00-0034753",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 1,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_first_unit",
-        "updated_at": "2026-12-31T17:01:04Z"
-      },
-      "role_rank": 1,
-      "team": "BAL",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.723571,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.629396,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.518542,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.448552,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.324583,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.263777,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.179152,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.112525,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.050246,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.024199,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.01555,
-          "threshold": 100
-        }
-      ],
-      "usage": 4.7,
-      "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 3.0,
-      "game_id": "2026_17_BAL_CIN",
-      "kickoff": "2027-01-01T01:15:00+00:00",
-      "kind": "receiving",
-      "opponent": "CIN",
-      "player_id": "00-0040879",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 2,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
-        "updated_at": "2026-12-31T17:01:04Z"
-      },
-      "role_rank": 2,
-      "team": "BAL",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.478265,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.403088,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.283427,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.243173,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.168253,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.133667,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.079656,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.049475,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.027609,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.012905,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.008967,
-          "threshold": 100
-        }
-      ],
-      "usage": 3.0,
-      "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 1.3333333333333333,
-      "game_id": "2026_17_BAL_CIN",
-      "kickoff": "2027-01-01T01:15:00+00:00",
-      "kind": "receiving",
-      "opponent": "CIN",
-      "player_id": "00-0040887",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 3,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
-        "updated_at": "2026-12-31T17:01:04Z"
-      },
-      "role_rank": 3,
-      "team": "BAL",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.382801,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.308306,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.216889,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.194008,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.150457,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.114305,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.071478,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.045093,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.025161,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.013059,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.009161,
-          "threshold": 100
-        }
-      ],
-      "usage": 2.6,
-      "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 0.6666666666666666,
-      "game_id": "2026_17_BAL_CIN",
-      "kickoff": "2027-01-01T01:15:00+00:00",
-      "kind": "receiving",
-      "opponent": "CIN",
-      "player_id": "00-0034798",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 5,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
-        "updated_at": "2026-12-31T17:01:04Z"
-      },
-      "role_rank": 5,
-      "team": "BAL",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.122578,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.081019,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.049539,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.035018,
-          "threshold": 30
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.035018,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.034154,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.021285,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.011583,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.006971,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.003471,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.002168,
-          "threshold": 100
-        }
-      ],
-      "usage": 1.1,
-      "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
-    },
-    {
-      "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
-        "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
-        "status": "unknown"
-      },
-      "baseline_usage": 1.0,
-      "game_id": "2026_17_BAL_CIN",
-      "kickoff": "2027-01-01T01:15:00+00:00",
-      "kind": "receiving",
-      "opponent": "CIN",
-      "player_id": "00-0032394",
-      "role_adjustment": "Timestamped depth-rank model passed development gate",
-      "role_evidence": {
-        "rank": 4,
-        "reason": "Depth-chart listing, package dependent; not a game-day starter confirmation.",
-        "source": "https://nflreadr.nflverse.com/reference/load_depth_charts.html",
-        "status": "listed_reserve",
-        "updated_at": "2026-12-31T17:01:04Z"
-      },
-      "role_rank": 4,
-      "team": "BAL",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.165276,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.119424,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.07106,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.051528,
-          "threshold": 30
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.051528,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.047818,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.028881,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.016192,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.010101,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.004866,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.003162,
-          "threshold": 100
-        }
-      ],
-      "usage": 1.2,
-      "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
-    },
     {
       "attempt_thresholds": [
         {
@@ -3190,7 +100,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -3551,9 +461,9 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
-        "practice": "Limited Participation in Practice",
+        "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
         "source": "https://www.nfl.com/injuries/league/2026/REG17",
@@ -4074,7 +984,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -4522,7 +1432,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -4883,9 +1793,9 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
-        "practice": "Did Not Participate In Practice",
+        "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
         "source": "https://www.nfl.com/injuries/league/2026/REG17",
@@ -5728,7 +2638,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -6108,7 +3018,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -6177,9 +3087,9 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
-        "practice": "Did Not Participate In Practice",
+        "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
         "source": "https://www.nfl.com/injuries/league/2026/REG17",
@@ -7350,9 +4260,9 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
-        "practice": "Limited Participation in Practice",
+        "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
         "source": "https://www.nfl.com/injuries/league/2026/REG17",
@@ -7798,7 +4708,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -7919,7 +4829,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -8274,7 +5184,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -8629,7 +5539,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -8982,7 +5892,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -10079,13 +6989,14 @@
     {
       "availability_evidence": {
         "blocked": false,
-        "injury": "Hamstring",
-        "observed_at": "2026-12-31T22:43:40.372589+00:00",
-        "practice": null,
-        "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-31T20:48Z",
-        "source": "https://www.espn.com/nfl/injuries",
-        "status": "Questionable"
+        "injury": null,
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
+        "official_report": true,
+        "practice": "Limited Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
+        "report_updated_at": null,
+        "source": "https://www.nfl.com/injuries/league/2026/REG17",
+        "status": "unknown"
       },
       "baseline_usage": 4.333333333333333,
       "game_id": "2026_17_IND_CLE",
@@ -11415,7 +8326,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -12290,7 +9201,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -12594,9 +9505,9 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
-        "practice": "Limited Participation in Practice",
+        "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
         "source": "https://www.nfl.com/injuries/league/2026/REG17",
@@ -13259,7 +10170,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -13524,7 +10435,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -13965,7 +10876,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -14939,9 +11850,9 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
-        "practice": "Full Participation in Practice",
+        "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
         "source": "https://www.nfl.com/injuries/league/2026/REG17",
@@ -15890,7 +12801,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -16434,7 +13345,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -16554,14 +13465,14 @@
     {
       "availability_evidence": {
         "blocked": false,
-        "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "injury": "Shoulder",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
         "source": "https://www.nfl.com/injuries/league/2026/REG17",
-        "status": "unknown"
+        "status": "Questionable"
       },
       "baseline_usage": 0.3333333333333333,
       "game_id": "2026_17_WAS_JAX",
@@ -16676,7 +13587,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -16853,7 +13764,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -16940,15 +13851,15 @@
     },
     {
       "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "blocked": true,
+        "injury": "Hamstring",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
         "source": "https://www.nfl.com/injuries/league/2026/REG17",
-        "status": "unknown"
+        "status": "Out"
       },
       "baseline_usage": 3.3333333333333335,
       "game_id": "2026_17_WAS_JAX",
@@ -16966,66 +13877,10 @@
       },
       "role_rank": 3,
       "team": "JAX",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.538738,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.443296,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.339712,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.287389,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.236338,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.195208,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.136015,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.090872,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.054062,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.033287,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.0212,
-          "threshold": 100
-        }
-      ],
-      "usage": 2.8,
+      "thresholds": [],
+      "usage": 0,
       "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
+      "usage_status": "reported_out"
     },
     {
       "availability_evidence": {
@@ -17201,7 +14056,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -17493,7 +14348,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -18217,14 +15072,14 @@
     {
       "availability_evidence": {
         "blocked": false,
-        "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "injury": "Illness",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
-        "practice": "Did Not Participate In Practice",
+        "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
         "source": "https://www.nfl.com/injuries/league/2026/REG17",
-        "status": "unknown"
+        "status": "Questionable"
       },
       "baseline_usage": 4.0,
       "game_id": "2026_17_WAS_JAX",
@@ -18305,15 +15160,15 @@
     },
     {
       "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "blocked": true,
+        "injury": "Quadricep",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
         "source": "https://www.nfl.com/injuries/league/2026/REG17",
-        "status": "unknown"
+        "status": "Out"
       },
       "baseline_usage": 2.6666666666666665,
       "game_id": "2026_17_WAS_JAX",
@@ -18331,66 +15186,10 @@
       },
       "role_rank": 3,
       "team": "WAS",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.61831,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.541552,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.456294,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.414049,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.370709,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.304048,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.213755,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.153679,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.083265,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.046837,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.029721,
-          "threshold": 100
-        }
-      ],
-      "usage": 4.1,
+      "thresholds": [],
+      "usage": 0,
       "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
+      "usage_status": "reported_out"
     },
     {
       "availability_evidence": {
@@ -19844,14 +16643,14 @@
     {
       "availability_evidence": {
         "blocked": false,
-        "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "injury": "Back",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
         "source": "https://www.nfl.com/injuries/league/2026/REG17",
-        "status": "unknown"
+        "status": "Questionable"
       },
       "baseline_usage": 4.333333333333333,
       "game_id": "2026_17_KC_LAC",
@@ -20362,9 +17161,9 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
-        "practice": "Did Not Participate In Practice",
+        "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
         "source": "https://www.nfl.com/injuries/league/2026/REG17",
@@ -20648,7 +17447,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -21425,7 +18224,7 @@
       "availability_evidence": {
         "blocked": true,
         "injury": "Ankle",
-        "observed_at": "2026-12-31T22:43:40.372589+00:00",
+        "observed_at": "2027-01-01T03:10:11.864486+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-30T15:27Z",
@@ -21513,7 +18312,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -21690,7 +18489,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -21947,15 +18746,15 @@
     },
     {
       "availability_evidence": {
-        "blocked": false,
-        "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "blocked": true,
+        "injury": "Shoulder",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
         "source": "https://www.nfl.com/injuries/league/2026/REG17",
-        "status": "unknown"
+        "status": "Out"
       },
       "baseline_usage": 2.0,
       "game_id": "2026_17_KC_LAC",
@@ -21973,66 +18772,10 @@
       },
       "role_rank": 2,
       "team": "KC",
-      "thresholds": [
-        {
-          "basis": "role_aware",
-          "probability": 0.658774,
-          "threshold": 15
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.542935,
-          "threshold": 20
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.42897,
-          "threshold": 25
-        },
-        {
-          "basis": "role_aware",
-          "probability": 0.40295,
-          "threshold": 30
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.242356,
-          "threshold": 35
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.194975,
-          "threshold": 40
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.143304,
-          "threshold": 50
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.099566,
-          "threshold": 60
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.053947,
-          "threshold": 75
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.031786,
-          "threshold": 90
-        },
-        {
-          "basis": "conditional_baseline",
-          "probability": 0.020697,
-          "threshold": 100
-        }
-      ],
-      "usage": 5.0,
+      "thresholds": [],
+      "usage": 0,
       "usage_field": "targets",
-      "usage_status": "role_aware_conditional"
+      "usage_status": "reported_out"
     },
     {
       "availability_evidence": {
@@ -22485,9 +19228,9 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
-        "practice": "Limited Participation in Practice",
+        "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
         "source": "https://www.nfl.com/injuries/league/2026/REG17",
@@ -23684,9 +20427,9 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
-        "practice": "Limited Participation in Practice",
+        "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
         "source": "https://www.nfl.com/injuries/league/2026/REG17",
@@ -24580,7 +21323,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -25103,9 +21846,9 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
-        "practice": "Limited Participation in Practice",
+        "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
         "source": "https://www.nfl.com/injuries/league/2026/REG17",
@@ -25192,9 +21935,9 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
-        "practice": "Did Not Participate In Practice",
+        "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
         "source": "https://www.nfl.com/injuries/league/2026/REG17",
@@ -25281,7 +22024,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -25485,7 +22228,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -25554,9 +22297,9 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
-        "practice": "Limited Participation in Practice",
+        "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
         "source": "https://www.nfl.com/injuries/league/2026/REG17",
@@ -25675,7 +22418,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -26501,13 +23244,14 @@
     {
       "availability_evidence": {
         "blocked": false,
-        "injury": "Knee",
-        "observed_at": "2026-12-31T22:43:40.372589+00:00",
-        "practice": null,
-        "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-31T22:24Z",
-        "source": "https://www.espn.com/nfl/injuries",
-        "status": "Questionable"
+        "injury": null,
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
+        "official_report": true,
+        "practice": "Limited Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
+        "report_updated_at": null,
+        "source": "https://www.nfl.com/injuries/league/2026/REG17",
+        "status": "unknown"
       },
       "baseline_usage": 1.3333333333333333,
       "game_id": "2026_17_DEN_NE",
@@ -30282,7 +27026,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -31303,7 +28047,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -31480,7 +28224,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -31664,7 +28408,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -32025,7 +28769,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -32442,7 +29186,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -33256,7 +30000,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -33861,7 +30605,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -34384,9 +31128,9 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
-        "practice": "Limited Participation in Practice",
+        "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
         "source": "https://www.nfl.com/injuries/league/2026/REG17",
@@ -35008,11 +31752,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
+        "official_report": true,
+        "practice": "Did Not Participate In Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG17",
         "status": "unknown"
       },
       "baseline_usage": 20.666666666666668,
@@ -35716,7 +32461,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -35981,9 +32726,9 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
-        "practice": "Limited Participation in Practice",
+        "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
         "source": "https://www.nfl.com/injuries/league/2026/REG17",
@@ -36598,7 +33343,7 @@
       "availability_evidence": {
         "blocked": true,
         "injury": "Thumb",
-        "observed_at": "2026-12-31T22:43:40.372589+00:00",
+        "observed_at": "2027-01-01T03:10:11.864486+00:00",
         "practice": null,
         "reason": "Current-week source row; observation time is not the report update time.",
         "report_updated_at": "2026-12-30T20:00Z",
@@ -37864,7 +34609,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -37953,9 +34698,9 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
-        "practice": "Did Not Participate In Practice",
+        "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
         "source": "https://www.nfl.com/injuries/league/2026/REG17",
@@ -38042,7 +34787,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -39505,7 +36250,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -40155,7 +36900,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -40654,9 +37399,9 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
-        "practice": "Did Not Participate In Practice",
+        "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
         "source": "https://www.nfl.com/injuries/league/2026/REG17",
@@ -41005,14 +37750,14 @@
     },
     {
       "availability_evidence": {
-        "blocked": true,
-        "injury": "Knee",
-        "observed_at": "2026-12-31T22:43:40.372589+00:00",
+        "blocked": false,
+        "injury": null,
+        "observed_at": null,
         "practice": null,
-        "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-30T00:02Z",
-        "source": "https://www.espn.com/nfl/injuries",
-        "status": "Injured Reserve"
+        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "report_updated_at": null,
+        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "status": "unknown"
       },
       "baseline_usage": 5.333333333333333,
       "game_id": "2026_17_LV_ARI",
@@ -41095,7 +37840,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -41367,7 +38112,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -41728,7 +38473,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -42409,7 +39154,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -42856,13 +39601,14 @@
     {
       "availability_evidence": {
         "blocked": false,
-        "injury": "Ankle",
-        "observed_at": "2026-12-31T22:43:40.372589+00:00",
-        "practice": null,
-        "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-31T22:10Z",
-        "source": "https://www.espn.com/nfl/injuries",
-        "status": "Questionable"
+        "injury": null,
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
+        "official_report": true,
+        "practice": "Did Not Participate In Practice",
+        "reason": "Official weekly practice and game designation report.",
+        "report_updated_at": null,
+        "source": "https://www.nfl.com/injuries/league/2026/REG17",
+        "status": "unknown"
       },
       "baseline_usage": 22.666666666666668,
       "game_id": "2026_17_DET_CHI",
@@ -42977,7 +39723,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -43098,9 +39844,9 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
-        "practice": "Did Not Participate In Practice",
+        "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
         "source": "https://www.nfl.com/injuries/league/2026/REG17",
@@ -43427,7 +40173,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -44303,7 +41049,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -44664,7 +41410,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -44753,7 +41499,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -44842,9 +41588,9 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
-        "practice": "Did Not Participate In Practice",
+        "practice": "Full Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
         "source": "https://www.nfl.com/injuries/league/2026/REG17",
@@ -46192,7 +42938,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -46313,11 +43059,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
+        "official_report": true,
+        "practice": "Full Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG17",
         "status": "unknown"
       },
       "baseline_usage": 6.333333333333333,
@@ -46749,7 +43496,7 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
         "practice": "Did Not Participate In Practice",
         "reason": "Official weekly practice and game designation report.",
@@ -47008,9 +43755,9 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": "2026-12-31T22:43:39.419551+00:00",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
         "official_report": true,
-        "practice": "Did Not Participate In Practice",
+        "practice": "Limited Participation in Practice",
         "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
         "source": "https://www.nfl.com/injuries/league/2026/REG17",
@@ -47971,13 +44718,14 @@
     {
       "availability_evidence": {
         "blocked": false,
-        "injury": "Quadriceps",
-        "observed_at": "2026-12-31T22:43:40.372589+00:00",
-        "practice": null,
-        "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-31T22:15Z",
-        "source": "https://www.espn.com/nfl/injuries",
-        "status": "Questionable"
+        "injury": null,
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
+        "official_report": true,
+        "practice": "Did Not Participate In Practice",
+        "reason": "Official weekly practice and game designation report.",
+        "report_updated_at": null,
+        "source": "https://www.nfl.com/injuries/league/2026/REG17",
+        "status": "unknown"
       },
       "baseline_usage": 19.0,
       "game_id": "2026_17_HOU_GB",
@@ -49742,13 +46490,14 @@
     {
       "availability_evidence": {
         "blocked": false,
-        "injury": "Ankle",
-        "observed_at": "2026-12-31T22:43:40.372589+00:00",
-        "practice": null,
-        "reason": "Current-week source row; observation time is not the report update time.",
-        "report_updated_at": "2026-12-31T19:18Z",
-        "source": "https://www.espn.com/nfl/injuries",
-        "status": "Questionable"
+        "injury": null,
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
+        "official_report": true,
+        "practice": "Did Not Participate In Practice",
+        "reason": "Official weekly practice and game designation report.",
+        "report_updated_at": null,
+        "source": "https://www.nfl.com/injuries/league/2026/REG17",
+        "status": "unknown"
       },
       "baseline_usage": 11.333333333333334,
       "game_id": "2026_17_HOU_GB",
@@ -50683,11 +47432,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
+        "official_report": true,
+        "practice": "Did Not Participate In Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG17",
         "status": "unknown"
       },
       "baseline_usage": 5.0,
@@ -50859,11 +47609,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
+        "official_report": true,
+        "practice": "Did Not Participate In Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG17",
         "status": "unknown"
       },
       "baseline_usage": 0.0,
@@ -51035,11 +47786,12 @@
       "availability_evidence": {
         "blocked": false,
         "injury": null,
-        "observed_at": null,
-        "practice": null,
-        "reason": "No unique, current, pregame injury report row. Availability is unknown.",
+        "observed_at": "2027-01-01T03:10:10.744591+00:00",
+        "official_report": true,
+        "practice": "Full Participation in Practice",
+        "reason": "Official weekly practice and game designation report.",
         "report_updated_at": null,
-        "source": "https://nflreadr.nflverse.com/reference/load_injuries.html",
+        "source": "https://www.nfl.com/injuries/league/2026/REG17",
         "status": "unknown"
       },
       "baseline_usage": 2.0,
